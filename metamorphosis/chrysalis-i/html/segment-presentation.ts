@@ -24,7 +24,7 @@ import { readMeasuredCellRuns, type CellRunRead, type CellRunRequest } from './c
 const previewRunKey = 'formatting-preview';
 const previewStrokeKey = Symbol('formatting preview stroke');
 const previewPaintKey = {};
-type Hit = SegmentHit<string | number>;
+type Hit = SegmentHit<string | number, string | null>;
 interface Binding {
   /** Semantic ID used to read the current anchor after a splice or header change. */
   readonly id: number | string;
@@ -51,7 +51,7 @@ interface Binding {
 }
 interface TextOccurrence {
   /** Source identity, registration lookup and mount lifetime. */
-  port: ViewPort;
+  port: ViewPort | import('./views.ts').IndependentTextPort;
   /** The ordinary text content and its sibling SVG share this positioned host. */
   container: HTMLElement;
   /** Direct content whose native text runs determine line breaks. */
@@ -63,7 +63,7 @@ interface TextOccurrence {
   /** Native composition owns provisional DOM until the gateway recovers it. */
   provisional?(): boolean;
   /** Live owner-checked editor, absent on saved results. */
-  editor?: Editor;
+  editor?: Editor<import('../sdk.ts').BlockAddress>;
   /** Reconcile pending semantic and native projections before geometry reads. */
   prepare(): void;
   /** Live headers awaiting join in Layout, local to this mount's received delta. */
@@ -241,7 +241,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     const revision = sourceRevision();
     const drawingImage = {
       header: {
-        id: previewRunKey, type: effect.type, document: port.ref.owner ?? '',
+        id: previewRunKey, type: effect.type, document: port.ref.owner,
         owner: { kind: 'block' as const, block: port.ref.id }, value: true, meta: {}, order: 0,
       },
       segment: { id: previewRunKey, block: port.ref.id, order: 0, anchor: { kind: 'range' as const, ...effect.range } },

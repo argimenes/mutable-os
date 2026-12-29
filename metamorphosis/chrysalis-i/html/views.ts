@@ -30,6 +30,9 @@ import type { navigatorFor } from '../navigation.ts';
 import { mountBlockViewport, type BlockViewport } from './block-viewport.ts';
 import type {
   Editor,
+  BlockAddress,
+  IndependentBlock,
+  IndependentBlockReference,
   NavigationIntent,
   Ref,
   RetrievedBlock,
@@ -172,6 +175,28 @@ function mountOrderedRoleChildren(
 }
 
 type View = (port: ViewPort) => void;
+
+/** A single native Text borrows only its own presentation capabilities.
+ * There is no owning graph, Document command target or child navigation. */
+export interface IndependentTextPort extends Pick<ViewPort,
+  'frame' | 'host' | 'occurrence' | 'markStyles' | 'presentBlockProperties' | 'onClose' | 'invalidate'> {
+  /** Discriminator keeps Document-only surface exports out of this occurrence. */
+  independent: true;
+  /** Real address of the already admitted singleton. */
+  ref: IndependentBlockReference;
+  /** Live Text only. There is no retrieved snapshot or enclosing scope. */
+  retrieved?: never;
+  navigation?: never;
+  /** Borrow the writer only while this occurrence is live. */
+  editor(): Editor<IndependentBlockReference>;
+  /** Existing renderer registry joined with this Block's own annotations. */
+  standoffPresentation?: {
+    lookup(type: string): RenderRegistration | undefined;
+    segment(id: number): ReturnType<StandoffAuthority<null>['segment']>;
+  };
+}
+type IndependentTextView = (port: IndependentTextPort, styles: readonly MarkStyle[],
+  options: { readOnly: boolean; showOwnerStatus: boolean }) => void;
 /** Create a host-local registry of Block views and highlight styles. An optional solver
  * enables navigation for mounts with a topology provider. */
 export function createViews(
@@ -187,6 +212,7 @@ export function createViews(
   } = {},
 ) {
   const views = new Map<string, View>();
+  const independentViews = new Map<string, IndependentTextView>();
   const styles = new Map<string, MarkStyle>();
   // Two registries can represent independent applications in one browsing context.
   // Within this registry every live or detached mount in a Window shares a clock.
@@ -241,6 +267,73 @@ export function createViews(
         style.type.key,
         Object.freeze({ ...style, type: Object.freeze({ ...style.type }) }),
       );
+    },
+    /** Opt in an existing Text presenter without exposing structural ports. */
+    registerIndependentText(type: string, view: IndependentTextView) {
+      if (independentViews.has(type)) throw Error('duplicate independent Text view');
+      independentViews.set(type, view);
+    },
+    /** Present a live independent Text in this Window. The caller owns the
+     * individual. Closing a view never closes its writer. Conversely disposal
+     * or adoption invalidates this occurrence through its editor subscription. */
+    mountIndependentText(block: IndependentBlock, surface: HTMLElement, readOnly = false) {
+      const source = block.editor;
+      if (!source || source.target.owner !== null || block.reference.owner !== null)
+        throw Error('Root is not an independent Text');
+      const view = independentViews.get(block.type);
+      if (!view) throw Error('missing independent Text view: ' + block.type);
+      const window = surface.ownerDocument.defaultView;
+      if (!window) throw Error('A live Window is required');
+      const host = surface.ownerDocument.createElement('div');
+      const cleanups = new Set<() => void>();
+      let live = true;
+      function requireLive() {
+        if (!live) throw Error('Independent occurrence closed');
+      }
+      function onClose(release: () => void) {
+        if (live) cleanups.add(release);
+        else release();
+        return () => { cleanups.delete(release); };
+      }
+      function dispose() {
+        if (!live) return;
+        live = false;
+        const errors: unknown[] = [];
+        for (const release of [...cleanups].reverse()) {
+          try { release(); } catch (error) { errors.push(error); }
+        }
+        cleanups.clear();
+        host.remove();
+        if (errors.length) throw new AggregateError(errors, 'Independent presentation release failed');
+      }
+      function invalidate(reason: unknown) {
+        dispose();
+        console.error('Independent Text presentation failed', reason);
+      }
+      const frame = environments.scope(window, invalidate);
+      onClose(frame.dispose);
+      try {
+        surface.append(host);
+        const editor = createOccurrenceEditorPort(source, requireLive, onClose, invalidate, dispose, readOnly);
+        const properties = semantics && mountPropertyPresentation(semantics, effects, {
+          independent: { target: source.target, blockType: block.type, entity: block.blockProperties },
+        }, onClose, invalidate);
+        const port: IndependentTextPort = {
+          independent: true, ref: source.target, host, occurrence: surface, frame,
+          onClose, invalidate, editor: () => editor, markStyles: () => [...styles.values()],
+          presentBlockProperties: properties?.present,
+          standoffPresentation: options.semanticPresentation === false ? undefined : {
+            lookup(type) { requireLive(); return renderers.lookup(type); },
+            segment(id) { requireLive(); return block.semantics.segment(id); },
+          },
+        };
+        view(port, port.markStyles(), { readOnly, showOwnerStatus: false });
+        requireLive();
+        return dispose;
+      } catch (error) {
+        dispose();
+        throw error;
+      }
     },
     register(type: string, view: View) {
       if (views.has(type)) {
@@ -747,13 +840,14 @@ export function createViews(
 // A captured command or subscription expires with its originating view.
 // Read methods expose immutable values from the resident owner.
 /** Wrap a canonical text editor for one occurrence. Every read and dispatch checks the mount lifetime, and subscriptions release automatically when the occurrence closes. */
-function createOccurrenceEditorPort(
-  editor: Editor,
+function createOccurrenceEditorPort<Address extends BlockAddress>(
+  editor: Editor<Address>,
   requireMounted: () => void,
   onClose: (cleanup: () => void) => () => void,
   invalidateSurface: (reason: unknown) => void,
   dispose: () => void,
-): Editor {
+  readOnly = false,
+): Editor<Address> {
   /** Run the provider failure hook and invalidate this surface even if the hook throws. */
   function onProjectionFailure(handler?: (reason: unknown) => void) {
     return (reason: unknown) => {
@@ -784,7 +878,7 @@ function createOccurrenceEditorPort(
       unsubscribeFromWriter();
     };
   }
-  return Object.freeze<Editor>({
+  return Object.freeze<Editor<Address>>({
     target: editor.target,
     get publishing() {
       requireMounted();
@@ -840,6 +934,7 @@ function createOccurrenceEditorPort(
     },
     dispatch(cmd, base, origin) {
       requireMounted();
+      if (readOnly) throw Error('This occurrence is read-only');
       return editor.dispatch(cmd, base, origin);
     },
     subscribe(fn, closed, fail) {

@@ -1,7 +1,7 @@
 import type { OccurrenceInputEffects, OccurrenceInputParticipant, InputSettlement } from './occurrence-input-effects.ts';
 /**
  * Translate native editing in one mounted text occurrence into commands for its shared
- * Document writer. DOM offsets, including directed selection and composition drafts, are
+ * native writer. DOM offsets, including directed selection and composition drafts, are
  * UTF-16 gaps. Only committed commands cross into scalar coordinates and history. Delta
  * delivery synchronously repairs the native Text node.
  *
@@ -16,6 +16,7 @@ import { trackVerticalCaret } from './vertical-caret.ts';
 import { createTextProjection, type TextProjection } from './text-projection.ts';
 import { bindOccurrenceSelection, type SelectionUnits } from './occurrence-selection.ts';
 import type {
+  BlockAddress,
   BlockScalarGap,
   Delta,
   Direction,
@@ -91,13 +92,13 @@ interface NativeComposition {
 // The occurrence projects one logical passage over native inline runs. The browser
 // remains responsible for shaping, bidi navigation and grapheme deletion ranges.
 // One mounted occurrence owns this native selection and composition session.
-// Convert native UTF-16 offsets at the command boundary. The Document writer
+// Convert native UTF-16 offsets at the command boundary. The admitted writer
 // owns committed text and history across all occurrences.
-/** Bind native editing for this occurrence to the Document writer. Convert UTF-16 selections at the command boundary and return handles for accepted deltas, focus, composition and disposal. */
+/** Bind native editing for this occurrence to its admitted writer. Convert UTF-16 selections at the command boundary and return handles for accepted deltas, focus, composition and disposal. */
 export function bindNativeEditingGateway(
   surface: HTMLElement,
   source: Text | TextProjection,
-  editor: Editor,
+  editor: Editor<BlockAddress>,
   report: (error: string) => void,
   refreshRanges: () => void,
   {
@@ -122,7 +123,7 @@ export function bindNativeEditingGateway(
   let dispatchingHere = false;
   let participant: OccurrenceInputParticipant | undefined;
   let localAdmission = false;
-  let localDelta: Delta | undefined;
+  let localDelta: Delta<BlockAddress> | undefined;
   const settleEffect = (reason: InputSettlement) => participant?.settle(reason);
   function publishLocalReceipt(receipt: import('../sdk.ts').Receipt, kind: 'replace'|'undo'|'redo'|'surroundRange') {
     if (receipt.changed && participant?.observesReceipts()) participant.localReceipt({receipt, delta: localDelta, kind});
@@ -241,7 +242,7 @@ export function bindNativeEditingGateway(
   /** Patch accepted UTF-16 text synchronously. Rebase a remote selection, while a local
    * caller positions its own caret. A concurrent edit invalidates an active native
    * composition draft. */
-  function reconcileNativeTextWithDelta(delta: Delta) {
+  function reconcileNativeTextWithDelta(delta: Delta<BlockAddress>) {
     if (localAdmission && participant?.observesReceipts()) localDelta = delta;
     const replacements = delta.splices ?? (delta.splice ? [delta.splice] : []);
     if (retainSelectionThroughEdits && remembered) {

@@ -60,7 +60,7 @@ export function installFoundationViews(
   views: Pick<
     ReturnType<typeof createViews>,
     'register' | 'registerMark' | 'registerBlockEffect' | 'registerStandoffRenderer'
-  > & Partial<Pick<ReturnType<typeof createViews>, 'registerComponentStylesheet'>>,
+  > & Partial<Pick<ReturnType<typeof createViews>, 'registerComponentStylesheet' | 'registerIndependentText'>>,
   registry: InstalledVocabulary,
   options: TextViewOptions = {},
 ) {
@@ -95,6 +95,16 @@ export function installFoundationViews(
   views.register(types.document, (port) => port.children('content', port.host));
   views.registerMark({ type: registry.annotation(types.red), highlight: 'trial-red' });
   views.registerMark({ type: registry.annotation(types.blue), highlight: 'trial-blue' });
+  // The same presenter can borrow a live singleton without Document services.
+  views.registerIndependentText?.(types.text, (port, styles, controls) => {
+    // These installed Block-owned marks also have native run renderers.
+    // Leave Document-specific actions and host key scopes with the Edition.
+    mountText(port, [
+      { type: registry.annotation(types.bold), highlight: 'independent-bold' },
+      { type: registry.annotation(types.italic), highlight: 'independent-italic' },
+      ...styles,
+    ], controls);
+  });
   views.register(types.text, (port) => {
     const registeredStyles = port.markStyles();
     mountText(port, registeredStyles, options);

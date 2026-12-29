@@ -18,7 +18,7 @@ export type InputSettlement = 'blur' | 'composition' | 'clipboard' | 'history' |
 export interface LocalOccurrenceReceipt {
   /** Actual writer result and synchronous delta for this Block, if changed here. */
   readonly receipt: Receipt;
-  readonly delta?: Delta;
+  readonly delta?: Delta<import('../sdk.ts').BlockAddress>;
   readonly kind: 'replace' | 'undo' | 'redo' | 'surroundRange';
 }
 export interface OccurrenceInputParticipant {

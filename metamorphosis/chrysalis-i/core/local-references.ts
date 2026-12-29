@@ -28,6 +28,9 @@ export interface MembershipRule {
     /** Permit creation only with the registered first-range command. */ firstRange?: true;
     /** Author one part and allow subsequent explicit whole-use detachment only. */ wholeUse?: true;
     /** Require the confirmed incident closure for target deletion. */ confirmedClosure?: true;
+    /** Provider permits explicit retirement as a dependent relationship.
+     * A descriptor or restore-only restriction alone implies no such consent. */
+    dependentRelationship?: true;
     /** Admit a restored fixture but withhold direct creation and editing. */ restoreOnly?: true;
   };
   /** If present, identify the mandatory reference-bearing descriptor. */
@@ -69,7 +72,7 @@ function referencedIds(rule: MembershipRule, properties: readonly BlockPropertyD
   return Object.entries(spec.fields).map(([field, type]) => {
     const id = (value as Record<string, unknown>)[field];
     if (typeof id !== 'string' || !id) throw Error('Invalid local reference field ' + field);
-    return { id, type };
+    return { field, id, type };
   });
 }
 
@@ -139,6 +142,20 @@ export interface ReferenceStage {
   /** One approved active use against the staged receiver. */ first?: AssemblyPropertySeed;
 }
 const stages = new WeakMap<Assembly, ReferenceStage>();
+
+/** Capture the structural choices once under the owner revision guard.
+ * Reuse the existing trusted stage without allowing a caller to replace
+ * its retirement list between endpoint proof and membership staging. */
+export function captureAssemblyForProof(request: Assembly): Assembly {
+  const { truncate, standoff, create, place, retire } = request;
+  const plan = { truncate, standoff, create, place, retire: retire && [...retire] };
+  const stage = stages.get(request);
+  if (stage) {
+    stages.delete(request);
+    stages.set(plan, stage);
+  }
+  return plan;
+}
 /** Bind a registered operation to the current lease before entering the writer. */
 export function bindReferenceStage(plan: Assembly, epoch: string) {
   const intent = instructions.get(plan);
@@ -243,14 +260,12 @@ export function proveAssemblyReferences(
           for (const ref of node.links.outgoing.get(r.name) ?? []) visit(lookup(ref));
     };
     visit(target);
-    for (const role of root.def.roles) {
-      const relation = subjects.get(role);
-      if (!relation?.references) continue;
-      for (const ref of root.links.outgoing.get(role.name) ?? []) {
-        const edge = lookup(ref);
-        if (referencedIds(relation, edge.properties).some((end) => end.id === intent.id)) closure.add(ref.id);
-      }
-    }
+    // Rebuild from live nodes under the writer guard, independently of
+    // the preview. Exact equality forbids either omission or overreach.
+    const relationships = dependentRetirements(closure, root.def.roles,
+      role => root.links.outgoing.get(role) ?? [],
+      ref => lookup(ref).properties);
+    for (const edge of relationships) closure.add(edge.id);
     if (plan.retire?.length !== closure.size || plan.retire.some((id) => !closure.delete(id)))
       throw Error('Incomplete incident closure');
     const expected = new Set(intent.uses);
@@ -284,4 +299,63 @@ export function requireNoRemainingReferences(
         throw Error('An active descriptor still references this member');
     }
   }
+}
+
+/** Find dependent relationships for one owner and one proposed retirement.
+ * Preview supplies lease reads. Admission supplies internal node reads, so
+ * a caller can neither nominate nor conceal a dependent participant.
+ * Only explicit retirement work scans the installed reference roles.
+ * Build the inverse once per demand and visit every incoming field at most
+ * once, even when two required fields coincide or a cycle returns to a peer.
+ */
+export function dependentRetirements(
+  owned: ReadonlySet<string>,
+  roles: readonly Role[],
+  targets: (role: string) => readonly Ref[],
+  properties: (ref: Ref) => readonly BlockPropertyDescriptor[],
+) {
+  interface Relation {
+    /** Actual owner-local identity and installed declaration of this participant. */
+    id: string;
+    rule: MembershipRule;
+    /** Authored endpoint descriptor shown in the consequence preview. */
+    value: BlockPropertyDescriptor['value'];
+    /** Directed fields in declaration order, including surviving peers. */
+    ends: ReturnType<typeof referencedIds>;
+  }
+  const incoming = new Map<string, Relation[]>();
+  for (const role of roles) {
+    const rule = subjects.get(role);
+    if (!rule?.references) continue;
+    for (const ref of targets(role.name)) {
+      const rows = properties(ref);
+      const ends = referencedIds(rule, rows);
+      const value = rows.find(row => row.type === rule.references!.property)!.value;
+      const relation = { id: ref.id, rule, value, ends };
+      for (const end of ends) {
+        const list = incoming.get(end.id) ?? [];
+        list.push(relation);
+        incoming.set(end.id, list);
+      }
+    }
+  }
+  const retiring = new Set(owned);
+  const affected: Relation[] = [];
+  // Set iteration includes subsequently appended identities in discovery order.
+  for (const id of retiring) {
+    for (const edge of incoming.get(id) ?? []) {
+      if (retiring.has(edge.id)) continue;
+      if (!edge.rule.authoring?.dependentRelationship || edge.rule.use) {
+        const field = edge.ends.find(end => end.id === id)!.field;
+        throw Error('Review ' + edge.id + ' first. Its field ' + field + ' requires ' + id +
+          '. This plan cannot remove independent content. Change the reference where supported and preview again.');
+      }
+      retiring.add(edge.id);
+      affected.push(edge);
+    }
+  }
+  return Object.freeze(affected.map(({ id, rule, value, ends }) => Object.freeze({
+    id, type: rule.type, value, ends: Object.freeze(ends.map(end => Object.freeze(end))),
+    required: Object.freeze(ends.filter(end => retiring.has(end.id))),
+  })));
 }

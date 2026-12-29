@@ -8,7 +8,7 @@
  * [Capability](../../ontology/glossary.md#term-capability) — a provider-declared eligibility for an operation.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — one presentation of a Block in a visual parent.
  */
-import type { BlockReference } from './records.ts';
+import type { BlockReference, BlockAddress } from './records.ts';
 import type { JsonValue } from './standoff.ts';
 
 export type BlockPropertyScope = 'entity' | 'occurrence';
@@ -68,7 +68,7 @@ export interface BlockPropertyProvenance {
   /** Authored descriptor type that implied an intrinsic value, preserved through further inheritance. */
   readonly intrinsicOf?: string;
   /** Block where the originating descriptor or locally applied default supplied the value. */
-  readonly block?: BlockReference;
+  readonly block?: BlockAddress;
   /** Opaque authored descriptor or placement override that contributed this value. */
   readonly property?: string;
   /** Original occurrence identity for an overriding presentation source, including inherited overrides. */
@@ -84,8 +84,8 @@ export interface ResolvedBlockProperty extends BlockPropertyValue {
 
 /** Inputs for resolving one live or detached occurrence. No parent traversal is implicit. */
 export interface BlockPropertyResolutionInput {
-  /** Owner-qualified source identity. */
-  readonly target: BlockReference;
+  /** Actual entity address, including a null owner on an independent root. */
+  readonly target: BlockAddress;
   /** Installed type of the source Block, used to check its offered capabilities. */
   readonly blockType: string;
   /** Descriptors authored on this Block in persisted order. */

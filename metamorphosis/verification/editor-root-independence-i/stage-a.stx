@@ -6,16 +6,19 @@
  <d:source href="stage-a.alg.md" role="authority and release"/>
  <d:source href="construction.smp#A2" role="authorial play"/>
  <d:when mode="live independent Text">
-  <d:notice text="Independent Text · No Document binding"/>
+  <d:notice text="Independent Text"/>
+  <d:notice text="No Document binding. Each Text has its own history. Close a view to keep your words. Dispose or reload to discard them."/>
   <d:nativeEditor root="selected independent Text" mount="registered Text projection" history="this writer only"
     keys="native composition, selection, input and local Undo and Redo">
-   <d:action label="Mark" guard="eligible selected native range and registered style"/>
+   <d:action label="Mark Bold, Mark Italic, Mark Red, Mark Blue" guard="eligible selected native range and registered style"/>
    <d:action label="Undo" effect="reverse local edit"/>
    <d:action label="Redo" effect="restore local edit"/>
   </d:nativeEditor>
   <d:action label="Close view" effect="retain independent handle"/>
   <d:action label="Reopen" effect="mount retained handle"/>
-  <d:action label="Dispose" effect="release authoring authority"/>
+  <d:action label="Read only" effect="remount without input or mark controls"/>
+  <d:action label="Dispose" effect="confirm before releasing authoring authority"/>
  </d:when>
- <d:when mode="read-only"><d:notice text="Read only"/></d:when>
+ <d:when mode="read-only"><d:notice text="Read only"/><d:action label="Edit" effect="remount live handle"/></d:when>
+ <d:when mode="disposed"><d:action label="New Text" effect="create another individual with empty history"/></d:when>
 </stx:presentation>

@@ -260,12 +260,15 @@ function mountRetrievedText(
 /** Install editing, highlights and inspector for this port. Read the whole Block once on
  * mount. Subscribe to synchronous text deltas and coalesce range repair within one frame. */
 export function mountText(
-  port: ViewPort,
+  port: ViewPort | import('./views.ts').IndependentTextPort,
   styles: readonly MarkStyle[] = port.markStyles(),
   options: TextViewOptions = {},
 ) {
   if (port.retrieved) return mountRetrievedText(port, port.retrieved, styles, options);
-  const editor = port.editor();
+  // Only owned occurrences can lend a Document TextSurface to host commands.
+  // Both addresses use the same native projection, toolbar and input gateway.
+  const ownedEditor = 'independent' in port ? undefined : port.editor();
+  const editor = ownedEditor ?? port.editor();
   const initialText = editor.read();
   const article = document.createElement('section');
   article.innerHTML =
@@ -296,7 +299,8 @@ export function mountText(
   if (options.permitsMountedEditing)
     editableSurface.addEventListener('focus', reflectScopedPermission, { signal: events.signal });
   const styleByType = new Map(styles.map((style) => [style.type.key, style]));
-  const rangeInspector = mountRangeInspector(list, editor, styleByType, events.signal);
+  const rangeInspector = mountRangeInspector(list, editor, styleByType, events.signal,
+    !options.readOnly && !options.restrictedCommands);
   const highlightsByMark = new Map<
     number,
     {
@@ -473,12 +477,12 @@ export function mountText(
   }
   if (bridge) options.presentation?.(bridge.inspection, port.ref.id);
   if (input) port.navigation?.target(input);
-  if (input) options.surface?.({
+  if (input && ownedEditor) options.surface?.({
     ...(!options.restrictedCommands && {inputEffects:input.inputEffects}),
     keydown: input.keydown,
     element: editableSurface,
     occurrence: port.occurrence,
-    editor,
+    editor: ownedEditor,
     signal: events.signal,
     selection: input.directed,
     restore: input.restoreSelection,

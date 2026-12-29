@@ -17,9 +17,10 @@ import type { MarkStyle } from './text-view.ts';
 /** Mount a paged list of the active Block’s annotations. Keep each visible row bound to a Property ID so ordinary edits resolve only the displayed band. */
 export function inspector(
   list: HTMLUListElement,
-  editor: Editor,
+  editor: Pick<Editor, 'mark' | 'readRange' | 'length' | 'marks'>,
   styles: ReadonlyMap<string, MarkStyle>,
   signal: AbortSignal,
+  allowRemoval = true,
 ) {
   /** Twenty consecutive positive IDs form one display page. This display choice bounds
    * caption work per refresh regardless of the total number of annotations. */
@@ -111,7 +112,8 @@ export function inspector(
         label.append(caption);
         button.textContent = 'Remove';
         button.setAttribute('aria-label', 'Remove ' + name + ' range ' + id);
-        row.append(label, button);
+        row.append(label);
+        if (allowRemoval) row.append(button);
         const next = Array.from(list.children).find(
           (el) => Number((el as HTMLElement).dataset.id) > id,
         );

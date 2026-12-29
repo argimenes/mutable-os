@@ -150,7 +150,9 @@ test('a final writer discard retires live and pending readers without preserving
   const pending = resolver.openReadOnlyResource('source.ink', target);
   writer.close({ discard: true });
   assert.equal(reader.closed, true);
-  await assert.rejects(pending, /discarded/);
+  // Check the resolver's disposal code. A pending acquisition must be
+  // refused even though the independent Open diagnostic has changed.
+  await assert.rejects(pending, { code: 'disposed', message: /source writer retired this generation/ });
   const reopened = await resolver.openReadOnlyResource('source.ink', target);
   try {
     assert.equal(reopened.editor(target).read(), 'Saved source');

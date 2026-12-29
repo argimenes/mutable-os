@@ -33,6 +33,11 @@ export function composeDocument(registry: Registry, contributions: readonly Cont
       !receiver.capabilities.includes(receiver.key) ||
       receiver.capabilities.some((key) => key !== receiver.key && keys.has(key)) ||
       receiver.roles.some((r) => r.end === 'object' && r.kind === 'owned') ||
+      // Only a declared leaf relationship may join another member's
+      // confirmed retirement. A Text, container or use target has its own fate.
+      (authoring?.dependentRelationship &&
+        (!references || use || receiver.capabilities.includes('standoff.text') ||
+          receiver.roles.some(role => role.kind === 'owned'))) ||
       (use && !qualified(use.key)) ||
       (!use && (authoring?.firstRange || authoring?.wholeUse || authoring?.confirmedClosure)) ||
       descriptors?.some((p) => !qualified(p.key) || !p.appliesTo.includes(receiver.key))

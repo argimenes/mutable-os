@@ -110,6 +110,22 @@ async function journey(page, url) {
   try {
     await page.goto(url);
     await enter();
+    if (review) {
+      const { inspectIndependentEditors } = await import('../editor-root/journey.mjs');
+      const snapshot = await read();
+      const sample = await browser.newPage();
+      sample.setDefaultTimeout(4500);
+      await inspectIndependentEditors(sample, review.url, select);
+      assert.deepEqual(await read(), snapshot);
+      await page.bringToFront();
+      await flow.click();
+      const saved = await save(f => f.blocks.length === 2);
+      assert.equal(saved.blocks.find(b => b.id === 'text').data.text, source);
+      assert.deepEqual(saved.standoff, []);
+      assert.equal(saved.rev, snapshot.rev);
+      await sample.close();
+      console.log('PASS independent occurrence edits excluded from manual Flint Save');
+    }
     await create(3);
     assert.ok(await input.isVisible());
     assert.equal(await input.inputValue(), '');
@@ -354,7 +370,7 @@ async function journey(page, url) {
     throw e;
   }
 }
-let server, browser;
+let server, browser, review;
 try {
   await fs.mkdir(path.join(cabinet, '.mutable'), { recursive: true });
   await fs.writeFile(file, JSON.stringify(newDocument(crypto.randomUUID(), source), null, 2));
@@ -367,6 +383,10 @@ try {
     signal: AbortSignal.timeout(15000),
   });
   const url = line.match(/http:\/\/\S+/)[0];
+  if (process.argv.includes('--editor-root')) {
+    review = await (await import('../editor-root/review.mjs')).openReview();
+    if (process.argv.includes('--play')) console.log('Independent Text', review.url);
+  }
   if (process.argv.includes('--play')) {
     console.log(url, root);
     await once(process, 'SIGINT');
@@ -381,6 +401,7 @@ try {
     await journey(page, url);
   }
 } finally {
+  review?.close();
   await browser?.close();
   if (server && server.exitCode === null && !server.signalCode) {
     const ended = once(server, 'exit');

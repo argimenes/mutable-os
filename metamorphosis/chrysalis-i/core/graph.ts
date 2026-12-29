@@ -12,9 +12,10 @@
  * [Structural assembly](../../ontology/glossary.md#term-assembly) — A plan that may create, place or retire Blocks together.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
  */
-import { proveAssemblyReferences, proveLocalRecord, proveMemberEnds, memberRule,
+import { captureAssemblyForProof, proveAssemblyReferences, proveLocalRecord, proveMemberEnds, memberRule,
  losePart, requireNoRemainingReferences, type ReferenceStage } from './local-references.ts';
 import type {
+  Assembly,
   BlockAddress,
   BlockAdmissionRecord,
   BlockAdoptionReceipt,
@@ -292,6 +293,10 @@ export function createIndependentBlock(registry: Registry, record: IndependentBl
     get editor() {
       requireIndependentWriter();
       return editor;
+    },
+    get blockProperties() {
+      requireIndependentWriter();
+      return node.properties;
     },
     get semantics() { return requireIndependentWriter().authority.semantics; },
     dispose() {
@@ -592,7 +597,7 @@ export function createRuntime(
      * Commit against the caller’s revision and return whether anything changed.
      * If admission fails, close staged editors that never entered the live graph.
      */
-    assemble(root, plan, revision, origin, admit) {
+    assemble(root, request, revision, origin, admit) {
       const ownerRoot = requireOwnerRoot(root);
       const { owner } = ownerRoot.ref;
       const writer = writers.get(owner)!;
@@ -601,8 +606,13 @@ export function createRuntime(
       let destination: GraphNode | undefined;
       // Detached text editors participate only after the complete assembly is admitted.
       const authoredEditors = new Map<string, import('../sdk.ts').Editor>();
+      let plan: Assembly;
       function prepareTruncation() {
+        // This is the writer's first guarded plan read. In particular a
+        // getter cannot re-enter the writer before reference admission.
+        plan = captureAssemblyForProof(request);
         const truncate = plan.truncate;
+        if (truncate && plan.standoff) throw Error('Cannot seed authored Standoff during a split');
         if (!truncate) return;
         const { block, at, toNewBlock } = truncate;
         truncatedBlock = requireActiveNode({ owner, id: block });
@@ -629,7 +639,6 @@ export function createRuntime(
         writer.setEditorActive(editor, false);
         return editor;
       }
-      if(plan.truncate&&plan.standoff)throw Error('Cannot seed authored Standoff during a split');
       let references: ReferenceStage|undefined;
       function prepareMemberships() {
         references=proveAssemblyReferences(plan,ownerRoot,registry,requireActiveNode,
@@ -653,7 +662,7 @@ export function createRuntime(
           prepareTruncation,
           origin,
           admit,
-          plan.truncate ? undefined : () => {
+          () => {
             if(references?.first || references?.lost) return writer.prepareReferencePatch(references);
             if(plan.standoff) return writer.prepareAssemblyStandoff(plan.standoff,id=>authoredEditors.get(id));
           },

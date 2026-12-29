@@ -293,7 +293,12 @@ function observeSourceAncestors(
 export function mountPropertyPresentation(
   registry: InstalledVocabulary,
   effects: ReadonlyMap<string, BlockPropertyEffect>,
-  source: MountPropertySource,
+  source: MountPropertySource | {
+    /** A singleton has immutable entity values and no inherited parent. */
+    independent: import('../sdk.ts').BlockPropertyResolutionInput;
+    context?: never;
+    deferLateLayout?: never;
+  },
   onClose: Own,
   fail: (reason: unknown) => void,
 ) {
@@ -400,21 +405,21 @@ export function mountPropertyPresentation(
     if ([...remaining.values()].some((entry) => contributesMetrics(entry.property.type)))
       surface.invalidateLayout();
   }
-  const parent =
-    source.parent ??
-    (!source.runtime.retrieved && source.runtime.blockProperties
-      ? observeSourceAncestors(registry, source, onClose, fail)
-      : undefined);
-  const descendants = observeEffectiveProperties(
-    registry,
-    { ...source, parent },
-    (next) => {
+  // Independent descriptors have no structural parent or change feed.
+  // Resolve once, then use the ordinary winner paint and cleanup path.
+  function observeProperties(input: MountPropertySource) {
+    const parent = input.parent ??
+      (!input.runtime.retrieved && input.runtime.blockProperties
+        ? observeSourceAncestors(registry, input, onClose, fail)
+        : undefined);
+    return observeEffectiveProperties(registry, { ...input, parent }, next => {
       winners = next;
       reconcileWinnerEffects();
-    },
-    onClose,
-    fail,
-  );
+    }, onClose, fail);
+  }
+  const descendants = 'independent' in source
+    ? new VisualPropertyParent() : observeProperties(source);
+  if ('independent' in source) winners = resolveBlockProperties(registry, source.independent);
   return {
     descendants,
     /** Select the direct content and accessible wrapper exactly once for this view. */

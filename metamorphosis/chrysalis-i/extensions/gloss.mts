@@ -7,7 +7,7 @@ import type { InstalledVocabulary, Ref } from '../sdk.ts';
 import type { CommandRegistry } from '../application/command-contracts.mts';
 import type { Resource } from '../application/resource-contracts.mts';
 import { argumentsOf } from '../application/commands.mts';
-import { withLocalIntent } from '../core/local-references.ts';
+import { withLocalIntent, dependentRetirements } from '../core/local-references.ts';
 import type { Contribution } from './document-members.mts';
 import { owned, sequence } from './topology.ts';
 import { types } from './foundation.ts';
@@ -68,7 +68,7 @@ export function glossMember(): Contribution {
 export function incidentMember(): Contribution {
   return {
     role: gloss.links,
-    authoring: { restoreOnly: true },
+    authoring: { restoreOnly: true, dependentRelationship: true },
     receiver: {
       key: gloss.link,
       capabilities: [gloss.link],
@@ -152,6 +152,7 @@ export function inspectGloss(lease: Resource, registry: InstalledVocabulary, roo
  * confirmation captures immutable IDs independently of any displayed row. */
 interface Confirmation {
   /** Issuing live resource. */ lease: Resource;
+  /** Issuing Open identity at preview. */ epoch: string;
   /** Current owner version. */ revision: number;
   /** Selected root. */ id: string;
   /** Postorder owned IDs and incident link IDs. */ retire: string[];
@@ -187,19 +188,14 @@ export function previewRemoval(lease: Resource, registry: InstalledVocabulary, r
           ),
   );
   const roles = registry.block(lease.type(lease.root)).roles;
-  const links = roles.some((r) => r.name === gloss.links) ? lease.targets(lease.root, gloss.links) : [];
-  const edges = links.flatMap((ref) => {
-    const ends = lease.blockProperties(ref).find((p) => p.type === gloss.ends)?.value as {
-      source: string;
-      predicate: string;
-      target: string;
-    };
-    return ends.source === root.id || ends.target === root.id ? [{ id: ref.id, ...ends }] : [];
-  });
+  const owned = new Set(selected.records.map(row => row.ref.id));
+  const edges = dependentRetirements(owned, roles,
+    role => lease.targets(lease.root, role), ref => lease.blockProperties(ref));
   if (lease.revision !== revision) throw Error('Stale preview');
-  const preview = { selected, edges, uses, sources };
+  const preview = Object.freeze({ selected, edges, uses: Object.freeze(uses), sources: Object.freeze(sources) });
   previews.set(preview, {
     lease,
+    epoch: lease.epoch,
     revision,
     id: root.id,
     uses: uses.map((u) => u.id),
@@ -215,7 +211,7 @@ export function confirmRemoval(
   signal?: AbortSignal,
 ) {
   const proof = previews.get(preview);
-  if (!proof || proof.lease !== lease || proof.revision !== lease.revision) throw Error('Stale preview');
+  if (!proof || proof.lease !== lease || lease.closed || proof.epoch !== lease.epoch || proof.revision !== lease.revision) throw Error('Stale preview');
   previews.delete(preview);
   const ticket = crypto.randomUUID();
   tickets.set(ticket, proof);

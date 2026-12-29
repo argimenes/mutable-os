@@ -32,7 +32,7 @@ export interface RenderFragment {
   /** Physical position of the true logical end, absent at a clipping edge. */
   readonly endX?: number;
 }
-export interface RenderSlice extends SegmentHit<string | number> {
+export interface RenderSlice extends SegmentHit<string | number, string | null> {
   /** Intersection of the complete anchor with this occurrence, in source scalar gaps. */
   readonly coverage: SourceInterval;
   /** Source revision used to join this header and anchor. Comparable only within source. */
@@ -44,7 +44,7 @@ export interface RenderSlice extends SegmentHit<string | number> {
     /** Unique presentation origin, renewed at every remount. */
     readonly occurrence: symbol;
     /** Owner-qualified identity of the Block supplying scalar coverage. */
-    readonly block: import('../sdk.ts').Ref;
+    readonly block: import('../sdk.ts').BlockAddress;
   };
   /** Monotonic occurrence measurement generation for this immutable snapshot. */
   readonly generation: number;
@@ -84,7 +84,7 @@ export interface OwnedDrawing {
 }
 /** Extension-owned declarations. The projection alone owns ordering, segmentation and DOM. */
 export type NativeRunStyle = Omit<import('./run-directory.ts').RunStyle, 'order'>;
-type ResolveRunStyle = (header: StandoffHeader<string | number>) => NativeRunStyle | undefined;
+type ResolveRunStyle = (header: StandoffHeader<string | number, string | null>) => NativeRunStyle | undefined;
 /* <site id="typography.renderer" declares="concept:PresentationEffect concept:GeometryDependency"/> */
 export type StandoffRenderer =
   | { /** Constant native shaping for every admitted extent. */ readonly run: NativeRunStyle }
@@ -158,11 +158,11 @@ export class StandoffRenderers {
       // This installation owns its cache, so withdrawal cannot supply a stale
       // resolution to a replacement provider. Ephemeral caller images bypass it.
       const resolutions = new WeakMap<
-        StandoffHeader<string | number>,
+        StandoffHeader<string | number, string | null>,
         NativeRunStyle | undefined
       >();
       provider = Object.freeze({
-        resolveRunStyle(header: StandoffHeader<string | number>) {
+        resolveRunStyle(header: StandoffHeader<string | number, string | null>) {
           const immutable = Object.isFrozen(header);
           if (immutable && resolutions.has(header)) return resolutions.get(header);
           const style = resolve(header);

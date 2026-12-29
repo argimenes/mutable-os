@@ -436,19 +436,24 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
                 ' · ' +
                 lease.semantics.authoredId(header.id),
             );
+          // Show the actual field that makes each additional retirement
+          // necessary. Outbound targets outside the plan remain independent.
+          const retired = new Set([...preview.selected.records.map(row => row.ref.id),
+            ...preview.edges.map(edge => edge.id)]);
           const peers = new Set<string>();
           for (const edge of preview.edges) {
-            element(
-              'div',
-              content,
-              edge.source + ' → ' + edge.predicate + ' → ' + edge.target + ' · ' + edge.id,
-            );
-            for (const id of [edge.source, edge.target]) if (id !== g.id) peers.add(id);
+            const reason = edge.required.map(end => end.field + ' requires ' + end.id).join(', ');
+            element('p', content, 'Remove relationship ' + edge.id + ' (' + edge.type + ') because ' + reason + '.');
+            element('small', content, edge.ends.map(end => end.field + ' → ' + end.id).join(' · '));
+            element('small', content, JSON.stringify(edge.value));
+            for (const end of edge.ends) if (!retired.has(end.id)) peers.add(end.id);
           }
           for (const id of peers) {
-            element('p', content, 'Retained peer');
-            showMeaning(content, local(id));
+            element('p', content, 'Retained peer ' + id);
+            if (lease.type(local(id)) === gloss.container) showMeaning(content, local(id));
           }
+          if (preview.edges.length)
+            element('p', content, 'Confirm to remove all listed relationships, or cancel to keep them.');
           button(content, 'Confirm deletion', () => {
             check();
             confirmRemoval(lease, preview, scope);

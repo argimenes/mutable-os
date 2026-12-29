@@ -758,9 +758,11 @@ export class DocumentWriter<Scope extends string | null = string> {
     return this.#atRevision(revision, () => {
       const captured = this.#captureOrigin(origin);
       const truncate = prepareTruncation?.();
-      if (truncate && prepareAuthoredStandoff) throw Error('Cannot seed authored Standoff during a split');
       const relationship = prepareRelationshipEdit();
       const authored = relationship && prepareAuthoredStandoff?.();
+      // The callback is now supplied before any caller plan is read. Only
+      // an actual semantic patch would compete with split preparation.
+      if (truncate && authored) throw Error('Cannot seed authored Standoff during a split');
       let edit: Edit | undefined = authored && relationship ? { ...authored, relationship } : undefined;
       let prepared: PlannedTextEdit['prepared'] | undefined;
       if (truncate) {

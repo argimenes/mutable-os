@@ -303,6 +303,9 @@ function createSurfaceDouble() {
   doc.createElement = () => ({
     ownerDocument: doc,
     dataset: {},
+    // The real mount inserts a wrapper before mounting its child so DOM
+    // ranges start at the final location. This surface observes focus only.
+    insertBefore() {},
     append() {},
     remove() {},
     setAttribute() {},

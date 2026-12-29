@@ -27,6 +27,8 @@ export interface IndependentBlock {
   readonly revision: number;
   /** Independent text operations when the typology supports text. */
   readonly editor: Editor<IndependentBlockReference> | undefined;
+  /** Immutable admitted entity descriptors for native presentation while independent. */
+  readonly blockProperties: readonly import('./block-properties.ts').BlockPropertyDescriptor[];
   /** Independent native Block-owned Standoff operations. */
   readonly semantics: StandoffAuthority<null>;
   /** Close the independent authority. Once adopted, release is the receiving writer's responsibility. */

@@ -2,6 +2,13 @@
  * Glossary. [Order](../../ontology/glossary.md#term-order) is local to a role.
  * [Text gap](../../ontology/glossary.md#term-text-gap) counts preceding Unicode scalars. */
 import test from 'node:test';
+import { JSDOM } from 'jsdom';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRuntime } from '../index.ts';
 import { argumentsOf } from '../application/index.mjs';
 import { withLocalIntent } from '../core/local-references.ts';
 import { inkDelete } from '../extensions/ink-repertoire-commands.mts';
@@ -128,6 +135,22 @@ test('cold Text follows principal entry through permutation, rank exchange and r
     );
     assert.deepEqual(after, before);
     assert.equal(after.first, after.entry);
+    // The CLI enters through the real media host. Use only this test's
+    // disposable saved bytes. A live selection is never inferred here.
+    const directory = await mkdtemp(join(tmpdir(), 'entry-'));
+    try {
+      const filename = join(directory, 'order.ink');
+      await writeFile(filename, JSON.stringify(saved));
+      const cli = fileURLToPath(new URL('../media/cli.mjs', import.meta.url));
+      const result = JSON.parse(
+        execFileSync(process.execPath, ['--experimental-transform-types', cli, 'inspect', filename], {
+          encoding: 'utf8',
+        }),
+      );
+      assert.equal(result.firstText, after.entry === 'A' ? 'AAA' : 'CCC');
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
     assert.equal(
       again.semantics.authoredId(again.semantics.properties(gloss.use)[0].id),
       source.semantics.authoredId(source.semantics.properties(gloss.use)[0].id),
@@ -173,9 +196,22 @@ test('non-Text entry excludes later Text and an explicit target remains availabl
 });
 test('closed entry policy cannot be bypassed to find hidden Text', async () => {
   const services = mediaServices();
+  let entries = 0;
   const container = services.registry.block('core/container@1');
   services.registry.install({
-    blocks: [{ ...container, key: 'probe/gate@1', navigation: { ...container.navigation, enter: () => [] } }],
+    blocks: [
+      {
+        ...container,
+        key: 'probe/gate@1',
+        navigation: {
+          ...container.navigation,
+          enter: () => {
+            entries++;
+            return [];
+          },
+        },
+      },
+    ],
   });
   const f = newDocument();
   f.blocks[1].type = 'probe/gate@1';
@@ -183,7 +219,12 @@ test('closed entry policy cannot be bypassed to find hidden Text', async () => {
   add(f, 'hidden', text, { text: 'ineligible' }, 'text');
   const a = await (await environment({ gate: f }, services)).open('gate');
   assert.equal(a.first, undefined);
-  a.close();
+  assert.equal(entries, 1);
+  const editor = a.editor(ref(a, 'hidden'));
+  editor.dispatch({ kind: 'replace', start: 0, end: 0, text: 'x' }, a.revision);
+  assert.equal(a.first, undefined);
+  assert.equal(entries, 1, 'typing and hint reads never re-run cold navigation');
+  a.close({ discard: true });
 });
 test('retired cold hint stays absent until the same Text returns on Undo', async () => {
   const f = newDocument();
@@ -350,5 +391,68 @@ test('registered native Text presentation is required, and independent container
       /missing independent Text view|not an independent Text/,
     );
     block.dispose();
+  }
+});
+
+test('required inbound reference without explicit dependent policy obstructs the plan, not other thoughts', async () => {
+  const { e, q, f } = network();
+  delete q.authoring.dependentRelationship;
+  const env = await environment({ demo: f }, mediaServices([glossMember(), e, q]));
+  const l = await env.open('demo'),
+    before = state(l);
+  assert.throws(() => previewRemoval(l, env.registry, ref(l, 'G')), /Q.*source requires E/);
+  assert.deepEqual(state(l), before);
+  l.close();
+});
+
+test('read-only, closed and transferred independent ports cannot mutate their former individual', () => {
+  const { registry } = mediaServices();
+  const block = createIndependentBlock(registry, { owner: null, id: 'one', type: text, text: 'local' });
+  const views = createViews();
+  let issued,
+    deliveries = 0,
+    closures = 0;
+  views.registerIndependentText(text, (port) => {
+    issued = port.editor();
+    issued.subscribe(
+      () => deliveries++,
+      () => closures++,
+    );
+  });
+  const dom = new JSDOM('<main></main>', { pretendToBeVisual: true });
+  const host = dom.window.document.querySelector('main');
+  const change = { kind: 'replace', start: 0, end: 0, text: '!' };
+  const release = views.mountIndependentText(block, host, true);
+  assert.throws(() => issued.dispatch(change, 0), /read-only/);
+  release();
+  const retired = issued;
+  views.mountIndependentText(block, host);
+  assert.throws(() => retired.dispatch(change, 0), /closed/);
+  issued.dispatch(change, 0);
+  assert.equal(deliveries, 1);
+  const root = { owner: 'receiving', id: 'D' },
+    peer = { owner: root.owner, id: 'p' };
+  const runtime = createRuntime(registry, {
+    blocks: [
+      { ...root, type: 'core/document@1' },
+      { ...peer, type: text, text: 'here' },
+    ],
+    edges: [{ from: root, to: peer, role: 'content' }],
+  });
+  try {
+    runtime.adoptIndependentBlock(
+      root,
+      block,
+      { parent: 'D', role: 'content', index: 1 },
+      { sourceRevision: 1, targetRevision: 0 },
+    );
+    assert.equal(closures, 1);
+    assert.equal(host.childElementCount, 0);
+    assert.throws(() => issued.dispatch(change, 1), /closed|retired/);
+    assert.equal(runtime.editor({ owner: root.owner, id: 'one' }).read(), '!local');
+    assert.throws(() => views.mountIndependentText(block, host), /retired|independent/);
+  } finally {
+    runtime.dispose();
+    dom.window.close();
   }
 });
