@@ -1,0 +1,492 @@
+(node:67125) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:67126) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Error: Could not parse CSS stylesheet
+#     at exports.createStylesheet (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/helpers/stylesheets.js:37:21)
+#     at HTMLStyleElementImpl._updateAStyleBlock (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:68:5)
+#     at HTMLStyleElementImpl._attach (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:19:12)
+#     at HTMLHeadElementImpl._insert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+#     at HTMLHeadElementImpl._preInsert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+#     at HTMLHeadElementImpl.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:595:17)
+#     at HTMLHeadElement.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/generated/Node.js:384:60)
+#     at Object.acquirePresentationStylesheet (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/presentation-styles.ts:63:14)
+#     at Object.mount (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/views.ts:844:75)
+#     at TestContext.<anonymous> (file:///private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/test/block-property-presentation.test.mjs:145:34) @scope ([data-mutable-component-styles~="foundation/text-focus@1"]) to ([data-mutable-component-styles]) {.flow:focus-visible {
+#   box-shadow: inset 2px 0 var(--focus, \#478675);
+#   outline: 1px dotted var(--focus, \#789885);
+# }
+# }
+# Error: Could not parse CSS stylesheet
+#     at exports.createStylesheet (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/helpers/stylesheets.js:37:21)
+#     at HTMLStyleElementImpl._updateAStyleBlock (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:68:5)
+#     at HTMLStyleElementImpl._attach (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:19:12)
+#     at HTMLHeadElementImpl._insert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+#     at HTMLHeadElementImpl._preInsert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+#     at HTMLHeadElementImpl.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:595:17)
+#     at HTMLHeadElement.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/generated/Node.js:384:60)
+#     at Object.acquirePresentationStylesheet (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/presentation-styles.ts:63:14)
+#     at Object.mount (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/views.ts:844:75)
+#     at Object.mountRetrieved (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/views.ts:368:23) @scope ([data-mutable-component-styles~="foundation/text-focus@1"]) to ([data-mutable-component-styles]) {.flow:focus-visible {
+#   box-shadow: inset 2px 0 var(--focus, \#478675);
+#   outline: 1px dotted var(--focus, \#789885);
+# }
+# }
+# Error: Could not parse CSS stylesheet
+#     at exports.createStylesheet (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/helpers/stylesheets.js:37:21)
+#     at HTMLStyleElementImpl._updateAStyleBlock (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:68:5)
+#     at HTMLStyleElementImpl._attach (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:19:12)
+#     at HTMLHeadElementImpl._insert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+#     at HTMLHeadElementImpl._preInsert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+#     at HTMLHeadElementImpl.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:595:17)
+#     at HTMLHeadElement.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/generated/Node.js:384:60)
+#     at Object.acquirePresentationStylesheet (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/presentation-styles.ts:63:14)
+#     at Object.mount (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/views.ts:844:75)
+#     at TestContext.<anonymous> (file:///private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/test/block-property-presentation.test.mjs:145:34) @scope ([data-mutable-component-styles~="foundation/text-focus@1"]) to ([data-mutable-component-styles]) {.flow:focus-visible {
+#   box-shadow: inset 2px 0 var(--focus, \#478675);
+#   outline: 1px dotted var(--focus, \#789885);
+# }
+# }
+# Error: Could not parse CSS stylesheet
+#     at exports.createStylesheet (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/helpers/stylesheets.js:37:21)
+#     at HTMLStyleElementImpl._updateAStyleBlock (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:68:5)
+#     at HTMLStyleElementImpl._attach (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:19:12)
+#     at HTMLHeadElementImpl._insert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+#     at HTMLHeadElementImpl._preInsert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+#     at HTMLHeadElementImpl.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:595:17)
+#     at HTMLHeadElement.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/generated/Node.js:384:60)
+#     at Object.acquirePresentationStylesheet (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/presentation-styles.ts:63:14)
+#     at Object.mount (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/views.ts:844:75)
+#     at Object.mountRetrieved (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/views.ts:368:23) @scope ([data-mutable-component-styles~="foundation/text-focus@1"]) to ([data-mutable-component-styles]) {.flow:focus-visible {
+#   box-shadow: inset 2px 0 var(--focus, \#478675);
+#   outline: 1px dotted var(--focus, \#789885);
+# }
+# }
+# Error: Could not parse CSS stylesheet
+#     at exports.createStylesheet (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/helpers/stylesheets.js:37:21)
+#     at HTMLStyleElementImpl._updateAStyleBlock (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:68:5)
+#     at HTMLStyleElementImpl._attach (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:19:12)
+#     at HTMLHeadElementImpl._insert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+#     at HTMLHeadElementImpl._preInsert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+#     at HTMLHeadElementImpl.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:595:17)
+#     at HTMLHeadElement.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/generated/Node.js:384:60)
+#     at Object.acquirePresentationStylesheet (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/presentation-styles.ts:63:14)
+#     at Object.mount (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/views.ts:844:75)
+#     at TestContext.<anonymous> (file:///private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/test/block-property-presentation.test.mjs:276:25) @scope ([data-mutable-component-styles~="foundation/text-focus@1"]) to ([data-mutable-component-styles]) {.flow:focus-visible {
+#   box-shadow: inset 2px 0 var(--focus, \#478675);
+#   outline: 1px dotted var(--focus, \#789885);
+# }
+# }
+# Error: Could not parse CSS stylesheet
+#     at exports.createStylesheet (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/helpers/stylesheets.js:37:21)
+#     at HTMLStyleElementImpl._updateAStyleBlock (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:68:5)
+#     at HTMLStyleElementImpl._attach (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:19:12)
+#     at HTMLHeadElementImpl._insert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+#     at HTMLHeadElementImpl._preInsert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+#     at HTMLHeadElementImpl.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:595:17)
+#     at HTMLHeadElement.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/generated/Node.js:384:60)
+#     at Object.acquirePresentationStylesheet (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/presentation-styles.ts:63:14)
+#     at Object.mount (/private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/html/views.ts:844:75)
+#     at TestContext.<anonymous> (file:///private/tmp/editor-root-b-269a06ab/build/metamorphosis/chrysalis-i/test/block-property-presentation.test.mjs:375:25) @scope ([data-mutable-component-styles~="foundation/text-focus@1"]) to ([data-mutable-component-styles]) {.flow:focus-visible {
+#   box-shadow: inset 2px 0 var(--focus, \#478675);
+#   outline: 1px dotted var(--focus, \#789885);
+# }
+# }
+# Subtest: ordinary live and detached presentations through the public SDK with 0 unrelated Blocks
+ok 1 - ordinary live and detached presentations through the public SDK with 0 unrelated Blocks
+  ---
+  duration_ms: 670.622792
+  ...
+# Subtest: ordinary live and detached presentations through the public SDK with 600 unrelated Blocks
+ok 2 - ordinary live and detached presentations through the public SDK with 600 unrelated Blocks
+  ---
+  duration_ms: 257.344083
+  ...
+# Subtest: a wrapped placement targets its own Block and only inherited changes reach mounted descendants
+ok 3 - a wrapped placement targets its own Block and only inherited changes reach mounted descendants
+  ---
+  duration_ms: 84.510917
+  ...
+# Subtest: a failed HTML effect releases its previous contribution and retains the passage and healthy slots
+ok 4 - a failed HTML effect releases its previous contribution and retains the passage and healthy slots
+  ---
+  duration_ms: 48.682375
+  ...
+# (node:67127) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# first {
+#   entry: 'A',
+#   glossEntry: 'T',
+#   order: 'ABC',
+#   first: 'A',
+#   member: [ 'G' ],
+#   children: [ 'T' ],
+#   use: [ [ 'G', 'A' ] ]
+# } saved DABCGT reopened ABC A
+# (node:67134) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# second {
+#   entry: 'A',
+#   glossEntry: 'T',
+#   order: 'ABC',
+#   first: 'A',
+#   member: [ 'G' ],
+#   children: [ 'T' ],
+#   use: [ [ 'G', 'A' ] ]
+# } saved TCGBDA reopened ABC A
+# (node:67135) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# swapped {
+#   entry: 'C',
+#   glossEntry: 'T',
+#   order: 'CBA',
+#   first: 'C',
+#   member: [ 'G' ],
+#   children: [ 'T' ],
+#   use: [ [ 'G', 'A' ] ]
+# } saved DABCGT reopened CBA C
+# (node:67152) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# tie refusal Duplicate identity or order: ["a16b2d46-6ec5-405c-9d8b-6ecfd72904bd","core/content@1",0]
+# Subtest: cold Text follows principal entry through permutation, rank exchange and reopen
+ok 5 - cold Text follows principal entry through permutation, rank exchange and reopen
+  ---
+  duration_ms: 3053.697375
+  ...
+# Subtest: non-Text entry excludes later Text and an explicit target remains available
+ok 6 - non-Text entry excludes later Text and an explicit target remains available
+  ---
+  duration_ms: 24.498333
+  ...
+# Subtest: closed entry policy cannot be bypassed to find hidden Text
+ok 7 - closed entry policy cannot be bypassed to find hidden Text
+  ---
+  duration_ms: 20.300125
+  ...
+# Subtest: retired cold hint stays absent until the same Text returns on Undo
+ok 8 - retired cold hint stays absent until the same Text returns on Undo
+  ---
+  duration_ms: 22.318416
+  ...
+# Subtest: writer refuses direct-only trusted retirement independently of confirmation preview
+ok 9 - writer refuses direct-only trusted retirement independently of confirmation preview
+  ---
+  duration_ms: 21.320667
+  ...
+# Subtest: required edge chain is explicit, reversible and independently openable at each Save
+ok 10 - required edge chain is explicit, reversible and independently openable at each Save
+  ---
+  duration_ms: 28.649083
+  ...
+# Subtest: cycle discovery visits each dependent once and leaves unrelated links
+ok 11 - cycle discovery visits each dependent once and leaves unrelated links
+  ---
+  duration_ms: 18.449458
+  ...
+# Subtest: registered native Text presentation is required, and independent containers cannot borrow it
+ok 12 - registered native Text presentation is required, and independent containers cannot borrow it
+  ---
+  duration_ms: 15.109834
+  ...
+# Subtest: required inbound reference without explicit dependent policy obstructs the plan, not other thoughts
+ok 13 - required inbound reference without explicit dependent policy obstructs the plan, not other thoughts
+  ---
+  duration_ms: 14.718083
+  ...
+# Subtest: read-only, closed and transferred independent ports cannot mutate their former individual
+ok 14 - read-only, closed and transferred independent ports cannot mutate their former individual
+  ---
+  duration_ms: 71.124292
+  ...
+# (node:67128) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a nested navigation request preserves role boundaries, physical direction and scope
+ok 15 - a nested navigation request preserves role boundaries, physical direction and scope
+  ---
+  duration_ms: 140.738875
+  ...
+# Subtest: vertical arrows follow the active margin lane through nested sequences
+ok 16 - vertical arrows follow the active margin lane through nested sequences
+  ---
+  duration_ms: 34.95825
+  ...
+# Subtest: navigation discovery snapshots provider behaviour and rejects invalid peers and configurations
+ok 17 - navigation discovery snapshots provider behaviour and rejects invalid peers and configurations
+  ---
+  duration_ms: 344.967125
+  ...
+# Subtest: the Document writer interleaves reversible relationship and text edits and reconstructs stable identities
+ok 18 - the Document writer interleaves reversible relationship and text edits and reconstructs stable identities
+  ---
+  duration_ms: 172.958917
+  ...
+# Subtest: structural admission refuses invalid indices, cycles, fixed boundaries and missing grants atomically
+ok 19 - structural admission refuses invalid indices, cycles, fixed boundaries and missing grants atomically
+  ---
+  duration_ms: 65.305958
+  ...
+# Subtest: entry skips ineligible children and a host can restrict navigation independently of editing
+ok 20 - entry skips ineligible children and a host can restrict navigation independently of editing
+  ---
+  duration_ms: 79.075667
+  ...
+# Subtest: independent deferred surface provider handles none
+ok 21 - independent deferred surface provider handles none
+  ---
+  duration_ms: 45.183083
+  ...
+# Subtest: independent deferred surface provider handles new input
+ok 22 - independent deferred surface provider handles new input
+  ---
+  duration_ms: 33.942042
+  ...
+# Subtest: independent deferred surface provider handles unmount
+ok 23 - independent deferred surface provider handles unmount
+  ---
+  duration_ms: 39.185958
+  ...
+# Subtest: independent deferred surface provider handles close
+ok 24 - independent deferred surface provider handles close
+  ---
+  duration_ms: 30.979792
+  ...
+# Subtest: independent deferred surface provider handles withdrawn entry grant
+ok 25 - independent deferred surface provider handles withdrawn entry grant
+  ---
+  duration_ms: 46.732334
+  ...
+# Subtest: independent deferred surface provider handles provider failure
+ok 26 - independent deferred surface provider handles provider failure
+  ---
+  duration_ms: 20.923166
+  ...
+# Subtest: a movable independent parent can impose cardinality and undo preserves the original sparse wire order
+ok 27 - a movable independent parent can impose cardinality and undo preserves the original sparse wire order
+  ---
+  duration_ms: 20.8235
+  ...
+# Subtest: a passive focus target and an empty Container participate through independent entry policies
+ok 28 - a passive focus target and an empty Container participate through independent entry policies
+  ---
+  duration_ms: 28.840375
+  ...
+# Subtest: transfer to an independent qualified role preserves its wire name and order on restart
+ok 29 - transfer to an independent qualified role preserves its wire name and order on restart
+  ---
+  duration_ms: 59.070917
+  ...
+# Subtest: origin, enclosing domains and destination obey the same live navigation grant
+ok 30 - origin, enclosing domains and destination obey the same live navigation grant
+  ---
+  duration_ms: 33.488209
+  ...
+# Subtest: view entry accepts an immediate constituent and refuses unrelated nominations
+ok 31 - view entry accepts an immediate constituent and refuses unrelated nominations
+  ---
+  duration_ms: 23.432209
+  ...
+# Subtest: same-parent role transfer retires the listed source before mounting the new focus provider
+ok 32 - same-parent role transfer retires the listed source before mounting the new focus provider
+  ---
+  duration_ms: 1366.348375
+  ...
+# Subtest: same-parent role transfer retires the individually mounted source before mounting the new focus provider
+ok 33 - same-parent role transfer retires the individually mounted source before mounting the new focus provider
+  ---
+  duration_ms: 33.800084
+  ...
+# Subtest: recursively nested Lists traverse in both directions and retain their tree across cold reconstruction
+ok 34 - recursively nested Lists traverse in both directions and retain their tree across cold reconstruction
+  ---
+  duration_ms: 35.859708
+  ...
+# Subtest: I3 enters a directly editable host at its own caret and delegates its boundary to its parent
+ok 35 - I3 enters a directly editable host at its own caret and delegates its boundary to its parent
+  ---
+  duration_ms: 18.424291
+  ...
+# (node:67129) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ordinary independent Text uses the native writer before ownership or presentation
+ok 36 - ordinary independent Text uses the native writer before ownership or presentation
+  ---
+  duration_ms: 23.022917
+  ...
+# Subtest: adoption admits the same individual once, transfers Standoff and revokes the old writer
+ok 37 - adoption admits the same individual once, transfers Standoff and revokes the old writer
+  ---
+  duration_ms: 61.376875
+  ...
+# (node:67130) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: static read-only and editable mounts expire independently of provider subscriptions
+ok 38 - static read-only and editable mounts expire independently of provider subscriptions
+  ---
+  duration_ms: 230.293166
+  ...
+# Subtest: failed transfer preserves both static occurrences, successful adoption releases only old borrows
+ok 39 - failed transfer preserves both static occurrences, successful adoption releases only old borrows
+  ---
+  duration_ms: 45.26675
+  ...
+# Subtest: terminal arrival during presentation refuses stale success and unwinds late acquisitions
+ok 40 - terminal arrival during presentation refuses stale success and unwinds late acquisitions
+  ---
+  duration_ms: 66.416083
+  ...
+# Subtest: failed mount and failing cleanup spare siblings and leave no active port
+ok 41 - failed mount and failing cleanup spare siblings and leave no active port
+  ---
+  duration_ms: 42.635917
+  ...
+# Subtest: one terminal registration per static mount, no reacquisition or traversal on typing
+ok 42 - one terminal registration per static mount, no reacquisition or traversal on typing
+  ---
+  duration_ms: 74.00875
+  ...
+# (node:67131) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: value-dependent registration admits only positive finite relative metrics
+ok 43 - value-dependent registration admits only positive finite relative metrics
+  ---
+  duration_ms: 5.929417
+  ...
+# Subtest: native size precedence survives reversed binding order and same-extent replacement
+ok 44 - native size precedence survives reversed binding order and same-extent replacement
+  ---
+  duration_ms: 199.571792
+  ...
+# Subtest: native range colour repaints only, preserves Text identity, and follows authored order
+ok 45 - native range colour repaints only, preserves Text identity, and follows authored order
+  ---
+  duration_ms: 39.528833
+  ...
+# Subtest: a paired Landucci size retains both historical identities and reports its visual disposition
+ok 46 - a paired Landucci size retains both historical identities and reports its visual disposition
+  ---
+  duration_ms: 419.343125
+  ...
+# Subtest: moving equally spelled assertions keeps their independently bound conventions after cold reopen
+ok 47 - moving equally spelled assertions keeps their independently bound conventions after cold reopen
+  ---
+  duration_ms: 410.964625
+  ...
+# Subtest: a different-ID full-width declaration or duplicate Block candidate stays protected
+ok 48 - a different-ID full-width declaration or duplicate Block candidate stays protected
+  ---
+  duration_ms: 68.421792
+  ...
+# Subtest: historical null retains its source extent and diagnostic on cold native inspection
+ok 49 - historical null retains its source extent and diagnostic on cold native inspection
+  ---
+  duration_ms: 62.027292
+  ...
+# (node:67132) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native first use targets the container, with exact type and independent text
+ok 50 - native first use targets the container, with exact type and independent text
+  ---
+  duration_ms: 564.628208
+  ...
+# Subtest: ordinary Ink retirement with structure alone adds no edit or read grant
+ok 51 - ordinary Ink retirement with structure alone adds no edit or read grant
+  ---
+  duration_ms: 116.927584
+  ...
+# Subtest: compact choices are lossless even for Unicode and nested colons
+ok 52 - compact choices are lossless even for Unicode and nested colons
+  ---
+  duration_ms: 2.41075
+  ...
+# Subtest: native scalar insertion edges, interior, complete replacement, deletion and replay
+ok 53 - native scalar insertion edges, interior, complete replacement, deletion and replay
+  ---
+  duration_ms: 167.233125
+  ...
+# Subtest: exact incident closure, cancellation, stale and denied confirmation, bypass, replay and fresh Open
+ok 54 - exact incident closure, cancellation, stale and denied confirmation, bypass, replay and fresh Open
+  ---
+  duration_ms: 154.974291
+  ...
+# Subtest: native split and loss of one source requires no mutation grant on a surviving part
+ok 55 - native split and loss of one source requires no mutation grant on a surviving part
+  ---
+  duration_ms: 77.643458
+  ...
+# Subtest: independent installations, undiluted principal membership and malformed declarations
+ok 56 - independent installations, undiluted principal membership and malformed declarations
+  ---
+  duration_ms: 528.100083
+  ...
+# Subtest: stored and live Folio exclude supplementary roots and descendants from every frame
+ok 57 - stored and live Folio exclude supplementary roots and descendants from every frame
+  ---
+  duration_ms: 141.135875
+  ...
+# Subtest: original bytes survive missing provider, structured copy refuses unknown closure and managed Save is last successful
+ok 58 - original bytes survive missing provider, structured copy refuses unknown closure and managed Save is last successful
+  ---
+  duration_ms: 112.452458
+  ...
+# Subtest: Ink Page point, Note edit and unlink keep native ownership
+ok 59 - Ink Page point, Note edit and unlink keep native ownership
+  ---
+  duration_ms: 72.801417
+  ...
+# Subtest: fixed source, two uses, one self-link, unrelated typing and final denial at 1 and 100
+ok 60 - fixed source, two uses, one self-link, unrelated typing and final denial at 1 and 100
+  ---
+  duration_ms: 174.144917
+  ...
+# {"count":1,"bytes":3846,"blocks":5,"owned":4,"untyped":1035,"type":168,"typedFirst":1203,"typedLast":1203,"firstUse":466,"additional":465,"relation":820,"slots":[1,2],"typing":{"blockReads":2,"textReads":0,"markReads":0,"segmentVisits":0,"changedSegments":0,"transactions":1,"deliveries":0,"listenerFailures":0},"denied":{"blockReads":7,"textReads":0,"markReads":0,"segmentVisits":0,"changedSegments":0,"transactions":0,"deliveries":0,"listenerFailures":0},"calls":[["structure","root"],["structure","root"],["edit","source"],["edit","root"]]}
+# {"count":100,"bytes":123033,"blocks":203,"owned":202,"untyped":1035,"type":168,"typedFirst":1203,"typedLast":1204,"firstUse":466,"additional":465,"relation":820,"slots":[100,101],"typing":{"blockReads":2,"textReads":0,"markReads":0,"segmentVisits":0,"changedSegments":0,"transactions":1,"deliveries":0,"listenerFailures":0},"denied":{"blockReads":7,"textReads":0,"markReads":0,"segmentVisits":0,"changedSegments":0,"transactions":0,"deliveries":0,"listenerFailures":0},"calls":[["structure","root"],["structure","root"],["edit","source"],["edit","root"]]}
+# Subtest: cold endpoint, placement and protected seed checks reject an incomplete candidate before writing
+ok 61 - cold endpoint, placement and protected seed checks reject an incomplete candidate before writing
+  ---
+  duration_ms: 236.992666
+  ...
+# Subtest: reordered wire, secondary source closure, reversal and new use invalidate the exact preview
+ok 62 - reordered wire, secondary source closure, reversal and new use invalidate the exact preview
+  ---
+  duration_ms: 122.18725
+  ...
+# Subtest: structure permission alone cannot author seeds or truncate existing Text
+ok 63 - structure permission alone cannot author seeds or truncate existing Text
+  ---
+  duration_ms: 43.118666
+  ...
+# Subtest: normal installation omits all incident fixture ends and preserves unsupported bytes
+ok 64 - normal installation omits all incident fixture ends and preserves unsupported bytes
+  ---
+  duration_ms: 87.9925
+  ...
+# Subtest: independent reference-capable creation and revision alone
+ok 65 - independent reference-capable creation and revision alone
+  ---
+  duration_ms: 45.344166
+  ...
+# Subtest: independent reference-capable creation and revision with Gloss
+ok 66 - independent reference-capable creation and revision with Gloss
+  ---
+  duration_ms: 50.261375
+  ...
+# Subtest: native draft boundary: independent history exists, required peers and missing receiving parent refuse
+ok 67 - native draft boundary: independent history exists, required peers and missing receiving parent refuse
+  ---
+  duration_ms: 41.875958
+  ...
+# Subtest: Gloss composition uses native Text insertion and guards reorder by membership and current structure grant
+ok 68 - Gloss composition uses native Text insertion and guards reorder by membership and current structure grant
+  ---
+  duration_ms: 43.734416
+  ...
+1..68
+# tests 68
+# suites 0
+# pass 68
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8283.718958

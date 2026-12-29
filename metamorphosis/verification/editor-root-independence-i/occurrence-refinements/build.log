@@ -1,0 +1,12 @@
+v22.12.0
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+arm64
+
+> check
+> tsc -p tsconfig.json
+
+
+> build:mutable
+> node mutable/build.mjs
