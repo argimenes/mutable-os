@@ -8,7 +8,7 @@
  * [Loom](../../ontology/glossary.md#term-loom) — Local entry for producing live Blocks from JSON.
  */
 import type { BlockPropertyType } from './block-properties.ts';
-import type { BlockReference } from './records.ts';
+import type { BlockReference, BlockAddress } from './records.ts';
 import type { JsonValue, StandoffAnchor } from './standoff.ts';
 
 /** One endpoint of a relationship declared by a Block type. The peer must expose the named
@@ -37,44 +37,44 @@ export interface NavigationIntent {
 export type VerticalTraversal = 'sequential' | 'directional';
 /** Read-only view of the current policy domain while resolving a request. origin is the
  * initiating Block and scope is the presentation root. */
-export interface NavigationContext {
+export interface NavigationContext<A extends BlockAddress = BlockReference> {
   /** Nearest domain's policy for an Up/Down step, including this domain. */
   readonly verticalTraversal?: VerticalTraversal;
   /** Block whose navigation policy is deciding which child to enter or leave. */
-  readonly domain: BlockReference;
+  readonly domain: A;
   /** Block where this navigation request began. */
-  readonly origin: BlockReference;
+  readonly origin: A;
   /** Root of the mounted presentation within which a destination must remain reachable. */
-  readonly scope: BlockReference;
+  readonly scope: A;
   /** Read the domain’s current children in traversal order for the supplied role. */
-  children(role: string): readonly BlockReference[];
+  children(role: string): readonly A[];
   /** Optional occurrence index for sequential travel. Starting after the supplied child,
    * yields candidates only as far as the first permitted destination requires. */
   following?(
     role: string,
-    child: BlockReference,
+    child: A,
     advance: boolean,
-  ): Iterable<BlockReference> | undefined;
+  ): Iterable<A> | undefined;
   /** Frozen authored configuration exposed to this policy by the domain. */
   readonly settings: Readonly<Record<string, unknown>>;
 }
 /** An ordered list nominates immediate children to enter. stop claims a boundary; delegate
  * asks an enclosing policy. */
-export type NavigationStep = Iterable<BlockReference> | 'stop' | 'delegate';
+export type NavigationStep<A extends BlockAddress = BlockReference> = Iterable<A> | 'stop' | 'delegate';
 /** A provider decides how to enter a composition or leave one of its children. The navigator resolves each nominated child inside the mounted focus scope. */
 export interface NavigationPolicy {
   /** How nested ordered sequences handle Up/Down at native line boundaries. Inherits when omitted. */
   readonly verticalTraversal?: VerticalTraversal;
   /** Nominate direct children to enter in priority order, using logical traversal direction. */
-  enter(context: NavigationContext, advance: boolean): readonly BlockReference[];
+  enter<A extends BlockAddress>(context: NavigationContext<A>, advance: boolean): readonly A[];
   /** Given the child being left and its role, decide whether to ascend, stop or enter another
    * child. */
-  step(
-    context: NavigationContext,
-    child: BlockReference,
+  step<A extends BlockAddress>(
+    context: NavigationContext<A>,
+    child: A,
     role: string,
     intent: NavigationIntent,
-  ): NavigationStep;
+  ): NavigationStep<A>;
 }
 /** Provider-owned data for a fresh independent Block of an already selected typology. */
 export interface IndependentCreationSeed {

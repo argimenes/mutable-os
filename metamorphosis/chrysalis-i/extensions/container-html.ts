@@ -20,7 +20,7 @@ export function appendElement<K extends keyof HTMLElementTagNameMap>(
   parent.append(elementNode);
   return elementNode;
 }
-export function appendCompositeFrame(port: ViewPort, fallback: string) {
+export function appendCompositeFrame(port: Pick<ViewPort, 'host' | 'settings'>, fallback: string) {
   const section = appendElement('section', port.host);
   section.className = 'composite';
   appendElement('h3', section, String(port.settings().label ?? fallback));
@@ -35,14 +35,16 @@ export function appendActionButton(parent: HTMLElement, label: string, run: () =
 export function installContainerView(views: ReturnType<typeof createViews>) {
   /** A container presents its current content role. Only a structural notification can change
    * whether there are enough children to offer a reorder. */
-  views.register(composite.container, (port) => {
+  views.registerOrdered(composite.container, (port) => {
     const section = appendCompositeFrame(port, 'Container');
     const list = appendElement('div', section);
     port.children('content', list);
+    const moveChild = port.moveChild;
+    if (!moveChild) return;
     const move = appendActionButton(section, 'Move first Block to end', () => {
       const children = port.targets('content');
       try {
-        port.moveChild('content', children[0], children.length - 1);
+        moveChild('content', children[0], children.length - 1);
         status.textContent = '';
       } catch (error) {
         status.textContent = String(error);
@@ -54,5 +56,6 @@ export function installContainerView(views: ReturnType<typeof createViews>) {
     }
     refreshMoveButton();
     port.onStructure(refreshMoveButton);
+    port.onClose(() => { move.onclick = null; });
   });
 }

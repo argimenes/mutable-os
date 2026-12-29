@@ -5,21 +5,21 @@
  * [History checkpoint](../../ontology/glossary.md#term-checkpoint) — Content identity captured for explicit save acknowledgement.
  * [Bounded-work check](../../ontology/glossary.md#term-bounded-work) — Measures operation costs as unrelated data increases.
  */
-import type { Assembly, BlockReference, Move, Position, RelationshipChange } from './records.ts';
+import type { BlockAddress, Assembly, BlockReference, Move, RelationshipChange } from './records.ts';
 import type { DocumentAuthority, EditOrigin, Editor, History, Receipt } from './editing.ts';
 import type { Diagnostics, RuntimeWork } from './diagnostics.ts';
 import type { BlockAdoptionPlacement, BlockAdoptionReceipt, BlockAdoptionVersions, IndependentBlock } from './independent-block.ts';
 
 /** Inspect the live composition through a read port. Navigation and renderers can depend on these four queries without receiving edit, history or lifetime authority. */
-export interface Topology {
+export interface Topology<A extends BlockAddress = BlockReference> {
   /** Resolve an active Block reference to its registered type key. */
-  type(ref: BlockReference): string;
+  type(ref: A): string;
   /** Get an ordered snapshot of the active relationship targets under this Block and role. */
-  targets(ref: BlockReference, role: string): readonly BlockReference[];
+  targets(ref: A, role: string): readonly A[];
   /** Find the owning Block and role of an active child. A root has no parent. */
-  parent(ref: BlockReference): Position | undefined;
+  parent(ref: A): { readonly parent: A; readonly role: string } | undefined;
   /** Read the cloned, frozen provider settings for an active Block reference. */
-  settings(ref: BlockReference): Readonly<Record<string, unknown>>;
+  settings(ref: A): Readonly<Record<string, unknown>>;
 }
 /** Read immutable authored values and observe only committed changes on the requested Block. */
 export interface BlockPropertyReader {

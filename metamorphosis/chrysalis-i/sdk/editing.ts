@@ -225,7 +225,9 @@ export interface Editor<Address extends BlockAddress = BlockReference> {
     expectedRevision: number,
     origin?: EditOrigin,
     /** An actor adapter rechecks the originating grant here if the type's
-     * external value validator ran during legacy annotation admission. */
+     * external value validator ran during legacy annotation admission.
+     * Independent ports also recheck the active borrow before installing
+     * Text edits or replay after reading caller-supplied data. */
     revalidateAnnotation?: () => void,
   ): Receipt;
   /** Receive this Block’s edits synchronously after installation. Retain the returned

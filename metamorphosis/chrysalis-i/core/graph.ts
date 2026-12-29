@@ -88,11 +88,11 @@ function encodeBlockIdentity(owner: string, id: string) {
   return JSON.stringify([owner, id]);
 }
 /** Charge the matching endpoint during initial admission, rejecting its maximum immediately. Minimums require the completed graph. */
-function countAdmittedRoleEndpoint(
-  node: GraphNode,
+function countAdmittedRoleEndpoint<A extends BlockAddress>(
+  node: GraphNode<A>,
   end: Role['end'],
   name: string,
-  peer: GraphNode,
+  peer: GraphNode<A>,
 ) {
   const rule = requireCompatibleRole(node, end, name, peer);
   const count = (node.links.counts.get(rule) ?? 0) + 1;
@@ -103,20 +103,26 @@ function countAdmittedRoleEndpoint(
   return rule;
 }
 /** After all edges exist, require minimum role counts and a single-parent chain ending at a declared root. Memoize verified ancestry across starts. */
-function validateOwnershipForest(nodes: Iterable<GraphNode>) {
-  const verifiedAncestors = new Set<GraphNode>();
+export function validateOwnershipForest<A extends BlockAddress>(
+  nodes: Iterable<GraphNode<A>>,
+  designated?: GraphNode<A>,
+) {
+  const verifiedAncestors = new Set<GraphNode<A>>();
   for (const node of nodes) {
     for (const rule of node.def.roles) {
       if ((node.links.counts.get(rule) ?? 0) < rule.min) {
         throw Error('missing role: ' + rule.name);
       }
     }
-    if (node.def.capabilities.includes('owner.root') === Boolean(node.links.membership)) {
+    // An independently admitted component designates its actual root once.
+    // Owned runtimes still require each unparented node to declare owner.root.
+    const root = designated ? node === designated : node.def.capabilities.includes('owner.root');
+    if (root === Boolean(node.links.membership)) {
       throw Error('invalid ownership root');
     }
-    const path = new Set<GraphNode>();
+    const path = new Set<GraphNode<A>>();
     for (
-      let cursor: GraphNode | undefined = node;
+      let cursor: GraphNode<A> | undefined = node;
       cursor && !verifiedAncestors.has(cursor);
       cursor = cursor.links.membership?.parent
     ) {
@@ -132,9 +138,9 @@ function validateOwnershipForest(nodes: Iterable<GraphNode>) {
 }
 /** Install initial edges in input order while the graph is private. Both ends
  * must agree on kind. Defer minima and ancestry checks until all edges exist. */
-function admitInitialRelationships(
-  edges: Graph['edges'],
-  requireActiveNode: (ref: Ref) => GraphNode,
+export function admitInitialRelationships<A extends BlockAddress>(
+  edges: readonly { from: A; to: A; role: string }[],
+  requireActiveNode: (ref: A) => GraphNode<A>,
 ) {
   for (const edge of edges) {
     const role = edge.role;
@@ -162,7 +168,7 @@ type BlockAdmission = 'restore' | 'create' | 'seed-authored';
 
 /** Validate one typed record and return an unlinked node. The caller owns
  * the address policy and binds any admitted text to its writer afterward. */
-function buildDetachedNode<Owner extends string | null>(
+export function buildDetachedNode<Owner extends string | null>(
   registry: Registry,
   block: Omit<BlockAdmissionRecord, 'owner'> & { readonly owner: Owner },
   baseline: RuntimeAdmissionBaseline,
@@ -229,7 +235,7 @@ function buildDetachedNode<Owner extends string | null>(
 /** Transfer an admitted text seed to its writer. The bound port survives reversible
  * retirement. Assembly seeds cannot carry marks or restored revision numbers, so their
  * remaining binding work is internal TextBuffer allocation with validated scalar input. */
-function bindNodeContent<Address extends BlockAddress>(node: GraphNode<Address>, writer: DocumentWriter<string | null>) {
+export function bindNodeContent<Address extends BlockAddress>(node: GraphNode<Address>, writer: DocumentWriter<string | null>) {
   const content = node.content;
   if (content.kind === 'seed') {
     const editor = writer.bindTextBlockEditor(

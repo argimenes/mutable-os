@@ -473,7 +473,7 @@ export class DocumentWriter<Scope extends string | null = string> {
       requireActiveTextState(state);
     }
     const editor = Object.freeze<Editor<BlockAddress>>({
-      target: ref,
+      get target() { return state.ref; },
       get publishing() {
         requireActiveBlock();
         return owner.#publication.currentDeltaForBlock(state);
@@ -565,8 +565,16 @@ export class DocumentWriter<Scope extends string | null = string> {
     return editor as Editor<Address>;
   }
   /** Switch a bound editor between live membership and history retention without changing its object identity. */
-  setEditorActive(editor: Editor, active: boolean) {
+  setEditorActive(editor: Editor<BlockAddress>, active: boolean, activation?: BlockAddress<null>) {
     const state = this.#byEditor.get(editor)!;
+    // An independent member's native delta must carry its current issued
+    // address. Replaying retention preserves the Block ID and its buffer but
+    // must never make a previously withdrawn address valid again.
+    if (activation) {
+      if (!active || state.ref.owner !== null || state.ref.id !== activation.id)
+        throw Error('Invalid independent activation');
+      state.ref = activation;
+    }
     if (state.lifetime === 'closed') throw Error('Cannot restore permanently retired Text Block');
     state.lifetime = active ? 'active' : 'retained';
   }
@@ -576,7 +584,7 @@ export class DocumentWriter<Scope extends string | null = string> {
   }
 
   /** A structural history entry released its last claim on an inactive editor. */
-  closeInactiveEditor(editor: Editor) {
+  closeInactiveEditor(editor: Editor<BlockAddress>) {
     const state = this.#byEditor.get(editor);
     if (state?.lifetime === 'retained') this.#closeBlockState(state);
   }
@@ -640,6 +648,9 @@ export class DocumentWriter<Scope extends string | null = string> {
       const request = { ...command };
       const captured = this.#captureOrigin(origin);
       if (request.kind === 'undo' || request.kind === 'redo') {
+        // A graph borrow carries authority over the entire journal or none.
+        // Capture untrusted origin fields before the last withdrawal check.
+        if (this.#catalogue.document === null) revalidateAnnotation?.();
         return this.#replayHistory(request.kind, captured, state);
       }
       return this.#resolveAndCommitCommand(state, request, captured, revalidateAnnotation);
@@ -852,8 +863,8 @@ export class DocumentWriter<Scope extends string | null = string> {
         // A provider can close its invoking tool while checking this value.
         // Recheck the captured grant before assigning IDs or installing content.
         requireAdmittedPropertyValue(policy, true);
-        revalidateAnnotation?.();
       }
+      if (policy.validateValue || this.#catalogue.document === null) revalidateAnnotation?.();
       const properties = ranges.map(({ start, end }): PropertyChange => {
         const id = this.#nextId++;
         return {
@@ -878,6 +889,9 @@ export class DocumentWriter<Scope extends string | null = string> {
     if (!edit) {
       return { revision: this.#revision, changed: false };
     }
+    // Annotation admission already rechecked after its provider callback.
+    if (this.#catalogue.document === null && command.kind !== 'annotate' && command.kind !== 'annotateMany')
+      revalidateAnnotation?.();
     this.#installAndPublishEdit({ text: edit }, command.kind, prepared, origin);
     return { revision: this.#revision, changed: true };
   }

@@ -12,25 +12,25 @@
  * [Delegate](../ontology/glossary.md#term-delegate) — request an enclosing decision.
  * [Advance](../ontology/glossary.md#term-advance) — move in logical reading order.
  */
-import type { NavigationIntent, Ref, InstalledVocabulary, Topology, VerticalTraversal } from './sdk.ts';
+import type { NavigationIntent, Ref, BlockAddress, InstalledVocabulary, Topology, VerticalTraversal } from './sdk.ts';
 
 /** A successful path includes the occurrence root and terminal focusable Block. Retain the
  * invocation origin for rechecking grants after asynchronous activation. */
-export type Destination = {
+export type Destination<A extends BlockAddress = Ref> = {
   /** Focus identifies a resolved destination requiring activation before a caret can be positioned. */
   kind: 'focus';
   /** Ordered ownership references from the occurrence root through the target, revalidated before focus. */
-  path: readonly Ref[];
+  path: readonly A[];
   /** Block from which the navigation request started and whose entry permissions apply. */
-  origin: Ref;
+  origin: A;
 };
-export type Resolution =
-  | Destination
+export type Resolution<A extends BlockAddress = Ref> =
+  | Destination<A>
   | {
       /** Stop claims this boundary without moving focus. Delegate lets the caller try an enclosing or native action. */
       kind: 'stop' | 'delegate';
     };
-const sameBlock = (a: Ref, b: Ref) => a.owner === b.owner && a.id === b.id;
+const sameBlock = (a: BlockAddress, b: BlockAddress) => a.owner === null ? a === b : a.owner === b.owner && a.id === b.id;
 
 // Resolve through declared policies over live ownership, including unmounted branches.
 // The path is relative to one presentation root. Providers may only nominate direct children.
@@ -39,22 +39,33 @@ export function navigatorFor(
   registry: InstalledVocabulary,
   graph: Topology,
   root: Ref,
-  mayEnter: (candidate: Ref, origin: Ref) => boolean = () => true,
+  mayEnter?: (candidate: Ref, origin: Ref) => boolean,
+) {
+  return navigationForTopology(registry, graph, root, mayEnter);
+}
+
+/** Traverse the actual address type supplied by one admitted topology.
+ * Independent callers prove each nominated address against their issuer. */
+export function navigationForTopology<A extends BlockAddress>(
+  registry: InstalledVocabulary,
+  graph: Topology<A>,
+  root: A,
+  mayEnter: (candidate: A, origin: A) => boolean = () => true,
 ) {
   // Only a mounted role publishes this directory. Acquiring the view or receiving a
   // structural change already reads its ordered children. Reuse that image for
   // borrowed traversal instead of rebuilding every sibling on a boundary arrow.
   type MountedRole = {
     /** Borrowed role snapshot in the owner’s declared order until structural reconciliation. */
-    children: readonly Ref[];
+    children: readonly A[];
     /** Owner/Block identity to zero-based index in that same snapshot for the navigation solver. */
     ordinals: ReadonlyMap<string, number>;
   };
   const mountedRoles = new Map<string, MountedRole>();
-  const roleKey = (parent: Ref, role: string) => JSON.stringify([parent.owner, parent.id, role]);
+  const roleKey = (parent: A, role: string) => JSON.stringify([parent.owner, parent.id, role]);
   /** Read successive siblings lazily while the navigator tests their entry policies.
    * A role without a mounted index uses the provider's existing headless fallback. */
-  function following(parent: Ref, role: string, child: Ref, advance: boolean) {
+  function following(parent: A, role: string, child: A, advance: boolean) {
     const mounted = mountedRoles.get(roleKey(parent, role));
     const index = mounted?.ordinals.get(JSON.stringify([child.owner, child.id]));
     if (!mounted || index === undefined) return;
@@ -66,7 +77,7 @@ export function navigatorFor(
   }
   /** Walk ownership from a candidate back to the occurrence root. A different tree yields no
    * path. */
-  function findOwnedPathFromRoot(ref: Ref) {
+  function findOwnedPathFromRoot(ref: A) {
     const path = [ref];
     while (!sameBlock(path[0], root)) {
       const edge = graph.parent(path[0]);
@@ -78,7 +89,7 @@ export function navigatorFor(
     return path;
   }
   // Grants are evaluated from this occurrence root, including the nominated Block.
-  function findPermittedPathFromRoot(ref: Ref, origin: Ref) {
+  function findPermittedPathFromRoot(ref: A, origin: A) {
     if (ref.owner !== root.owner) {
       return;
     }
@@ -90,8 +101,8 @@ export function navigatorFor(
   /** Provide a navigation policy the origin and occurrence root, this domain’s settings and
    * role-scoped child traversal. Only vertical movement needs an inherited vertical policy. */
   function createNavigationPolicyContext(
-    ref: Ref,
-    origin: Ref,
+    ref: A,
+    origin: A,
     verticalTraversal?: VerticalTraversal,
   ) {
     return {
@@ -100,14 +111,14 @@ export function navigatorFor(
       origin,
       scope: root,
       children: (role: string) => graph.targets(ref, role),
-      following: (role: string, child: Ref, advance: boolean) =>
+      following: (role: string, child: A, advance: boolean) =>
         following(ref, role, child, advance),
       settings: graph.settings(ref),
     };
   }
   /** Reject a policy provider that attempts to nominate a Block outside the current parent’s
    * immediate children. */
-  function requireDirectChild(parent: Ref, child: Ref) {
+  function requireDirectChild(parent: A, child: A) {
     const position = graph.parent(child);
     if (!position || !sameBlock(position.parent, parent)) {
       throw Error('navigation nominated a non-child');
@@ -117,10 +128,10 @@ export function navigatorFor(
    * Each branch receives its own path; exhaustion leaves the caller free to try another
    * candidate. */
   function findFocusableDescendant(
-    path: Ref[],
+    path: A[],
     advance: boolean,
-    origin: Ref,
-  ): Destination | undefined {
+    origin: A,
+  ): Destination<A> | undefined {
     const ref = path.at(-1)!;
     const blockDefinition = registry.block(graph.type(ref));
     if (
@@ -147,9 +158,9 @@ export function navigatorFor(
     /** Replace a role order at view reconciliation. Its release removes only this
      * image, including when a different occurrence has already replaced its index. */
     rememberMountedRole(
-      parent: Ref,
+      parent: A,
       role: string,
-      children: readonly Ref[],
+      children: readonly A[],
       ordinals: ReadonlyMap<string, number>,
     ) {
       const key = roleKey(parent, role),
@@ -161,7 +172,7 @@ export function navigatorFor(
     },
     /** Recompute the permitted live path from its origin and compare every step. Moved,
      * detached or denied destinations cannot complete a stale transfer. */
-    current(destination: Destination): boolean {
+    current(destination: Destination<A>): boolean {
       if (
         !destination.path.length ||
         !findPermittedPathFromRoot(destination.origin, destination.origin)
@@ -177,7 +188,7 @@ export function navigatorFor(
     },
     /** Resolve a direct entry request to a permitted focus path. Failure to admit either origin
      * or destination consumes the request at this boundary. */
-    enter(ref: Ref, advance = true, origin: Ref = root): Resolution {
+    enter(ref: A, advance = true, origin: A = root): Resolution<A> {
       if (!findPermittedPathFromRoot(origin, origin)) {
         return { kind: 'stop' };
       }
@@ -190,7 +201,7 @@ export function navigatorFor(
     /** At a native text boundary, climb from the origin through enclosing policies. A stop
      * consumes the intent, delegation asks the next ancestor, and a nominated child descends
      * through entry policy. */
-    resolve(origin: Ref, intent: NavigationIntent): Resolution {
+    resolve(origin: A, intent: NavigationIntent): Resolution<A> {
       const path = findPermittedPathFromRoot(origin, origin);
       if (!path) {
         return { kind: 'stop' };

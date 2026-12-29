@@ -30,16 +30,16 @@ import type { Channel } from './subscriptions.ts';
  * membership and both ends cache counts to check cardinality without scanning peers.
  * A compound plan replaces this whole image; a simple move updates only its affected
  * fields. No external observer runs between reciprocal writes. */
-export interface GraphLinks {
+export interface GraphLinks<Address extends BlockAddress = Ref> {
   /** Absent at a root or detached candidate. An attached child always has both values. */
   membership?: {
     /** The node whose outgoing role sequence contains this child. */
-    readonly parent: GraphNode;
+    readonly parent: GraphNode<Address>;
     /** Name of that sequence on the parent and of the corresponding incoming role. */
     readonly role: string;
   };
   /** Target order per role, including reference relationships, in subject-local coordinates. */
-  outgoing: Map<string, Ref[]>;
+  outgoing: Map<string, Address[]>;
   /** Cached endpoint counts per registered rule, including incoming references. */
   counts: Map<Role, number>;
 }
@@ -85,7 +85,7 @@ export interface GraphNode<Address extends BlockAddress = Ref> {
   /** Structural or text-specific state. Restored text inputs cease to be retained on binding. */
   content: NodeContent<Address>;
   /** Reversible ownership image shared by move, assembly, admission and lookup. */
-  links: GraphLinks;
+  links: GraphLinks<Address>;
   /** Owner revision of the most recent relationship change affecting this node,
    * or the explicitly restored relationship revision. Unknown until one is available. */
   relationshipRevision?: number;
@@ -98,10 +98,10 @@ export interface GraphNode<Address extends BlockAddress = Ref> {
 
 /** Find the declared role for this end, name and peer capability. Admission rejects an unmatched edge. */
 export function requireCompatibleRole(
-  node: GraphNode,
+  node: Pick<GraphNode, 'def'>,
   end: Role['end'],
   name: string,
-  peer: GraphNode,
+  peer: Pick<GraphNode, 'def'>,
 ) {
   const rule = node.def.roles.find(
     (roleRule) =>
@@ -123,7 +123,7 @@ export function requireCompatibleRole(
  * Both rules must describe ownership. Return the pair so the caller can validate and update counts.
  * Example: an allowed cross-reference to a paragraph is insufficient to place it as a child.
  */
-export function requireOwnedRoles(parent: GraphNode, role: string, child: GraphNode) {
+export function requireOwnedRoles(parent: Pick<GraphNode, 'def'>, role: string, child: Pick<GraphNode, 'def'>) {
   const subject = requireCompatibleRole(parent, 'subject', role, child);
   const object = requireCompatibleRole(child, 'object', role, parent);
   if (subject.kind !== 'owned' || object.kind !== 'owned') {

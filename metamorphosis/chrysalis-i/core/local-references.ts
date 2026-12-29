@@ -78,7 +78,7 @@ function referencedIds(rule: MembershipRule, properties: readonly BlockPropertyD
 
 /** Prove exact bilateral membership even if another type copied a capability.
  * Run after cold ownership admission and at hot ownership staging. */
-export function proveMemberEnds(parent: GraphNode, subject: Role, child: GraphNode) {
+export function proveMemberEnds(parent: Pick<GraphNode, 'def'>, subject: Role, child: Pick<GraphNode, 'def'>) {
   const rule = subjects.get(subject);
   if (
     rule !== members.get(child.def) ||

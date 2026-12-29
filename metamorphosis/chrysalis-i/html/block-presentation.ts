@@ -422,6 +422,9 @@ export function mountPropertyPresentation(
   if ('independent' in source) winners = resolveBlockProperties(registry, source.independent);
   return {
     descendants,
+    /** Read inherited effects for a newly mounted independent child. Its
+     * parent has immutable descriptors until this placement is withdrawn. */
+    inherited: () => selectInheritableBlockProperties(registry, winners),
     /** Select the direct content and accessible wrapper exactly once for this view. */
     present(target: BlockEffectSurface) {
       if (surface) throw Error('Block Property surface already selected');

@@ -10,42 +10,48 @@
  * [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
  * [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
  */
-import type { Assembly, Position } from '../sdk.ts';
+import type { Assembly, BlockAddress, Ref } from '../sdk.ts';
 import { requireOwnedRoles, type GraphLinks, type GraphNode } from './graph-node.ts';
 import type { RelationshipEdit } from './document-edit.ts';
 
 /** A child’s position in an ordered parent role, indexed from zero after detachment. */
-type Slot = Position & {
+type Slot<A extends BlockAddress = Ref> = {
+  /** Parent address in the receiving graph, with the actual domain owner. */
+  parent: A;
+  /** Registered owning role in that parent. */
+  role: string;
   /** Zero-based position in the owning role sequence, retained so undo can restore sibling order. */
   index: number;
 };
 
-interface MembershipTransition {
+interface MembershipTransition<A extends BlockAddress = Ref> {
   /** Original parent and sibling position. Absent when a newly placed node had no parent. */
-  from?: Slot;
+  from?: Slot<A>;
   /** Proposed parent and sibling position. Absence records detachment from the old role. */
-  to?: Slot;
+  to?: Slot<A>;
 }
 /** One touched node's two reversible ownership images. Both share the stable
  * node, immutable role declarations and untouched outgoing lists. */
-interface MembershipImages {
+interface MembershipImages<A extends BlockAddress = Ref> {
   /** Installed references at preparation time. Retain for undo. */
-  original: GraphLinks;
+  original: GraphLinks<A>;
   /** Copy-on-write maps and role sequences installed by commit or redo. */
-  proposed: GraphLinks;
+  proposed: GraphLinks<A>;
 }
 /** The graph supplies owner-scoped lookup, creation of detached nodes, and reversible activation inside the writer transaction. */
-export interface AssemblyMembershipStore {
+export interface AssemblyMembershipStore<A extends BlockAddress = Ref> {
+  /** Independent graphs supply their designated root. Owned graphs retain owner.root. */
+  readonly independentRoot?: GraphNode<A>;
   /** Resolve an existing active local ID in this assembly's owner; a missing or retired Block
    * rejects admission. */
-  getLiveBlock(id: string): GraphNode;
+  getLiveBlock(id: string): GraphNode<A>;
   /** Validate a candidate and allocate its graph node without installing it into live membership. */
-  createDetachedBlock(block: NonNullable<Assembly['create']>[number]): GraphNode;
+  createDetachedBlock(block: NonNullable<Assembly['create']>[number]): GraphNode<A>;
   /** Check semantic dependencies of this particular retiring node while the
    * existing ownership links and the Document's segment catalogue agree. */
-  requireRetirableBlock(node: GraphNode): void;
+  requireRetirableBlock(node: GraphNode<A>): void;
   /** Installation and terminal release operations retained by reversible membership entries. */
-  lifetime: MembershipLifetime;
+  lifetime: MembershipLifetime<A>;
   /** Charge one failed structural delivery or failing failure callback to the shared runtime
    * diagnostics. */
   countListenerFailure(): void;
@@ -53,11 +59,13 @@ export interface AssemblyMembershipStore {
 
 /** The graph alone mutates active lookup or permanently releases an inactive
  * node. An entry acquires one hold per created or retired node while in history. */
-interface MembershipLifetime {
+interface MembershipLifetime<A extends BlockAddress = Ref> {
+  /** Expire pending occurrence lifetimes at publication, never inside installation. */
+  publishWithdrawals?(): void;
   /** Activate or withdraw a stable node during installation, retaining identity across replay. */
-  setBlockActive(node: GraphNode, active: boolean): void;
+  setBlockActive(node: GraphNode<A>, active: boolean): void;
   /** Discard one history hold. Close an inactive node only when its last hold is gone. */
-  releaseMembershipHold(node: GraphNode): void;
+  releaseMembershipHold(node: GraphNode<A>): void;
 }
 
 // Plan against private copies of touched memberships. Published references and
@@ -74,24 +82,24 @@ interface MembershipLifetime {
  * Example: a later placement sees the paragraph inserted by an earlier step in the same plan.
  * Check the final ownership, cardinality and ancestry before handing replay images to the writer.
  */
-export function prepareOwnershipAssembly(
+export function prepareOwnershipAssembly<A extends BlockAddress = Ref>(
   plan: Assembly,
-  store: AssemblyMembershipStore,
+  store: AssemblyMembershipStore<A>,
   { truncated, adopted }: {
     /** Existing Text Block shortened by a split. */
-    truncated?: GraphNode;
+    truncated?: GraphNode<A>;
     /** Existing independent node entering this Document's membership for the first time. */
-    adopted?: GraphNode;
+    adopted?: GraphNode<A>;
   } = {},
 ): RelationshipEdit | undefined {
-  const created = new Map<string, GraphNode>();
-  const retired = new Set<GraphNode>();
-  const memberships = new Map<GraphNode, MembershipImages>();
-  const changes = new Map<GraphNode, MembershipTransition>();
+  const created = new Map<string, GraphNode<A>>();
+  const retired = new Set<GraphNode<A>>();
+  const memberships = new Map<GraphNode<A>, MembershipImages<A>>();
+  const changes = new Map<GraphNode<A>, MembershipTransition<A>>();
   const resolveStagedOrLiveBlock = (id: string) => created.get(id) ?? store.getLiveBlock(id);
-  const readStagedOrLiveLinks = (node: GraphNode) => memberships.get(node)?.proposed ?? node.links;
+  const readStagedOrLiveLinks = (node: GraphNode<A>) => memberships.get(node)?.proposed ?? node.links;
   /** On first write retain the original references for undo. Stage fresh maps, sharing role arrays until a sequence actually changes. */
-  function stageWritableLinks(node: GraphNode) {
+  function stageWritableLinks(node: GraphNode<A>) {
     const existing = memberships.get(node);
     if (existing) {
       return existing.proposed;
@@ -108,9 +116,9 @@ export function prepareOwnershipAssembly(
   /** Update both incidence counters against the same admitted rule pair. Minimum
    * and maximum are checked on the complete plan, so a legal exchange need not pass mid-plan. */
   function adjustOwnedEdgeCounts(
-    parent: GraphNode,
+    parent: GraphNode<A>,
     role: string,
-    child: GraphNode,
+    child: GraphNode<A>,
     amount: number,
   ) {
     const { subject, object } = requireOwnedRoles(parent, role, child);
@@ -120,7 +128,7 @@ export function prepareOwnershipAssembly(
     incoming.set(object, (incoming.get(object) ?? 0) + amount);
   }
   /** Stage an individual entering this owner. Replay retains the node regardless of its origin. */
-  function stageEnteringMembership(node: GraphNode) {
+  function stageEnteringMembership(node: GraphNode<A>) {
     if (created.has(node.ref.id) || node.def.capabilities.includes('owner.root')) {
       throw Error('invalid or duplicate new Block');
     }
@@ -131,7 +139,7 @@ export function prepareOwnershipAssembly(
   for (const block of plan.create ?? []) stageEnteringMembership(store.createDetachedBlock(block));
   // Clone each touched role array once. Undo retains the original array and
   // untouched roles can share it safely throughout staging.
-  function stageWritableChildSequence(parent: GraphNode, role: string) {
+  function stageWritableChildSequence(parent: GraphNode<A>, role: string) {
     if (!created.has(parent.ref.id) && !parent.def.movableRoles?.includes(role)) {
       throw Error('fixed structural boundary');
     }
@@ -142,7 +150,7 @@ export function prepareOwnershipAssembly(
     return links.outgoing.get(role)!;
   }
   /** Remove the child’s current staged ownership, adjusting both endpoint counts. Return its prior slot for reversal, or undefined for a new unattached child. */
-  function detachFromParent(node: GraphNode) {
+  function detachFromParent(node: GraphNode<A>) {
     const links = stageWritableLinks(node);
     const membership = links.membership;
     if (!membership) {
@@ -196,7 +204,10 @@ export function prepareOwnershipAssembly(
     if (retired.has(node)) {
       continue;
     }
-    if (node.def.capabilities.includes('owner.root') === Boolean(links.membership)) {
+    const root = store.independentRoot
+      ? node === store.independentRoot
+      : node.def.capabilities.includes('owner.root');
+    if (root === Boolean(links.membership)) {
       throw Error('invalid ownership root');
     }
     for (const roleRule of node.def.roles) {
@@ -205,9 +216,9 @@ export function prepareOwnershipAssembly(
         throw Error('role cardinality');
       }
     }
-    const seen = new Set<GraphNode>();
+    const seen = new Set<GraphNode<A>>();
     for (
-      let ancestor: GraphNode | undefined = node;
+      let ancestor: GraphNode<A> | undefined = node;
       ancestor;
       ancestor = readStagedOrLiveLinks(ancestor).membership?.parent
     ) {
@@ -220,7 +231,7 @@ export function prepareOwnershipAssembly(
   if (!changes.size) {
     return;
   }
-  const affected = new Map<GraphNode, Set<string>>();
+  const affected = new Map<GraphNode<A>, Set<string>>();
   for (const { from, to } of changes.values()) {
     for (const slot of [from, to]) {
       if (!slot) {
@@ -254,13 +265,13 @@ export function prepareOwnershipAssembly(
  * When a Block changes parents, let the old parent release its occurrence before a new one mounts it.
  * Retain created and retired nodes while the history entry can still reactivate them.
  */
-function createAssemblyReplay(
-  memberships: Map<GraphNode, MembershipImages>,
-  created: Map<string, GraphNode>,
-  retired: Set<GraphNode>,
-  affected: Map<GraphNode, Set<string>>,
-  lifetime: MembershipLifetime,
-  countListenerFailure: AssemblyMembershipStore['countListenerFailure'],
+function createAssemblyReplay<A extends BlockAddress>(
+  memberships: Map<GraphNode<A>, MembershipImages<A>>,
+  created: Map<string, GraphNode<A>>,
+  retired: Set<GraphNode<A>>,
+  affected: Map<GraphNode<A>, Set<string>>,
+  lifetime: MembershipLifetime<A>,
+  countListenerFailure: AssemblyMembershipStore<A>['countListenerFailure'],
 ): RelationshipEdit {
   let forward = true;
   /** Install staged or original links and activate the matching set of created and retired nodes. Record replay direction for later notification. */
@@ -287,6 +298,7 @@ function createAssemblyReplay(
     },
     /** Deliver to active old and new parents in separate release and mount passes. */
     notifyRelationshipListeners(revision) {
+      lifetime.publishWithdrawals?.();
       // Every old parent must relinquish its occurrence before a new parent
       // tries to mount the same Block, in either replay direction.
       for (const phase of ['release', 'mount'] as const) {

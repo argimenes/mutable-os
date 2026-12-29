@@ -10,7 +10,7 @@
  * [Directional](../../ontology/glossary.md#term-directional) — vertical movement follows grid rows.
  * [Bounded](../../ontology/glossary.md#term-bounded-work) — navigation stops at the domain edge.
  */
-import type { NavigationPolicy, Ref, Registry, Role } from '../sdk.ts';
+import type { NavigationPolicy, Registry, Role } from '../sdk.ts';
 
 export const composite = {
   /** Ordered content domain that admits child reordering. */
@@ -40,7 +40,7 @@ export const membership = () => [
   owned('content', 'composition.host', 'object'),
   ...marginRoles.map((lane) => owned(lane, 'composition.margin', 'object')),
 ];
-function orderChildrenForTraversal(children: readonly Ref[], advance: boolean) {
+function orderChildrenForTraversal<A>(children: readonly A[], advance: boolean) {
   return advance ? children : [...children].reverse();
 }
 /** Traverse children in role order (reversed when moving backward). A bounded domain

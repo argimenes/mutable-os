@@ -10,6 +10,7 @@
  * [SDK](../ontology/glossary.md#term-sdk) — public contracts shared by the runtime and independent providers.
  */
 export type * from './sdk.ts';
+export { createIndependentGraph } from './core/independent-graph.ts';
 export { createRegistry } from './core/registry.ts';
 export { createIndependentBlock, createRuntime } from './core/graph.ts';
 export { createCellProjection, createCellProjection as materialiseCells } from './core/cells.ts';

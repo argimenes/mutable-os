@@ -49,9 +49,9 @@ ${sections}</main><script type="module" src="/page.js"></script></body></html>`;
 
 /** Bundle the actual registered Text presenter in memory for this isolated
  * journey. The caller owns the returned server until test or play exit. */
-export async function openReview() {
+export async function openReview(entry = new URL('page.mjs', import.meta.url), markup = html) {
   const bundle = await build({
-    entryPoints: [fileURLToPath(new URL('page.mjs', import.meta.url))],
+    entryPoints: [fileURLToPath(entry)],
     format: 'esm',
     platform: 'browser',
     bundle: true,
@@ -59,7 +59,7 @@ export async function openReview() {
   });
   const css = await readFile(new URL('../../mutable/style.css', import.meta.url));
   const files = new Map([
-    ['/', ['text/html', html]],
+    ['/', ['text/html', markup]],
     ['/page.js', ['text/javascript', bundle.outputFiles[0].contents]],
     ['/style.css', ['text/css', css]],
   ]);

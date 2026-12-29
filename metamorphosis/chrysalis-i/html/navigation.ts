@@ -9,8 +9,8 @@
  * [Path](../../ontology/glossary.md#term-path) — ordered Blocks from presentation root to destination.
  * [Remembered gap](../../ontology/glossary.md#term-remembered-gap) — Block-local scalar position associated with an owner revision.
  */
-import type { NavigationIntent, Ref, Topology } from '../sdk.ts';
-import type { Destination, Resolution, navigatorFor } from '../navigation.ts';
+import type { NavigationIntent, Ref, BlockAddress, Topology } from '../sdk.ts';
+import type { Destination, Resolution, navigationForTopology } from '../navigation.ts';
 
 export interface VerticalCaretEntry {
   /** Destination line approached from the preceding or following Block. */ edge: 'start' | 'end';
@@ -22,24 +22,24 @@ export interface CaretTarget {
   /** Place the caret at the Block start, end or a supplied Block-local scalar gap. */
   focus(position: 'start' | 'end' | number): void;
 }
-export type Activate = (child: Ref, signal: AbortSignal) => void | Promise<void>;
+export type Activate<A extends BlockAddress = Ref> = (child: A, signal: AbortSignal) => void | Promise<void>;
 /** Create one root-scoped focus broker. Register targets and activation gates as view children
  * mount; disposing the broker cancels pending activation and drops all remembered owner
  * revisions. */
-export function mountNavigation(
-  graph: Topology,
-  solver: ReturnType<typeof navigatorFor>,
+export function mountNavigation<A extends BlockAddress = Ref>(
+  graph: Topology<A>,
+  solver: ReturnType<typeof navigationForTopology<A>>,
   surface: HTMLElement,
   failed: (reason: unknown) => void,
 ) {
-  const encodeBlockReference = (ref: Ref) => JSON.stringify([ref.owner, ref.id]);
+  const encodeBlockReference = (ref: A) => JSON.stringify([ref.owner, ref.id]);
   const caretTargets = new Map<string, CaretTarget>();
-  const activationGates = new Map<string, Activate>();
+  const activationGates = new Map<string, Activate<A>>();
   const rememberedCarets = new Map<
     string,
     {
       /** Descendant Block that supplied the most recent caret for this ancestor. */
-      child: Ref;
+      child: A;
       /** Block-local scalar gap to restore in the remembered descendant. */
       gap: number;
       /** Owner revision at capture. A different revision invalidates reuse. */
@@ -48,7 +48,7 @@ export function mountNavigation(
   >();
 
   let pendingTransfer: AbortController | undefined;
-  let requestedPath: readonly Ref[] = [];
+  let requestedPath: readonly A[] = [];
   function cancelPendingFocusTransfer() {
     requestedPath = [];
     pendingTransfer?.abort();
@@ -57,15 +57,15 @@ export function mountNavigation(
 
   /** Remember a leaf caret under each ancestor so a container can re-enter its last
    * descendant if the owner revision still matches. */
-  function rememberCaretForAncestors(ref: Ref, gap: number, revision: number) {
-    for (let node: Ref | undefined = ref; node; node = graph.parent(node)?.parent) {
+  function rememberCaretForAncestors(ref: A, gap: number, revision: number) {
+    for (let node: A | undefined = ref; node; node = graph.parent(node)?.parent) {
       rememberedCarets.set(encodeBlockReference(node), { child: ref, gap, revision });
     }
   }
   /** Activate each parent gate before looking up the final caret target. Recheck path
    * admission around asynchronous gates and suppress failures for cancelled requests. */
   async function activateAncestorsAndFocusTarget(
-    result: Destination,
+    result: Destination<A>,
     position: 'start' | 'end' | number,
     transferLifetime: AbortController,
     entry?: VerticalCaretEntry,
@@ -113,7 +113,7 @@ export function mountNavigation(
   /** Cancel prior focus work. A focus path watches user input until completion, a stop
    * consumes the boundary intent, and delegation leaves the event to the caller. */
   function applyNavigationResolution(
-    result: Resolution,
+    result: Resolution<A>,
     position: 'start' | 'end' | number,
     entry?: VerticalCaretEntry,
   ) {
@@ -152,7 +152,7 @@ export function mountNavigation(
   }
   /** Register a single participant for this reference inside the mount. Its removal cancels a
    * pending transfer that traverses the reference. */
-  function registerNavigationParticipant<T>(map: Map<string, T>, ref: Ref, value: T) {
+  function registerNavigationParticipant<T>(map: Map<string, T>, ref: A, value: T) {
     if (map.has(encodeBlockReference(ref))) {
       throw Error('Ambiguous navigation participant in this occurrence');
     }
@@ -168,11 +168,11 @@ export function mountNavigation(
     cancel: cancelPendingFocusTransfer,
     rememberMountedRole: solver.rememberMountedRole,
     remember: rememberCaretForAncestors,
-    target: (ref: Ref, target: CaretTarget) =>
+    target: (ref: A, target: CaretTarget) =>
       registerNavigationParticipant(caretTargets, ref, target),
-    gate: (ref: Ref, activate: Activate) =>
+    gate: (ref: A, activate: Activate<A>) =>
       registerNavigationParticipant(activationGates, ref, activate),
-    move(ref: Ref, intent: NavigationIntent, gap: number, column?: number) {
+    move(ref: A, intent: NavigationIntent, gap: number, column?: number) {
       const vertical = intent.direction === 'up' || intent.direction === 'down';
       return applyNavigationResolution(
         solver.resolve(ref, intent),
@@ -184,7 +184,7 @@ export function mountNavigation(
     },
     /** Prefer a remembered descendant at the same revision if it still lies under this Block.
      * Otherwise request the declared first entry. */
-    enter(ref: Ref, revision?: number, origin: Ref = ref) {
+    enter(ref: A, revision?: number, origin: A = ref) {
       const saved = rememberedCarets.get(encodeBlockReference(ref));
       if (saved && revision === saved.revision) {
         const rememberedDestination = solver.enter(saved.child, true, origin);

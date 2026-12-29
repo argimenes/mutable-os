@@ -26,12 +26,14 @@ import {
 import type { StandoffAuthority } from '../sdk.ts';
 import type { MarkStyle } from './text-view.ts';
 import { mountNavigation, type Activate, type CaretTarget } from './navigation.ts';
-import type { navigatorFor } from '../navigation.ts';
+import { createOccurrenceEditorPort } from '../shared/borrowed-editor.ts';
+import { navigationForTopology, type navigatorFor } from '../navigation.ts';
 import { mountBlockViewport, type BlockViewport } from './block-viewport.ts';
 import type {
   Editor,
   BlockAddress,
   IndependentBlock,
+  CompositionBorrow,
   IndependentBlockReference,
   NavigationIntent,
   Ref,
@@ -67,6 +69,8 @@ export interface ViewPort {
   mountChild(role: string, child: Ref, host: HTMLElement): () => void;
   /** Register an occurrence-scoped callback after relationship changes have finished updating child roles. */
   onStructure(receive: () => void): void;
+  /** The host supplied an actual move route for this mount. */
+  readonly movable?: boolean;
   /** Request an authorised move into this Block’s role at the final zero-based sibling position. */
   moveChild(role: string, child: Ref, index: number): void;
   /** Focus broker for this mount, absent if the host supplied no navigation solver. */
@@ -114,12 +118,12 @@ interface MountedChild {
  * detaches departing occurrences before another parent can mount them. A mount notification
  * reconciles the remaining sequence against its end marker. Parent lifetime and recursive
  * view construction stay with the caller. Initialisation and each update read this role once. */
-function mountOrderedRoleChildren(
+function mountOrderedRoleChildren<A extends BlockAddress>(
   role: string,
   element: HTMLElement,
-  readChildren: () => readonly Ref[],
-  mountChildWrapper: (ref: Ref) => MountedChild,
-  publishOrder?: (children: readonly Ref[], ordinals: ReadonlyMap<string, number>) => void,
+  readChildren: () => readonly A[],
+  mountChildWrapper: (ref: A, before: ChildNode) => MountedChild,
+  publishOrder?: (children: readonly A[], ordinals: ReadonlyMap<string, number>) => void,
 ) {
   const roleEnd = element.ownerDocument.createComment(role);
   element.append(roleEnd);
@@ -152,7 +156,7 @@ function mountOrderedRoleChildren(
       const identity = JSON.stringify([child.owner, child.id]);
       let item = mountedChildren.get(identity);
       if (!item) {
-        item = mountChildWrapper(child);
+        item = mountChildWrapper(child, before);
         mountedChildren.set(identity, item);
       }
       if (item.element.nextSibling !== before) {
@@ -176,17 +180,28 @@ function mountOrderedRoleChildren(
 
 type View = (port: ViewPort) => void;
 
-/** A single native Text borrows only its own presentation capabilities.
- * There is no owning graph, Document command target or child navigation. */
+/** A Container needs ordered content and observation. Editing is conditional
+ * on the caller actually offering a move operation in this occurrence. */
+interface OrderedPort<A extends BlockAddress> extends Pick<ViewPort, 'host' | 'settings' | 'children' | 'onStructure' | 'onClose'> {
+  /** Ordered active members within this host's actual topology. */
+  targets(role: string): readonly A[];
+  /** Move an actual active child to the requested zero-based final slot. */
+  moveChild?(role: string, child: A, index: number): void;
+}
+type OrderedView = <A extends BlockAddress>(port: OrderedPort<A>) => void;
+
+/** An independent Text borrows native editing without a Document command target.
+ * Only a real containing graph can provide boundary navigation. */
 export interface IndependentTextPort extends Pick<ViewPort,
   'frame' | 'host' | 'occurrence' | 'markStyles' | 'presentBlockProperties' | 'onClose' | 'invalidate'> {
   /** Discriminator keeps Document-only surface exports out of this occurrence. */
   independent: true;
-  /** Real address of the already admitted singleton. */
+  /** Actual address of the singleton or current graph member. */
   ref: IndependentBlockReference;
   /** Live Text only. There is no retrieved snapshot or enclosing scope. */
   retrieved?: never;
-  navigation?: never;
+  /** Absent for the singleton. A graph supplies its actual navigation scope. */
+  navigation?: Pick<NonNullable<ViewPort['navigation']>, 'move' | 'remember' | 'target'>;
   /** Borrow the writer only while this occurrence is live. */
   editor(): Editor<IndependentBlockReference>;
   /** Existing renderer registry joined with this Block's own annotations. */
@@ -197,6 +212,32 @@ export interface IndependentTextPort extends Pick<ViewPort,
 }
 type IndependentTextView = (port: IndependentTextPort, styles: readonly MarkStyle[],
   options: { readOnly: boolean; showOwnerStatus: boolean }) => void;
+/** Expire an independent occurrence before callbacks. Attempt every release
+ * even when a presenter fails. Child scopes unlink on early retirement. */
+function occurrenceLifetime() {
+  const cleanups = new Set<() => void>();
+  let live = true;
+  function requireLive() {
+    if (!live) throw Error('Independent occurrence closed');
+  }
+  function onClose(release: () => void) {
+    if (live) cleanups.add(release);
+    else release();
+    return () => { cleanups.delete(release); };
+  }
+  function dispose() {
+    if (!live) return;
+    live = false;
+    const errors: unknown[] = [];
+    for (const release of [...cleanups].reverse()) {
+      try { release(); } catch (error) { errors.push(error); }
+    }
+    cleanups.clear();
+    if (errors.length) throw new AggregateError(errors, 'Independent presentation release failed');
+  }
+  return { add: onClose, check: requireLive, close: dispose };
+}
+
 /** Create a host-local registry of Block views and highlight styles. An optional solver
  * enables navigation for mounts with a topology provider. */
 export function createViews(
@@ -212,6 +253,7 @@ export function createViews(
   } = {},
 ) {
   const views = new Map<string, View>();
+  const orderedViews = new Map<string, OrderedView>();
   const independentViews = new Map<string, IndependentTextView>();
   const styles = new Map<string, MarkStyle>();
   // Two registries can represent independent applications in one browsing context.
@@ -268,10 +310,136 @@ export function createViews(
         Object.freeze({ ...style, type: Object.freeze({ ...style.type }) }),
       );
     },
+    /** Bind the same ordered provider to both live topology contexts. */
+    registerOrdered(type: string, view: OrderedView) {
+      registry.register(type, port => view({
+        host: port.host, settings: port.settings, targets: port.targets,
+        children: port.children, onClose: port.onClose, onStructure: port.onStructure,
+        moveChild: port.movable ? port.moveChild : undefined,
+      }));
+      orderedViews.set(type, view);
+    },
     /** Opt in an existing Text presenter without exposing structural ports. */
     registerIndependentText(type: string, view: IndependentTextView) {
       if (independentViews.has(type)) throw Error('duplicate independent Text view');
       independentViews.set(type, view);
+    },
+    /** Present a live independent component at any eligible member. The graph
+     * supplies all addresses. Closing this tree leaves its writer untouched.
+     * Pass false to avoid stealing focus from another live occurrence. */
+    mountComposition(graph: CompositionBorrow, root: IndependentBlockReference, surface: HTMLElement,
+      focus?: IndependentBlockReference | false) {
+      type Address = IndependentBlockReference;
+      const doc = surface.ownerDocument;
+      const browser = doc.defaultView;
+      if (!browser) throw Error('A live Window is required');
+      graph.type(root);
+      const host = doc.createElement('div');
+      const scope = occurrenceLifetime();
+      function fail(reason: unknown) {
+        scope.close();
+        console.error('Composition presentation failed', reason);
+      }
+      const navigation = semantics && !graph.readOnly
+        ? mountNavigation(graph, navigationForTopology(semantics, graph, root), host, fail)
+        : undefined;
+
+      /** Reuse native role reconciliation. Only child wrappers that disappear
+       * are released. A new activation always gets a fresh occurrence scope. */
+      function present(ref: Address, element: HTMLElement, parent: ReturnType<typeof occurrenceLifetime>,
+        inherited?: readonly import('../sdk.ts').ResolvedBlockProperty[]): () => void {
+        const local = occurrenceLifetime();
+        const forget = parent.add(local.close);
+        local.add(forget);
+        const type = graph.type(ref);
+        const close = ref === root ? scope.close : local.close;
+        local.add(graph.onClose(ref, close));
+        const frame = environments.scope(browser!, fail);
+        local.add(frame.dispose);
+        element.dataset.block = ref.id;
+        const properties = semantics && mountPropertyPresentation(semantics, effects, {
+          independent: { target: ref, blockType: type, entity: graph.blockProperties(ref), inherited },
+        }, local.add, fail);
+        const ordered = orderedViews.get(type);
+        const text = independentViews.get(type);
+        if (ordered) {
+          properties?.present({ content: element, semantics: element });
+          ordered<Address>({
+            host: element,
+            onClose: local.add,
+            settings() { local.check(); return graph.settings(ref); },
+            targets(role) { local.check(); return graph.targets(ref, role); },
+            moveChild: graph.readOnly ? undefined : (role, child, index) => {
+              local.check();
+              if (role !== 'content' || graph.parent(child)?.parent !== ref)
+                throw Error('Expected a current content child');
+              graph.dispatch({ kind: 'move', child, parent: ref, index }, graph.revision);
+            },
+            onStructure(notify) {
+              local.check();
+              local.add(graph.subscribeStructure(ref, event => {
+                if (event.phase !== 'release') notify();
+              }, fail));
+            },
+            children(role, list) {
+              local.check();
+              let forgetOrder: (() => void) | undefined;
+              local.add(() => forgetOrder?.());
+              const sync = mountOrderedRoleChildren(role, list, () => graph.targets(ref, role),
+                (child, before) => {
+                  const wrapper = doc.createElement('div');
+                  list.insertBefore(wrapper, before);
+                  return { element: wrapper, releaseOccurrence: present(child, wrapper, local, properties?.inherited()) };
+                },
+                (children, ordinals) => {
+                  forgetOrder?.();
+                  forgetOrder = navigation?.rememberMountedRole(ref, role, children, ordinals);
+                });
+              local.add(graph.subscribeStructure(ref, sync, fail));
+            },
+          });
+        } else if (text) {
+          const editor = createOccurrenceEditorPort(graph.editor(ref), local.check, local.add, fail, close, graph.readOnly);
+          const port: IndependentTextPort = {
+            independent: true, ref, host: element, occurrence: host, frame,
+            onClose: local.add, invalidate: fail,
+            editor: () => editor, markStyles: () => [...styles.values()],
+            presentBlockProperties: properties?.present,
+            navigation: navigation && {
+              move(intent, gap, column) { local.check(); return navigation.move(ref, intent, gap, column); },
+              remember(gap) { local.check(); navigation.remember(ref, gap, graph.revision); },
+              target(target) { local.check(); local.add(navigation.target(ref, target)); },
+            },
+            standoffPresentation: options.semanticPresentation === false ? undefined : {
+              lookup(key) { local.check(); return renderers.lookup(key); },
+              segment(id) {
+                local.check();
+                const hit = graph.segment(id);
+                return hit?.segment.block === ref.id ? hit : undefined;
+              },
+            },
+          };
+          text(port, port.markStyles(), { readOnly: graph.readOnly, showOwnerStatus: false });
+        } else throw Error('Missing composition presentation: ' + type);
+        local.check();
+        return local.close;
+      }
+      try {
+        scope.add(() => host.remove());
+        if (navigation) scope.add(navigation.dispose);
+        surface.append(host);
+        for (const asset of presentationAssets) scope.add(environments.acquireStylesheet(host, asset));
+        present(root, host, scope);
+        if (focus !== false && navigation) {
+          if (focus) graph.type(focus);
+          navigation.enter(focus || root);
+        }
+        scope.check();
+        return scope.close;
+      } catch (error) {
+        scope.close();
+        throw error;
+      }
     },
     /** Present a live independent Text in this Window. The caller owns the
      * individual. Closing a view never closes its writer. Conversely disposal
@@ -286,27 +454,8 @@ export function createViews(
       const window = surface.ownerDocument.defaultView;
       if (!window) throw Error('A live Window is required');
       const host = surface.ownerDocument.createElement('div');
-      const cleanups = new Set<() => void>();
-      let live = true;
-      function requireLive() {
-        if (!live) throw Error('Independent occurrence closed');
-      }
-      function onClose(release: () => void) {
-        if (live) cleanups.add(release);
-        else release();
-        return () => { cleanups.delete(release); };
-      }
-      function dispose() {
-        if (!live) return;
-        live = false;
-        const errors: unknown[] = [];
-        for (const release of [...cleanups].reverse()) {
-          try { release(); } catch (error) { errors.push(error); }
-        }
-        cleanups.clear();
-        host.remove();
-        if (errors.length) throw new AggregateError(errors, 'Independent presentation release failed');
-      }
+      const { add: onClose, check: requireLive, close: dispose } = occurrenceLifetime();
+      onClose(() => host.remove());
       function invalidate(reason: unknown) {
         dispose();
         console.error('Independent Text presentation failed', reason);
@@ -656,6 +805,7 @@ export function createViews(
               onClose(navigationSession.target(ref, target));
             },
           },
+          movable: !runtime.retrieved && !!runtime.moveChild,
           moveChild(role, child, index) {
             requireMounted();
             if (!runtime.moveChild) {
@@ -851,119 +1001,4 @@ export function createViews(
     },
   };
   return registry;
-}
-
-// A captured command or subscription expires with its originating view.
-// Read methods expose immutable values from the resident owner.
-/** Wrap a canonical text editor for one occurrence. Every read and dispatch checks the mount lifetime, and subscriptions release automatically when the occurrence closes. */
-function createOccurrenceEditorPort<Address extends BlockAddress>(
-  editor: Editor<Address>,
-  requireMounted: () => void,
-  onClose: (cleanup: () => void) => () => void,
-  invalidateSurface: (reason: unknown) => void,
-  dispose: () => void,
-  readOnly = false,
-): Editor<Address> {
-  /** Run the provider failure hook and invalidate this surface even if the hook throws. */
-  function onProjectionFailure(handler?: (reason: unknown) => void) {
-    return (reason: unknown) => {
-      try {
-        handler?.(reason);
-      } finally {
-        invalidateSurface(reason);
-      }
-    };
-  }
-  /** A closed writer invalidates all access through this occurrence. Run the caller hook before
-   * disposing, even when the hook throws. */
-  function onOwnerClosed(handler?: () => void) {
-    return () => {
-      try {
-        handler?.();
-      } finally {
-        dispose();
-      }
-    };
-  }
-  /** Attach a writer unsubscribe callback to this occurrence and allow the consumer to
-   * release it early. */
-  function trackOccurrenceSubscription(unsubscribeFromWriter: () => void) {
-    const unregisterCleanup = onClose(unsubscribeFromWriter);
-    return () => {
-      unregisterCleanup();
-      unsubscribeFromWriter();
-    };
-  }
-  return Object.freeze<Editor<Address>>({
-    target: editor.target,
-    get publishing() {
-      requireMounted();
-      return editor.publishing;
-    },
-    get revision() {
-      requireMounted();
-      return editor.revision;
-    },
-    get dirty() {
-      requireMounted();
-      return editor.dirty;
-    },
-    get length() {
-      requireMounted();
-      return editor.length;
-    },
-    readRange(a, b) {
-      requireMounted();
-      return editor.readRange(a, b);
-    },
-    read() {
-      requireMounted();
-      return editor.read();
-    },
-    mark(id, revision) {
-      requireMounted();
-      return editor.mark(id, revision);
-    },
-    detail(delta, id) {
-      requireMounted();
-      return editor.detail(delta, id);
-    },
-    boundaries(at) {
-      requireMounted();
-      return editor.boundaries(at);
-    },
-    marks() {
-      requireMounted();
-      return editor.marks();
-    },
-    intersect(a, b) {
-      requireMounted();
-      return editor.intersect(a, b);
-    },
-    scalarAt(unit) {
-      requireMounted();
-      return editor.scalarAt(unit);
-    },
-    unitAt(gap) {
-      requireMounted();
-      return editor.unitAt(gap);
-    },
-    dispatch(cmd, base, origin) {
-      requireMounted();
-      if (readOnly) throw Error('This occurrence is read-only');
-      return editor.dispatch(cmd, base, origin);
-    },
-    subscribe(fn, closed, fail) {
-      requireMounted();
-      return trackOccurrenceSubscription(
-        editor.subscribe(fn, onOwnerClosed(closed), onProjectionFailure(fail)),
-      );
-    },
-    subscribeOwner(field, fn, closed, fail) {
-      requireMounted();
-      return trackOccurrenceSubscription(
-        editor.subscribeOwner(field, fn, onOwnerClosed(closed), onProjectionFailure(fail)),
-      );
-    },
-  });
 }
