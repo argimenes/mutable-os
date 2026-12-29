@@ -262,6 +262,10 @@ on deliberate Ink retirement
 
 These rules apply to the Stage A provider. Join, redirect, linked Note retirement and other conflicting type policies remain held.
 
+## Editor Root Independence I · approved scope
+
+[Confirmed retirement](../../../verification/editor-root-independence-i/corrective.alg.md) must preserve all required surviving references including targets that are relationships. Charge only changed source participants. Independent Text uses its existing Block-owned Standoff.
+
 ## Glossary
 
 - [Anchor handle](../../../ontology/glossary.md#term-anchor-handle) — Working reference to a scalar gap and affinity held by live local borrowers.

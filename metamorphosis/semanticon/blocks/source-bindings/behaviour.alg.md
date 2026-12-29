@@ -107,6 +107,10 @@ operation retireDependentScope(access: ActualSourceAccess)
 
 Work follows actual affected source Block/marks/current consumers, affected receiving role and retained history; selected explicit initial acquisition and copy may traverse the supported image. Ordinary typed Delta requires no whole-source reconstruction. Reuse valid independent occurrence geometry and shared frame machinery. Saved discovery independently follows exact verified saved-source generation, binding and honest publication coverage, including without live source acquisition. A native unsaved withdrawal changes eligible live scope, with saved membership still describing the independently eligible saved edition. Acknowledged newer generation pending verification/publication cannot leave older rows current; actual file acknowledgement survives independent indexing gaps. Canonical Graph knowledge retains separate authority. [CabinetSavedTransclusionDiscovery](../../../semantica/revisions/transclusion-ii.xml#CabinetSavedTransclusionDiscovery), [CurrentSavedTransclusionEdition](../../../semantica/revisions/transclusion-ii.xml#CurrentSavedTransclusionEdition), [VerifiedNativeSavedEdition](../../persistence/saved-source-index/contract.xml#VerifiedNativeSavedEdition) and [VerifiedNativeStandoffSource](../../persistence/saved-source-index/contract.xml#VerifiedNativeStandoffSource). No new persistence/caching or universal cross-Cabinet policy.
 
+## Editor Root Independence I · approved scope
+
+[Reproduction and snapshot boundaries](../../../verification/editor-root-independence-i/future.alg.md) distinguish immediate live duplication from future captured Paste. Keep current profiles and exact continuing acquisition checks. No clipboard expansion.
+
 ## Glossary
 
 - [Echo](../../../ontology/glossary.md#term-echo) — Scoped current connection to Originator.

@@ -143,4 +143,8 @@
       d:residency="after atomic creation or explicit edit, one native occurrence under the invoking Open. Initial wording is outside the native editor."
       d:preview="use existing Standoff paint and native formatting commands. Add Text or move an eligible direct child under structural admission."
       d:work="release the occurrence on close. No automatic Save or independent writer transfer."/>
+  <d:interaction d:input="Independent Text borrows the real null-owner editor and native input gateway when editable"
+      d:residency="one occurrence, release separately from independent writer disposal"
+      d:preview="registered mark controls, no Document binding or Save"
+      d:work="native local deltas and occurrence cleanup"/>
 </d:component>

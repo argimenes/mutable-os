@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. ../../ontology/glossary.md#term-occurrence lasts for one mounted view.
+     ../../ontology/glossary.md#term-text-gap counts scalars from the start of that Text. -->
+<stx:presentation xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
+ id="IndependentTextReviewI" lifetime="disposable review page">
+ <d:source href="stage-a.alg.md" role="authority and release"/>
+ <d:source href="construction.smp#A2" role="authorial play"/>
+ <d:when mode="live independent Text">
+  <d:notice text="Independent Text · No Document binding"/>
+  <d:nativeEditor root="selected independent Text" mount="registered Text projection" history="this writer only"
+    keys="native composition, selection, input and local Undo and Redo">
+   <d:action label="Mark" guard="eligible selected native range and registered style"/>
+   <d:action label="Undo" effect="reverse local edit"/>
+   <d:action label="Redo" effect="restore local edit"/>
+  </d:nativeEditor>
+  <d:action label="Close view" effect="retain independent handle"/>
+  <d:action label="Reopen" effect="mount retained handle"/>
+  <d:action label="Dispose" effect="release authoring authority"/>
+ </d:when>
+ <d:when mode="read-only"><d:notice text="Read only"/></d:when>
+</stx:presentation>

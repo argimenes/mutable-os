@@ -119,6 +119,10 @@ given a native supplementary contribution
   independent writer -> existing one-way adoption only, no assumed staged-parent transfer
 ~~~
 
+## Editor Root Independence I · approved scope
+
+Contextual admission and [future composition](../../../verification/editor-root-independence-i/future.alg.md) distinguish required resident endpoints from valid independent participation. Keep ordered relationships independent of Block enumeration. Apply [entry and complete retirement](../../../verification/editor-root-independence-i/corrective.alg.md) before publication.
+
 ## Glossary
 
 - [Owner-qualified identity](../../../ontology/glossary.md#concept-owner-qualified-identity) — Actual owning/local native address.

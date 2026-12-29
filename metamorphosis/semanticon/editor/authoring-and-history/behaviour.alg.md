@@ -178,6 +178,10 @@ Actual mounted Text Echo supports scoped replacement and local Standoff creation
 
 The [I-009 source locators](../../../verification/exegesis-i/editor-architecture/selected-source-references.tsv), accepted [source observations](../../../verification/anamnesis-i/core-sdk.md) and [historical evidence](../../../verification/exegesis-i/editor-architecture/selected-evidence-references.tsv) preserve actual pins. Shared authority is retained in [contract](contract.md). This candidate preserves actual work, failure and lifetimes; source admission mechanism and safe damaged writer recovery retain their separate decision boundary.
 
+## Editor Root Independence I · approved scope
+
+[Independent Text presentation](../../../verification/editor-root-independence-i/stage-a.alg.md) borrows an admitted writer. Root choice creates no grant or resource. [Cold entry and retirement](../../../verification/editor-root-independence-i/corrective.alg.md) preserve actual authority, history and explicit Save.
+
 ## Glossary
 
 - [Commit](../../../ontology/glossary.md#term-commit) — Admitted native authored effect with coherent observation.
