@@ -1,0 +1,224 @@
+(node:63741) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:63742) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# first {
+#   entry: 'A',
+#   glossEntry: 'T',
+#   order: 'ABC',
+#   first: 'A',
+#   member: [ 'G' ],
+#   children: [ 'T' ],
+#   use: [ [ 'G', 'A' ] ]
+# } saved DABCGT reopened ABC A
+# second {
+#   entry: 'A',
+#   glossEntry: 'T',
+#   order: 'ABC',
+#   first: 'C',
+#   member: [ 'G' ],
+#   children: [ 'T' ],
+#   use: [ [ 'G', 'A' ] ]
+# } saved TCGBDA reopened ABC C
+# Subtest: cold Text follows principal entry through permutation, rank exchange and reopen
+not ok 1 - cold Text follows principal entry through permutation, rank exchange and reopen
+  ---
+  duration_ms: 60.524667
+  location: '/Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:47:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    'C' !== 'A'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'A'
+  actual: 'C'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:130:12)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: non-Text entry excludes later Text and an explicit target remains available
+not ok 2 - non-Text entry excludes later Text and an explicit target remains available
+  ---
+  duration_ms: 8.828416
+  location: '/Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:146:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + {
+    +   id: 'later',
+    +   owner: 'a55cf1b2-9c8a-44d9-b66c-06641cd15048'
+    + }
+    - undefined
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    owner: 'a55cf1b2-9c8a-44d9-b66c-06641cd15048'
+    id: 'later'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:164:12)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: closed entry policy cannot be bypassed to find hidden Text
+not ok 3 - closed entry policy cannot be bypassed to find hidden Text
+  ---
+  duration_ms: 8.399041
+  location: '/Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:174:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + {
+    +   id: 'hidden',
+    +   owner: '0c430b09-0e79-4d2f-9167-62ab6ff0cdbd'
+    + }
+    - undefined
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    owner: '0c430b09-0e79-4d2f-9167-62ab6ff0cdbd'
+    id: 'hidden'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:185:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: retired cold hint stays absent until the same Text returns on Undo
+ok 4 - retired cold hint stays absent until the same Text returns on Undo
+  ---
+  duration_ms: 8.37775
+  ...
+# Subtest: writer refuses direct-only trusted retirement independently of confirmation preview
+not ok 5 - writer refuses direct-only trusted retirement independently of confirmation preview
+  ---
+  duration_ms: 9.38825
+  location: '/Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:223:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:241:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: required edge chain is explicit, reversible and independently openable at each Save
+not ok 6 - required edge chain is explicit, reversible and independently openable at each Save
+  ---
+  duration_ms: 8.302583
+  location: '/Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:248:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        'E',
+    -   'Q'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'E'
+    1: 'Q'
+  actual:
+    0: 'E'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:267:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: cycle discovery visits each dependent once and leaves unrelated links
+not ok 7 - cycle discovery visits each dependent once and leaves unrelated links
+  ---
+  duration_ms: 8.724666
+  location: '/Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:322:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        'E',
+    -   'Q',
+    -   'Q2'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'E'
+    1: 'Q'
+    2: 'Q2'
+  actual:
+    0: 'E'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:330:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: registered native Text presentation is required, and independent containers cannot borrow it
+not ok 8 - registered native Text presentation is required, and independent containers cannot borrow it
+  ---
+  duration_ms: 7.804
+  location: '/Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:338:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /missing independent Text view|not an independent Text/. Input:
+
+    'TypeError: views.mountIndependentText is not a function'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'views.mountIndependentText is not a function'
+  name: 'TypeError'
+  stack: |-
+    file:///Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:349:19
+    getActual (node:assert:498:5)
+    Function.throws (node:assert:644:24)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:348:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/test/editor-root.test.mjs:348:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 1
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 527.9105

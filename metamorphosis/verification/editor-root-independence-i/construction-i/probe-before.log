@@ -1,0 +1,35 @@
+(node:63694) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+core/text@1 editor true targets undefined
+core/container@1 editor false targets undefined
+gloss/container@1 singleton refused missing role: gloss/items@1
+core/document@1 singleton refused Expected an ordinary Block typology
+first {
+  entry: 'A',
+  glossEntry: 'T',
+  order: 'ABC',
+  first: 'A',
+  member: [ 'G' ],
+  children: [ 'T' ],
+  use: [ [ 'G', 'A' ] ]
+} saved DABCGT reopened ABC A
+second {
+  entry: 'A',
+  glossEntry: 'T',
+  order: 'ABC',
+  first: 'C',
+  member: [ 'G' ],
+  children: [ 'T' ],
+  use: [ [ 'G', 'A' ] ]
+} saved TCGBDA reopened ABC C
+swapped {
+  entry: 'C',
+  glossEntry: 'T',
+  order: 'CBA',
+  first: 'A',
+  member: [ 'G' ],
+  children: [ 'T' ],
+  use: [ [ 'G', 'A' ] ]
+} saved DABCGT reopened CBA A
+tie refusal Duplicate identity or order: ["657b9768-d6d6-4ff2-9f61-9ed6605a9128","core/content@1",0]
+copy 6 new Blocks, B after replay and Save [ 4, false, 1, 4 ] A unchanged [ 1, true, 1, 1 ] reopened marks 2

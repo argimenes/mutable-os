@@ -1,0 +1,8 @@
+(node:63695) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+before [ 0, [ 'G', 'H' ], [ 'E' ], [ 'Q' ], 'E' ]
+preview [ 'E' ]
+confirmed [ 1, [ 'H' ], [], [ 'Q' ], 'E' ]
+memory Save acknowledged
+persistence refusal unknown block
+undo [ 2, [ 'G', 'H' ], [ 'E' ], [ 'Q' ], 'E' ]
