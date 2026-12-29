@@ -1,0 +1,632 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="SatelliteBlock-Independence-Refinement-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="targeted-refinement-and-bounded-native-draft-investigation"
+ date="2026-12-29">
+ <semanticate:authority><![CDATA[
+Human Architect, during independent review and authorial play of revised Gloss Recovery Stage A:
+"A Gloss extension can deliberately expose atomic creation with its first association. That choice must not become a universal constraint upon other reference-capable satellites.": "Agreed."
+The Architect reported that the bare-bones functionality works very well, but the key:value typing was unclear. In a screenshot of the Create Gloss panel, the only conspicuous input was a textarea labelled Gloss wording, a Plain text control and suggested labels; no independently identifiable type field was present.
+
+"The problem was that there was no clear place to enter the 'gloss type' as distinct from the gloss content (see attachment). Also, if the gloss is supposed to contain regular Mutable Editor Blocks then shouldn't the modal expose more than just a text-area-like input?"
+
+After reviewing the proposed optional editable type combo box, native Block composition/editor surface and the question of existing detached draft editing, the Architect stated:
+"Agreed! Let's capture all of these refinements in Algorithmica and Semantex and prepare the SatelliteBlock Independence Refinement I Semantication for Astra, including the investigation of native draft editing. LFG!"
+
+AUTHORISE the targeted Stage A refinements on review/satellite-block-reconsideration-i from the pinned published return. This is NOT another rollback, semantic replacement, or general Notes programme. Preserve the native GlossBlock architecture, Authorial Agency, source association independent lifetime, exact native IDs, native composition, approved range behaviour, R, native history and manual Save. The implemented experiment remains reviewable; Human Approval III is held pending this narrow refinement and subsequent authorial play. The 44 previously passing tests and mounted journey remain evidence of their exact pin, not a substitute for new targeted evidence.
+
+Authorise:
+1. Separate independent membership, reference declarations and opt-in authoring policies; remove the remaining Gloss-shaped universal creation/mutation constraints; qualify a neutral independently creatable reference-capable satellite contribution.
+2. Isolate the provisional local relationship carrier in the explicit qualification vocabulary. Keep genuine incident-closure R qualification; no default adoption of the final relationship carrier, no C relationship authoring.
+3. Give Gloss Type its own optional, editable field with local type-ahead and free author-defined strings. Keep the first-colon convention only as an explicitly chosen optional convenience, never as primary classification or automatic parse. Expose native Block composition instead of a dedicated Gloss text editor.
+4. Investigate native detached uncommitted editor/assembly contracts first; implement the smallest native draft/edit presentation that can be supported by existing and already-authorised bounded effects. No general-purpose draft platform, scratch Document subsystem, ownership change, new writer gateway or detached multi-Block transfer architecture by implication. If the native composition before commitment needs a materially new contract, report the exact gap and obtain separate approval before building it. Continue independently achievable architectural and UI refinements and provide the honest fallback specified below.
+
+The UI is an authorial working experiment. No mandate to clone the screenshot or create a decorative replica. Use existing Flint controls, native editor and registered Block repertoire. The mockup's optional editing controls indicate available capabilities, not authority to implement every content/media/annotation mode. Need not make previously unsupported clipboard, interchange, nested graph, asset, or ZWA functions work to display a native editor. No new semantic defaults inferred from appearance or common design patterns.
+
+Preserve other approved features, prior branches, original and revised play specimens, glossary and Constitution. No implementation of B, F, C, D3, Z1–Z2, Note recovery, Note hierarchy/orientation, Text Layers/CI-F30 or reactive domains. No migration, bulk data change, broad refactor, extra persistence, Cabinet index, audit, accepted register closure, merge or consolidation. Return for independent review and Human Approval III, not automatic adoption.
+ ]]></semanticate:authority>
+ <semanticate:baseline role="accepted" revision="f2700039c2488bc857170316647d97ec886b97ee" branch="main"/>
+ <semanticate:baseline role="accepted-integration" revision="f2700039c2488bc857170316647d97ec886b97ee" branch="semantica-chrysalis"/>
+ <semanticate:baseline role="preserved-original-experiment" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0" branch="review/gloss-mode-local-references-i"/>
+ <semanticate:baseline role="clean-product-ancestor" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="reconsideration-return" revision="d1a89618df90c46e2dafff2bc3d5507c6135e0d5"/>
+ <semanticate:baseline role="stage-a-tested-executable" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c"/>
+ <semanticate:baseline role="stage-a-qualification" revision="894bf3720c65414568a033c3db2815ea2de08d44"/>
+ <semanticate:baseline role="refinement-start" revision="a70020b2fe9a68d9807b459b5679e3ad47cb6b38" branch="review/satellite-block-reconsideration-i"/>
+ <semanticate:artifact role="reconsideration-authority" revision="630a164b9cc1b61a8338cde3a86a17b7188da956" path="metamorphosis/verification/satellite-block-reconsideration-i/commission.smp"/>
+ <semanticate:artifact role="ontology" revision="8ddb5bd9969603b0010bef1a8e86fd3fca623508" path="metamorphosis/verification/satellite-block-reconsideration-i/ontology.alg.md"/>
+ <semanticate:artifact role="design-return" revision="d1a89618df90c46e2dafff2bc3d5507c6135e0d5" path="metamorphosis/verification/satellite-block-reconsideration-i/return.smp"/>
+ <semanticate:artifact role="construction-authority" revision="45c298e23e7eded1aa6a4d6a674df38a589d194f" path="metamorphosis/verification/satellite-block-reconsideration-i/construction.smp"/>
+ <semanticate:artifact role="stage-a-native-algorithmica" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/verification/satellite-block-reconsideration-i/native.alg.md"/>
+ <semanticate:artifact role="stage-a-presentation" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/verification/satellite-block-reconsideration-i/stage-a.stx"/>
+ <semanticate:artifact role="stage-a-ledger" revision="a70020b2fe9a68d9807b459b5679e3ad47cb6b38" path="metamorphosis/verification/satellite-block-reconsideration-i/README.md"/>
+ <semanticate:artifact role="stage-a-report" revision="894bf3720c65414568a033c3db2815ea2de08d44" path="metamorphosis/verification/satellite-block-reconsideration-i/stage-a.md"/>
+ <semanticate:artifact role="stage-a-native-evidence" revision="894bf3720c65414568a033c3db2815ea2de08d44" path="metamorphosis/verification/satellite-block-reconsideration-i/stage-a/native.tap"/>
+ <semanticate:artifact role="stage-a-mounted-evidence" revision="894bf3720c65414568a033c3db2815ea2de08d44" path="metamorphosis/verification/satellite-block-reconsideration-i/stage-a/browser.log"/>
+ <semanticate:artifact role="stage-a-return" revision="a70020b2fe9a68d9807b459b5679e3ad47cb6b38" path="metamorphosis/verification/satellite-block-reconsideration-i/stage-a-return.smp"/>
+ <semanticate:artifact role="prior-source-agency" revision="38724bf4784b6acea6800f08088f036a1ef9dba0" path="metamorphosis/verification/gloss-mode-local-references-i/source.alg.md"/>
+ <semanticate:artifact role="prior-domain-decisions" revision="38724bf4784b6acea6800f08088f036a1ef9dba0" path="metamorphosis/verification/gloss-mode-local-references-i/domains.alg.md"/>
+ <semanticate:artifact role="independent-membership" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/extensions/document-members.mts"/>
+ <semanticate:artifact role="local-reference-integrity" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/core/local-references.ts"/>
+ <semanticate:artifact role="gloss-provider" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/extensions/gloss.mts"/>
+ <semanticate:artifact role="default-media-composition" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/media/convert.mjs"/>
+ <semanticate:artifact role="flint-gloss-panel" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/mutable/providers/flint-gloss.mts"/>
+ <semanticate:artifact role="flint-native-occurrences" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts"/>
+ <semanticate:artifact role="native-edition-views" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/extensions/edition.mts"/>
+ <semanticate:artifact role="native-registry" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/sdk/registration.ts"/>
+ <semanticate:artifact role="ordinary-native-assembly" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/sdk/records.ts"/>
+ <semanticate:artifact role="native-owner-graph-and-independent-adoption" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/core/graph.ts"/>
+ <semanticate:artifact role="native-membership-staging" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/core/structure.ts"/>
+ <semanticate:artifact role="native-document-writer" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/core/document.ts"/>
+ <semanticate:artifact role="native-standoff" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/core/standoff.ts"/>
+ <semanticate:artifact role="actual-lease-and-authority" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/application/lease.mts"/>
+ <semanticate:artifact role="native-document-admission" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/application/document.mts"/>
+ <semanticate:artifact role="native-regression-fixtures" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/test/satellite-a.test.mjs"/>
+ <semanticate:artifact role="mounted-journey" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/chrysalis-i/qualification/satellite-a/browser.mjs"/>
+ <semanticate:artifact role="owning-flint-semantex" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/semanticon/applications/flint/presentation.stx"/>
+ <semanticate:artifact role="native-editor-presentation" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/semanticon/editor/presentation.stx"/>
+ <semanticate:artifact role="owning-standoff-semantics" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c" path="metamorphosis/semanticon/editor/standoff/behaviour.alg.md"/>
+ <semanticate:artifact role="extension-first" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/constitution/extension-first-directive.md"/>
+ <semanticate:artifact role="ontology-glossary" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/ontology/glossary.md"/>
+ <semanticate:artifact role="deferred-text-layers" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/specifications/chrysalis-i/text-layers.md"/>
+
+ <semanticate:mandate id="Scope" title="One narrow refinement of the current review lineage"><![CDATA[
+Preflight and scope:
+~~~algorithmica
+verify starting state
+  branch := review/satellite-block-reconsideration-i
+  expected published start := a70020b2fe9a68d9807b459b5679e3ad47cb6b38
+  tested product ancestor := 8c2fc96bc3ed25928e4e22087e8226e85b34bb7c
+  native Chrysalis tree at tested pin := d6244b5311cf88dd08c8812cee2a6dd743b4771c
+  confirm post-executable additions documentary only, no inherited old Stage A experiment
+  verify main and semantica-chrysalis, preserved experiment and worktree cleanliness
+  verify that the current Flint play instance / Cabinet is not disturbed by checkout or rebuild
+  if material divergence or active work conflict -> isolate or stop affected operation and report
+  no reset, branch deletion, migration or old play data change
+
+preserve
+  GlossBlock concrete extension container, native child identity and ordinary child editing
+  optional authored non-inherited exact Gloss Type descriptor on root
+  positive-range association identifies root G, not body or type
+  independently owned G survives loss of all source uses
+  approved source retirement, R exact incident closure, atomic effects, replay and manual Save
+  independent Opens: no live mirroring; last successful managed Save wins
+  native reference proof, rejected foreign/invalid target, provider-missing lossless protection
+  plain text copy; unsupported structured closure candidly refused
+  both original architectural discriminators and principal Folio composition
+
+refine only
+  separation of membership, declared reference eligibility and authoring policy
+  opt-in experimental relation fixture
+  explicit type field and ordinary native Block editor contract for Gloss content
+  native uncommitted editing feasibility, within existing lawful authority and bounded effects
+  intelligible consequence preview and accessible reusable creation/reuse/inspection controls
+
+exclude
+  new Satellite or Note framework, runtime inheritance, orientation/space typologies
+  global type schema, author ontology manager, automatic classification, relationship editor
+  CI-F30, labels/domain/event system, point/multipart authoring expansion
+  new persistence format, draft files, permanent audit or search index
+  new generic transaction, cross-owner transfer or draft runtime merely for UI
+  changes to unrelated features or broad qualification campaign
+~~~
+
+A PlateBlock is only a neutral qualification fixture (e.g. an independently composed illustration/caption container). It is not an approved Mutable typology or author-facing registration. Likewise the additional neutral reference-capable fixture commissioned below is a test discriminator, not a programme of Note recovery. Do not impose Gloss semantics on either.
+
+Update the actual owning Algorithmica and Semantex with a concise decision ledger and exact correspondence before or alongside implementation. Use the Algorithmica Balance Gate in both directions, the Five Whats for any truly new concept, actual negative obligations, and disclose new normative assumptions before their adoption. The approved intent is to recover built-in capabilities, not to preserve the initial implementation surface or invent a substitute abstraction. Do not expand the investigation beyond the specific missing contracts.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Independence" title="Make source-use eligibility independent of compound Gloss authoring policy"><![CDATA[
+Independent review verified the original two regressions were corrected in their limited tests. The remaining issue is explicit: core/local-references.ts (at the tested pin, approximately lines 165–200) rejects a new member merely because its installed MembershipRule has a use and it is not entering first-use intent. The first branch then expects exactly two new Blocks, a text-bearing child and a single positive range. These are Stage A interaction choices, not necessary consequences of reference eligibility. Likewise core/standoff.ts applies one-part authoring and whole-use-only alteration restrictions merely on useTarget(policy); some limitations were specifically approved for Gloss but have not been authorised for every other extension. The existing plates() witness has no reference capability and therefore cannot discriminate this remaining coupling.
+
+~~~algorithmica
+concept MembershipDeclaration
+  determines native owned ends, actual eligible root/receiver, cardinality, composition
+  independent of presence of type descriptor, reference field, source annotation or relationship
+
+concept ReferenceDeclaration
+  optional independently installed declaration of source/reference field and eligible local target
+  determines local exact target proof and permitted anchor/admission semantics
+  use actual installed annotation rules for range/point eligibility and existing native policies
+  no claim about required creation sequence or compulsory first use
+  no privileges to create, edit, transfer or retire by declaration alone
+
+concept AuthoringPolicy
+  extension's deliberately selected presentation/operation rules
+  e.g. Gloss compact creation may expose create root and first range association atomically
+  optional protected-operation constraints only where specifically declared/approved
+  not a third durable record, general policy engine or mandatory registration framework
+  existing native structural/semantic commands remain available where lawfully admitted
+  no universal inference of policy from reference capability
+
+on native member creation with lawful structural and any actual seed authority
+  verify membership, native type/data, child policy, required descriptor fields if any
+  resolve declared references on actual changed native records
+  do NOT require an initial source use solely because a type can receive one
+  if installed extension explicitly requires a special admitted effect
+    enforce that extension's actual authoring contract, not guessed semantics
+  else admit ordinary native composition without a reference
+  no intermediate authorial effect on denial
+
+on attach existing local target
+  verify installed source annotation type, actual local owner, eligible target root and anchor
+  require existing appropriate native edit authority on changed source participants
+  admit independently identified native use and permitted parts
+  do not infer an expansion of Gloss-specific Z1–Z2 or D3 restrictions or authoring freedom
+  if existing native mutation path can retarget a different declared type
+    verify actual new/old typed targets and authority; never bypass reference proof
+  restrictions on new Gloss uses, direct redirect, one-part move/partial manual removal
+    retain the approved Stage A protection as specifically applicable policy
+  unrelated reference-capable extension's lawful operations not restricted by Gloss policy
+
+on first association compound authoring
+  require exact installed extension command and current source capture
+  establish actual admitted new root and valid owned closure under same writer
+  stage allowed first use to that root; distinct source use and target IDs
+  preserve all final-image validity, grants, single installation, exact replay
+  a bounded range-first operation is permissible for this reviewed slice
+  do not bind every reference-capable constituent to a two-Block/one-Text creation shape
+  do not change allowed anchor kinds to force conformity
+  any native draft composition admitted here must use existing authorised staging;
+    new general-purpose owner transaction or arbitrary staged transfer is out of scope
+
+on generic native admission, edit or removal
+  source annotation and explicit reference fields -> prove local target by actual native identity
+  registered membership -> check exact bilateral installed declaration
+  no artefact-specific hard-coded key or payload in Foundation, Core or Folio
+  no blanket special effect route for ordinary unannotated retirement
+  scope R only to the specifically approved confirmed Gloss deletion operation
+  generic target removal cannot leave broken surviving references
+  preserve distinct authorial policies; surface real unresolved target/retirement conflicts
+~~~
+
+The term AuthoringPolicy above names a distinction of concerns, not an instruction to introduce three new classes, registries or software objects. Prefer the smallest modification to the installed native definitions and command effect discrimination. If an explicit opt-in protected creation constraint is actually needed for the existing Gloss command to prevent illegal bypass, demonstrate it without attaching the requirement to the generic use declaration. Do not remove validation to achieve the additional permissive path. The fact that an unassociated Gloss is valid does not by itself commission an extra author-facing unassociated-create workflow.
+
+~~~algorithmica
+witness reference-capable independent contribution
+  P := neutral fixture with own native container or other eligible authored composition
+  P declares independent owned role and one ordinary positive-range source use
+  P has no Gloss Type, conceptual link provider, required first use or Gloss dependency
+  install P alone -> lawful
+  create P using ordinary native admitted structural command with zero uses -> lawful
+  assert real owned or child records and no invented association/descriptor
+  save, independently reopen -> same IDs, unassociated P valid
+  associate existing P from ordinary eligible source -> same target ID, distinct use
+  detach -> P survives, save/reopen and native replay coherent
+  invalid source/target/type/owner and incomplete structural/reference closure -> refuse
+  if fixture admits native use mutation under its installed policy
+    show exact valid operation and invalid retarget rejected without inventing permissions
+  install P and Gloss independently together -> both ordinary policies coexist
+  Gloss compact creation still one atomic G + authored children + first use
+  run previous Gloss-only / plate-only / both discriminator and structural-only deletion control
+~~~
+
+Avoid a test-only special Core branch or requiring P to impersonate a Gloss. Qualification fixture may use existing harness and an explicitly registered trusted provider command, not new production UI. The prior test proves membership independence; this one proves different source-reference authoring semantics independent of that membership. Preserve source retirement when actual independent placements are lost. No new point creation feature, generic relationship API, broad policy DSL or runtime superclass required.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="FixtureBoundary" title="Keep provisional relationship qualification separate from default installed vocabulary"><![CDATA[
+At the tested pin media/convert.mjs defaults mediaServices(contributions=[glossMember(),incidentMember()]). This adopts the native link fixture as an ordinary installed typology by default even though the final carrier was held. The Independent Review recommends opt-in for that representation, not a universal prohibition on author-defined intellectual relationships.
+
+~~~algorithmica
+normal Flint/host/media install
+  install approved-in-scope Gloss membership, descriptor, use, commands and ordinary providers
+  do not install provisional gloss/link@1, gloss/links@1, gloss/local-link@1 solely for testing
+  no production link creation/authoring control and no implied final C relationship carrier
+
+qualification install
+  explicitly opt into incidentMember() with compatible Gloss membership
+  admit genuine native persisted relationships, actual fields and endpoint integrity
+  no mocked reference fixture, bypass or special semantics for a test
+  exercise R with incoming, outgoing, self, distinct equal predicates, unrelated link
+  inspect actual complete preview and installed native closure, save/reopen, Undo/Redo
+  verify refusal of stale/denied/generic target deletion and invalid endpoint
+  ordinary vocabulary without provisional provider -> lossless unavailable-interpreter behaviour
+  do not flatten, discard or migrate existing specimen or pretend unknown relationships absent
+
+return
+  pin actual normal and explicit fixture vocabulary differences
+  preserve fixture source, previous evidence and any saved data with compatible original reader
+  document path to run explicit fixture qualification
+  no new type admission to accepted register, no declaration of final relationship representation
+~~~
+
+The fixture can remain in extension/test source with lawful opt-in installation. Moving it physically is a mechanical choice; do not redesign the host composition service. Keep any currently active play Cabinet untouched, including an unexpected experimental relationship record; do not cross-open or rewrite it in a mode without its interpreter. Validate future fixture files only in an isolated test context. Revisit final relationship carrier under C separately.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="TypeInteraction" title="Explicit optional Gloss Type field, tacit authoring and no compulsory compact syntax"><![CDATA[
+The author's screenshot identified a genuine discoverability failure. They should not need to know a convention for writing a Gloss Type into the body. Remove the requirement to interrogate ambiguous text merely to classify a thought. The type and content are two independently authored fields of the same native GlossBlock. Preserve earlier exact first-colon choice as a convenience, not the normal UI.
+
+~~~algorithmica
+concept GlossTypeInput
+  authored subject := optional native Gloss Type property on G root
+  editable combo box, accessible label "Gloss Type (optional)"
+  blank -> no type (explicit absence, no null/empty required native descriptor)
+  choose suggestion -> exact authored spelling selected deliberately
+  type own valid nonblank value -> may create new author-defined type at Commit
+  no prior taxonomy registration or external ontology; no authoring side effects from suggestions
+  preserve case, Unicode, internal/leading/trailing whitespace of a valid authored value
+  empty or entirely whitespace value -> show absence or require explicit remove/correction
+  colon in explicitly entered type is ordinary string data
+  never silently trim, normalise or infer from spelling
+  list current local type suggestions (including unsaved committed and unattached roots)
+  existing approved eligible vocabulary may be offered if present; no invented formal source
+  prefix filtering may be case-insensitive for lookup, never for identity or storage
+  no suggestion means default selection, and Enter on empty selection does not pick first result
+
+on Create Gloss
+  capture exact directed selection or eligible complete word before blur as already qualified
+  show source preview, separately labelled optional type and Content native editing region
+  initial type blank; author can start writing immediately without classification
+  type field may be focused intentionally; native content may receive initial focus for capture
+  editing type does not change body, editing body does not change type
+  choosing/submitting type suggestion changes draft field only; no Document edit or commit
+  type field and native content visible without first entering a colon
+  retain exact type and authored native content on refusal while live and copyable
+
+optional compact convenience
+  if author explicitly invokes legacy Type and wording interpretation on an eligible literal
+    show exact first-colon prefix and suffix before accepting
+    require deliberate choice; do not override an independently entered type without confirmation
+    valid prefix = nonempty and not entirely whitespace
+    body := exact suffix including whitespace and any later colons
+    preserve fallback Plain text entire literal, no type
+    never run parser automatically on every colon, reopen, later native editor input or paste
+  otherwise typed fields mean exactly themselves
+  may retain compact path as an explicit shortcut or secondary controlled action
+  do not duplicate body text for raw reconstruction, add delimiter metadata or obscure type field
+
+on key input
+  combo box arrows and deliberate selection -> ordinary accessible type-ahead behaviour
+  IME composition owns Enter, Escape and relevant navigation while active
+  native editor Enter/Shift-Enter and editing shortcuts follow existing native contracts
+    do not intercept Enter to commit when author is writing within a normal native Block editor
+  explicit Commit button reachable by keyboard; existing safe command convention if available
+  Escape outside composition may cancel/close as approved, never silently destroy unsent work
+  no global keyboard binding change or unreviewed new shortcut
+  expose actual eligibility or refusal; disabled actions have useful reason
+
+on Edit Gloss Type of committed G
+  use same semantic field/descriptor policy, exact root identity
+  existing native set/remove action under proper current authority
+  empty/whitespace -> explicit Remove type or correction rather than invisible reinterpretation
+  body changes through independent native Block edits, not metadata update
+  reopening from saved image -> root type presence and content read directly
+~~~
+
+The use of "combo box" specifies an editable input with suggestions and deliberate arbitrary strings; it is not a requirement for a third-party component or a rigid visual style. Use existing Mutable controls and local styling. Prefer compact restrained UI, clear separation, no unnecessary choice banners; keep accessibility, visibility, current legitimate draft state and restoration of source focus. Do not impose a momentum-breaking dialog for a simple untyped Gloss or a new tacit label. Layout and exact focus selection beyond already approved behaviour are provisional play choices; disclose them.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="NativeDraftInvestigation" title="Establish existing detached editing and admission contracts before implementing draft composition"><![CDATA[
+This is an investigation WITH a bounded implementation gate, not a construction mandate for a general draft platform. The problem is not how to style a textarea: it is how an editor occurrence of ordinary native Blocks can exist and be edited before any source Document mutation, then be admitted with its first source association as one coherent authorial effect.
+
+Pinned starting sites at 8c2fc96b:
+- sdk/records.ts (Assembly, creation/property seeds, native references), sdk/registration.ts (typology and role contracts).
+- core/graph.ts: createIndependentBlock around 270 (single independent Block, rejects required peer roles), adoptIndependentBlock around 676 (one-way independent adoption), native assembly around 620–654, actual grants and protection. Do not infer support for detached container subgraphs from support for one independent Text Block.
+- core/document.ts: bindTextBlockEditor, detached editor and existing prepareAssemblyStandoff for new seed editors, guarded commitStructuralEdit. Distinguish editor draft, detached plan, active authored editor and native one-way transfer.
+- core/structure.ts, core/standoff.ts: native ownership staging, actual admitted annotation identity and replay.
+- application/document.mts, application/lease.mts: Open/current owner/lifetime, write and disclosure authority, identity, draft exclusion and Save.
+- mutable/providers/flint-tabs.mts around 594, extensions/edition.mts, owning editor presentation.stx: existing committed native child mounting, toolbar and repertoire. Current flint-gloss.mts uses a textarea before creation and native child after creation.
+
+~~~algorithmica
+investigate ExistingNativeDraftEditing
+  question A
+    can a native independent Text Block be presented and edited through ordinary editor ports
+    before it belongs to any Document, with its own actual lifetime and local history?
+  question B
+    can a detached NATIVE composition contain multiple child Blocks, their properties,
+    admitted internal Standoff placements and required roles before it has source ownership?
+    distinguish independent authoring, staged assembly records and independent document Open
+  question C
+    can existing native stage/admit or one-way transfer preserve the exact authored
+    draft content/structure and typed local references in one receiving writer effect
+    including G and its first association on existing active source?
+  question D
+    what exactly does source owner history, Save, dirty state and publication observe
+    before commit, on denial, on success and afterwards?
+  question E
+    which existing presentation path can mount native draft child occurrence(s)
+    with lawful editing, focus, toolbar, navigation, property controls, Add Block and cleanup?
+    do not assume committed lease or synthetic fake source Document
+
+for each answer
+  cite pinned contract and actual relevant path, identity and authority boundary
+  distinguish existing implemented path, documentary proposal, mechanical composition,
+    missing capability and incompatible constraint
+  use minimal disposable proof only where needed, never actual play content
+  show concrete before/after native authored image, lifetime, history and owner proof
+  no need to build prototype draft platform to investigate
+~~~
+
+~~~algorithmica
+concept UncommittedGlossDraft
+  purpose author-controlled temporary composition prior to deliberate admission
+  source snapshot := invoking live Open, source Block identity, directed capture/extent and preimage
+  type candidate := optional exact author label, no Document descriptor yet
+  body := genuine native draft constituent(s) if lawful existing contract provides them
+  no persisted Document-local Gloss ID or source use is required before admission
+    if provisional native IDs already exist -> record exact native transfer/identity rules
+  source Document canonical state remains byte-identical; source history/dirty/checkpoint unchanged
+  does not create separate managed Document/file or permanent orphan
+  any draft-local history or lease must be genuinely supported, local and bounded
+  no speculative source-write, background Save, fake resolved pointer or persisted draft store
+
+on open/edit draft
+  author explicitly invokes Create from existing admitted source
+  mount ordinary native editor capability only where correct owner/liveness/port exists
+  same legitimate draft history and keyboard/IME semantics as admitted native editor path
+  addition/reordering of only eligible native child Blocks if supported
+  do not provide live controls that silently do nothing or bypass authority
+  if only Text draft is actually supported, state bounded capabilities honestly
+  ordinary canonical source reading, syntax and other independent Opens unaffected
+  draft edits are not Document authorial effects
+  manual Save of source -> saves fully committed state only, draft remains available in live UI
+
+on commit draft
+  author explicitly confirms creation with first use
+  capture immutable exact native authored content and optional type via actual existing contract
+  verify current source Open, epoch, revision/capture/preimage and live authorised local target scope
+  preserve exact draft text, properties, child order, admitted internal references and identities
+    if existing native adoption has an explicit ID mapping, prove one-to-one mapping and closure
+    use approved native admission for IDs that become authoritative only on commit
+    no ad hoc source alias, flattened rich data, replay of historical draft commands to receiving writer
+  stage G, eligible children, descriptor if present and first source use together
+  install through existing proof/guard once, no separate initial G publication
+  single native Document history item, dirty transition and coherent publication
+  prior draft-local undo does not become source Document history
+  dispose/transfer draft ports only after successful admission
+  mount permitted live occurrence of same G and its actual child Blocks
+  Undo removes the complete committed effect; Redo restores exact admitted identity/subgraph
+
+on cancel/refusal/withdrawal
+  cancel -> no source write, change, history, dirty or published use
+  stale capture, denied grant, failed validation, incompatible transfer
+    no partial adoption nor committed orphan
+    retain copyable draft or current native draft if still live and permitted
+    no silent recapture or inferred retarget; require deliberate source recapture if offered
+  withdrawing a presentation never retires committed Gloss content
+  release draft-only editor, occurrence, observer and reference lifetimes through actual owner path
+  preserve copyable text on eligible live refusal; never claim that unsupported rich draft copy is lossless
+  disclose unsupported recovery or interchange rather than silently discard/flatten
+~~~
+
+Implementation decision gate:
+~~~algorithmica
+if actual native detached subgraph editing + atomic admission are already expressible
+  use them, implement the smallest bounded native Create presentation
+  initial one native Text child; ordinary Add Block/eligible child controls if supported
+  preserve exact genuine native draft content during admission and replay
+  no broad new draft service or transfer protocol
+else if actual independent native Text editing and existing authorized first-use staging suffice
+  permit native single-child draft ONLY with proven exact admission and native permitted commands
+  after successful atomic creation expose the actual native G child composition in panel
+  use ordinary committed editor for adding other eligible children when existing policies support it
+  explicitly report multi-child precommit support remains missing/held
+  do not fake Add Block or silently drop any authored marks, properties or child content
+else
+  do not build a new draft system or abuse temporary Document/lease to simulate native editing
+  proceed with independently achievable explicit Gloss Type field and native committed container editor
+  retain an honest minimal initial text-capture fallback, labelled as such, if necessary
+  transition on explicit atomic Create into real native Gloss composition editor
+    no source edit before first commit, no empty orphan, separate subsequent native history
+  report that native precommit editor is not yet delivered, exact missing capability,
+    smallest proposed semantic delta, alternatives and tradeoffs
+  request separate authority for material new draft/owner/transfer contract
+~~~
+
+The gate is a restriction on speculative architectural change, not licence to redescribe a textarea as native editor or claim the user-facing outcome fully realised if it is not. The user's intent is native Block authoring. If only a fallback is lawful now, produce evidence and indicate that the desired richer draft is held; allow the author to decide. Do not block the independence and type-field work solely because richer precommit work is not presently expressible. No broad runtime profiling or construction of other draft use cases.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="NativePresentation" title="Reuse native Block editor for committed Gloss content and intelligible actions"><![CDATA[
+~~~algorithmica
+operation presentGlossContainer(G, permittedLiveOpen, viewMode)
+  prove exact same local G root and native composition
+  show independently labelled Gloss Type control (optional), source preview where applicable
+  mount ordinary native editing occurrence of G or its eligible children through existing contracts
+  use actual Block navigation, editor text, selection, Standoff and ordinary history
+  expose eligible native formatting and Add Block/child composition commands where supported
+  controls depend on installed repertoire, actual role eligibility and current edit/structural grants
+  no special Gloss body editor, separate authoritative store, flat duplicate text or injected inline chars
+  ordinary child additions may include another Text Block or other eligible native content
+  do not force one Text child ontology; do not imply media/quotation/list/table creation
+    unless already implemented and lawfully available via existing commands
+  use standard native appearance, typography and toolbar; not an unrelated UI chrome
+  if unsupported type or no permission -> show faithful read-only occurrence or candid limitation
+  share G identity across all uses within this Open, never synchronize independent Opens
+
+on existing Gloss edit
+  native child and actual structure editing -> ordinary authorised native history
+  explicit type set/remove -> distinct root descriptor effect
+  no new combined descriptor/body mutation needed
+  ordinary Undo/Redo per actual native writer, no panel-only text history overriding source history
+  manual Save authoritative native Document, visible unsent initial draft exclusion
+  closing panel only releases occurrence, never deletes G
+
+on reuse
+  show eligible typed/untyped existing Glosses by exact local identity and shared reach
+  don't discard unresolved draft silently; author must deliberately preserve/cancel it
+  native attachment to existing G only; no duplication, automatic match or change of body/type
+
+on Inspect or Unattached
+  show actual native child composition and optional type, current source uses where relevant
+  list unattached only with complete authorised native membership/use proof
+  select exact use when several overlap; detach affects only that use
+  no assumption G has one flat textual articulation
+
+on confirmed Delete Gloss
+  maintain exact complete native closure R and current final grant barrier
+  show type and content, consequences including relevant source uses and parts,
+    selected children, incident admitted links and retained peers
+  use human-readable counts and lawfully available short source excerpts alongside actual identities
+    prefer author-facing wording; retain exact technical IDs for disambiguation/evidence as needed
+  no new read/modify grant merely for internal validation
+  do not disclose unavailable or unauthorised text; use honest limited information
+  incomplete closure or genuinely unresolved disclosure -> candid refusal and exact reason
+  Cancel no change; successful confirm one coherent effect, exact Undo/Redo
+~~~
+
+Do not create a new general Satellite editing service on the basis of apparent future reuse. Reuse existing native composition path and keep the Gloss extension responsible for its optional semantics. Where the previous authorial play exposed raw internal identity lists, prefer intelligible human consequences without suppressing meaningful distinctions or altering R. No unrelated interface redesign or commit-all text/form abstraction.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Semantex" title="Design-candidate Semantex for revised authorial interaction"><![CDATA[
+The following XML expresses the approved presentation intent and conditional draft paths in the same design-candidate vocabulary as stage-a.stx. It is an input correspondence, not a claim that every d:* component exists as an executable DSL element. Retain existing Semantex namespace/conventions and actual owning Flint/editor presentation. Adjust mechanics and actual bindings when materialising; document actual choices and unavailable capabilities. Use the native repertoire to enable controls, not a decorative imitation of a Block editor.
+~~~xml
+<?xml version="1.0" encoding="UTF-8"?>
+<stx:presentation xmlns:stx="urn:mutable:semantex:1"
+ xmlns:d="urn:mutable:semantex:design-candidate:flint"
+ id="FlintGlossIndependenceRefinementI" lifetime="one Window; one active Gloss panel">
+  <d:source href="refinement.smp#TypeInteraction" role="governing explicit type semantics"/>
+  <d:source href="refinement.smp#NativeDraftInvestigation" role="native draft decision gate"/>
+  <d:source href="refinement.smp#NativePresentation" role="native composition and actions"/>
+  <d:source href="../../semanticon/editor/presentation.stx" role="native editor repertoire"/>
+  <d:toolbar>
+    <d:action label="Create Gloss" capture="before blur; directed positive selection or proved word"/>
+    <d:action label="Inspect Gloss" capture="all admitted overlapping uses by exact identity"/>
+    <d:action label="Unattached Glosses" capture="complete admitted membership minus targeting use set"/>
+  </d:toolbar>
+  <d:sourceMark identity="exact Property and Segment" render="existing measured Standoff paint, no text-flow contribution"/>
+  <d:panel role="dialog" position="existing Flint contextual presentation; scrollable; native controls">
+    <d:when mode="Create Gloss">
+      <d:header label="Create Gloss" dismiss="Cancel"/>
+      <d:preview source="captured passage" release="close, withdrawal or source disposal"/>
+      <d:combobox label="Gloss Type (optional)" editable="true" value="draft optional authored string"
+          suggestions="eligible exact local type spellings" allowNovel="true" initial="absent"
+          choice="explicit; never select first by display" effect="draft only; no native descriptor until atomic commit"/>
+      <d:region label="Content" purpose="ordinary authored native Block composition">
+        <d:when capability="proved detached native composition and admission">
+          <d:nativeEditor source="actual native draft composition" mount="ordinary editor contract"
+              history="draft-local only" controls="actual installed eligible native authoring controls"/>
+          <d:action label="Add Block" when="lawfully supported native child creation in draft"
+              effect="native draft change only"/>
+        </d:when>
+        <d:when capability="proved single native Text draft and exact admission only">
+          <d:nativeEditor source="actual independent native Text draft" mount="ordinary native editor"
+              history="draft-local only" controls="eligible Text authoring"/>
+          <d:notice when="multi-Block precommit unavailable" text="Additional Blocks can be added after creation when eligible."/>
+        </d:when>
+        <d:when capability="native precommit editor blocked by missing contract">
+          <d:initialCapture label="Initial wording" semantics="explicit minimal non-native capture fallback"
+              note="Native Block editing available after creation; precommit native draft is held"
+              history="draft only" save="excluded"/>
+        </d:when>
+      </d:region>
+      <d:action label="Interpret type and wording" when="explicitly requested legacy compact convenience"
+          proof="exact first-colon prefix and suffix; explicit acceptance; no overwrite of independently authored type without confirmation"
+          semantics="never auto-parse native content"/>
+      <d:action label="Reuse existing Gloss" guard="no unresolved draft"
+          display="eligible exact identity, optional type, meaning and shared reach"/>
+      <d:action label="Cancel" effect="withdraw draft and source preview; no authored source effect"/>
+      <d:action label="Commit" guard="actual current capture, type and draft feasibility"
+          effect="one native G, eligible content, optional type descriptor and distinct first use in one authorised owner effect"
+          after="permitted ordinary native editing occurrence or restored invoking focus"/>
+      <d:notice text="Save excludes uncommitted drafts." when="live uncommitted draft"/>
+    </d:when>
+    <d:when mode="Inspect Gloss or Unattached Glosses">
+      <d:row identity="exact G root and exact use if applicable" display="type, composition, shared reach">
+        <d:combobox label="Gloss Type (optional)" editable="true" source="native root descriptor or absence"
+            submit="explicit native Set type or Remove type" preserve="G and all children"/>
+        <d:nativeEditor label="Content" source="G native composition" mount="existing Edition/editor registration"
+            history="ordinary Document history, immediate native edits"
+            controls="actual eligible installed Block operations"/>
+        <d:action label="Add Block" when="native child composition action admitted"/>
+        <d:action label="Detach this use" when="one exact use selected" effect="retire identified Property only"/>
+        <d:action label="Delete Gloss" preview="human-readable owned content, usages, affected source parts, admitted incident links and retained peers; exact native closure">
+          <d:action label="Cancel" effect="no authored change"/>
+          <d:action label="Confirm deletion" guard="same current preview and grants" effect="one R retirement"/>
+        </d:action>
+      </d:row>
+    </d:when>
+    <d:keyboard scope="native editor" enter="ordinary native editing; not implicit panel commit"
+        composition="IME owns active composition" escape="dismiss outside composition under existing draft semantics"/>
+    <d:keyboard scope="Gloss Type" navigation="existing accessible suggestions; explicit choose; no implicit classification"
+        composition="IME owns active composition"/>
+    <d:refusal keep="copyable still-live draft within actual supported recovery scope" on="stale capture, denial, withdrawal or invalid native candidate"/>
+    <d:release effect="retire only temporary presentation and draft resources; restore eligible source or toolbar focus"/>
+  </d:panel>
+</stx:presentation>
+~~~
+
+Use the screenshot's problem as the human failure discriminator: an author should see where to enter a new type immediately without knowing the optional compact syntax. The Content region should actually bear native editor semantics wherever claimed, including ordinary navigation, ownership and history. Show fallback clearly if native draft feasibility blocks that outcome. Avoid presenting three alternative modes simultaneously to the author: the gates select the implementation path, not user-facing architecture jargon. No need to match exact positions, dimensions or colors of the earlier illustration; retain Mutable's own UI conventions.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Qualification" title="Focused discriminator tests, one authorial play journey and honest evidence"><![CDATA[
+Use the existing isolated review harness and actual accepted regression checks, not a new broad suite. Consolidate equivalent assertions. Prior 44 focused tests, TypeScript/build and one Chrome journey are baseline evidence; re-run relevant changed-path controls and one compact mounted journey, with one small disposable specimen, no large corpus, heavy allocation testing or repeated browser matrices. Qualification must prove actual behavior not only schema/registry installation or screenshot equality.
+
+~~~algorithmica
+witness Independence
+  run original ordinary structure-only permission and independent membership controls
+  run reference-capable independent contribution alone and with Gloss
+  create unassociated fixture through actual native command and then attach/detach, save/reopen
+  validate reference admission, rule independence and no Gloss schema in Core
+  protect approved Gloss-specific explicit command and current native grant integrity
+  verify no optional reference implies required first-use shape or common mutation restriction
+
+witness FixtureIsolation
+  normal installed vocabulary -> provisional edge descriptor, role, link typology not installed
+  explicit fixture vocabulary -> native valid incident relationship records, real R preview, confirm, replay, save/reopen
+  absent fixture reader refuses unsupported image losslessly
+  wrong target, stale preview, grant denial -> no partial effect
+  retain existing unrelated native references and Folio principal/frame controls
+
+witness DiscoverableTypeAndNativeContent
+  open disposable Native.ink at Florence or another ordinary existing word
+  invoke Create Gloss -> visibly separate accessible optional type and Content
+  without colon syntax enter novel type "atelier", author body "workshop" using available editor
+  commit -> exact descriptor and native child content; source use target G
+  create untyped literal with colon -> exact body, no descriptor
+  use existing local suggestion deliberately, then new label; no implicit choices
+  type containing colon and whitespace-preserving spelling -> exact native property
+  if explicit compact convenience offered -> exact suffix and separate type only by deliberate choice
+  reopen -> exact stored type and content, no reparse
+  edit actual native child, add/reorder eligible second native child on supported path
+    verify actual IDs/ownership, native input and Undo/Redo; no textarea falsely claimed native
+  edit/remove type separately and verify same G content and use identity
+  reuse, detach, source loss and Unattached edit -> retained existing behaviour
+  preview deletion human-readable and exact; cancel and confirm; native replay and manual Save
+  include focused keyboard, IME (report synthetic limitations) and focus restoration
+  no separate general Graph or Note feature needed
+
+witness NativeDraftGate
+  if native draft feasible and implemented
+    source before/during edits/draft-local undo/Save -> no new G, use, history or dirty effect
+    cancel -> no source writes, native draft resources released as appropriate
+    if multiple child precommit supported -> author two eligible children and actual native data
+      commit both exact admitted children, optional type and first use atomically
+    if single native Text only -> prove exact native body and subsequent native committed composition editing
+    final denial/withdrawal/stale capture -> no partial adoption, copyable still-live draft
+    successful commit -> one source history step, Undo/Redo exact native authored closure
+    independent Open does not mirror live draft or committed edit; fresh Open after Save agrees
+  if native precommit unsupported
+    record concrete pinned proof and exact smallest missing contract,
+      compare native independent Text / detached assembly / full composition alternatives
+    qualify honest fallback only, explicit type and native committed content editing,
+      do not report native draft qualification or full completion
+    no fake editor, temporary managed Document, new generalized authority or hidden orphan
+
+witness Preservation
+  prior range boundaries, full replacement, last source loss and incident deletion
+  Note point functions previously qualified remain unchanged
+  ordinary structure authority and existing seed/truncation barriers
+  Folio stored/live principal and supplementary distinction, unsupported absent provider
+  ordinary text copy and existing save/native index independence
+  no new full-document work solely from typing into the panel or native editor;
+    inspect relevant subscriptions, occurrence cleanup, temporary native draft lifetime
+~~~
+
+No new economic budget or full benchmark mandated. Prior observed 1,203-byte typed Gloss root+Text child overhead (795 formerly) is justified by native compositional capability; association bytes remained lower. If actual native representation changes materially, return simple before/after bytes and record counts from same small fixture, separate authored image from draft/heap measurement. Do not claim memory equivalence from wire bytes or counters. Record changed operation costs and obvious retained allocations where existing lightweight evidence is available; heap/physical IME unqualified unless measured. Keep old authorial scenario and data available; run a fresh or explicitly identified safe isolated play instance for review.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="ReturnGate" title="Reciprocal return and gated Human Approval III"><![CDATA[
+Publish the scoped executable and evidence on the existing isolated review lineage, retaining original experiment and revised Stage A provenance. Update corresponding governing Algorithmica, Semantex (including actual Flint/Gloss/editor presentation and native invariants) and decision ledger. Return a pinned reciprocal Semanticate specifying:
+- exact baseline, product delta, unchanged protected branches, evidence and running fresh authorial-play entry point;
+- changed ownership, reference and authoring policy contracts, why each adjustment is necessary, and exact independent reference-capable witness;
+- explicit opt-in fixture vocabulary, normal provider list and actual incident R closure qualification;
+- explicit type field behaviour, native content authoring and author-visible consequence presentation; keyboard and accessibility evidence, any mechanical choices or residual caveats;
+- concise native draft feasibility matrix: A–E current installed contract/locator, supported path, absent capability, decision taken and proof; distinguish native precommit, single-child-only, and fallback. If blocked, ask for separate authority with precise minimal Algorithmica candidate, consequences and no extra code;
+- actual bounded test outcomes and authorial play instructions, including failures or incomplete evidence, inspection coverage, and synthetic IME/heap limits;
+- Algorithmica Balance assessment in both directions: actual correspondence, Five Whats, negative obligations, novel assumptions identified early, and preserved authority/provenance.
+
+The return must not describe mere UI panels, trial fixtures, precommit text capture or existing single-Block editing as an implemented general SatelliteBlock or detached composition editor. If any required discriminator fails or any materially new architectural decision is needed, report it before extending scope. The current Stage A representation is not to be rolled back or refactored wholesale. No automatic acceptance, register closure, merge, branch retirement or consolidation. Human Approval III follows the independent review and the Architect's further authorial play. LFG.
+ ]]></semanticate:mandate>
+</semanticate:commission>

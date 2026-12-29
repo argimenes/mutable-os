@@ -1,0 +1,146 @@
+(node:57156) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:57157) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native first use targets the container, with exact type and independent text
+ok 1 - native first use targets the container, with exact type and independent text
+  ---
+  duration_ms: 51.829791
+  ...
+# Subtest: ordinary Ink retirement with structure alone adds no edit or read grant
+ok 2 - ordinary Ink retirement with structure alone adds no edit or read grant
+  ---
+  duration_ms: 15.497959
+  ...
+# Subtest: compact choices are lossless even for Unicode and nested colons
+ok 3 - compact choices are lossless even for Unicode and nested colons
+  ---
+  duration_ms: 0.48825
+  ...
+# Subtest: native scalar insertion edges, interior, complete replacement, deletion and replay
+ok 4 - native scalar insertion edges, interior, complete replacement, deletion and replay
+  ---
+  duration_ms: 16.956375
+  ...
+# Subtest: exact incident closure, cancellation, stale and denied confirmation, bypass, replay and fresh Open
+ok 5 - exact incident closure, cancellation, stale and denied confirmation, bypass, replay and fresh Open
+  ---
+  duration_ms: 24.640958
+  ...
+# Subtest: native split and loss of one source requires no mutation grant on a surviving part
+ok 6 - native split and loss of one source requires no mutation grant on a surviving part
+  ---
+  duration_ms: 19.457625
+  ...
+# Subtest: independent installations, undiluted principal membership and malformed declarations
+ok 7 - independent installations, undiluted principal membership and malformed declarations
+  ---
+  duration_ms: 60.033625
+  ...
+# Subtest: stored and live Folio exclude supplementary roots and descendants from every frame
+ok 8 - stored and live Folio exclude supplementary roots and descendants from every frame
+  ---
+  duration_ms: 27.092209
+  ...
+# Subtest: original bytes survive missing provider, structured copy refuses unknown closure and managed Save is last successful
+ok 9 - original bytes survive missing provider, structured copy refuses unknown closure and managed Save is last successful
+  ---
+  duration_ms: 24.685292
+  ...
+# Subtest: Ink Page point, Note edit and unlink keep native ownership
+ok 10 - Ink Page point, Note edit and unlink keep native ownership
+  ---
+  duration_ms: 14.861292
+  ...
+# Subtest: fixed source, two uses, one self-link, unrelated typing and final denial at 1 and 100
+ok 11 - fixed source, two uses, one self-link, unrelated typing and final denial at 1 and 100
+  ---
+  duration_ms: 48.385833
+  ...
+# {"count":1,"bytes":3846,"blocks":5,"owned":4,"untyped":1035,"type":168,"typedFirst":1203,"typedLast":1203,"firstUse":466,"additional":465,"relation":820,"slots":[1,2],"typing":{"blockReads":2,"textReads":0,"markReads":0,"segmentVisits":0,"changedSegments":0,"transactions":1,"deliveries":0,"listenerFailures":0},"denied":{"blockReads":7,"textReads":0,"markReads":0,"segmentVisits":0,"changedSegments":0,"transactions":0,"deliveries":0,"listenerFailures":0},"calls":[["structure","root"],["structure","root"],["edit","source"],["edit","root"]]}
+# {"count":100,"bytes":123033,"blocks":203,"owned":202,"untyped":1035,"type":168,"typedFirst":1203,"typedLast":1204,"firstUse":466,"additional":465,"relation":820,"slots":[100,101],"typing":{"blockReads":2,"textReads":0,"markReads":0,"segmentVisits":0,"changedSegments":0,"transactions":1,"deliveries":0,"listenerFailures":0},"denied":{"blockReads":7,"textReads":0,"markReads":0,"segmentVisits":0,"changedSegments":0,"transactions":0,"deliveries":0,"listenerFailures":0},"calls":[["structure","root"],["structure","root"],["edit","source"],["edit","root"]]}
+# Subtest: cold endpoint, placement and protected seed checks reject an incomplete candidate before writing
+ok 12 - cold endpoint, placement and protected seed checks reject an incomplete candidate before writing
+  ---
+  duration_ms: 35.25775
+  ...
+# Subtest: reordered wire, secondary source closure, reversal and new use invalidate the exact preview
+ok 13 - reordered wire, secondary source closure, reversal and new use invalidate the exact preview
+  ---
+  duration_ms: 12.102834
+  ...
+# Subtest: structure permission alone cannot author seeds or truncate existing Text
+ok 14 - structure permission alone cannot author seeds or truncate existing Text
+  ---
+  duration_ms: 11.654583
+  ...
+# Subtest: normal installation omits all incident fixture ends and preserves unsupported bytes
+not ok 15 - normal installation omits all incident fixture ends and preserves unsupported bytes
+  ---
+  duration_ms: 10.035
+  location: '/Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:656:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:658:9)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: independent reference-capable creation and revision alone
+not ok 16 - independent reference-capable creation and revision alone
+  ---
+  duration_ms: 9.581708
+  location: '/Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:678:36'
+  failureType: 'testCodeFailure'
+  error: 'Protected member creation'
+  code: 'inapplicable'
+  stack: |-
+    refusal (/Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/application/commands.mts:186:24)
+    Object.dispatch (/Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/application/commands.mts:478:15)
+    Object.dispatchLeaseCommand (/Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/application/lease.mts:427:14)
+    send (file:///Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:36:42)
+    run (file:///Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:695:16)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:697:12)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: independent reference-capable creation and revision with Gloss
+not ok 17 - independent reference-capable creation and revision with Gloss
+  ---
+  duration_ms: 11.3805
+  location: '/Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:678:36'
+  failureType: 'testCodeFailure'
+  error: 'Protected member creation'
+  code: 'inapplicable'
+  stack: |-
+    refusal (/Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/application/commands.mts:186:24)
+    Object.dispatch (/Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/application/commands.mts:478:15)
+    Object.dispatchLeaseCommand (/Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/application/lease.mts:427:14)
+    send (file:///Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:36:42)
+    run (file:///Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:695:16)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-satellite-independence-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:697:12)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: native draft boundary: independent history exists, required peers and missing receiving parent refuse
+ok 18 - native draft boundary: independent history exists, required peers and missing receiving parent refuse
+  ---
+  duration_ms: 10.421541
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 15
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1015.255375
