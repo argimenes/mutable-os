@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Editor-Root-Independence-Stage-B-Design-I-Return" inResponseTo="Editor-Root-Independence-Stage-B-Design-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="corrective-evidence-and-design-for-independent-assessment" date="2026-12-29">
+ <!-- Glossary. ../../ontology/glossary.md#concept-block is an authored individual.
+      ../../ontology/glossary.md#term-occurrence is one mounted view.
+      ../../ontology/glossary.md#term-assembly is a structural proposal. -->
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="preserved-original-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="clean-product-ancestor" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="preserved-satellite-refinement-return" branch="review/satellite-block-reconsideration-i" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230"/>
+ <semanticate:baseline role="investigation-return" revision="9134c6708afded91c49d9904f8ecf3e6a90010a4"/>
+ <semanticate:baseline role="construction-i-executable" revision="187666d0ed40e4860736d56254310d5aaa22c293"/>
+ <semanticate:baseline role="construction-i-evidence" revision="bbc293d7a5c14cb8c705ccd2f6b6f1d2c666bf4f"/>
+ <semanticate:baseline role="design-start" branch="review/editor-root-independence-i" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201"/>
+ <semanticate:baseline role="failing-controls" revision="09f5f7c7af71d7e1731aba75c1fcc0d615649e5a"/>
+ <semanticate:baseline role="corrected-executable" revision="08251da8bd7b59d84271b017c04fcab6df687d1f"/>
+ <semanticate:baseline role="qualification" revision="608e9fee4b011c008fcfa78e3c66bb617acabb3d"/>
+ <semanticate:baseline role="design" branch="review/editor-root-independence-i" revision="f0adb0e69684a6a5b1852bdf18c2768800b474f2"/>
+ <semanticate:artifact role="commission" revision="09f5f7c7af71d7e1731aba75c1fcc0d615649e5a" path="metamorphosis/verification/editor-root-independence-i/stage-b-design-commission.smp"/>
+ <semanticate:artifact role="correction-rules" revision="09f5f7c7af71d7e1731aba75c1fcc0d615649e5a" path="metamorphosis/verification/editor-root-independence-i/occurrence-refinements.alg.md"/>
+ <semanticate:artifact role="before-native" revision="09f5f7c7af71d7e1731aba75c1fcc0d615649e5a" path="metamorphosis/verification/editor-root-independence-i/occurrence-refinements/before.tap"/>
+ <semanticate:artifact role="before-browser" revision="09f5f7c7af71d7e1731aba75c1fcc0d615649e5a" path="metamorphosis/verification/editor-root-independence-i/occurrence-refinements/before-browser.log"/>
+ <semanticate:artifact role="actual-presentation" revision="08251da8bd7b59d84271b017c04fcab6df687d1f" path="metamorphosis/verification/editor-root-independence-i/stage-a.stx"/>
+ <semanticate:artifact role="native" revision="608e9fee4b011c008fcfa78e3c66bb617acabb3d" path="metamorphosis/verification/editor-root-independence-i/occurrence-refinements/native.tap"/>
+ <semanticate:artifact role="browser" revision="608e9fee4b011c008fcfa78e3c66bb617acabb3d" path="metamorphosis/verification/editor-root-independence-i/occurrence-refinements/browser.log"/>
+ <semanticate:artifact role="build" revision="608e9fee4b011c008fcfa78e3c66bb617acabb3d" path="metamorphosis/verification/editor-root-independence-i/occurrence-refinements/build.log"/>
+ <semanticate:artifact role="report" revision="f0adb0e69684a6a5b1852bdf18c2768800b474f2" path="metamorphosis/verification/editor-root-independence-i/occurrence-refinements.md"/>
+ <semanticate:artifact role="design" revision="f0adb0e69684a6a5b1852bdf18c2768800b474f2" path="metamorphosis/verification/editor-root-independence-i/stage-b-design.md"/>
+ <semanticate:artifact role="decisions" revision="f0adb0e69684a6a5b1852bdf18c2768800b474f2" path="metamorphosis/verification/editor-root-independence-i/stage-b-decisions.md"/>
+ <semanticate:artifact role="ontology" revision="f0adb0e69684a6a5b1852bdf18c2768800b474f2" path="metamorphosis/verification/editor-root-independence-i/stage-b-ontology.md"/>
+ <semanticate:artifact role="admission" revision="f0adb0e69684a6a5b1852bdf18c2768800b474f2" path="metamorphosis/verification/editor-root-independence-i/stage-b-admission.alg.md"/>
+ <semanticate:artifact role="composition" revision="f0adb0e69684a6a5b1852bdf18c2768800b474f2" path="metamorphosis/verification/editor-root-independence-i/stage-b-composition.alg.md"/>
+ <semanticate:artifact role="contracts" revision="f0adb0e69684a6a5b1852bdf18c2768800b474f2" path="metamorphosis/verification/editor-root-independence-i/stage-b-contracts.md"/>
+ <semanticate:artifact role="presentation" revision="f0adb0e69684a6a5b1852bdf18c2768800b474f2" path="metamorphosis/verification/editor-root-independence-i/stage-b-presentation.stx"/>
+ <semanticate:record id="0-Return"><![CDATA[
+Record scoped O and R acceptance, Stage A acceptance in principle pending P review and the exact human reply in the commission. Verified clean start, supplied pins and prior qualified tree d5409099bcae8ca82482fcccf15a12d6acbc5ebf. Retain the four protected branch tips below their existing names. Previous 101 native checks and eleven Chrome checkpoints belong to Construction I. No O or R changes. E/Q remains a native extended fixture.
+ ]]></semanticate:record>
+ <semanticate:record id="P1-Return"><![CDATA[
+~~~algorithmica
+old static provider -> disposal and transfer leave active DOM
+manager now registers terminal hook on actual borrowed editor before presentation
+manual release -> expire one view, preserve writer and other mounts
+failed transfer -> preserve both old borrows
+dispose or adopt -> expire all old views once, preserve receiver
+terminal during mount -> refuse stale success, unwind even late resources
+~~~
+html/views.ts is the sole changed product file. Each live independent mount adds one listener and one empty delivery per Text delta. Three edits gave three empty deliveries, no second projection. Cleanup failures do not skip sibling releases.
+ ]]></semanticate:record>
+ <semanticate:record id="P2-Return"><![CDATA[
+~~~algorithmica
+registered test effect in Chrome, ordered as owned, independent, read-only, sibling, other registry
+before -> [saffron, absent, absent, absent, absent]
+after  -> [saffron, saffron, saffron, absent, absent]
+~~~
+Acquire existing registry sheets through the environment at the removable inner host before provider invocation. Share within the browser Document. Release on refusal, collision, explicit closure and terminal withdrawal. Last lease removes the sheet. No alternate styling system.
+ ]]></semanticate:record>
+ <semanticate:record id="B0-Return"><![CDATA[
+See stage-b-ontology.md. Independent composition requires real typed individuals and ordered relationships with coherent effect authority. Composition, selected closure and view may differ. Existing core/container@1 supports zero or more content children, including itself as a nested type and core/text@1. Each admits at most one content parent. Neutral proof needs neither a DocumentBlock nor Gloss.
+ ]]></semanticate:record>
+ <semanticate:record id="B1-Return"><![CDATA[
+See stage-b-admission.alg.md and the pinned matrix. Singleton admission provides one writer with no child staging. Owned graph admission requires string-qualified addresses, owner.root and corresponding membership proofs. Assembly presupposes its receiving writer. Recommend factoring actual graph jurisdiction and designated root into existing admission, structure and journal mechanisms. Use one transient live graph borrow plus local identity, retaining null domain owner. No universal Ref widening, new persisted key or inferred grant. D1 and D2 require disposition.
+ ]]></semanticate:record>
+ <semanticate:record id="B2-Return"><![CDATA[
+See stage-b-composition.alg.md and stage-b-presentation.stx. Proposed neutral discriminator spans A and B, nested C, Bold, insertion, movement, removal and six coherent Undo/Redo steps. After Undo restores A, replay from a new A occurrence must be able to reverse B’s move under current authority. Independent singleton stacks fail this witness. No composition-wide Standoff ownership is installed. D3 limits the proposed repertoire.
+ ]]></semanticate:record>
+ <semanticate:record id="B3-Return"><![CDATA[
+Share native providers through eligible services and P1/P2 managed mounts. Preserve observer authority without manufacturing command targets. Retain every resident and inherent minimum. Later consider an explicit declaration distinguishing resident membership from independent root eligibility under the same typology. The actual graph decides applicability. Neutral B needs no Gloss changes. See D4 and D5.
+ ]]></semanticate:record>
+ <semanticate:record id="C-Return"><![CDATA[
+Preserve independent Open, additional view, same-individual adoption, transclusion, reproduction and captured clipboard as distinct operations. Complete authored inventory including opaque descriptors, boundary decisions and coherent snapshot semantics precede any expanded capture. Later atomic receiving incorporation needs the actual receiving Gloss root, eligible first use and definite outcome before draft disposal. Current plain precommit wording retained. No C construction.
+ ]]></semanticate:record>
+ <semanticate:record id="Q-Return"><![CDATA[
+Corrected executable tree b99dda71199ce9ed25efd2a6f4fafaec18c548d2. TypeScript, isolated build, 68 native tests and four Chrome checkpoints passed. Three initially missing historical inputs were resolved with two copied test files. jsdom reported six CSS parsing diagnostics. Chrome supplied computed-style assertions. Composition was synthetic. No physical IME, latency or heap claim. See occurrence-refinements.md for qualification and stage-b-contracts.md for design evidence and costs. B is static analysis and proposed future witnesses only.
+ ]]></semanticate:record>
+ <semanticate:record id="Return-Return"><![CDATA[
+Request independent assessment of the corrections and candidate design. Fresh disposable Text page http://127.0.0.1:50476/ supports native edit, mark, close, reopen and disposal. Previous ports 50631, 58920, 49990 and 49991 preserved. Existing build checksums unchanged. Only review/editor-root-independence-i may advance. Received bytes, XML, records, Git objects, references, glossary, executable correspondence and whitespace checked. Forward and reverse Algorithmica Balance assessment in stage-b-design.md. No correction blocker identified. Seek human design approval and separate neutral B construction and qualification authority after review. DW-079 open. No B/C implementation, accepted-register change, consolidation or Human Approval III.
+ ]]></semanticate:record>
+</semanticate:response>
