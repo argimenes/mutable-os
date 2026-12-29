@@ -1,0 +1,91 @@
+/** Native independent Gloss controls using disposable media leases.
+ * Glossary. [Block](../../ontology/glossary.md#concept-block) is a native individual.
+ * [Gap](../../ontology/glossary.md#term-text-gap) counts preceding Unicode scalars. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createIndependentGraph, createRegistry } from '../index.ts';
+import { mediaServices } from '../media/convert.mjs';
+import { newDocument, createResolver, memoryStorage, commandKey } from '../application/index.mjs';
+import * as extension from '../extensions/gloss.mts';
+const {gloss,glossMember}=extension;
+const G={id:'G',type:gloss.container};
+const text=(id,value='')=>({id,type:'core/text@1',text:value});
+const container=id=>({id,type:'core/container@1',settings:{label:' G: Ω '}});
+const edge=(to,from='G')=>({from,to,role:'content'});
+const empty={root:'G',blocks:[G],edges:[]};
+const children=(g,p=g.root)=>g.targets(p,'content');
+const act=(g,cmd)=>g.dispatch(cmd,g.revision);
+const insert=(g,block,parent=g.root,index=children(g,parent).length)=>act(g,{kind:'insert',block,parent,index});
+const replace=(value,end=0)=>({kind:'replace',text:value,start:0,end});
+const mark=(type,start,end)=>({kind:'annotate',type:'core/'+type+'@1',start,end});
+const undo=(l,key='undo')=>l.dispatch(l.root,commandKey(key),{},{epoch:l.epoch,revision:l.revision});
+const uses=l=>l.semantics.properties(gloss.use);
+async function fixture(t,authorize){
+ const services=mediaServices(),storage=memoryStorage(),file=newDocument(crypto.randomUUID(),'five words again');
+ await storage.replace('Source.ink',null,JSON.stringify(file));
+ const resolver=createResolver({...services,storage,authorize});
+ const open=()=>resolver.openIndependentResource('Source.ink');
+ const l=await open();
+ t.after(()=>{if(!l.closed)l.close({discard:true});});
+ const read=async()=>JSON.parse((await storage.read('Source.ink')).bytes);
+ const range={block:l.first.id,start:5,end:10};
+ const start=()=>extension.beginGlossDraft(services.registry,l,range);
+ return {services,l,open,start,read,range};
+}
+test('D5 same declaration admits an empty root then ordered native descendants',()=>{
+ const {registry}=mediaServices();
+ const lifetime=createIndependentGraph(registry,empty), g=lifetime.borrow();
+ assert.equal(g.root.owner,null);
+ insert(g,container('N'));
+ insert(g,text('C'),children(g)[0]);
+ assert.equal(children(g,children(g)[0])[0].id,'C');
+ assert.throws(()=>act(g,{kind:'remove',child:g.root}));
+ assert.throws(()=>insert(g,{...G,id:'other'}));
+ lifetime.dispose();
+});
+test('Type and Text share native history without a Document effect',async t=>{
+ const {l,start}=await fixture(t);
+ const draft=start(),g=draft.graph;
+ const a=g.editor(children(g)[0]);
+ draft.setType('atelier: Ω');
+ a.dispatch(replace('workshop Ω🙂'),g.revision);
+ draft.setType('');
+ assert.equal(draft.type(),undefined);
+ a.dispatch({kind:'undo'},g.revision);
+ assert.equal(draft.type(),'atelier: Ω');
+ act(g,{kind:'undo'});
+ assert.equal(a.read(),'');
+ assert.equal(l.revision,0);
+ assert.equal(draft.captures,0);
+ draft.discard();
+});
+test('R4 one receiving edit preserves two overlapping local marks plus the exact first use',async t=>{
+ const {l,start,read,open}=await fixture(t);
+ const draft=start(),g=draft.graph,editor=g.editor(children(g)[0]);
+ for(const operation of [replace('abcd'),mark('bold',0,3),mark('italic',1,4)]) editor.dispatch(operation,g.revision);
+ let deliveries=0;
+ l.subscribeOwner('revision',()=>deliveries++);
+ const result=draft.commit();
+ assert.equal(deliveries,1);
+ assert.equal(l.revision,1);
+ const props=l.semantics.properties();
+ assert.equal(props.length,3);
+ assert.equal(uses(l)[0].value,result.id);
+ const block=children(l,result)[0];
+ assert.deepEqual(props.slice(0,2).map(p=>[p.type,p.owner.block,p.segments[0].anchor.start,p.segments[0].anchor.end]),[['core/bold@1',block.id,0,3],['core/italic@1',block.id,1,4]]);
+ assert.equal(new Set(props.map(p=>p.id)).size,3);
+ assert.equal(new Set(props.flatMap(p=>p.segments.map(s=>s.id))).size,3);
+ undo(l);
+ assert.equal(l.semantics.properties().length,0);
+ undo(l,'redo');
+ assert.deepEqual(l.semantics.properties(),props);
+ await l.save();
+ const saved=await read();
+ l.close();
+ const again=await open();
+ assert.equal(again.semantics.properties().length,3);
+ await again.save();
+ assert.deepEqual((await read()).standoff,saved.standoff);
+ again.close();
+ console.log('R4',JSON.stringify(props));
+});
