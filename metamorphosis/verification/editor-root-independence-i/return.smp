@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Editor-Root-Independence-I-Return" inResponseTo="Editor-Root-Independence-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="documentary-investigation-for-independent-assessment" date="2026-12-29">
+ <!-- Glossary. ../../ontology/glossary.md#concept-block is a constituent.
+      ../../ontology/glossary.md#term-occurrence is one mounted presentation.
+      ../../ontology/glossary.md#term-block-adoption transfers authority over an individual. -->
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="preserved-original-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="clean-product-ancestor" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="refinement-executable" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30"/>
+ <semanticate:baseline role="refinement-qualification" revision="d469b5a24fa7c850ca9bcd60bf30ac618e14688d"/>
+ <semanticate:baseline role="investigation-start" branch="review/satellite-block-reconsideration-i" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230"/>
+ <semanticate:baseline role="investigation" branch="review/editor-root-independence-i" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9"/>
+ <semanticate:artifact role="commission" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9" path="metamorphosis/verification/editor-root-independence-i/commission.smp"/>
+ <semanticate:artifact role="readme" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9" path="metamorphosis/verification/editor-root-independence-i/README.md"/>
+ <semanticate:artifact role="roots" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9" path="metamorphosis/verification/editor-root-independence-i/roots.alg.md"/>
+ <semanticate:artifact role="reproduction" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9" path="metamorphosis/verification/editor-root-independence-i/reproduction.alg.md"/>
+ <semanticate:artifact role="incorporation" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9" path="metamorphosis/verification/editor-root-independence-i/incorporation.alg.md"/>
+ <semanticate:artifact role="ordering" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9" path="metamorphosis/verification/editor-root-independence-i/ordering.alg.md"/>
+ <semanticate:artifact role="contracts" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9" path="metamorphosis/verification/editor-root-independence-i/contracts.md"/>
+ <semanticate:artifact role="observations" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9" path="metamorphosis/verification/editor-root-independence-i/observations.md"/>
+ <semanticate:artifact role="transcripts" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9" path="metamorphosis/verification/editor-root-independence-i/transcripts.md"/>
+ <semanticate:artifact role="decisions" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9" path="metamorphosis/verification/editor-root-independence-i/decisions.md"/>
+ <semanticate:artifact role="presentation" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9" path="metamorphosis/verification/editor-root-independence-i/presentation.stx"/>
+ <semanticate:record id="A-Return"><![CDATA[
+No compelling ontological restriction requires a DocumentBlock as Editor root. The Five Whats distinguish a composition entry, presented individual, authority and resource. Mandatory peers govern validity of an individual in context. Presentation can start at that individual while its peers remain elsewhere in the graph. Registration alone cannot confer a renderer, writable content or permission.
+ ]]></semanticate:record>
+ <semanticate:record id="B-Return"><![CDATA[
+Flint mounts an owned Gloss through Edition's explicit root while borrowing the current lease. The HTML view expects an owned Ref, traversal and default Editor. An independent Text already has a null-owner writer and history but no installed route to that live occurrence. Independent Container admits without a child authoring surface. Gloss singleton fails its required Document endpoint before presentation. A prepared Assembly supplies no independent graph lifetime. Preserve actual grants, independent Opens, existing history, occurrence release and manual Save.
+ ]]></semanticate:record>
+ <semanticate:record id="C-Return"><![CDATA[
+Faithful reproduction may assign fresh receiving identities and leaves the source intact. One-way adoption preserves the individual and seals its prior writer. Keep the distinction. Capture must establish complete authored closure, translate internal identities including referenceable edges and preserve external meaning under actual policy. Unresolved boundaries refuse faithful mode. The opaque-slot probe showed an unknown descriptor preserved by generic Save but absent from the copy reader. Normal media admission refused it. No actual incomplete paste was performed.
+ ]]></semanticate:record>
+ <semanticate:record id="D-Return"><![CDATA[
+Native duplicate and detach provide reusable selection, capture, mapping and receiving Assembly. The ordinary clipboard transfers plain text. In independent memory Documents, two fresh captures and commits produced six distinct receiving Blocks, ordered Unicode Text and two mapped multipart marks. Replay and reopen retained the copies. Source revision, dirty status, oldest undoable revision and transaction count stayed unchanged. A crossing mark, typed Gloss root and source bearing its use each refused capture. No universal copy or template mechanism is inferred.
+ ]]></semanticate:record>
+ <semanticate:record id="E-Return"><![CDATA[
+Candidate only. Recover independent composition admission, then reproduce explicitly supported content and attach the first use to the actual new root atomically. Existing simple receiving shape may suffice for one plain Text. Fixed pair validation and mutually exclusive child seeds versus first-use preparation block richer images. Require draft recovery on refusal, source revalidation and definite success before discard. Single-Block adoption requires an existing parent and cannot create G.
+
+Separate blocker for the extended relationship fixture. Removal retired E directly incident to G while surviving Q continued to reference E. In-memory Save acknowledged and fresh Open refused unknown block. Undo restored E in the original writer. This used an additional opt-in declaration, outside normal media. Seek separate authority to refuse incomplete final closure before publication. No cascade, Save veto or change to R.
+ ]]></semanticate:record>
+ <semanticate:record id="F-Return"><![CDATA[
+~~~algorithmica
+enumeration DABCGT -> reading ABC, entry A, cold hint A
+enumeration TCGBDA -> reading ABC, entry A, cold hint C
+enumeration DABCGT with A and C ranks exchanged -> reading CBA, entry C, cold hint A
+equal sibling rank -> profile refusal
+~~~
+G entry remained T. Save and reopen retained the observed distinctions. The cold scan leaks enumeration into lease.first. Explicit target and active focus are separate. No visible caret failure was measured. Decide eligible principal default policy for gated or non-linear domains before correction.
+ ]]></semanticate:record>
+ <semanticate:record id="G-Return"><![CDATA[
+Can DW-079 be satisfied as installed, or should it be decomposed and reworded? Recommend keeping it open with separate presentation, composition and incorporation obligations. The previous adoption-only proposal is too narrow. Independent non-Gloss views and explicit native duplication could reuse these capabilities. Decisions lists proposed scope, assumptions, alternatives, costs and separate authority gates.
+
+Balance assessment. Four Algorithmica documents locate positive operations, counterfactuals, negative obligations and refusal paths. Reverse inspection of owners and callers exposed three boundaries in default targeting, inventory completeness and surviving references. Prose retains the ontology, evidence classification, alternatives and unresolved policy. Request independent assessment before human disposition. No implementation authority follows.
+ ]]></semanticate:record>
+ <semanticate:record id="H-Return"><![CDATA[
+Only the documentary investigation branch advances. Unchanged Chrysalis tree 6fb176926f9a76182c242a881a73eaf2ee61f952. Both existing servers answered HTTP 200 and neither authorial Cabinet was used. Evidence comprises pinned source and prior qualification plus three small disposable probe inputs with transcripts. The prior 49 tests and seven mounted checkpoints apply only to their original pin. No rebuild or new product qualification. XML, revision and artifact pins, source ranges, local links, glossary targets and Algorithmica fences checked. No new UI or production contracts, no register closure, consolidation, acceptance or branch retirement. SatelliteBlock Human Approval III remains pending.
+ ]]></semanticate:record>
+</semanticate:response>
