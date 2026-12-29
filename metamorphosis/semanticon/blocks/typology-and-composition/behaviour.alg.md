@@ -104,6 +104,21 @@ operation receivingReplay
 
 Adoption preserves the individual ID with receiving qualification. Move changes actual placement/sequence; copy/derivation admits independent content with fresh identities and applicable provenance; reconstitution retains stored identities; presentation only projects existing meaning. Current graph maps, per-role arrays and ancestry memoisation are materialisation. Cold admission costs supplied nodes, endpoints, data and relationships; local mutation costs affected role sequences, ancestry and history; Save costs captured image. No native/Graph cascade or universal move permission follows.
 
+## Satellite membership review
+
+[Independence I](../../../verification/satellite-block-reconsideration-i/refinement.smp#Independence) · [Materialisation](../../../verification/satellite-block-reconsideration-i/native.alg.md#independence-refinement-i)
+
+~~~algorithmica
+given a native supplementary contribution
+  require actual bilateral ends, exact owner, cardinality and eligible composition
+  optional reference declaration -> validate only references actually present
+  permit ordinary creation without uses unless a provider explicitly protects creation
+  no inference of a Text child, first-use shape or whole-use editing from eligibility
+  ordinary retirement -> refuse surviving references to the departing identity
+  confirmed closure -> only with the explicit provider policy and proof
+  independent writer -> existing one-way adoption only, no assumed staged-parent transfer
+~~~
+
 ## Glossary
 
 - [Owner-qualified identity](../../../ontology/glossary.md#concept-owner-qualified-identity) — Actual owning/local native address.

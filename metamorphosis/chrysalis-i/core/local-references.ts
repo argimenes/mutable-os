@@ -23,6 +23,13 @@ export interface MembershipRule {
   /** Concrete receiver and its required peer capability. */ type: string;
   /** Protected by an incoming descriptor field, independently of any use. */ referenced: boolean;
   /** Optional Document-owned range use referring to this member. */ use?: string;
+  /** Explicit provider restrictions. Source eligibility alone imposes none. */
+  authoring?: {
+    /** Permit creation only with the registered first-range command. */ firstRange?: true;
+    /** Author one part and allow subsequent explicit whole-use detachment only. */ wholeUse?: true;
+    /** Require the confirmed incident closure for target deletion. */ confirmedClosure?: true;
+    /** Admit a restored fixture but withhold direct creation and editing. */ restoreOnly?: true;
+  };
   /** If present, identify the mandatory reference-bearing descriptor. */
   references?: {
     /** Descriptor type key. */ property: string;
@@ -31,10 +38,10 @@ export interface MembershipRule {
 }
 const members = new WeakMap<BlockType, MembershipRule>();
 const subjects = new WeakMap<Role, MembershipRule>();
-const uses = new WeakMap<AnnotationType, string>();
+const uses = new WeakMap<AnnotationType, MembershipRule>();
 export const memberRule = (type: BlockType) => members.get(type);
 export const subjectRule = (role: Role) => subjects.get(role);
-export const useTarget = (type: AnnotationType) => uses.get(type);
+export const useRule = (type: AnnotationType) => uses.get(type);
 
 /** Attach validated facts to the actual installed definitions before this
  * vocabulary is handed to a host. No registry-wide family or late patch. */
@@ -42,13 +49,14 @@ export function bindMemberRule(registry: Registry, rule: MembershipRule) {
   const references = rule.references;
   const frozen = Object.freeze({
     ...rule,
+    authoring: rule.authoring && Object.freeze({ ...rule.authoring }),
     references:
       references && Object.freeze({ ...references, fields: Object.freeze({ ...references.fields }) }),
   });
   const subject = registry.block(rule.root).roles.find((r) => r.name === rule.role && r.end === 'subject')!;
   subjects.set(subject, frozen);
   members.set(registry.block(rule.type), frozen);
-  if (rule.use) uses.set(registry.annotation(rule.use), rule.type);
+  if (rule.use) uses.set(registry.annotation(rule.use), frozen);
 }
 
 /** Resolve actual declared values only. Equality of two payloads has no
@@ -163,11 +171,27 @@ export function proveAssemblyReferences(
   stages.delete(plan);
   const intent = stage?.intent;
   const local = (id: string) => lookup({ owner: root.ref.owner, id });
-  if (plan.standoff?.some((p) => uses.has(registry.annotation(p.type))))
-    throw Error('Active reference cannot be seeded');
+  // Existing authoring validates every new Standoff target against active
+  // membership. Exclude targets this same assembly is about to remove.
+  for (const seed of plan.standoff ?? []) {
+    const rule = useRule(registry.annotation(seed.type));
+    if (
+      rule &&
+      (rule.authoring?.firstRange || (typeof seed.value === 'string' && plan.retire?.includes(seed.value)))
+    )
+      throw Error('Invalid seeded reference');
+  }
   for (const block of plan.create ?? []) {
     const rule = memberRule(registry.block(block.type));
-    if (rule?.references || (rule?.use && intent?.kind !== 'first')) throw Error('Protected member creation');
+    if (rule?.authoring?.restoreOnly || (rule?.authoring?.firstRange && intent?.kind !== 'first'))
+      throw Error('Protected member creation');
+    if (rule?.references) {
+      for (const { id, type } of referencedIds(rule, block.properties ?? [])) {
+        const newTarget = plan.create?.find((candidate) => candidate.id === id);
+        if (plan.retire?.includes(id) || (newTarget?.type ?? local(id).def.key) !== type)
+          throw Error('Invalid reference target');
+      }
+    }
   }
   if (intent?.kind === 'first' && stage) {
     const [member, child] = plan.create ?? [],
@@ -175,7 +199,8 @@ export function proveAssemblyReferences(
     const rule = member && memberRule(registry.block(member.type));
     const seed = intent.seed;
     if (
-      !rule?.use ||
+      !rule?.authoring?.firstRange ||
+      !rule.use ||
       seed.type !== rule.use ||
       seed.value !== member.id ||
       seed.owner.kind !== 'document' ||
@@ -201,7 +226,14 @@ export function proveAssemblyReferences(
   if (intent?.kind === 'remove' && stage) {
     const target = local(intent.id),
       rule = members.get(target.def);
-    if (!rule?.use || plan.place.length || plan.create || plan.truncate || plan.standoff)
+    if (
+      !rule?.authoring?.confirmedClosure ||
+      !rule.use ||
+      plan.place.length ||
+      plan.create ||
+      plan.truncate ||
+      plan.standoff
+    )
       throw Error('Invalid retirement');
     const closure = new Set<string>();
     const visit = (node: GraphNode) => {
@@ -232,4 +264,24 @@ export function proveAssemblyReferences(
     return stage;
   }
   return stage;
+}
+
+/** An ordinary member needs no special deletion command. Check only
+ * declared descriptor roles that can target its type, against surviving
+ * records in this owner. New records are checked at assembly admission. */
+export function requireNoRemainingReferences(
+  node: GraphNode,
+  lookup: (ref: Ref) => GraphNode,
+  plan: Assembly,
+) {
+  const root = node.links.membership!.parent;
+  for (const role of root.def.roles) {
+    const rule = subjects.get(role);
+    if (!rule?.references || !Object.values(rule.references.fields).includes(node.def.key)) continue;
+    for (const ref of root.links.outgoing.get(role.name) ?? []) {
+      if (plan.retire?.includes(ref.id)) continue;
+      if (referencedIds(rule, lookup(ref).properties).some((end) => end.id === node.ref.id))
+        throw Error('An active descriptor still references this member');
+    }
+  }
 }

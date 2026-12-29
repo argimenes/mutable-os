@@ -13,7 +13,7 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
  */
 import { proveAssemblyReferences, proveLocalRecord, proveMemberEnds, memberRule,
- losePart, type ReferenceStage } from './local-references.ts';
+ losePart, requireNoRemainingReferences, type ReferenceStage } from './local-references.ts';
 import type {
   BlockAddress,
   BlockAdmissionRecord,
@@ -475,8 +475,13 @@ export function createRuntime(
       createDetachedBlock,
       requireRetirableBlock(node) {
         const rule=memberRule(node.def);
-        if ((rule?.use || rule?.references || rule?.referenced) && options.references?.intent.kind!=='remove')
-          throw Error('Protected target requires confirmation');
+        if (rule && options.references?.intent.kind !== 'remove') {
+          if (rule.authoring?.confirmedClosure || rule.authoring?.restoreOnly)
+            throw Error('Protected target requires confirmation');
+          if (rule.use && writer.authority.semantics.headers(rule.use).some(h => h.value === node.ref.id))
+            throw Error('A use still targets this member');
+          if (rule.referenced) requireNoRemainingReferences(node, requireActiveNode, plan);
+        }
         if (node.content.kind !== 'editor') return;
         const hits = writer.authority.semantics.query(node.ref.id, { kind: 'block' });
         for(const {header,segment} of hits){
@@ -542,7 +547,8 @@ export function createRuntime(
           );
           if(memberRule(node.def)?.references){
             proveLocalRecord(node,requireActiveNode,after);
-            if(after!==node.properties)throw Error('Reference descriptor editing is unavailable');
+            if (after !== node.properties && memberRule(node.def)?.authoring?.restoreOnly)
+              throw Error('Reference descriptor editing is unavailable');
           }
           return after === node.properties
             ? undefined

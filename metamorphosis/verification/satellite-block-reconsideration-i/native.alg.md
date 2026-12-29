@@ -33,15 +33,14 @@ D owns use B, part b at Y[0,4), target G
 Names are illustrative. All IDs are local to D. N is a proposed ordinary Note specimen, separate from existing Page notes. I needs neither prose nor an association. Start with one Text child for quick creation. Admit future children through existing bilateral roles. A stable G survives replacing T and adding an image. A feature that assumes one flat string must switch to ordinary child editing for richer content.
 
 ~~~algorithmica
-on explicit compact commit of raw r
-  new draft -> plain until deliberate interpretation or named choice
-  typed with nonempty prefix before first literal colon
-    proposed type := exact prefix, T.text := exact suffix including leading space
-    roundtrip := type + ":" + T.text
-  otherwise -> omit descriptor, T.text := r, roundtrip := T.text
-  chosen prefix removed -> require a new deliberate choice, never infer from a match
-  store only canonical fields, preserve later colons, Unicode, whitespace and line breaks
-  after reopen display choice from descriptor presence, never reparse to infer intent
+on deliberate compact preview of initial wording r
+  require first literal colon and nonblank exact prefix
+  preview unchanged prefix and exact suffix including leading spaces and later colons
+  prior type present -> require explicit replacement choice
+  keep fields -> no change
+  accept current preview -> fill the two fields, no writer dispatch
+  edit either field -> withdraw proposal
+  never parse later content edits, paste, Save or reopen
 ~~~
 
 Use one exclusive, non-inherited, string-only descriptor on G. Omission means untyped. Remove by descriptor ID. Reject null and empty labels as stored types. Reject whitespace-only choices. Allow a colon in a deliberately edited type. For an externally authored type `A:B`, display separate exact fields rather than reparsing `A:B:C`. No alias import or creation in this slice. An unsupported legacy carrier requires its original reader. An uncommitted draft is local. For a combined body and type revision either offer separate explicit native edits or approve a joint descriptor/text effect before promising a single Commit.
@@ -166,12 +165,11 @@ composeDocument before exposing the host registry
   absence of both optional contracts -> valid independent member
   unknown receiver, shadow or incompatible placement -> refuse
 
-interpretDraft only on explicit Commit
-  plain -> T.text = raw, G has no type
-  prefix -> split at first literal colon, preserve both sides including suffix spaces
-  named -> G.type = deliberately chosen spelling, T.text = raw
-  invalidated prefix -> require deliberate new choice
-  require nonblank exact type if present, permit colon in separately edited type
+on explicit Commit
+  blank input -> omit descriptor
+  whitespace only -> retain draft and ask for correction
+  nonblank -> preserve exact spelling, including colons
+  T.text = entire current wording, never infer classification
   never persist an interpretation flag or a second copy of T.text
 
 registered Gloss command -> detached Assembly -> current lease -> guarded owner
@@ -195,6 +193,39 @@ previewRemoval in one Open at one revision
 ~~~
 
 [Standoff effect](../../semanticon/editor/standoff/behaviour.alg.md#stage-a-local-associations) · [Folio admission](../../semanticon/applications/folio/native-spatial.alg.md#stage-a-supplementary-members) · [Flint controls](stage-a.stx). The former requirement to read an unchanged survivor is superseded by the explicit distinction between internal validation and disclosure. A live lease supplies permitted inspection. The authorisation callback has no separate read operation.
+
+## Independence Refinement I
+
+[Mandate](refinement.smp#Independence) · [composition](../../chrysalis-i/extensions/document-members.mts) · [use proof](../../chrysalis-i/core/local-references.ts) · [provider](../../chrysalis-i/extensions/gloss.mts) · [ordinary mutation](../../chrysalis-i/core/standoff.ts).
+
+~~~algorithmica
+install contribution
+  membership -> actual bilateral subject, receiver, cardinality and movable roles
+  reference -> optional installed use and target type or exact descriptor fields
+  authoring -> freeze only the explicitly requested guards on those native definitions
+  Gloss requests firstRange, wholeUse, confirmedClosure
+  E requests restoreOnly, installed only for incident qualification
+  neutral P requests none, has its own positive-range annotation
+
+on generic structural creation
+  validate actual receiver, payload, owned composition, fields and seed grants
+  ordinary P with zero uses -> admit, irrespective of sibling count or presence of Text
+  firstRange -> require trusted compound intent and exact guarded first placement
+  restoreOnly -> refuse creation and ordinary descriptor change
+on ordinary mutation
+  local reference -> require current owner and actual eligible target
+  retarget -> reprove old and new targets, charge actual source edits
+  extent changes -> obey native annotation policy and existing grants
+  wholeUse -> one new part initially, no manual rewrite, redirect or part surgery
+  automatic rebasing and split -> preserve native path
+on retirement
+  confirmedClosure -> require confirmed R
+  ordinary P -> refuse surviving references, allow unreferenced retirement
+  new descriptor or seeded use cannot name a simultaneously retiring target
+  retiring source -> keep surviving constituents and only remove actual lost parts
+~~~
+
+[Draft gate](draft-gate.md) and [Flint interaction](stage-a.stx) distinguish temporary capture from native content. [Flint provider](../../chrysalis-i/mutable/providers/flint-gloss.mts) mounts the same G through the Edition. [Ink insert](../../chrysalis-i/extensions/ink-repertoire-commands.mts) accepts Text under the opted-in root. Existing formatting controls apply to selected native text. The media host has no global move registration. A provider command prepares one ordinary adjacent placement under G with its current structure grant. Other parents and the global command catalogue retain their prior operations.
 
 ## Glossary
 

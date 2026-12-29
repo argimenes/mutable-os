@@ -11,6 +11,8 @@ export interface Contribution {
   /** Extension-supplied receiver with its own child declarations. */ receiver: BlockType;
   /** Optional Block-local values. */ descriptors?: BlockPropertyType[];
   /** Optional independent Standoff references to this receiver. */ use?: AnnotationType;
+  /** Narrow operation guards, absent for ordinary native authoring. */
+  authoring?: MembershipRule['authoring'];
   /** Optional required local references on a fixture record. */ references?: MembershipRule['references'];
 }
 /** Compose both ends from the same trusted pair. Check all namespaces and
@@ -23,7 +25,7 @@ export function composeDocument(registry: Registry, contributions: readonly Cont
   const referenced = new Set(contributions.flatMap((c) => Object.values(c.references?.fields ?? {})));
   const qualified = (s: string) => /^[\w.-]+\/[\w.-]+@[1-9]\d*$/.test(s) && !s.startsWith('core/');
   const rules: MembershipRule[] = [];
-  const receivers = contributions.map(({ role, receiver, descriptors, use, references }) => {
+  const receivers = contributions.map(({ role, receiver, descriptors, use, references, authoring }) => {
     if (
       !qualified(role) ||
       !qualified(receiver.key) ||
@@ -32,6 +34,7 @@ export function composeDocument(registry: Registry, contributions: readonly Cont
       receiver.capabilities.some((key) => key !== receiver.key && keys.has(key)) ||
       receiver.roles.some((r) => r.end === 'object' && r.kind === 'owned') ||
       (use && !qualified(use.key)) ||
+      (!use && (authoring?.firstRange || authoring?.wholeUse || authoring?.confirmedClosure)) ||
       descriptors?.some((p) => !qualified(p.key) || !p.appliesTo.includes(receiver.key))
     )
       throw Error('Invalid independent membership declaration');
@@ -48,6 +51,7 @@ export function composeDocument(registry: Registry, contributions: readonly Cont
       role,
       type: receiver.key,
       use: use?.key,
+      authoring,
       referenced: referenced.has(receiver.key),
       references,
     });

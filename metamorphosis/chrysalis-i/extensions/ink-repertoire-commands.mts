@@ -152,7 +152,9 @@ function installInkComposers(commands: CommandRegistry) {
 }
 
 /* <site id="ink.author-owned-composition" contributes="assertion:MasqueStockLifecycle"/> */
-export function installInkRepertoireCommands(commands: CommandRegistry) {
+// An independently installed container can opt into just the ordinary
+// Text insertion path. Rich Ink groups keep their existing restrictions.
+export function installInkRepertoireCommands(commands: CommandRegistry, textParents: readonly string[] = []) {
   installInkComposers(commands);
   commands.register<{ type: string; url?: string; player?: string }>({
     key: inkInsert,
@@ -165,7 +167,9 @@ export function installInkRepertoireCommands(commands: CommandRegistry) {
     applicable: context => context.movable(context.target, 'content') || 'irrelevant',
     prepare({ type, url, player }, context) {
       const parent = context.target;
-      if (!inkChildrenAllowed(context.type(parent), type)) throw Error('This Block cannot own the selected type');
+      const parentType = context.type(parent);
+      if (!inkChildrenAllowed(parentType, type) && !(type === types.text && textParents.includes(parentType)))
+        throw Error('This Block cannot own the selected type');
       if (type === inkBlocks.image && !isInkImageLocator(url)) throw Error('Enter an image URL');
       if (type === inkBlocks.video && !inkVideoId(url)) throw Error('Enter a supported YouTube URL');
       if (type === inkBlocks.resource && (!player || context.type({ owner: parent.owner, id: player }) !== inkBlocks.video))

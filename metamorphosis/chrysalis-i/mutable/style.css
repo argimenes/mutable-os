@@ -1505,3 +1505,18 @@ footer {
 .satellite-editor small { display: block; margin: 5px 0; color: #495a50; }
 .satellite-editor section, .satellite-editor details { margin-top: 12px; padding-top: 12px; border-top: 1px solid #d9ddd3; }
 .satellite-editor .folio { padding: 12px; min-height: 70px; border: 1px solid #abb8af; }
+/* Suggestions and controls live only in the invoking Gloss panel. */
+.satellite-editor [role=listbox] {
+  max-height: 9em;
+  overflow: auto;
+  border: 1px solid var(--rule);
+}
+.satellite-editor [role=option] { cursor: pointer; padding: 4px 8px; }
+.satellite-editor [role=option]:hover, .satellite-editor [aria-selected=true] {
+  background: #dcebe0;
+}
+.satellite-editor label { display: block; margin-top: 8px; }
+.satellite-editor .gloss-content-title { display: block; margin-top: 12px; }
+.satellite-editor .gloss-commit { color: white; background: #26594a; padding-inline: 16px; }
+.satellite-editor .folio { max-height: 42vh; margin-block: 8px; }
+.satellite-editor .folio .flow { font-size: 17px; }

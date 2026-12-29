@@ -101,7 +101,14 @@ test('ordinary Ink retirement with structure alone adds no edit or read grant', 
 
 import { readFile } from 'node:fs/promises';
 import { makeBlock, relation } from '../application/profile.mts';
-import { gloss, glossMember, incidentMember, interpretDraft, previewRemoval, confirmRemoval } from '../extensions/gloss.mts';
+import {
+  gloss,
+  glossMember,
+  incidentMember,
+  interpretDraft,
+  previewRemoval,
+  confirmRemoval,
+} from '../extensions/gloss.mts';
 import { owned } from '../extensions/topology.ts';
 import { wireTree, liveFolioTree, readFolioComposition } from '../extensions/folio-profile.mjs';
 import { captureBlockCopy, blockCopyReaderForLease } from '../extensions/block-copy.mts';
@@ -125,7 +132,7 @@ function link(f, id, source, target) {
   add(f, id, gloss.link, linkRole, f.root, [value(gloss.ends, { source, target, predicate: 'related' })]);
 }
 // Only evidence that exercises the provisional carrier installs its provider.
-const fixtureServices=()=>mediaServices([glossMember(),incidentMember()]);
+const fixtureServices = () => mediaServices([glossMember(), incidentMember()]);
 function network() {
   const f = fresh();
   f.schema = 2;
@@ -510,10 +517,14 @@ test('fixed source, two uses, one self-link, unrelated typing and final denial a
     f.blocks.at(-1).properties[0].value.predicate = 'supports';
     let deny = false;
     const calls = [];
-    const { lease: l, save } = await example(f, ({ action, target }) => {
-      if (deny) calls.push([action, target.id === f.root ? 'root' : 'source']);
-      return !deny || action !== 'edit' || target.id !== f.root;
-    },fixtureServices());
+    const { lease: l, save } = await example(
+      f,
+      ({ action, target }) => {
+        if (deny) calls.push([action, target.id === f.root ? 'root' : 'source']);
+        return !deny || action !== 'edit' || target.id !== f.root;
+      },
+      fixtureServices(),
+    );
     for (const [start, end] of [
       [5, 10],
       [11, 16],
@@ -552,7 +563,7 @@ test('fixed source, two uses, one self-link, unrelated typing and final denial a
 test('cold endpoint, placement and protected seed checks reject an incomplete candidate before writing', async () => {
   const invalid = network();
   invalid.blocks.find((b) => b.id === 'loop').properties[0].value.target = 'Gt';
-  await assert.rejects(example(invalid,undefined,fixtureServices()), /reference target/);
+  await assert.rejects(example(invalid, undefined, fixtureServices()), /reference target/);
   const services = fixtureServices();
   const placement = { block: 'copy', order: 0, anchor: { kind: 'range', start: 0, end: 1 } };
   services.commands.register({
@@ -579,7 +590,7 @@ test('cold endpoint, placement and protected seed checks reject an incomplete ca
   );
   const image = await save();
   image.standoff[0].value = 'Gt';
-  await assert.rejects(example(image,undefined,fixtureServices()), /local reference/);
+  await assert.rejects(example(image, undefined, fixtureServices()), /local reference/);
 });
 test('reordered wire, secondary source closure, reversal and new use invalidate the exact preview', async () => {
   const f = network(),
@@ -653,106 +664,253 @@ test('structure permission alone cannot author seeds or truncate existing Text',
   assert.deepEqual(ids(l.targets(l.root, 'content')), ['text']);
 });
 
-test('normal installation omits all incident fixture ends and preserves unsupported bytes', async()=>{
- const normal=mediaServices();
- assert.throws(()=>normal.registry.block(gloss.link));
- assert.equal(normal.registry.blockProperty(gloss.ends),undefined);
- assert.ok(!normal.registry.block('core/document@1').roles.some(r=>r.name===gloss.links));
- const {storage,key,save}=await example(network(),undefined,fixtureServices());await save();
- const {bytes}=await storage.read(key);
- const {file,report}=await interpretDocument(bytes,normal);
- assert.equal(file,undefined);assert.match(report.uncertainties.join(' '),/Restore the provider/);
- await assert.rejects(createResolver({...normal,storage}).openIndependentResource(key));
- assert.equal((await storage.read(key)).bytes,bytes);
+test('normal installation omits all incident fixture ends and preserves unsupported bytes', async () => {
+  const normal = mediaServices();
+  assert.throws(() => normal.registry.block(gloss.link));
+  assert.equal(normal.registry.blockProperty(gloss.ends), undefined);
+  assert.ok(!normal.registry.block('core/document@1').roles.some((r) => r.name === gloss.links));
+  const { storage, key, save } = await example(network(), undefined, fixtureServices());
+  await save();
+  const { bytes } = await storage.read(key);
+  const { file, report } = await interpretDocument(bytes, normal);
+  assert.equal(file, undefined);
+  assert.match(report.uncertainties.join(' '), /Restore the provider/);
+  await assert.rejects(createResolver({ ...normal, storage }).openIndependentResource(key));
+  assert.equal((await storage.read(key)).bytes, bytes);
 });
 
 /** Neutral contribution. Its own optional range uses impose no creation
  * sequence and no extension-specific restriction on native retargeting. */
-function specimen(){
- return {role:'specimen/items@1',receiver:{...plates().receiver,key:'specimen/root@1',
-   capabilities:['specimen/root@1','composition.host']},
-   use:{key:'specimen/use@1',label:'Specimen',anchorKinds:['range'],includeStart:false,includeEnd:false,
-     replaced:'coverReplacement',deleted:'removeSegment',finalSegment:'retireProperty',
-     validateValue:v=>typeof v==='string'}};
+function specimen() {
+  return {
+    role: 'specimen/items@1',
+    receiver: {
+      ...plates().receiver,
+      key: 'specimen/root@1',
+      capabilities: ['specimen/root@1', 'composition.host'],
+    },
+    use: {
+      key: 'specimen/use@1',
+      label: 'Specimen',
+      anchorKinds: ['range'],
+      includeStart: false,
+      includeEnd: false,
+      replaced: 'coverReplacement',
+      deleted: 'removeSegment',
+      finalSegment: 'retireProperty',
+      validateValue: (v) => typeof v === 'string',
+    },
+  };
 }
-for(const together of [false,true])test('independent reference-capable creation and revision '+(together?'with Gloss':'alone'),async()=>{
- const p=specimen(),services=mediaServices(together?[p,glossMember()]:[p]);
- const type=p.use.key;
- for(const operation of ['create','remove','incomplete','bypass']){
-   services.commands.register({key:'specimen/'+operation+'@1',action:'structure',targetKind:'block',contextual:true,
-     args:argumentsOf(),prepare(_,s){
-       if(operation==='remove')return {kind:'assemble',place:[],retire:['caption','P']};
-       if(operation==='incomplete')return {kind:'assemble',place:[],retire:['P']};
-       if(operation==='bypass')return {kind:'assemble',create:[{id:'false',type:kind}],place:[{child:'false',parent:s.root.id,role,index:0}]};
-       return {kind:'assemble',create:[{id:'P',type:p.receiver.key},{id:'Q',type:p.receiver.key},
-         {id:'caption',type:'core/text@1',text:'illustration'}],place:[
-         {child:'P',parent:s.root.id,role:p.role,index:0},{child:'Q',parent:s.root.id,role:p.role,index:1},
-         {child:'caption',parent:'P',role:'content',index:0}]};
-     }});
- }
- let deny=false;
- const {lease:l,open,save}=await example(fresh(),({action})=>!deny||action!=='edit',services);
- const run=op=>send(l,l.root,'specimen/'+op+'@1');
- const members=a=>ids(a.targets(a.root,p.role)), records=a=>a.semantics.properties(type);
- deny=true;run('create');deny=false;
- assert.deepEqual(members(l),['P','Q']);assert.deepEqual(records(l),[]);
- assert.deepEqual(l.blockProperties(ref(l,'P')),[]);
- if(together){assert.throws(()=>run('bypass'));create(l);assert.equal(uses(l).length,1);}
- await save();const a=await open();
- assert.deepEqual(members(a),['P','Q']);assert.deepEqual(records(a),[]);
- assert.equal(a.editor(body(a,ref(a,'P'))).read(),'illustration');
- const part=(start,end)=>({block:'text',anchor:{kind:'range',start,end}});
- const use={kind:'createProperty',type,value:'P',owner:{kind:'document'},segments:[part(5,10)]};
- const dispatch=c=>l.semantics.dispatch(c,l.revision);
- function reject(attempt){
-   const before=[l.revision,l.dirty,l.work().transactions,members(l),records(l)];
-   assert.throws(attempt);assert.deepEqual([l.revision,l.dirty,l.work().transactions,members(l),records(l)],before);
- }
- for(const invalid of [{value:'caption'},{value:'other-owner/P'},{owner:{kind:'block',block:'text'}},
-   {segments:[part(2,2)]},{segments:[{...part(0,1),block:'P'}]}]) reject(()=>dispatch({...use,...invalid}));
- reject(()=>run('incomplete'));
- deny=true;reject(()=>dispatch(use));deny=false;
- dispatch(use);const [record]=records(l);const property=record.id;
- assert.equal(record.value,'P');assert.ok(l.semantics.authoredId(property)!=='P');
- reject(()=>run('remove'));
- const update=value=>dispatch({kind:'updateProperty',property,value});
- reject(()=>update('caption'));if(together)reject(()=>update(roots(l)[0].id));
- deny=true;reject(()=>update('Q'));deny=false;
- update('Q');assert.equal(records(l)[0].value,'Q');replay(l,'undo');assert.deepEqual(records(l),[record]);
- dispatch({kind:'addSegment',property,...part(11,16)});
- assert.equal(records(l)[0].segments.length,2);
- dispatch({kind:'removeSegment',property,segment:records(l)[0].segments[1].id});
- assert.deepEqual(records(l),[record]);
- const attached=await save();assert.equal(records(await open())[0].value,'P');
- dispatch({kind:'removeProperty',property});assert.deepEqual(members(l),['P','Q']);
- replay(l,'undo');assert.deepEqual(authored(await save()),authored(attached));replay(l,'redo');
- await save();const detached=await open();assert.deepEqual(records(detached),[]);assert.deepEqual(members(detached),['P','Q']);
- run('remove');assert.deepEqual(members(l),['Q']);replay(l,'undo');assert.deepEqual(members(l),['P','Q']);
+for (const together of [false, true])
+  test(
+    'independent reference-capable creation and revision ' + (together ? 'with Gloss' : 'alone'),
+    async () => {
+      const p = specimen(),
+        services = mediaServices(together ? [p, glossMember()] : [p]);
+      const type = p.use.key;
+      for (const operation of ['create', 'remove', 'incomplete', 'bypass']) {
+        services.commands.register({
+          key: 'specimen/' + operation + '@1',
+          action: 'structure',
+          targetKind: 'block',
+          contextual: true,
+          args: argumentsOf(),
+          prepare(_, s) {
+            if (operation === 'remove') return { kind: 'assemble', place: [], retire: ['caption', 'P'] };
+            if (operation === 'incomplete') return { kind: 'assemble', place: [], retire: ['P'] };
+            if (operation === 'bypass')
+              return {
+                kind: 'assemble',
+                create: [{ id: 'false', type: kind }],
+                place: [{ child: 'false', parent: s.root.id, role, index: 0 }],
+              };
+            return {
+              kind: 'assemble',
+              create: [
+                { id: 'P', type: p.receiver.key },
+                { id: 'Q', type: p.receiver.key },
+                { id: 'caption', type: 'core/text@1', text: 'illustration' },
+              ],
+              place: [
+                { child: 'P', parent: s.root.id, role: p.role, index: 0 },
+                { child: 'Q', parent: s.root.id, role: p.role, index: 1 },
+                { child: 'caption', parent: 'P', role: 'content', index: 0 },
+              ],
+            };
+          },
+        });
+      }
+      let deny = false;
+      const {
+        lease: l,
+        open,
+        save,
+      } = await example(fresh(), ({ action }) => !deny || action !== 'edit', services);
+      const run = (op) => send(l, l.root, 'specimen/' + op + '@1');
+      const members = (a) => ids(a.targets(a.root, p.role)),
+        records = (a) => a.semantics.properties(type);
+      deny = true;
+      run('create');
+      deny = false;
+      assert.deepEqual(members(l), ['P', 'Q']);
+      assert.deepEqual(records(l), []);
+      assert.deepEqual(l.blockProperties(ref(l, 'P')), []);
+      if (together) {
+        assert.throws(() => run('bypass'));
+        create(l);
+        assert.equal(uses(l).length, 1);
+      }
+      await save();
+      const a = await open();
+      assert.deepEqual(members(a), ['P', 'Q']);
+      assert.deepEqual(records(a), []);
+      assert.equal(a.editor(body(a, ref(a, 'P'))).read(), 'illustration');
+      const part = (start, end) => ({ block: 'text', anchor: { kind: 'range', start, end } });
+      const use = {
+        kind: 'createProperty',
+        type,
+        value: 'P',
+        owner: { kind: 'document' },
+        segments: [part(5, 10)],
+      };
+      const dispatch = (c) => l.semantics.dispatch(c, l.revision);
+      function reject(attempt) {
+        const before = [l.revision, l.dirty, l.work().transactions, members(l), records(l)];
+        assert.throws(attempt);
+        assert.deepEqual([l.revision, l.dirty, l.work().transactions, members(l), records(l)], before);
+      }
+      for (const invalid of [
+        { value: 'caption' },
+        { value: 'other-owner/P' },
+        { owner: { kind: 'block', block: 'text' } },
+        { segments: [part(2, 2)] },
+        { segments: [{ ...part(0, 1), block: 'P' }] },
+      ])
+        reject(() => dispatch({ ...use, ...invalid }));
+      reject(() => run('incomplete'));
+      deny = true;
+      reject(() => dispatch(use));
+      deny = false;
+      dispatch(use);
+      const [record] = records(l);
+      const property = record.id;
+      assert.equal(record.value, 'P');
+      assert.ok(l.semantics.authoredId(property) !== 'P');
+      reject(() => run('remove'));
+      send(l, l.first, inkDelete);
+      assert.deepEqual(records(l), []);
+      assert.deepEqual(members(l), ['P', 'Q']);
+      replay(l, 'undo');
+      assert.deepEqual(records(l), [record]);
+      const update = (value) => dispatch({ kind: 'updateProperty', property, value });
+      reject(() => update('caption'));
+      if (together) reject(() => update(roots(l)[0].id));
+      deny = true;
+      reject(() => update('Q'));
+      deny = false;
+      update('Q');
+      assert.equal(records(l)[0].value, 'Q');
+      replay(l, 'undo');
+      assert.deepEqual(records(l), [record]);
+      dispatch({ kind: 'addSegment', property, ...part(11, 16) });
+      assert.equal(records(l)[0].segments.length, 2);
+      dispatch({ kind: 'removeSegment', property, segment: records(l)[0].segments[1].id });
+      assert.deepEqual(records(l), [record]);
+      const attached = await save();
+      assert.equal(records(await open())[0].value, 'P');
+      dispatch({ kind: 'removeProperty', property });
+      assert.deepEqual(members(l), ['P', 'Q']);
+      replay(l, 'undo');
+      assert.deepEqual(authored(await save()), authored(attached));
+      replay(l, 'redo');
+      await save();
+      const detached = await open();
+      assert.deepEqual(records(detached), []);
+      assert.deepEqual(members(detached), ['P', 'Q']);
+      run('remove');
+      assert.deepEqual(members(l), ['Q']);
+      replay(l, 'undo');
+      assert.deepEqual(members(l), ['P', 'Q']);
+    },
+  );
+
+import { createIndependentBlock } from '../index.ts';
+import { admitDocumentImage } from '../application/document.mts';
+test('native draft boundary: independent history exists, required peers and missing receiving parent refuse', () => {
+  const { registry } = mediaServices(),
+    f = fresh(),
+    root = { owner: f.owner, id: f.root };
+  const { runtime } = admitDocumentImage(registry, f, false);
+  const destination = runtime.documentAuthority(root);
+  const draft = createIndependentBlock(registry, { owner: null, id: 'draft', type: 'core/text@1', text: '' });
+  const editor = draft.editor;
+  let deliveries = 0,
+    closed = 0;
+  editor.subscribe(
+    () => {},
+    () => closed++,
+  );
+  destination.subscribeOwner('revision', () => deliveries++);
+  try {
+    assert.throws(
+      () => createIndependentBlock(registry, { owner: null, id: 'G', type: kind }),
+      /missing role/,
+    );
+    editor.dispatch({ kind: 'replace', start: 0, end: 0, text: 'workshop Ω' }, editor.revision);
+    editor.dispatch({ kind: 'undo' }, editor.revision);
+    assert.equal(editor.read(), '');
+    editor.dispatch({ kind: 'redo' }, editor.revision);
+    assert.equal(editor.read(), 'workshop Ω');
+    assert.throws(
+      () =>
+        runtime.adoptIndependentBlock(
+          root,
+          draft,
+          { parent: 'G', role: 'content', index: 0 },
+          { sourceRevision: editor.revision, targetRevision: destination.revision },
+        ),
+      /unknown block/i,
+    );
+    assert.deepEqual(draft.reference, { owner: null, id: 'draft' });
+    assert.equal(editor.read(), 'workshop Ω');
+    assert.equal(destination.revision, 0);
+    assert.equal(destination.dirty, false);
+    assert.equal(deliveries, 0);
+    assert.deepEqual(runtime.targets(root, role), []);
+    assert.deepEqual(ids(runtime.targets(root, 'content')), ['text']);
+  } finally {
+    draft.dispose();
+    runtime.dispose();
+  }
+  assert.equal(closed, 1);
+  assert.throws(() => editor.read());
 });
 
-
-import {createIndependentBlock} from '../index.ts';
-import {admitDocumentImage} from '../application/document.mts';
-test('native draft boundary: independent history exists, required peers and missing receiving parent refuse',()=>{
- const {registry}=mediaServices(), f=fresh(),root={owner:f.owner,id:f.root};
- const {runtime}=admitDocumentImage(registry,f,false);
- const destination=runtime.documentAuthority(root);
- const draft=createIndependentBlock(registry,{owner:null,id:'draft',type:'core/text@1',text:''});
- const editor=draft.editor;
- let deliveries=0,closed=0;
- editor.subscribe(()=>{},()=>closed++);
- destination.subscribeOwner('revision',()=>deliveries++);
- try{
-   assert.throws(()=>createIndependentBlock(registry,{owner:null,id:'G',type:kind}),/missing role/);
-   editor.dispatch({kind:'replace',start:0,end:0,text:'workshop Ω'},editor.revision);
-   editor.dispatch({kind:'undo'},editor.revision);assert.equal(editor.read(),'');
-   editor.dispatch({kind:'redo'},editor.revision);assert.equal(editor.read(),'workshop Ω');
-   assert.throws(()=>runtime.adoptIndependentBlock(root,draft,{parent:'G',role:'content',index:0},
-     {sourceRevision:editor.revision,targetRevision:destination.revision}),/unknown block/i);
-   assert.deepEqual(draft.reference,{owner:null,id:'draft'});assert.equal(editor.read(),'workshop Ω');
-   assert.equal(destination.revision,0);assert.equal(destination.dirty,false);
-   assert.equal(deliveries,0);assert.deepEqual(runtime.targets(root,role),[]);
-   assert.deepEqual(ids(runtime.targets(root,'content')),['text']);
- }finally{draft.dispose();runtime.dispose();}
- assert.equal(closed,1);assert.throws(()=>editor.read());
+test('Gloss composition uses native Text insertion and guards reorder by membership and current structure grant', async () => {
+  let denied = false;
+  const { lease: l, save, open } = await example(fresh(), ({ action }) => !denied || action !== 'structure');
+  create(l);
+  const [g] = roots(l);
+  const insert = () => send(l, g, inkInsert, { type: 'core/text@1' });
+  const reorder = (child, offset) => send(l, g, 'gloss/reorder@1', { child, offset });
+  const children = (a) => ids(a.targets(g, 'content'));
+  denied = true;
+  refused(l, insert);
+  denied = false;
+  insert();
+  const [first, last] = children(l);
+  assert.ok(first !== last);
+  refused(l, () => reorder('text', 1));
+  refused(l, () => reorder(first, -1));
+  denied = true;
+  refused(l, () => reorder(last, -1));
+  denied = false;
+  reorder(last, -1);
+  assert.deepEqual(children(l), [last, first]);
+  replay(l, 'undo');
+  assert.deepEqual(children(l), [first, last]);
+  replay(l, 'redo');
+  await save();
+  assert.deepEqual(children(await open()), [last, first]);
 });

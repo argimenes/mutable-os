@@ -8,7 +8,7 @@
  * [Segment](../../ontology/glossary.md#term-segment) — the native half-open range or point produced here.
  */
 import { composeDocument } from '../extensions/document-members.mts';
-import { gloss, glossMember, incidentMember, installGlossCommands } from '../extensions/gloss.mts';
+import { gloss, glossMember, installGlossCommands } from '../extensions/gloss.mts';
 import { installFolio } from '../extensions/folio-profile.mjs';
 import { createRegistry } from '../index.ts';
 import { installBlockBinding } from '../extensions/block-binding.mts';
@@ -525,17 +525,18 @@ function recordDateInterpretation(header, report) {
 
 /** Build a standard headless extension environment. The returned resolver services
  * have no browser, filesystem or knowledge-service dependency. */
-export function mediaServices(contributions=[glossMember(),incidentMember()]) {
+export function mediaServices(contributions = [glossMember()]) {
   // Shared stock providers keep Folio content available in continuous Flint.
   const registry = createRegistry(),
     commands = commandRegistry();
   composeDocument(registry,contributions);
-  if(contributions.some(c=>c.receiver.key===gloss.container))installGlossCommands(commands);
+  const hasGloss = contributions.some(c => c.receiver.key === gloss.container);
+  if (hasGloss) installGlossCommands(commands);
   installFolio(registry);
   installInkRepertoire(registry);
   installLegacyMediaProviders(registry);
   installCommands(commands);
-  installInkRepertoireCommands(commands);
+  installInkRepertoireCommands(commands, hasGloss ? [gloss.container] : []);
   installTopology(registry, ['container']);
   installBlockBinding(registry, commands);
   return { registry, commands };

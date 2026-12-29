@@ -228,8 +228,14 @@ Approved and implemented concrete additive SDK methods `StandoffAuthority.openHe
 [Commission](../../../verification/satellite-block-reconsideration-i/construction.smp#GuardedEffects) · [Writer](../../../chrysalis-i/core/standoff.ts) · [Membership](../../../chrysalis-i/core/graph.ts) · [Last grant](../../../chrysalis-i/application/lease.mts).
 
 ~~~algorithmica
-on reference-bearing Standoff creation or restoration
-  require Document owner, actual local eligible target and nonempty native range parts
+on installed local reference admission or revision
+  require Document owner, actual eligible root and anchors allowed by the installed type
+  for an ordinary provider permit valid native changes, including multiple parts
+  retarget -> prove old and new local type and current changed-source grants
+  no required initial use or mutation restriction by reference eligibility alone
+
+on explicitly protected Gloss authoring
+  require nonempty native range parts
   active first placement -> only jointly staged G and current source
   reuse -> distinct Property on the same G, detach -> remove entire chosen Property
   disallow generic target rewrite or single-part redirection

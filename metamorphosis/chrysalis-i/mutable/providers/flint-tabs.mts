@@ -589,9 +589,9 @@ export function createFlintTabs(
       withdrawGloss=release;
       return () => { if (withdrawGloss===release) withdrawGloss=undefined; };
     },
-    /** Lend the same native writer and presentation to a child occurrence.
+    /** Lend the same native writer and presentation to a container occurrence.
      * The invoking panel owns this mount and must close it on withdrawal. */
-    mountGlossChild: (element:HTMLElement,root:import('../../sdk.ts').Ref) =>
+    mountGlossContainer: (element:HTMLElement,root:import('../../sdk.ts').Ref) =>
       mountEditionOccurrence(current().file.client.lease,element,{...presentation,registry,root}),
     currentFile: () => current().file,
     currentEdition: () => active?.view,

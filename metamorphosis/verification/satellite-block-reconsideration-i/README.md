@@ -1,4 +1,17 @@
-# SatelliteBlock · Stage A review
+# SatelliteBlock · Independence Refinement I
+
+[Refinement authority](refinement.smp) · [Draft decision](draft-gate.md) · [Refined interaction](stage-a.stx) · [Native rules](native.alg.md#independence-refinement-i)
+
+The first Stage A controls proved membership independence only. The [additional baseline](refinement/baseline.tap) exposed the remaining coupling and default link installation. These decisions supersede the earlier authoring defaults.
+
+| Decision | Evidence to require |
+|---|---|
+| Source eligibility confers no creation or mutation policy. Gloss opts into compound creation, whole-use editing and confirmed retirement. | A neutral reference-capable P can be created without uses, accept independent uses, retarget lawfully and detach with or without Gloss installed. |
+| E is a qualification fixture. | Normal media omits its type, role and descriptor. A compatible explicit installation still exercises full native closure. |
+| Type and content are independent. | The visible optional field accepts free spelling. The secondary compact preview changes neither field until accepted. |
+| Initial wording is temporary plain input. | Commit creates one native thought and first use, then opens the authorised native container. Add, format and move Text children after Commit. Detached adoption into a staged parent remains held. |
+
+## Earlier Stage A review
 
 [Review return](stage-a-return.smp) · [Qualification and play](stage-a.md) · [Construction authority](construction.smp) · [Preflight](stage-a/preflight.md) · [Flint interaction](stage-a.stx) · [Native decisions](native.alg.md#stage-a-correspondence)
 
@@ -28,12 +41,12 @@ The 29 December construction commission authorises the three refinements and bou
 ## Stage A review witnesses
 
 ~~~algorithmica
-one Flint journey under construction.smp
+one Flint journey under refinement.smp
   capture complete word or directed positive selection before blur, retain Open and exact wording
   preview locally, permit unclassified input and novel types
-  IME owns composition, Escape cancels, Shift-Enter inserts newline
-  Enter accepts only deliberate choice or commits current wording, never the first displayed match
-  create G and T plus first use atomically, restore focus or preserve stale refused draft
+  IME owns composition, Escape protects unsent work, Enter in content never commits
+  Enter on a highlighted type changes only the field, Commit explicitly creates the thought
+  create G and T plus first use atomically, mount native G, restore focus on close or retain refused fields
   inspect overlapping uses by ID, reuse exact G on another passage, edit shared child
   detach one use, lose last wording, find G in Unattached, edit, cancel then confirm R
   Undo, Redo, manual Save excluding draft, fresh Open, independent sibling Save control

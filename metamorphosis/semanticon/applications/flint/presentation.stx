@@ -159,8 +159,8 @@
       d:retirement="withdraw with the source occurrence or revision; restore eligible selection on dismissal"
       d:work="explicit activation only; one weak callback per mounted eligible Text; no editor input observer, Document scan or Cabinet discovery"/>
   <d:interaction name="localGloss" source="../../../verification/satellite-block-reconsideration-i/stage-a.stx"
-      d:sequence="Create Gloss, Inspect Gloss or Unattached Glosses in the active native Open"
-      d:ownership="one panel borrows an occurrence, native children share this Open and its history"
+      d:sequence="Create Gloss with Gloss Type (optional) and Initial wording, then open native content on Commit. Inspect Gloss and Unattached Glosses use the same container editor."
+      d:ownership="temporary fields are excluded from Save. Native children, formatting, order and explicit type changes use separate current Document edits."
       d:retirement="withdraw preview and mounts with the source, retain live refused draft for copying"
       d:work="explicit demand only, existing Standoff paint and native child editors"/>
 </d:application>

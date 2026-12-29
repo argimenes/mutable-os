@@ -7,7 +7,7 @@
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — a boundary in the target Block's Unicode scalar sequence.
  * [Content token](../../ontology/glossary.md#term-content-token) — the owner history identity restored by replay.
  */
-import { useTarget, type ReferenceStage } from './local-references.ts';
+import { useRule, type ReferenceStage } from './local-references.ts';
 import { captureSemanticValue, equalSemanticValues } from './semantic-json.ts';
 import type {
   AssemblyPropertySeed,
@@ -678,10 +678,11 @@ export class StandoffCatalogue {
     });
     if (source === 'restoration') this.#headerSourceIndexes.set(header, this.#headers.size);
     requireAdmittedPropertyValue(policy, header.value);
-    const target=useTarget(policy);
-    if(target && (owner.kind!=='document'||typeof header.value!=='string'||
-       (source!=='staged-target' && this.#host.resolveLocalType?.(header.value)!==target)||
-       (source==='authoring'&&record.segments.length!==1)))throw Error('Invalid local reference');
+    const target = useRule(policy);
+    if (target && (owner.kind !== 'document' || typeof header.value !== 'string' ||
+        (source !== 'staged-target' && this.#host.resolveLocalType?.(header.value) !== target.type) ||
+        (source === 'authoring' && target.authoring?.wholeUse && record.segments.length !== 1)))
+      throw Error('Invalid local reference');
     if (!record.segments.length) throw Error('Missing semantic participant');
     plan.patch.headers.push({ after: header });
     const seen = new Set<number>();
@@ -810,7 +811,8 @@ export class StandoffCatalogue {
     const property = command.property;
     const header = this.#headers.get(property);
     if (!header) throw Error('Unknown Property');
-    if(command.kind!=='removeProperty' && useTarget(this.#host.resolveAnnotationPolicy(header.type)))
+    const reference = useRule(this.#host.resolveAnnotationPolicy(header.type));
+    if (command.kind !== 'removeProperty' && reference?.authoring?.wholeUse)
       throw Error('Explicit whole-use detachment required');
     let changed = true;
     if (command.kind === 'updateProperty') {
@@ -821,6 +823,12 @@ export class StandoffCatalogue {
         suppliedValue === undefined ? header.value : captureSemanticValue(suppliedValue);
       if (suppliedValue !== undefined) {
         requireAdmittedPropertyValue(this.#host.resolveAnnotationPolicy(header.type), value);
+        // The unchanged target was proved at admission. Recheck both ends
+        // under the same writer guard before changing an ordinary reference.
+        if (reference) for (const id of [header.value, value]) {
+          if (typeof id !== 'string' || this.#host.resolveLocalType?.(id) !== reference.type)
+            throw Error('Invalid local reference');
+        }
       }
       const meta = suppliedMeta === undefined ? header.meta : captureMetadata(suppliedMeta);
       changed =

@@ -499,6 +499,10 @@ export function mountEditionOccurrence(
   };
   installFoundationViews(views, context.registry, textOptions);
   installContainerView(views);
+  // A panel may lend an explicit container root. The ordinary view mount
+  // follows its live content sequence, including replay and reordering.
+  if (context.registry.blockProperty(gloss.type))
+    views.register(gloss.container, port => port.children('content', port.host));
   installFolioViews(views);
   views.register(blockBindingType, port => {
     const address = port.settings();

@@ -30,6 +30,7 @@ export const validType = (v: unknown): v is string => wellFormed(v) && /\S/u.tes
 export function glossMember(): Contribution {
   return {
     role: gloss.role,
+    authoring: { firstRange: true, wholeUse: true, confirmedClosure: true },
     receiver: {
       key: gloss.container,
       capabilities: [gloss.container, 'composition.host', 'text.composite', 'visual.surface'],
@@ -67,6 +68,7 @@ export function glossMember(): Contribution {
 export function incidentMember(): Contribution {
   return {
     role: gloss.links,
+    authoring: { restoreOnly: true },
     receiver: {
       key: gloss.link,
       capabilities: [gloss.link],
@@ -232,7 +234,7 @@ export function confirmRemoval(
   }
 }
 
-/** Install two contextual operations. The provider supplies intent. The
+/** Install contextual operations. The provider supplies intent. The
  * native writer proves actual membership, targets and mutation participants. */
 export function installGlossCommands(commands: CommandRegistry) {
   const text = { type: 'string' },
@@ -304,6 +306,26 @@ export function installGlossCommands(commands: CommandRegistry) {
           },
         },
       );
+    },
+  });
+  // Flint media does not register the desktop-wide move primitive.
+  // Restrict this ordinary placement to one existing direct child of G.
+  commands.register<{ child: string; offset: number }>({
+    key: 'gloss/reorder@1',
+    title: 'Reorder Gloss Block',
+    action: 'structure',
+    contextual: true,
+    targetKind: 'block',
+    args: argumentsOf({ child: text, offset: { enum: [-1, 1] } }),
+    applicable: (s) =>
+      (s.type(s.target) === gloss.container && s.movable(s.target, 'content')) || 'irrelevant',
+    prepare({ child, offset }, state) {
+      const siblings = state.targets(state.target, 'content');
+      const from = siblings.findIndex((r) => r.id === child),
+        index = from + offset;
+      if (from < 0 || index < 0 || index >= siblings.length)
+        throw Error('Choose a direct Block with a neighbour in that direction.');
+      return { kind: 'assemble', place: [{ parent: state.target.id, child, role: 'content', index }] };
     },
   });
   commands.register<{ ticket: string }>({
