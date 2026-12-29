@@ -1,6 +1,6 @@
-# B2 · candidate composition, history and presentation
+# B2 · native composition, history and presentation
 
-**TO-BE.** [Admission](stage-b-admission.alg.md) · [Proposed Semantex](stage-b-presentation.stx) · [Decision ledger](stage-b-decisions.md). No B execution.
+**Constructed for review.** [Admission](stage-b-admission.alg.md) · [Semantex](stage-b-presentation.stx) · [Approval](stage-b-approval.md) · [Evidence](stage-b-construction-i.md).
 
 ## Authority timeline
 
@@ -38,9 +38,12 @@ T2 prepare inside one revision and reentrancy guard
     prior permission never substitutes for current authority
 
 T3 validate and install
-  revalidate issuer, revision, live origin, registration and current grants at effect
+  revalidate live origin under the writer revision guard after reading arguments
+  use installed registration and the actual composition author or observer capability
   require structure on actual jurisdiction for structural change
   require applicable edit authority for authored seeds and changed content
+  ordinary author -> whole graph including inverses, no child-specific grant
+  read-only or revoked -> refuse mutation and replay, leave journal in place
   no inferred edit permission on unmodified neighbours
   denied, withdrawn, stale, cyclic, conflicting or invalid -> discard candidate
     preserve graph, revision, history sides, selection authority and publication count
@@ -59,9 +62,9 @@ T4 publish and project
   release stale callbacks and roles, never issue Save, index work or another Open
 ~~~
 
-Use the native editor for local input and the existing command preparation and final admission discipline for structural commands. A provider sees only applicable read state. The host owns dispatch and writer access. History invoked from a child must be authorised for the graph step it would replay. If the current gateway cannot prove the actual participants, withhold replay on that borrow. This is a proposed requirement for B, without changing Document replay.
+Use the native editor for local input and the existing command preparation and final admission discipline for structural commands. A provider sees only applicable read state. The host owns dispatch and writer access. History invoked from a child must be authorised for the graph step it would replay. B lends either observation or ordinary graph-wide authority. It supplies no partial writer or Document gateway. An AbortSignal can withdraw a borrow. A narrower context that cannot authorise the entire replay must withhold it.
 
-## Discriminating future journey
+## Discriminating journey
 
 ~~~algorithmica
 admit empty K = core/container@1, without Gloss vocabulary
@@ -88,7 +91,7 @@ Redo all six                       -> exact selected final image at a later revi
 
 also move C from N to K then reverse -> restore original parent and slot
 reject K under N, N under itself, duplicate placement, invalid slot, stale plan,
-  wrong context with same local ID, missing required peer, last-grant refusal
+  wrong context with same local ID, missing required peer, last authority withdrawal
 permute record enumeration -> same order, entry, membership and outcome
 close one view -> observers remain, remount retained graph -> same history
 dispose K -> all K occurrences expire, K2 and Document remain live

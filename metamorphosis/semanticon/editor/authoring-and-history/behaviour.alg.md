@@ -182,6 +182,16 @@ The [I-009 source locators](../../../verification/exegesis-i/editor-architecture
 
 [Independent Text presentation](../../../verification/editor-root-independence-i/stage-a.alg.md) borrows an admitted writer. Root choice creates no grant or resource. [Cold entry and retirement](../../../verification/editor-root-independence-i/corrective.alg.md) preserve actual authority, history and explicit Save.
 
+D2 · [Shared writer timeline](../../../verification/editor-root-independence-i/stage-b-composition.alg.md)
+
+~~~algorithmica
+one admitted independent graph -> one writer and one native journal
+  eligible author at any presented root -> next graph entry including sibling moves
+  withdrawn or read-only -> refuse without advancing either history side
+  restore retired individual -> same native identity, fresh active borrow
+  no Document binding or Save capability follows
+~~~
+
 ## Glossary
 
 - [Commit](../../../ontology/glossary.md#term-commit) — Admitted native authored effect with coherent observation.

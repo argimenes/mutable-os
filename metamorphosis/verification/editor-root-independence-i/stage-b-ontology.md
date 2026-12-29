@@ -1,5 +1,7 @@
 # B0 · what an independent composition is
 
+> [Original design at submission](https://github.com/argimenes/mutable-os/blob/f0adb0e69684a6a5b1852bdf18c2768800b474f2/metamorphosis/verification/editor-root-independence-i/stage-b-ontology.md). The proposals below predate [D1–D5 approval](stage-b-approval.md) and [B construction](stage-b-construction-i.md).
+
 **Approved meaning.** A native composition is constituted by its admitted Blocks and relationships. Independence here means the author can compose and edit under a live authority without a DocumentBlock or managed resource. It promises neither persistence nor permission to ignore a peer. [Five Whats](README.md#five-whats) · [Domain foundations](../../ontology/domain-foundations.md) · [Evidence matrix](stage-b-contracts.md)
 
 | What it is | What it does | What determines it | What it depends on | What it excludes |

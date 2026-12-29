@@ -1,6 +1,6 @@
-# B1 and B3 · candidate admission and authority
+# B1 and B3 · native admission and authority
 
-**TO-BE for review.** D1, D2 and D5 in the [ledger](stage-b-decisions.md) require disposition. Names below describe obligations, without committing SDK signatures. See the [actual contracts](stage-b-contracts.md) and [neutral journey](stage-b-composition.alg.md).
+**D1–D4 approved and implemented for review. D5 approved in principle and held.** [Authority](stage-b-approval.md) · [Implementation and evidence](stage-b-construction-i.md). See the [actual contracts](stage-b-contracts.md) and [neutral journey](stage-b-composition.alg.md).
 
 ## One live jurisdiction
 
@@ -8,7 +8,7 @@
 address for lookup and effect = actual issuing context + qualified Block in that context
   Document -> current Open and existing nonempty owner and local ID
   singleton -> original independent handle and null owner and ID
-  proposed graph -> unforgeable live graph borrow and null owner and graph-local ID
+  independent graph -> live issuer, active issued object with null owner and graph-local ID
   retain issuer provenance on every outward target, observation and submitted action
   reject foreign borrow before looking up a coincident ID
   no globally addressable null-owner table, filename, invented OwnerGUID or saved scope
@@ -16,29 +16,42 @@ address for lookup and effect = actual issuing context + qualified Block in that
 
 admitIndependentComposition(K, registered vocabulary, complete candidate)
   reserve private lifetime, local identities and one candidate native writer
-  require designated ordinary neutral root K for first slice
+  designate an actual admitted member, K in the neutral journey, Text also eligible
   for each supplied native individual, independent of enumeration
     validate unique ID, registered type, settings, exact text and allowed descriptors
-    admit supported Block-owned marks at valid scalar extents
+    B accepts creation seeds only, refuse restoration clocks and initial marks
+    author Block-owned marks at valid scalar extents through the admitted editor
     reject invalid, unknown or incompletely interpreted required data
   resolve all endpoints by local identity in this graph after allocating nodes
   for each admitted ordered role
-    take declared sequence, or order by authored rank within parent and role
-    reject duplicate rank or contradictory placement, never substitute Block array order
+    take the supplied sequence within each parent and content role
+    refuse rank fields and contradictory placement, never substitute Block array order
   require matching subject and object, role name, kind and peer capabilities
   count both ends, enforce applicable minima and maxima after all edges
   require K parentless and every other node on exactly one owned path to K
   refuse second root, missing participant, external parent, cycles and cross-graph placement
-  prove each declared local reference against its actual target type and jurisdiction
-  an outside peer counts only through an explicitly lawful context that supplies it
-    first neutral slice admits no external dependencies
+  admit only native owned content edges in this slice, no external dependencies
+  member rules, owner roots or unsupported native component kinds -> refuse
   bind eligible native Texts to the same writer and local history
   commit privately validated graph as an initial baseline with no synthetic Undo steps
   only then issue borrows and permit presentation
   any failure -> discard private acquisitions, publish nothing, leave existing scopes intact
 ~~~
 
-The minimum neutral admission may start with K alone and insert children through normal edits. The complete-candidate law still governs any supplied compound image. An initialisation interface for arbitrary imported graphs is outside the slice. Internal placement order suffices for K. Record authored relation identity and payload wherever present, or reject unsupported input. The current low-level edge lacks wire rank and relationship identity. No claim of a faithful capture follows from ordering that edge list.
+~~~algorithmica
+resolve(borrow, address)
+  require graph live, writer readable, actual borrow signal active
+  require issuer WeakSet has this address before looking up address.id
+  require active[id].address is this address
+  resolve the retained node in this activation only
+install membership
+  keep private native links stable across moves, reserve admitted IDs until disposal
+  entering again -> fresh address, same node, restore editor target to fresh address
+  leaving -> remove active lookup, queue affected borrowers for withdrawal
+  after installation -> withdraw before role release and subsequent mounts
+~~~
+
+K can start empty or receive actual compound seeds. The complete-candidate law still governs any supplied compound image. An initialisation interface for arbitrary imported graphs is outside the slice. Internal placement order suffices for K. Record authored relation identity and payload wherever present, or reject unsupported input. The current low-level edge lacks wire rank and relationship identity. No claim of a faithful capture follows from ordering that edge list.
 
 ## Contextual participation
 
@@ -66,7 +79,7 @@ apply the same context to private cold proof, changed hot endpoints and final re
 
 | Case | Installed | Recommended later |
 |---|---|---|
-| K empty, or N under K.content | Empty singleton possible. Owned composition lawful. | Same endpoint counts, with a new independent graph route for actual children. |
+| K empty, or N under K.content | Independent graph and ordinary owned sequence supported. | Preserve both routes and endpoint counts. |
 | Independent Gloss root with valid content | Required gloss/items@1 missing, refused. | Eligible only after a provider opts into the specific independent-root context. |
 | Gloss under ordinary K.content | Lacks that object endpoint and document.content capability. | Still refused. Independent eligibility supplies neither. |
 | Document Gloss lacks its exact member edge, has two parents or a foreign Document | Invalid. | Invalid at cold admission and hot installation, even when presented alone. |

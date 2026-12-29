@@ -115,6 +115,20 @@ operation releaseVisualScope(rootLease)
 
 The [I-011 selected source table](../../../verification/exegesis-i/presentation-geometry-viewport/selected-source-references.tsv) identifies original source and current identity. The [historic evidence table](../../../verification/exegesis-i/presentation-geometry-viewport/selected-evidence-references.tsv) preserves the tested situations and counter scopes; actual document/native writer state and timing are not independently qualified here.
 
+## Independent composition · D4
+
+[Actual Semantex](../../../verification/editor-root-independence-i/stage-b-presentation.stx) identifies the review route.
+
+~~~algorithmica
+mountComposition -> present the chosen member with registered providers
+  ordered role -> reconcile actual children, release departing before mounting arrivals
+  select explicit eligible focus or follow registered entry within this occurrence
+  stop or empty -> no invented Text, observer -> withhold mutations
+  each occurrence -> terminal registration and scoped stylesheet lifetime
+  retire or revoke -> close affected mounts, graph disposal -> close all its mounts
+  ordinary close leaves graph and other borrows active
+~~~
+
 ## Glossary
 
 - [Occurrence](../../../ontology/glossary.md#term-occurrence) — Current eligible mount and dependent local effects.

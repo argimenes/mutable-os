@@ -1,5 +1,7 @@
 # Editor Root Independence · Stage B Design I
 
+> [Original design at submission](https://github.com/argimenes/mutable-os/blob/f0adb0e69684a6a5b1852bdf18c2768800b474f2/metamorphosis/verification/editor-root-independence-i/stage-b-design.md). The proposals below predate [D1–D5 approval](stage-b-approval.md) and [B construction](stage-b-construction-i.md).
+
 **For independent review and subsequent human decision.** [Authority](stage-b-design-commission.smp) · [Decisions D1–D5](stage-b-decisions.md) · [Corrected Stage A](occurrence-refinements.md) · [Five Whats](stage-b-ontology.md) · [Native evidence and costs](stage-b-contracts.md) · [Admission](stage-b-admission.alg.md) · [Composition and history](stage-b-composition.alg.md) · [Candidate Semantex](stage-b-presentation.stx)
 
 ## Recommendation
@@ -50,7 +52,7 @@ Proposed Core review covers detached node and relationship lookup under null own
 | Increment | Minimum deliverable | Discriminating evidence to authorise first |
 |---|---|---|
 | 1 · admission and writer | K with native A, B, nested N and C, graph-local scoped reads and one guarded writer. | Fail before change at the actual topology boundary. Colliding local IDs in two live graphs, empty K, invalid root, peers, cycles, counts and duplicate ranks. Inventory zero Documents, bindings and grants from presentation. |
-| 2 · operations | Native edits and local Bold, insert, move, reparent, retire and coherent replay through registered authority. | Run the [exact Undo sequence](stage-b-composition.alg.md#discriminating-future-journey). Check before and after images, publication counts, stale and denied grants, expired callbacks and redo invalidation. |
+| 2 · operations | Native edits and local Bold, insert, move, reparent, retire and coherent replay through registered authority. | Run the [exact Undo sequence](stage-b-composition.alg.md#discriminating-journey). Check before and after images, publication counts, stale and denied grants, expired callbacks and redo invalidation. |
 | 3 · shared presentation | Mounted K and A, second observer, separate graph and ordinary Document control. | Neutral installation without Gloss. Use the proposed Semantex. Exercise input, gated entry, shared history, focus and observer isolation, unsupported views, scoped CSS, lifetime, release and disposal. |
 | 4 · preservation | Compare ordinary and independent pathways on the same registered types. | Keep O/R, singleton adoption and refusal, resident rules, native duplicate and detach, manual Save and independent Opens. Vary unrelated siblings and count work. No per-edit graph enumeration or persistence. |
 

@@ -1,5 +1,7 @@
 # Stage B · decision ledger
 
+> [Original design at submission](https://github.com/argimenes/mutable-os/blob/f0adb0e69684a6a5b1852bdf18c2768800b474f2/metamorphosis/verification/editor-root-independence-i/stage-b-decisions.md). The proposals below predate [D1–D5 approval](stage-b-approval.md) and [B construction](stage-b-construction-i.md).
+
 The Human Architect’s reply is preserved verbatim in the [commission](stage-b-design-commission.smp). The [prior approval](construction-decisions.md) and [prior evidence](construction-i.md) retain their own revisions.
 
 | Disposition | Meaning | Boundary |

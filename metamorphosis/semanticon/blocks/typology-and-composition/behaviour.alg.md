@@ -121,7 +121,16 @@ given a native supplementary contribution
 
 ## Editor Root Independence I · approved scope
 
-[O and R dispositions](../../../verification/editor-root-independence-i/stage-b-decisions.md) cover qualified ordering and confirmed deletion only. The [neutral graph design](../../../verification/editor-root-independence-i/stage-b-admission.alg.md) is prospective. Current role minima and admission routes remain in force.
+[O and R dispositions](../../../verification/editor-root-independence-i/stage-b-decisions.md) cover qualified ordering and confirmed deletion only. [Neutral graph admission](../../../verification/editor-root-independence-i/stage-b-admission.alg.md) implements D1 and D3 for review. D5 distinguishes typology from contextual participation. All current resident minima remain binding until separately authorised contextual implementation.
+
+~~~algorithmica
+independent composition -> explicit admitted root, one live issuer, null domain owner
+  privately admit actual seeds and ordered content endpoints
+  cold and hot -> parentless iff designated root, prove counts and ancestry
+  owned Document path retains owner.root and resident membership obligations
+  changing presentation root never changes participation
+  no singleton adoption authority follows from a graph address
+~~~
 
 Contextual admission and [future composition](../../../verification/editor-root-independence-i/future.alg.md) distinguish required resident endpoints from valid independent participation. Keep ordered relationships independent of Block enumeration. Apply [entry and complete retirement](../../../verification/editor-root-independence-i/corrective.alg.md) before publication.
 

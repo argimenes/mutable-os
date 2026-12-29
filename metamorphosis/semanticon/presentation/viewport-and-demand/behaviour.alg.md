@@ -123,6 +123,18 @@ Current implementation obtains mounted surfaces at entry, builds initial SVG row
 
 Actual source correspondence P41–P46, I51/I52, P09/P43 and I08/I27–I30 recorded at [I-011 original pins](../../../verification/exegesis-i/presentation-geometry-viewport/selected-source-references.tsv). Prior V6 wording correction carried through exactly at the native topology installation boundary. Historical scoped observations and qualified human practical check are in [scenarios](scenarios.md); no fresh measurement or reproduction.
 
+## Navigation in the neutral review host
+
+~~~algorithmica
+resolve within actual graph and presentation root
+  follow registered order and current gates, reuse mounted role ordinals
+  honour explicit eligible focus, stop at an empty or gated boundary
+  an independent address must belong to the current activation
+  recheck the mounted path before targeting, never infer writer scope from visibility
+~~~
+
+[Stage B evidence](../../../verification/editor-root-independence-i/stage-b-construction-i.md) covers the small fully mounted review host. Virtualisation and ordinary Flint routes are unchanged.
+
 ## Glossary
 
 - [Viewport](../../../ontology/glossary.md#term-viewport) — Local scrollport region and actual CSS px metrics.

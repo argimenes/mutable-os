@@ -266,6 +266,15 @@ These rules apply to the Stage A provider. Join, redirect, linked Note retiremen
 
 [Confirmed retirement](../../../verification/editor-root-independence-i/corrective.alg.md) must preserve all required surviving references including targets that are relationships. Charge only changed source participants. Independent Text uses its existing Block-owned Standoff.
 
+D3 · [Independent composition](../../../verification/editor-root-independence-i/stage-b-construction-i.md)
+
+~~~algorithmica
+native Text mark -> actual Block owner and local scalar gaps
+  preserve identity, Segment and extent in the shared reversible entry
+  inactive target -> no active projection
+  no Document, multipart cross-child owner or new mark family
+~~~
+
 ## Glossary
 
 - [Anchor handle](../../../ontology/glossary.md#term-anchor-handle) — Working reference to a scalar gap and affinity held by live local borrowers.

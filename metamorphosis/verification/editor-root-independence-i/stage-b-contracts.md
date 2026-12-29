@@ -1,5 +1,7 @@
 # Stage B · native correspondence and economy
 
+> [Original design at submission](https://github.com/argimenes/mutable-os/blob/f0adb0e69684a6a5b1852bdf18c2768800b474f2/metamorphosis/verification/editor-root-independence-i/stage-b-contracts.md). The proposals below predate [D1–D5 approval](stage-b-approval.md) and [B construction](stage-b-construction-i.md).
+
 **AS-IS at `08251da8bd7b59d84271b017c04fcab6df687d1f`.** Each source link selects this executable. **S** denotes source inspection, **P** current P qualification and **I** [previously attributed observations](construction-i.md). Every proposed witness in the last column is **future**. None qualifies B. D1–D5 refer to the [ledger](stage-b-decisions.md).
 
 Governing keys used with the [Five Whats](stage-b-ontology.md) are [T · typology and composition](../../semanticon/blocks/typology-and-composition/behaviour.alg.md), [H · authoring](../../semanticon/editor/authoring-and-history/behaviour.alg.md), [M · Standoff](../../semanticon/editor/standoff/behaviour.alg.md), [V · occurrences](../../semanticon/presentation/occurrences-and-projection/behaviour.alg.md), [SAV · manual Save](../../semanticon/persistence/native-save/behaviour.alg.md) and [BND · binding](../../semanticon/blocks/source-bindings/behaviour.alg.md).
