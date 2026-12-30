@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Conceptual-Relationship-and-Graph-Structure-Recovery-I-Return"
+ inResponseTo="Conceptual-Relationship-and-Graph-Structure-Recovery-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="awaiting-human-approval-ii-and-qualification-authorisation" date="2026-12-30">
+ <!-- Glossary. ../../ontology/glossary.md#concept-document owns one local population.
+      ../../ontology/glossary.md#concept-block identifies one authored constituent.
+      ../../ontology/glossary.md#term-qualification means scoped checks against evidence. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="2cccce3352404ca151ef28b2b2b3e01a6f14ddab"/>
+ <semanticate:baseline role="accepted-editor-root-independence" revision="10b73b260f47b61efcd712460eae32a8e2989f09"/>
+ <semanticate:baseline role="qualified-product" revision="8776fc335f24806f18b785e3fd028b1940a76ec2"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="proposed-design" branch="review/conceptual-relationship-and-graph-structure-recovery-i" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845"/>
+ <semanticate:artifact role="authority" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/commission.smp"/>
+ <semanticate:artifact role="algorithmica" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/presentation.stx"/>
+ <semanticate:artifact role="qualification-proposal" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/qualification.md"/>
+ <semanticate:assessment id="Reuse-Established-Meaning-Return" inResponseTo="Reuse-Established-Meaning" disposition="already-satisfied">
+  <semanticate:obligation>Preserve scoped Gloss authoring, source lifetime, R closure, replay and native persistence.</semanticate:obligation>
+  <semanticate:basis>Verified published integration and identical metamorphosis/chrysalis-i tree 0233be30d5bc3313d459da7dbe5bdfa5131e5aca at the qualified executable. Sections A and C locate existing proofs and their limits. The optional fixture is restore-only and deliberately absent from stock admission.</semanticate:basis>
+ </semanticate:assessment>
+ <semanticate:assessment id="Conceptual-Relationship-Return" inResponseTo="Conceptual-Relationship" disposition="change-needed">
+  <semanticate:obligation>Author and revise independent directed records, guarding all writer paths.</semanticate:obligation>
+  <semanticate:basis>Propose one owned leaf per edge with a required triple, separate production keys, exact scalar spelling and a single-proposal duplicate override. Sections A–C specify primitive grants and a private Core guard. A generic valid set can bypass confirmation if restore-only protection is simply lifted. No public SDK or wire schema revision. Hosts lacking the provider may refuse enriched files.</semanticate:basis>
+ </semanticate:assessment>
+ <semanticate:record id="LocalReferences-Return"><![CDATA[
+Section D and LocalReferencesI reuse one Flint panel for Register, Structure and Graph. Two equal captions can be selected independently. Two paths to one ID remain distinct. Only an explicit passage choice navigates source. The scoped C proposal and DW-078 to DW-080 reconciliation leave wider interface work open.
+ ]]></semanticate:record>
+ <semanticate:record id="Design-I-Return-Return"><![CDATA[
+Algorithmica Balance Gate I · implementer assessment. A defines identity and admission. B follows confirmation, effects, inverse and rejection through the writer. C reuses native deletion and Save. D bounds observation and withdrawal. The Semantex specifies the control sequence and actual cutoffs. Residual prose explains source correspondence, alternatives, costs and authority.
+Earlier decisions.md lines 80–81 leave “preserve both IDs” and “check truncation” operationally open. B faithfully distinguishes editing one ID from creating a second. The Graph slice in presentation.stx admits both endpoints together and exposes omissions through a full paged list. That budget is a proposed amendment, as are the production keys, predicate restrictions, grant mapping and Core guard. The discriminating risk is a perfectly valid retarget onto an existing triple through a generic write. N4 checks that refusal. Recommend the scoped design subject to independent balance assessment and human disposition. No general relationship rule follows.
+ ]]></semanticate:record>
+ <semanticate:record id="Focused-Qualification-Proposal-Return"><![CDATA[
+Propose exactly qualification.md A–C. One native group N1–N4, one Chrome journey, targeted owner controls, TypeScript, production build and structural validation. Return one pinned evidence summary and one fresh live disposable Flint specimen. No expansion or execution of this plan here.
+ ]]></semanticate:record>
+ <semanticate:record id="Boundaries-And-Momentum-Return"><![CDATA[
+Documentation only. Current play and independent work remain in place. No construction, qualification, integration, retirement or publication to main. Apply standing ephemeral-data and retirement policy at the authorised gate. Independent assessment and Human Approval III remain necessary before applicable consolidation.
+ ]]></semanticate:record>
+ <semanticate:review-request id="Conceptual-Relationship-I-Human-Approval-II" status="pending">
+  <semanticate:scope>Do you approve Design I including the native vocabulary, private Core guard, authority mapping, predicate and presentation choices, authorise bounded construction and explicitly authorise qualification.md A–C in the same return?</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
