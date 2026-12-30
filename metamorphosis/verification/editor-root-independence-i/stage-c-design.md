@@ -2,7 +2,7 @@
 
 **Construction authorised under [R1–R4](stage-c-decisions.md).** Give the existing Gloss type one explicitly declared independent-root context. Reproduce the complete supported composition into the original Document and create its first association in the same reversible edit. The draft stays available on refusal.
 
-[Commission](stage-c-design-commission.smp) · [Accepted B](stage-b-acceptance.md) · [Five Whats](stage-c-ontology.md) · [Context](stage-c-context.alg.md) · [Fidelity](stage-c-fidelity.alg.md) · [Commit](stage-c-commit.alg.md) · [Candidate Semantex](stage-c-presentation.stx) · [Consolidation](stage-c-consolidation.alg.md)
+[Commission](stage-c-design-commission.smp) · [Accepted B](stage-b-acceptance.md) · [Five Whats](stage-c-ontology.md) · [Context](stage-c-context.alg.md) · [Fidelity](stage-c-fidelity.alg.md) · [Commit](stage-c-commit.alg.md) · [Approved Semantex](stage-c-presentation.stx) · [Construction and qualification](stage-c-construction-i.md) · [Consolidation](stage-c-consolidation.alg.md)
 
 ## One construction, ordered dependencies
 
@@ -25,7 +25,7 @@ A read-only investigation of existing paths used disposable in-memory graphs wit
 
 ## Authorised qualification plan
 
-Before implementation pin the current equivalent of the B executable, subject to a new commission. Keep the earlier B evidence separate. Record baseline failures for missing capabilities as such. Preservation controls should already pass. Compare a full native image at each boundary including active identities, typed endpoints, payloads, order, owner revision, history sides, dirty state, deliveries and binding writes.
+The [construction commission](stage-c-construction.smp) authorises this plan. Pin the B-equivalent executable before implementation. Keep the earlier B evidence separate. Record baseline failures for missing capabilities as such. Preservation controls should already pass. Compare a full native image at each boundary including active identities, typed endpoints, payloads, order, owner revision, history sides, dirty state, deliveries and binding writes.
 
 ~~~algorithmica
 fixture D clean at d, T = "five words again", selection [5,10) = "words"
@@ -72,7 +72,7 @@ The counts above are deltas relative to D0. D0 uses a real Document with princip
 
 **Continuity check.** Attempt a stale action from a retained A occurrence after retirement and Undo. Test restoration of G′ through D Undo and Redo with fresh mounted borrows. Do not reinterpret a valid longstanding owned lease as a draft borrow. Enter Type, undo the completed descriptor edit, redo it, clear it, reject whitespace-only input and confirm that a literal colon and the exact existing multiline spelling survive. Activate suggestion selection during composition only after the IME finishes. Hide the draft panel, withdraw T, reopen G without a source and check the same body, Type and journal remain available.
 
-**Preservation selection.** Later use the affected independent graph, occurrence, editor-root, singleton/adoption, satellite-a, application-authority, semantic-realignment-completion and standoff-coverage controls, existing neutral and occurrence journeys and directly affected satellite-a Chrome cases, TypeScript and isolated build. Retain duplicate/detach, plain copy, independent Opens, manual Save and index failure coverage. Adapt only the expectations for the superseded initial wording control. Pin new failures before code, including missing joint preparation. No extensive unrelated regression programme. Physical IME, heap, latency and arbitrary provider scope remain unqualified.
+**Preservation selection.** Use the affected independent graph, occurrence, editor-root, singleton/adoption, satellite-a, application-authority, semantic-realignment-completion and standoff-coverage controls, existing neutral and occurrence journeys and directly affected satellite-a Chrome cases, TypeScript and isolated build. Retain duplicate/detach, plain copy, independent Opens, manual Save and index failure coverage. Adapt only the expectations for the superseded initial wording control. Pin new failures before code, including missing joint preparation. No extensive unrelated regression programme. Physical IME, heap, latency and arbitrary provider scope remain unqualified.
 
 ## Estimated work and residency
 

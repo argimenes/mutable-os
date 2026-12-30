@@ -1,0 +1,8 @@
+(node:94996) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+computed CSS ["saffron","saffron","saffron","",""]
+PASS scoped CSS parity, isolation, shared leases, refusal, release and disposal
+PASS native null-owner Texts, descriptor, Unicode selection, delete, insert and history
+PASS native Block-owned bold range, measured run style and isolated second history
+PASS synthetic composition, withdrawal, retained remount, read-only, disposal and fresh individual

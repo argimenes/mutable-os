@@ -1,0 +1,12 @@
+(node:95104) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:95105) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+(node:95105) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS native reversed emoji selection, Type replay, nested N, order, Hide, Resume, Keep editing and Save exclusion
+PASS stale submission, explicit reconfirmation, receiving Commit, injected mount failure and reopen, Undo, Redo, manual Save, reopened resident editor
+(node:95105) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS review current selection, explicit discard, tab withdrawal and Window close cancel then confirm

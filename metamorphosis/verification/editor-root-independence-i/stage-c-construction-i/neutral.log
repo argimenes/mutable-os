@@ -1,0 +1,8 @@
+(node:94965) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+PASS native principal entry, nested N/C, empty independent K2, scoped style and observer
+PASS exact six authored effects, shared projection, native Bold [1,2), insertion, movement and retirement
+PASS restored A reverses B movement, six Undo and six Redo, stale input excluded
+PASS reparent and inverse, child editing while K closed, remount and native boundary navigation
+PASS deliberate disposal closes all graph occurrences, separate graph remains editable

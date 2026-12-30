@@ -27,8 +27,8 @@
             focus="first eligible Text by native entry, empty root offers Insert Text"
             selection="directed DOM UTF-16 gaps converted by the local Text port, preserve selection on toolbar activation">
           <d:projection name="body" from="actual ordered content recursively" owner="shared ordered Gloss, Container and native Text providers"/>
-          <d:action label="Bold" guard="eligible local range" effect="apply native Block-owned Bold"/>
-          <d:action label="Italic" guard="eligible local range" effect="apply native Block-owned Italic"/>
+          <d:action label="Mark Bold" guard="eligible local range" effect="apply native Block-owned Bold"/>
+          <d:action label="Mark Italic" guard="eligible local range" effect="apply native Block-owned Italic"/>
           <d:action label="Insert Text" guard="eligible destination" effect="after selected Text or append inside selected host, focus new Text"/>
           <d:action label="Insert Container" guard="eligible destination" effect="same slot rule, native empty host"/>
           <d:action label="Move earlier" guard="movable with predecessor" effect="one native placement"/>
@@ -49,6 +49,7 @@
     <d:when mode="stale or withdrawn source">
       <d:refusal keep="independent draft and history" on="show exact reason, release stale preview, disable Commit"/>
       <d:action label="Reconfirm source" guard="same live Open, uninterrupted actual Text and exact unchanged extent and preimage" effect="show current context and bind fresh revision only, no submission"/>
+      <d:action label="Confirm new source" guard="reviewed eligible selection in same Open at same revision" effect="replace intention without Commit"/>
       <d:action label="Review new selection" guard="same live Open and eligible selected extent" effect="show new excerpt, require explicit confirmation before retry"/>
     </d:when>
     <d:when mode="missing provider, unsupported field or denied authority">
@@ -60,6 +61,7 @@
     </d:when>
     <d:when mode="definite success">
       <d:nativeEditor root="actual receiving Gloss in original Open" history="ordinary Document Undo and Redo, manual Save"/>
+      <d:action label="Reopen Gloss" guard="known installed result" effect="remount only this exact resident Gloss"/>
       <d:refusal on="projection failure after Commit" keep="confirmed resident result, offer reopen without another Commit"/>
     </d:when>
     <d:action label="Hide draft" effect="withdraw occurrence only, retain Type, provisional work and journal"/>

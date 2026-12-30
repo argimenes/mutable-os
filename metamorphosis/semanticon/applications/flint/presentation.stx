@@ -158,10 +158,10 @@
       d:ownership="the selected Document Editor owns native writing and history; ELW owns query and preview; successful link joins normal Undo/Redo and dirty tracking; Save remains manual"
       d:retirement="withdraw with the source occurrence or revision; restore eligible selection on dismissal"
       d:work="explicit activation only; one weak callback per mounted eligible Text; no editor input observer, Document scan or Cabinet discovery"/>
-  <d:interaction name="localGloss" source="../../../verification/satellite-block-reconsideration-i/stage-a.stx"
-      d:sequence="Create Gloss with Gloss Type (optional) and Initial wording, then open native content on Commit. Inspect Gloss and Unattached Glosses use the same container editor."
-      d:ownership="temporary fields are excluded from Save. Native children, formatting, order and explicit type changes use separate current Document edits."
+  <d:interaction name="localGloss" source="../../../verification/editor-root-independence-i/stage-c-presentation.stx"
+      d:sequence="Create Gloss captures an eligible range or word. Author optional Type and ordered native content. Commit opens the new resident Gloss. Inspect and Unattached Glosses use its ordinary editor."
+      d:ownership="one independent draft journal covers completed Type, child, order and formatting edits. Save excludes it. Commit adds the complete native Gloss and first use in one Document edit. Subsequent resident changes use Document history."
       d:deletion="Preview the selected Gloss, children, uses and dependent relationships with required ends and retained peers. Cancel or confirm that complete plan once. A changed or unsupported plan requires new review."
-      d:retirement="withdraw preview and mounts with the source, retain live refused draft for copying"
+      d:retirement="Hide and withdrawal release presentation. Resume retains the graph in this Window. Reconfirm unchanged source or review a new selection. Confirm terminal loss and block unresolved discard."
       d:work="explicit demand only, existing Standoff paint and native child editors"/>
 </d:application>

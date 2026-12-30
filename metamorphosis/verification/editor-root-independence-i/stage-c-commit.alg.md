@@ -1,6 +1,6 @@
 # C3 · Commit one Gloss with its first use
 
-**Installed conflict.** [extensions/gloss.mts 235–307](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/extensions/gloss.mts#L235-L307) creates a root and one Text, uses an empty authored Standoff array to admit initial descriptors, then supplies a protected first placement. [core/local-references.ts 180–235](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/core/local-references.ts#L180-L235) requires two creations, two placements and no child seeds in that first-use shape. [core/graph.ts 613–678](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/core/graph.ts#L613-L678) chooses a reference patch **or** seeded Standoff. [core/standoff.ts 600–644](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/core/standoff.ts#L600-L644) makes a different SemanticPlan for each. Simply removing the length checks could silently drop Bold. Submitting a second edit can leave an orphan or make Undo reverse only the use.
+**Conflict observed at B.** [extensions/gloss.mts 235–307](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/extensions/gloss.mts#L235-L307) creates a root and one Text, uses an empty authored Standoff array to admit initial descriptors, then supplies a protected first placement. [core/local-references.ts 180–235](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/core/local-references.ts#L180-L235) requires two creations, two placements and no child seeds in that first-use shape. [core/graph.ts 613–678](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/core/graph.ts#L613-L678) chooses a reference patch **or** seeded Standoff. [core/standoff.ts 600–644](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/core/standoff.ts#L600-L644) makes a different SemanticPlan for each. Simply removing the length checks could silently drop Bold. Submitting a second edit can leave an orphan or make Undo reverse only the use.
 
 ## Approved timeline and authority
 
@@ -13,7 +13,7 @@ T0 invoke from Flint in D
   keep draft lifetime separate from modal, lease, preview, history and file
 T1 edit privately
   draft Text, marks, placement, Type and replay -> B writer only
-  D edit or replay -> D only, mark source stale, do not retarget or scan drafts
+  D edit or replay -> D only, expire old submission, distinguish continuity under R1
   manual Save D -> only already committed D data
   mount failure -> release partial view, preserve existing draft and show recovery
 T2 Commit explicitly
@@ -39,7 +39,10 @@ T4 install and publish
   one structural edit with participants and semantic patch, one inverse, revision d+1
   activate translated graph, install local ranges and catalogue, stamp relationships
   record journal and revision before first observer, acknowledge internally, publish coherent affected channels
-  return the existing changed receipt and correlate with the prepared G′
+  correlate the invocation witness with d+1 and the exact prepared G′ before presentation
+  check the new memberships, ordered contents, Type and writer-issued handles in this Open
+  on lost public return trust the definitive installation, never offer a second Commit
+  on discrepancy retain G, disclose the problem and keep resubmission blocked
   release authoring pause, resolve outcome below, no Save or indexing
 ~~~
 
