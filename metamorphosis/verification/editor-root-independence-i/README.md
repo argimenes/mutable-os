@@ -1,6 +1,6 @@
 # Editor Root Independence I
 
-**[Human Approval III · IMP-I-034](acceptance.md)** · Basic Gloss accepted. Interface refinement deferred under DW-080.
+**[Human Approval III · IMP-I-034](acceptance.md)** · Basic Gloss accepted. Interface refinement deferred under DW-080. [Batch decision pending](reclamation-manifest-i.md).
 
 **[Stage C Correction I · original annotation fields and Keep editing](stage-c-correction-i.md)** · [Focused authority](stage-c-correction.smp) · Corrected Flint play on port 65188.
 

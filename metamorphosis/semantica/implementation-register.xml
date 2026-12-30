@@ -1063,6 +1063,7 @@
     <implementationAcceptance status="accepted">
       <ref role="Human-Approval-III" revision="84a9c745afdcf57d515d55a455bfdebd362636e0" path="metamorphosis/verification/editor-root-independence-i/approval-iii-and-consolidation-i.smp" fragment="Approval-III"/>
       <ref role="approved-review" revision="19ae23f18fb2618ea1c3e5a75e878ab90fbb4734" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i-return.smp"/>
+      <ref role="published-integration" revision="10b73b260f47b61efcd712460eae32a8e2989f09" path="metamorphosis/verification/editor-root-independence-i/acceptance.md"/>
     </implementationAcceptance>
   </implementation>
 </implementationRegister>
