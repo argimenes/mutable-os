@@ -68,7 +68,7 @@
     <d:interaction d:input="Close Flint" d:sequence="block unresolved disposition, confirm volatile loss for live authored work before terminal disposal"/>
     <d:interaction d:input="installation acknowledged" d:sequence="release only the submitted draft version, no duplicate Commit on failed delivery"/>
     <d:action label="Cancel" guard="no unresolved submission" effect="zero Document change, confirm discard for authored or provisional work"/>
-    <d:action label="Keep editing" guard="discard question" effect="return to same draft and history"/>
+    <d:action label="Keep editing" guard="discard question" effect="restore live draft focus and lawful directed selection, preserve Type, content and history" fallback="eligible mounted draft Text or Insert Text when empty, never the source"/>
     <d:action label="Discard draft" guard="explicit confirmation and no pending outcome" effect="dispose this graph only and restore eligible trigger focus"/>
     <d:interaction d:input="Escape" d:sequence="defer to IME and suggestion list first, otherwise request Cancel"/>
     <d:interaction d:input="occurrence withdrawal or failed mount" d:sequence="release P1 terminal hooks, input, previews and P2 assets, preserve separately held graph"/>

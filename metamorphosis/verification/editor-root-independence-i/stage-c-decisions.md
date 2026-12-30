@@ -47,6 +47,12 @@ The [Five Whats](stage-c-ontology.md) and source tables preserve intent, history
 
 **Held.** Keep [DW-079](../../semantica/deferred.md#dw-079-native-draft-admission) open through construction and assessment. [DW-078](../../semantica/deferred.md#dw-078-satellite-follow-on) is unchanged. No accepted Implementation Register action. Stage C Construction I is commissioned. Focused qualification, Flint authorial play and independent review precede Approval III. [Consolidation](stage-c-consolidation.alg.md) then requires distinct approval for integration and housekeeping. Conceptual relationship and graph/Structure recovery, other SatelliteBlocks, reactive domains, labels, extended point semantics and broader interchange need subsequent authority.
 
+## Correction I · before Approval III
+
+“Agreed on both recommendations! Let's capture Q1 and Q2 in Algorithmica and prepare the Stage C Correction I Semantication for Astra. Keep the qualification focused. But let's keep things moving after this.”
+
+[Exact authority](stage-c-correction.smp) · [Q1](stage-c-fidelity.alg.md) · [Q2](stage-c-commit.alg.md). Independent source review identified two correspondence defects. Its assessment covered the published source and evidence without an executable rerun or human play. The six decisions and R1–R4 stand. Only the focused corrections and qualification are authorised. Integration and reclamation stay held.
+
 ## Glossary
 
 [Assembly](../../ontology/glossary.md#term-assembly) is one proposed compound change. [Property](../../ontology/glossary.md#term-property) is an authored annotation. [Occurrence](../../ontology/glossary.md#term-occurrence) means one mounted presentation.

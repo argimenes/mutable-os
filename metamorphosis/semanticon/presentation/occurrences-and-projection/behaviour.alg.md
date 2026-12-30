@@ -131,6 +131,15 @@ mountComposition -> present the chosen member with registered providers
 
 [Stage C authority](../../../verification/editor-root-independence-i/stage-c-decisions.md) · R2 retains G beyond the panel and confirms loss on deliberate Window closure. Released occurrences never revive.
 
+[Stage C Correction I](../../../verification/editor-root-independence-i/stage-c-correction.smp)
+
+~~~algorithmica
+on Keep editing after draft discard question
+  restore the current draft Text occurrence and lawful directed selection or live authoring control
+  if unavailable -> another eligible mounted draft Text or Insert Text for empty G
+  keep source intention separate, never revive retired authority or fall back to D
+~~~
+
 ## Glossary
 
 - [Occurrence](../../../ontology/glossary.md#term-occurrence) — Current eligible mount and dependent local effects.

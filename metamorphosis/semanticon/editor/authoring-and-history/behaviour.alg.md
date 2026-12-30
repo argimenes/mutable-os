@@ -194,6 +194,15 @@ one admitted independent graph -> one writer and one native journal
 
 [Stage C authority](../../../verification/editor-root-independence-i/stage-c-decisions.md) · R1 requires explicit source reconfirmation and fresh submission. R3 acknowledges the installed joint edit before delivery, with one inverse.
 
+[Stage C Correction I](../../../verification/editor-root-independence-i/stage-c-correction.smp)
+
+~~~algorithmica
+on refused closed-profile annotation
+  retain both exact authored images, revisions and Undo and Redo states
+  no transaction, publication or receiving capture
+on admitted annotation -> ordinary native draft journal only
+~~~
+
 ## Glossary
 
 - [Commit](../../../ontology/glossary.md#term-commit) — Admitted native authored effect with coherent observation.

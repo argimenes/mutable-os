@@ -277,6 +277,15 @@ native Text mark -> actual Block owner and local scalar gaps
 
 [Stage C authority](../../../verification/editor-root-independence-i/stage-c-decisions.md) · R4 preserves two distinct overlapping local annotations and one receiving use through one joint semantic plan.
 
+[Stage C Correction I](../../../verification/editor-root-independence-i/stage-c-correction.smp)
+
+~~~algorithmica
+on restricted native annotation
+  check all original own fields including non-enumerable fields before projection
+  reject unsupported command or extent fields without editing either graph
+  detach only admitted intent and preserve final authority checks
+~~~
+
 ## Glossary
 
 - [Anchor handle](../../../ontology/glossary.md#term-anchor-handle) — Working reference to a scalar gap and affinity held by live local borrowers.

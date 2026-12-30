@@ -223,6 +223,27 @@ on definitive disposition
   no durable outcome log, audit trail, retained mutation receipts or recoverable persisted draft
 ~~~
 
+## Q2 · Keep editing restores native authoring focus
+
+[Approved correction](stage-c-correction.smp#Q2)
+
+~~~algorithmica
+Cancel / request discard of authored G
+  remember actual eligible draft authoring focus/occurrence before prompt where available
+  retain G, its writer and journal; no effect on D
+Keep editing
+  dismiss warning WITHOUT discard
+  if remembered native Text occurrence is still current and eligible
+    restore its authoring focus and lawful local caret/selection using existing facilities
+  else if a live eligible native Text occurrence exists in this mounted draft
+    focus a suitable existing native entry point (do not revive stale addresses)
+  else
+    focus a meaningful existing draft authoring control (e.g. Insert Text for empty G)
+  no focus to withdrawn DOM, expired occurrence or receiving Document as fallback
+  next eligible ordinary typing acts on intended G Text, not source D
+  preserve history, Type, topology, focus locality and lifetime
+~~~
+
 ## Glossary
 
 [Assembly](../../ontology/glossary.md#term-assembly) is a proposed compound edit. [Revision](../../ontology/glossary.md#term-revision) counts writer publications. [Segment](../../ontology/glossary.md#term-segment) is one anchored extent. [Occurrence](../../ontology/glossary.md#term-occurrence) is one mounted view.

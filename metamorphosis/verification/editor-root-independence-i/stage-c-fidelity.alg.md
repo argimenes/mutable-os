@@ -96,6 +96,26 @@ mixed fixture (small disposable graph and receiver)
   manual Save / independent reopen -> stable wire correspondence for both
 ~~~
 
+## Q1 · Validate the original native annotation intent before projection
+
+[Approved correction](stage-c-correction.smp#Q1)
+
+~~~algorithmica
+closed-profile native authoring admission
+  receive actual raw annotation intent through live qualified borrow
+  verify original own field inventory BEFORE transformation can erase a field
+    exact annotation kind and supported type, exact admitted command/extent fields
+    unsupported own field (including non-enumerable) -> precise ordinary refusal
+    no silent projection, subset admission or conversion to an admitted lesser meaning
+  detach/capture only the fully admitted native intent under existing boundary
+  preserve existing lifetime, revision, authority and writer guards
+    do not execute untrusted accessor/provider activity in installation
+    reprove final borrow/authority after validation where existing contract requires
+  authorised supported intent -> existing native writer
+  known refusal -> G and D unchanged (native content, marks, histories, revisions, deliveries)
+  no new receiving effect or capture on typing
+~~~
+
 ## Glossary
 
 [Property](../../ontology/glossary.md#term-property) names the authored annotation. [Segment](../../ontology/glossary.md#term-segment) is an identified extent. [Text gap](../../ontology/glossary.md#term-text-gap) counts preceding Unicode scalars in one Text. [Order](../../ontology/glossary.md#term-order) is local to a parent role.

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Editor-Root-Independence-Stage-C-Correction-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="bounded-conformity-corrections-before-approval-iii"
+ date="2026-12-30">
+
+ <semanticate:authority><![CDATA[
+Human Architect, following independent architectural and source-level assessment of Stage C Construction I:
+
+“Agreed on both recommendations! Let's capture Q1 and Q2 in Algorithmica and prepare the Stage C Correction I Semantication for Astra. Keep the qualification focused. But let's keep things moving after this.”
+
+Authorise ONE small correction increment, Q1 and Q2 only. The original Stage C design, the six approved dispositions and R1–R4 remain governing. Independent review accepted the underlying architecture, contextual membership, one native independent writer, joint receiving effect, source reconfirmation, draft lifetime, ephemeral installation acknowledgement and mixed-mark fidelity. Two remaining correspondence defects were identified: unsupported annotation fields can be projected away before profile validation, and Keep editing still tries to restore focus to the superseded textarea.
+
+The independent assessment was of the exact published product source and reported native/browser evidence. It confirmed that the evidence and handback commits did not change the tested product tree, but did not rerun the executable or exercise the live specimen. Q1 is a source-level counterexample, NOT an observed loss of authored data during normal Flint use. Q2 is a definite stale presentation call site, NOT a claim of an observed keystroke landing in the receiving Document. Establish actual red observations in disposable qualification.
+
+Do not open another design cycle or revisit C1–C4/R1–R4. Record these two refinements as approved governing Algorithmica (and corresponding Semantex for Q2) before code; correct only actual correspondence. Complete focused red/green qualification, publish a precise handback, and promptly return for independent disposition and Human Approval III with authorial play. No new feature, broader graph interchange, opacity policy, persistence, command framework, focus manager, or optimisation programme. No automatic approval or acceptance-register closure. Consolidation and reclamation remain held until their agreed separate authority.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="excluded-original-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="preserved-satellite-refinement" branch="review/satellite-block-reconsideration-i" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230"/>
+ <semanticate:baseline role="stage-b-tested-executable" revision="b52991359d0a2384638551818082d178e25c0737"/>
+ <semanticate:baseline role="stage-c-design" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c"/>
+ <semanticate:baseline role="stage-c-construction-authority" revision="be748da622c0263e24cd22317b19a7e57469f436"/>
+ <semanticate:baseline role="stage-c-tested-executable" revision="c194942db6167c00d15c6a778bb5a4d54163dbf5"/>
+ <semanticate:baseline role="stage-c-evidence" revision="295d01bf56a3092c32400835612147757036a0be"/>
+ <semanticate:baseline role="stage-c-published-handback" branch="review/editor-root-independence-i" revision="2cdb90ff24996a9edd679afa7fefcbcd3b859ff5"/>
+
+ <semanticate:artifact role="construction-authority" revision="be748da622c0263e24cd22317b19a7e57469f436" path="metamorphosis/verification/editor-root-independence-i/stage-c-construction.smp"/>
+ <semanticate:artifact role="approved-dispositions" revision="be748da622c0263e24cd22317b19a7e57469f436" path="metamorphosis/verification/editor-root-independence-i/stage-c-decisions.md"/>
+ <semanticate:artifact role="construction-evidence" revision="295d01bf56a3092c32400835612147757036a0be" path="metamorphosis/verification/editor-root-independence-i/stage-c-construction-i.md"/>
+ <semanticate:artifact role="construction-handback" revision="2cdb90ff24996a9edd679afa7fefcbcd3b859ff5" path="metamorphosis/verification/editor-root-independence-i/stage-c-construction-i-return.smp"/>
+ <semanticate:artifact role="approved-fidelity" revision="295d01bf56a3092c32400835612147757036a0be" path="metamorphosis/verification/editor-root-independence-i/stage-c-fidelity.alg.md"/>
+ <semanticate:artifact role="approved-commit-and-lifetime" revision="295d01bf56a3092c32400835612147757036a0be" path="metamorphosis/verification/editor-root-independence-i/stage-c-commit.alg.md"/>
+ <semanticate:artifact role="presentation" revision="2cdb90ff24996a9edd679afa7fefcbcd3b859ff5" path="metamorphosis/verification/editor-root-independence-i/stage-c-presentation.stx"/>
+ <semanticate:artifact role="held-consolidation" revision="295d01bf56a3092c32400835612147757036a0be" path="metamorphosis/verification/editor-root-independence-i/stage-c-consolidation.alg.md"/>
+ <semanticate:artifact role="Q1-borrow-boundary" revision="c194942db6167c00d15c6a778bb5a4d54163dbf5" path="metamorphosis/chrysalis-i/shared/borrowed-editor.ts"/>
+ <semanticate:artifact role="Q1-closed-profile" revision="c194942db6167c00d15c6a778bb5a4d54163dbf5" path="metamorphosis/chrysalis-i/extensions/gloss-composition.mts"/>
+ <semanticate:artifact role="Q2-panel" revision="c194942db6167c00d15c6a778bb5a4d54163dbf5" path="metamorphosis/chrysalis-i/mutable/providers/flint-gloss.mts"/>
+ <semanticate:artifact role="Q2-native-view" revision="c194942db6167c00d15c6a778bb5a4d54163dbf5" path="metamorphosis/chrysalis-i/mutable/providers/flint-gloss-draft.mts"/>
+ <semanticate:artifact role="native-controls" revision="c194942db6167c00d15c6a778bb5a4d54163dbf5" path="metamorphosis/chrysalis-i/test/gloss-composition.test.mjs"/>
+ <semanticate:artifact role="mounted-journey" revision="c194942db6167c00d15c6a778bb5a4d54163dbf5" path="metamorphosis/chrysalis-i/qualification/satellite-a/browser.mjs"/>
+
+ <semanticate:mandate id="Preflight" title="Preserve qualification and proceed on the same lineage"><![CDATA[
+Read applicable repository instructions (AGENTS.md, Constitution, Semanticate IV, owning Semanticon, Algorithmica Balance Gate and Semantex). Record this exact human approval and the two refined normative witnesses on review/editor-root-independence-i. Update stage-c-fidelity.alg.md and the owning Standoff/authoring correspondence for Q1; stage-c-commit.alg.md or its existing applicable lifecycle section, stage-c-presentation.stx and corresponding Flint/editor Semantex and occurrence semantics for Q2. Use the canonical existing homes; avoid redundant architecture documents. Add a concise Stage C correction review/evidence record. Preserve previous immutable design, authority and evidence pins rather than rewrite historical claims.
+
+Verify actual review head against 2cdb90ff24996a9edd679afa7fefcbcd3b859ff5 and product tree against tested C tree 1ca6fd4f317a05eb4b9258922f30c7955cf30f67 at c194942db6167c00d15c6a778bb5a4d54163dbf5. If advanced, identify exact changes and resolve only within existing authority, never reset another author's work. Preserve main, semantica-chrysalis, original excluded experiment and other protected refs, unique canonical unstaged SQLite script edit, worktrees, shared installations, real Cabinets and live authorial sessions. Preserve all seven reported play specimens (ports 50631, 58920, 49990, 49991, 50476, 53605, 63219), including C's possibly unsaved volatile drafts; do not reload, overwrite or shut them down. Verify only relevant preservation, no new whole-repository inventory. Use a disposable isolated fixture/build for the corrections.
+
+Prior Stage C evidence remains: 115 native passes (16 C + 99 affected preservation), 23 overlapping Chrome checkpoints (5+4+11+3), TypeScript and isolated production build. These results belong to c194942d, not automatically to the corrected executable. Do not rerun the entire campaign or relabel earlier results as newly measured.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Q1" title="Validate the original native annotation intent before projection"><![CDATA[
+The approved C2 closed-profile fidelity law forbids silently abandoning unsupported supplied fields before admission. At c194942d, shared/borrowed-editor.ts:103–109 uses:
+    cmd = {...cmd};
+    readOnly(cmd);
+before calling the real writer. extensions/gloss-composition.mts:23–30 and 54–64 use Reflect.ownKeys to check the profile shape, yet receive a shallow projected object. An own non-enumerable unsupported annotation field can disappear in the spread before the validator sees it. Existing tests use a non-enumerable opaque Block field but regular enumerable annotation fields. This is an implementation discrepancy in an already approved contract, not new general support for opaque input.
+
+~~~algorithmica
+closed-profile native authoring admission
+  receive actual raw annotation intent through live qualified borrow
+  verify original own field inventory BEFORE transformation can erase a field
+    exact annotation kind and supported type, exact admitted command/extent fields
+    unsupported own field (including non-enumerable) -> precise ordinary refusal
+    no silent projection, subset admission or conversion to an admitted lesser meaning
+  detach/capture only the fully admitted native intent under existing boundary
+  preserve existing lifetime, revision, authority and writer guards
+    do not execute untrusted accessor/provider activity in installation
+    reprove final borrow/authority after validation where existing contract requires
+  authorised supported intent -> existing native writer
+  known refusal -> G and D unchanged (native content, marks, histories, revisions, deliveries)
+  no new receiving effect or capture on typing
+~~~
+
+Find the narrowest correction at the existing validation boundary, not a second validator or command framework. An own-field check on the original request must precede losing the evidence; do not merely change Reflect.ownKeys on the already projected object. Keep existing safe detachment and freshness discipline; avoid introducing a new callback or unsafe getter/reentry path before the writer's final guard. Preserve ordinary non-profile and read-only port semantics. Do not broaden the profile or redesign the SDK.
+
+Focused red/green discriminator, using the actual C native draft and live eligible Text containing e.g. "abcd" (NOT an empty Text or intrinsically invalid range):
+~~~algorithmica
+G at g with A="abcd", D at d, capture comparison images and current history/counters
+  cmd := { kind:"annotate", type:"core/bold@1", start:0, end:1 }
+  add own non-enumerable field meta = {origin:"unsupported"} to cmd
+    (Object.defineProperty with enumerable:false)
+  submit through the actual restricted borrowed editor at g
+  red at pinned C: determine actual outcome; a successful ordinary Bold alone violates law
+  corrected green: refuse unsupported field, no G or D effect
+    no changed native mark/property/extent, revision, transactions or publication
+    both Undo/Redo states and exact authored images unchanged
+  submit same valid supported command WITHOUT extra field -> native Bold succeeds once in G
+    D unchanged; ordinary history remains lawful
+~~~
+The red must exercise the actual path, not just demonstrate JavaScript spread in a standalone example. If a separate guard already refuses on the actual executable, report exact witness and why, rather than altering needless code. Reuse the existing closed-profile test or add one tiny focused case; keep previous Blocks/metadata/points, read-only and revoked-borrow protections. No mass adversarial-object suite, no arbitrary rich data or schema expansion. Retain the qualified R4 mixed-mark Commit/replay witness as a preservation control.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Q2" title="Keep editing restores native authoring focus"><![CDATA[
+At c194942d, flint-gloss.mts:142–145 runs content.querySelector('textarea')?.focus() after hiding the discard prompt. The approved C presentation is actual native editing: no body textarea exists. A no-op focus restore can leave focus on a disappearing prompt or outside the intended native draft editor. The mounted composition test at qualification/satellite-a/browser.mjs:168–170 checks retained content and Save exclusion, not the next authorial keystroke. Correct this stale affordance using the existing native occurrence, focus and selection facilities; no new global focus manager.
+
+~~~algorithmica
+Cancel / request discard of authored G
+  remember actual eligible draft authoring focus/occurrence before prompt where available
+  retain G, its writer and journal; no effect on D
+Keep editing
+  dismiss warning WITHOUT discard
+  if remembered native Text occurrence is still current and eligible
+    restore its authoring focus and lawful local caret/selection using existing facilities
+  else if a live eligible native Text occurrence exists in this mounted draft
+    focus a suitable existing native entry point (do not revive stale addresses)
+  else
+    focus a meaningful existing draft authoring control (e.g. Insert Text for empty G)
+  no focus to withdrawn DOM, expired occurrence or receiving Document as fallback
+  next eligible ordinary typing acts on intended G Text, not source D
+  preserve history, Type, topology, focus locality and lifetime
+~~~ 
+
+Keep actual current eligible source intent separate from draft focus. Resume and ordinary close behavior remain governed by R2; no implicit reselection of the receiving source or transfer of authority. If focus originated in a meaningful live draft control rather than Text, use the existing appropriate focus convention and do not fabricate a selection. Do not impose a new durable caret model. Preserve suggestion dismissal and IME ordering. Use the existing live native occurrence/entry point; avoid selector-only restoration of a detached or foreign surface. The empty-root fallback is the existing authoring control, not a hidden TextBlock.
+
+One focused mounted red/green witness added to the existing composition journey:
+  - Enter actual native draft content and set an explicit caret or range in its eligible Text.
+  - Cancel -> discard prompt -> Keep editing.
+  - On the baseline pin, observe actual focus and route of the next keystroke; distinguish stale call-site evidence from actual observed failure. On corrected executable, eligible native editor has focus and actual next keystroke changes intended draft Text only, not receiving T or other D state.
+  - Check draft history/correct contents and no extra disposal, writer or stale occurrence. Undo the test keystroke through native draft history if needed to preserve the original integrated journey fixture.
+  - If the original remembered target is unavailable, directly check a sensible live fallback in a tiny case only if needed to qualify the changed code; empty root remains authorable through existing Insert Text.
+No UI redesign, styling task, new shortcuts, or broad focus/keyboard test campaign.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Qualification" title="Minimum decisive qualification, no repeat campaign"><![CDATA[
+Use the already qualified C executable and test harness as the basis. Record both small baseline witnesses before the corrections, then exact green observations at the corrected product pin. Prefer a targeted test-name run or test/gloss-composition.test.mjs rather than all 115 tests; include the existing directly relevant mixed-mark, closed-profile and revocable-borrow checks. If the shared borrow change affects a directly related existing native control, run that small control, not the entire unrelated suite. Reuse the single existing mounted --composition journey with the Q2 focus witness and existing Commit/Undo/Redo/Save/reopen behaviour. Do not rerun neutral/occurrence/preservation Chrome campaigns unless a specific affected contract requires a tiny targeted check; justify any extra test. TypeScript check and isolated production build once at final pin. Preserve earlier test counts as historical; report actual new counts and exact executable.
+
+~~~algorithmica
+qualification gate
+  Q1 baseline discriminator + corrected refusal + valid positive control
+  Q2 baseline observation + corrected native focus + next-typing discriminator
+  directly affected preservation incl R4 and actual receiving one-effect journey
+  TypeScript and isolated build
+  no broader performance, stress, synthetic IME, heap, index or archaeology campaign
+  evidence -> independent reviewer, not automatic approval
+~~~
+
+The full proposal need not be retested merely because two narrow defects were corrected; if a correction expands beyond this scope or a new normative question arises, report the precise blocker instead of growing the programme. Keep Algorithmica Balance Gate proportionate: two short forward witnesses and reverse necessity, with the relevant source locator and test. This corrects implementation to established intent; no speculative innovation. The Human Architect specifically requests momentum after these corrections.
+
+Supply a corrected isolated Flint play entry point for human inspection if the tested build can be served without disturbing existing live instances. Keep old C launch at 63219 and its state intact; do not refresh it or force migration to a new build. If a fresh specimen is provided, use existing disposable fixture/harness, no elaborate new demonstrator. State the exact executable and which live link corresponds to it. If publishing a fresh live server is unavailable, disclose and give a minimal safe way for the Human Architect to exercise the corrected executable without overwriting existing live or unsaved work.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Return" title="Immediately return for the next gate"><![CDATA[
+Publish the exact received commission, approved Q1/Q2 Algorithmica and applicable Semantex correspondence, focused implementation, red/green observations, preservation results, build evidence, tested executable and evidence pins on the same clean review lineage. Return a concise Semanticate handback identifying only:
+ - Q1 corrected boundary and actual red/green native state, including valid positive control.
+ - Q2 corrected native focus and actual next-keystroke witness, including retained draft and unchanged receiving state.
+ - exact tested revision, evidence, directly relevant tests, TypeScript/build, and availability of corrected play.
+ - preserved earlier qualifications, seven specimens, protected refs and data; any unavoidable limitations or genuinely new blocker.
+ - Algorithmica Balance: obligation -> witness; implementation delta -> necessity; normative decisions unchanged.
+
+DW-079 remains open pending Approval III. DW-078, other deferred work and accepted register dispositions unchanged. Do not reopen the broad programme if both corrections pass; recommend immediate independent assessment and Human Approval III after actual authorial play. Do not silently claim the Human Architect has played or already accepted the corrected result.
+
+Consolidation is NEXT after the safe point, not part of this correction. No canonical integration/promotion, ref deletion, worktree removal, process shutdown, archival migration, Git maintenance or reclamation here. Following human scoped acceptance, proceed promptly to the separately authorised integration and one fresh itemised housekeeping manifest (batch approval possible) under stage-c-consolidation.alg.md. Preserve useful knowledge, genuine unique authored work and actual dependencies, not obsolete experiments for their own sake. Measure actual before/after local storage only during later authorised reclamation, not another exploratory inventory now. Then resume conceptual relationship and Graph/Structure recovery, followed by other SatelliteBlocks under their respective authority. Reactive domains, labels and wider clipboard remain held.
+
+This is the final planned targeted correction before Approval III, subject to actual evidence. No unnecessary further design or full regression cycle. LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>
