@@ -205,6 +205,25 @@ on admitted annotation -> ordinary native draft journal only
 
 [IMP-I-034 · scoped acceptance](../../../verification/editor-root-independence-i/acceptance.md) — One independent journal precedes a joint receiving edit for the fresh Gloss and first use. Source unlink preserves the Gloss.
 
+## Confirm one local conceptual relationship
+
+[Approved B and R1](../../../verification/conceptual-relationship-and-graph-structure-recovery-i/recovery.alg.md) · [Authority](../../../verification/conceptual-relationship-and-graph-structure-recovery-i/construction.smp#R1-Confirmation-Isolation)
+
+~~~algorithmica
+confirm one reviewed directed edge in the issuing invocation
+  require identical live lease, Open epoch, owner, revision and invocation
+  recheck endpoints, exact old and proposed images, edited ID and other matching IDs
+  exact duplicate → require deliberate override for this proposal alone
+  consume once through registered command, bind detached effect to actual lease
+  under writer guard verify materialised effect and applicable grants
+    create → root structure and root edit
+    change → leaf edit retaining descriptor and member IDs
+    remove → root structure, exact leaf only
+  failed proof → no publication, dirty change or history movement
+    even a second Open with identical saved records and revision cannot confirm
+  success → one reversible effect, replay actual identities without renewing proof
+~~~
+
 ## Glossary
 
 - [Commit](../../../ontology/glossary.md#term-commit) — Admitted native authored effect with coherent observation.

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Conceptual-Relationship-and-Graph-Structure-Recovery-I-Construction"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="human-approval-ii-and-bounded-construction"
+ date="2026-12-30">
+
+ <semanticate:authority><![CDATA[
+Following independent review of published Design I and the focused qualification proposal, the Architectural Assistant recommended Human Approval II, approval of the specific narrow Core guard, and explicit qualification authorisation with one refinement, R1 (Confirmation isolation).
+
+Human Architect:
+“Agreed on R1 and all of your recommendations! Let's grant Human Approval II, capture R1 in Algorithmica and prepare the Conceptual Relationship and Graph/Structure Recovery I Construction Semantication for Astra. LFG!”
+
+Human Approval II is GRANTED for the pinned Design I, including its disclosed new decisions. Explicit qualification authorisation is GRANTED for qualification.md A–C with R1 incorporated into N4. This dispatch authorises one scoped executable construction and qualification return. Apply the R1 refinement directly; no further design cycle is required.
+
+The independent assistant examined the published Algorithmica, Semantex, qualification plan, handback and relevant actual owner/source paths. The comparison of the accepted integration and Design I return showed two commits containing only the five documentary artifacts. The native edge carrier and the current generic Block Property mutation pathway support the proposed narrow admission guard. This is design assessment, not independent executable qualification.
+
+Proceed on the existing review lineage from the actual latest authorised revision. Confirm the reviewed publication and baseline correspondence. Retain the accepted product contracts and unrelated work. Do not merge, promote main, claim Human Approval III or consolidate the new programme until the subsequent independent review and authorial acceptance. LFG!
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="2cccce3352404ca151ef28b2b2b3e01a6f14ddab"/>
+ <semanticate:baseline role="accepted-editor-root-independence" revision="10b73b260f47b61efcd712460eae32a8e2989f09"/>
+ <semanticate:baseline role="qualified-prior-product" revision="8776fc335f24806f18b785e3fd028b1940a76ec2"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="approved-design" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845"/>
+ <semanticate:baseline role="reviewed-design-return" branch="review/conceptual-relationship-and-graph-structure-recovery-i" revision="b5585da4ef2d6fc88da3ad493eb59ce6bfdbffda"/>
+ <semanticate:artifact role="requirements" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/commission.smp"/>
+ <semanticate:artifact role="approved-algorithmica" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="approved-semantex" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/presentation.stx"/>
+ <semanticate:artifact role="approved-qualification-except-r1-delta" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/qualification.md"/>
+ <semanticate:artifact role="reviewed-handback" revision="b5585da4ef2d6fc88da3ad493eb59ce6bfdbffda" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/return.smp"/>
+
+ <semanticate:interpretation id="Construction-Purpose" inResponseTo="Conceptual-Relationship-and-Graph-Structure-Recovery-I">
+  <semanticate:meaning><![CDATA[
+Recover the conceptual dimension of a Document: native, freely authored directed relationships between its Glosses, and a functional minimal Local References Register, Structure and Graph through which the author may navigate and revise that network. The relationship has independent authored identity. Glosses and their conceptual relationships survive loss of a textual association. Only explicit authoring changes the Document. The three projections share exact Gloss selection but never force passage navigation.
+
+The Human Architect approves the actual Design I carrier and interaction as a bounded implementation of these previously agreed semantics. This is not approval of a universal relationship ontology, mandatory relationship Block representation, Cabinet-wide graph or final Gloss interface. One construction, one compact qualification return.
+  ]]></semanticate:meaning>
+ </semanticate:interpretation>
+
+ <semanticate:mandate id="Approved-Design-I" title="Implement the actual reviewed design, not a new design">
+ <![CDATA[
+Use the four pinned design artifacts and the original commission as the governing specification. Capture this approval and R1 in the existing recovery directory and the appropriate governing Algorithmica; keep the historical pinned proposal readable. No contradictory prospective rule.
+
+Approve Design I sections A–D in their actual scope:
+- Production extension contribution beside glossMember, separate from the restore-only incident fixture. One native non-reading owned leaf gloss/relation@1 per conceptual edge under gloss/relations@1, required non-inherited gloss/triple@1 descriptor with exact source, predicate and target. Same-owner exact Gloss identity proof. Identity belongs to the edge leaf, not the endpoint pair, wording or annotation. No universal Block representation of relationships.
+- Authored predicate: exact admitted well-formed scalar spelling, at least one non-White_Space scalar, single-line constraint excluding C0/C1 controls and U+2028/U+2029. Preserve admitted whitespace, case and combining marks; no semantic normalisation. Free vocabulary; optional suggestions, never mandatory ontology. Exact directed duplicate policy with explicit single-proposal override, no stored override flag. Allow cycles, self-links and separate parallel identities.
+- Native authoring via current registered commands and the actual issuing lease/writer; creation uses approved structure and receiving root edit, change uses leaf edit, removal uses structure. Existing history and actual final grant checks govern. Unchanged endpoints are not changed participants and acquire no speculative edit permission requirement. No new grant, borrowed authority, public SDK change or wire schema revision.
+- The specific private guard in section B is APPROVED: opt-in guarded dependent leaf declaration; protected immutable intent correlated across router detachment and lease to actual writer invocation; exact shape, identity, owner, issuing epoch, before/proposed images, active endpoints, current revision and authority; consume once. Core validates the authorised effect without domain-specific keys or duplicate semantics. Duplicate policy stays in the extension. Guard direct and generic mutations of protected leaves, including creation, descriptor mutation and retirement; retain independently proved R closure and inbound integrity. Reuse existing native mechanisms; no general relationship platform or transaction API. Preserve fixture-only paths, ordinary providers and unrelated mutation semantics.
+- Retain source detachment/loss semantics, R confirmed Delete Gloss including all incident edge IDs once, actual inverse/replay, manual Save and fresh independent Open. Earlier hosts without the new provider may refuse enriched native files; never change their bytes, silently drop unknown records or claim backwards compatibility beyond actual admission.
+- Implement the actual minimal Register, Structure and Graph specified in presentation.stx. Same ID-based population and selection, separate explicit source reveal, exact directed relationships across paths, shared endpoints, cycles, loops, parallel edges; searchable unattached Glosses; readable complete paged edge and node fallback within the filtered extent. Use proposed presentation budgets (24 rows per page, 96 visible Structure rows, 12 steps per path, diagram 12 nodes/16 edges, 48-scalar excerpts plus full details). These are initial presentation bounds, NOT semantic maxima, new persistence constraints or final interaction design. Show omission and coverage status honestly. No inference, hidden authoring, graph rebuild or secondary writes from unrelated typing.
+- Preserve the approved demand-local observation, scoped invalidation and release of temporary layout, selection and subscriptions. Do not disturb accepted editor independence or volatile draft/Hide/Resume semantics. Existing writer failure/installation boundaries remain authoritative; do not retry ambiguous outcomes automatically.
+
+Only the exact production, SDK-internal, Core, application and presentation changes needed to realise that approved design are authorised. A different carrier, widened guard, Core expansion, altered authority/identity/format/persistence or new consequential normative rule requires explicit disclosure and decision before implementing the affected change. Ordinary local implementation detail is within Astra's discretion. Do not stop independent authorised work to ask about incidental choices.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="R1-Confirmation-Isolation" title="No confirmation transfer between independent Opens">
+ <![CDATA[
+Add the following to recovery.alg.md section B and the applicable authoring/history Algorithmica correspondence as R1. The approved section B already requires issuing lease, epoch and revision; this refinement makes the non-entailment and discriminating witness explicit. A matching persisted Document, endpoint identities, descriptor identities, value and revision do not establish the same live Open or confirmation authority.
+
+~~~algorithmica
+concept RelationshipConfirmation
+  issuedFor := (exact issuing live lease, its owner, its Open epoch,
+                expected revision, active invocation, operation,
+                exact member/descriptor identity where applicable,
+                immutable actual before/proposed images, exact endpoint evidence,
+                exact duplicate match set and explicit override if required)
+  lifetime := one applicable invocation, while its original proof remains valid
+  not persistent, transferable between Opens, reusable, or caller-supplied proof
+
+on confirm(proof, invokingLease, invocation)
+  require live applicable original issuing lease and invocation
+  require invokingLease == proof.issuingLease
+  require invokingLease.epoch == proof.issuingEpoch
+  require exact owner, expected revision and current relevant proof
+  mint private one-use intent only after confirmed actual effect is validated
+  correlate once to detached registered command and original issuing lease/epoch
+  under writer version and authority guard
+    require original issuing epoch as bound by the actual lease
+    require exact authorised materialised effect and applicable grants
+    consume protected intent once
+    install only the approved effect
+  otherwise refuse; no partial mutation, dirty/revision/history change or publication
+  do not redirect confirmation to another Open, accept an equivalent saved image,
+    treat matching owner/revision as issuing authority, synthesise or reuse a ticket
+
+discriminator R1 (within N4)
+  open same stored Document independently as A and B
+  establish same persisted owner, actual local endpoint identities,
+    relationship/descriptor IDs as applicable and equal revisions, distinct Open epochs
+  permit otherwise applicable native operation in both
+  issue actual relationship confirmation from A
+  attempt to apply that confirmation to B for the same proposed effect
+  expect refusal because the original issuing Open/lease does not match
+  verify BOTH A and B retain exact pre-attempt graph and history,
+    dirty/revision and publication state
+  positive control: ordinary independently confirmed authoring remains possible
+    in its own Open (reuse N1/N4 success, not a new journey)
+~~~
+
+Choose the existing real registered command/confirmation pathway to exercise the mismatch, not a mock identity calculation, fabricated provider proof or production test-only authority. Record the exact matched preconditions, distinct epochs and actual refusal boundary. If the public confirmation helper rejects the cross-Open operation before command preparation, report that boundary truthfully; preserve the independently required lease/intent binding and writer proof checks, and use existing N4 native guarded-path evidence to show they are operative. Do not expose private confirmation material through the SDK for testing. R1 does not change independent Open semantics or require cross-Open synchronisation, a persistent ticket ledger or a new test harness.
+
+Fold R1 into N4 only, with an exact before/after check. This is the sole additional qualification refinement. No additional design return, browser journey or qualification group.
+ ]]></semanticate:mandate>
+
+ <semanticate:qualification-authorisation id="Conceptual-Relationship-I-Qualification-Authorised" inResponseTo="Conceptual-Relationship-I-Human-Approval-II" approvedBy="HumanArchitect">
+  <semanticate:authority><![CDATA[
+Human Architect's exact approval in this dispatch: “Agreed on R1 and all of your recommendations! Let's grant Human Approval II, capture R1 in Algorithmica and prepare the Conceptual Relationship and Graph/Structure Recovery I Construction Semantication for Astra. LFG!” The assistant's preceding recommendation explicitly included Design I, its particular Core change, qualification.md A–C and R1 together.
+  ]]></semanticate:authority>
+  <semanticate:methods>Execute exactly the pinned qualification.md A–C plan and incorporated R1 using actual native writer, command admission, managed Save/fresh independent Open, one real Chrome journey, targeted owner controls, TypeScript, production build and existing Semantica structural validation. Retain genuine baseline failure evidence; qualify the exact constructed revision.</semanticate:methods>
+  <semanticate:scope><![CDATA[
+A. One native test group, N1–N4 as approved, with R1 in N4. N1 author/edit/reverse/retarget/removal/replay; N2 free spelling, cycles, self/parallel identities, exact duplicates and override; N3 detachment and approved incident deletion closure; N4 native refusal and guard bypass checks, real Save/reopen, independent Opens, missing-provider refusal, R1. Compare actual native identities and history, not UI counts alone.
+B. One Chrome authorial journey, one disposable Document: author and inspect a small local network in Register, explore both Structure paths and cycle, basic Graph, same exact selection, separate source reveal, readable fallback, unrelated text-edit demand counters, release/reopen and actual Save. Reuse native witnesses for combinatorial lifecycle.
+C. The exact targeted existing owner controls in qualification.md, TypeScript check, production build, existing structural validation. Verify matched test names actually ran.
+  ]]></semanticate:scope>
+  <semanticate:deliverables>One pinned executable revision and evidence revision, one concise qualification summary including actual checks, failed or refused effects and R1 evidence, one fresh live disposable Flint authorial-play specimen, actual source correspondence and implementation/Algorithmica/Semantex updates, and one reciprocal Semanticate return for independent review and Human Approval III.</semanticate:deliverables>
+  <semanticate:exclusions>No additional test group, repeated whole-repository campaign, overlapping browser grid, extra browser journeys, benchmark/economy programme, new test framework, multiple specimens or qualification beyond A–C and R1. If a genuine defect is found, isolate and correct inside approved scope, rerun only affected checks and report actual evidence. A change of qualification scope requires separate authority. No broad requalification of accepted editor independence.</semanticate:exclusions>
+ </semanticate:qualification-authorisation>
+
+ <semanticate:mandate id="Return-And-Momentum" title="One bounded executable return">
+ <![CDATA[
+Record the exact Human Approval II and R1 in the recovery records; express operational changes in owning Semanticon Algorithmica and actual interaction in Semantex. Apply existing Algorithmica Balance Gate I proportionately: independent assessment supports the decomposition A–D, native reuse, private guard and bounded projections; R1 is a clarification of scope and a new discriminator, not a different architecture. Astra should identify actual source sites and any material variance, cost/coverage limitations or new consequential assumptions. Do not silently turn proposal limits into new global norms.
+
+Preserve existing C4 source-lifetime, R deletion, independent editor, Standoff, writer, Save and Open contracts. DW-078 reopens only the scoped conceptual recovery C and carrier; DW-079 and IMP-I-034 remain accepted in scope. DW-080 interface refinement remains deferred. Do not implement full Gloss Mode B, Folio adaptation, Note/Satellite follow-on, Cabinet-wide Knowledge/Claims, formal ontology administration, AI authoring, cross-Document graph, automatic inference, conversion/interchange, generated labels, reactive domain engine, additional persistence, audit or indexing. No unrelated architecture or feature work.
+
+Publish executable and evidence in the existing review lineage before asking for independent assessment. Pin actual tested executable, evidence, source and reciprocal return. Provide one fresh Flint authorial-play link and brief directions to create relationships, explore Register/Structure/Graph, detach/reveal and Save/reopen. Distinguish observed witnesses, limitations and any unqualified obligations; no automatic acceptance. Keep main unchanged and do not consolidate until Human Approval III.
+
+Apply AGENTS.md and the standing retirement and ephemeral-data policies as corrected at 2cccce3352404ca151ef28b2b2b3e01a6f14ddab. ALL Mutable OS data is ephemeral irrespective of authorship, uniqueness, modification or persistence; no preservation assessment, export, backup, archive, data-only hold or further data-disposition permission. This does not change runtime persistence semantics or protectable source, Semanticon, useful qualification evidence, backups of the original Codex data elsewhere, unrelated files or actual active operational dependencies. Keep current needed play until verified supersession/acceptance. Retire obsolete physical materialisations routinely under standing policy at the authorised gate; no housekeeping commission or remote-ref disposition here. Return promptly for independent assessment and authorial play. LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>

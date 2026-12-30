@@ -1,10 +1,10 @@
 # Local References · Design I
 
-[Approval I and scope](commission.smp#Purpose) · [Presentation](presentation.stx) · [Focused proposal](qualification.md). Candidate against semantica-chrysalis `2cccce3352404ca151ef28b2b2b3e01a6f14ddab`. Source links resolve in this review’s unchanged product tree.
+[Approval I and scope](commission.smp#Purpose) · [Presentation](presentation.stx) · [Focused proposal](qualification.md). [Human Approval II and R1](construction.smp) against semantica-chrysalis `2cccce3352404ca151ef28b2b2b3e01a6f14ddab`. Source links resolve in this review’s unchanged product tree.
 
 **Approved.** A reader can connect two admitted Glosses in one Document, change the connection and follow either direction. One thought can participate through many paths, even without a passage. Only deliberate authoring changes the Document. [Prior I](../gloss-mode-local-references-i/approval-i.smp), [II and R](../gloss-mode-local-references-i/approval-ii.smp#DeliberateDeletionAndRelations) and [accepted native authoring](../editor-root-independence-i/acceptance.md) stand.
 
-**For decision.** Approve the production vocabulary, internal writer guard, primitive grants, comparison and bounded interaction below. These proposals leave the public SDK and wire schema intact. They add native provider keys and a private Core admission rule. No construction has occurred.
+**Approved for construction.** Implement the production vocabulary, internal writer guard, primitive grants, comparison and bounded interaction below. These proposals leave the public SDK and wire schema intact. They add native provider keys and a private Core admission rule. The original proposal remains at a6d3e94fa74cba8f9d08e65376f189b5e4681845.
 
 ## A · Give each connection its own identity
 
@@ -73,7 +73,49 @@ confirm once, synchronously through a registered contextual command
 
 The empty seed list follows [Gloss creation](../../chrysalis-i/extensions/gloss.mts#L272-L300). [Same-group set](../../chrysalis-i/core/block-properties.ts#L161) preserves descriptor identity. [Property replay](../../chrysalis-i/core/graph.ts#L68-L84) and [membership replay](../../chrysalis-i/core/structure.ts#L267-L327) already publish installed images. Preserve existing writer failure boundaries. A sealed installer or uncertain outcome is never a safe automatic retry.
 
-### Narrow Core decision required
+### R1 · Confirmation isolation
+
+~~~algorithmica
+concept RelationshipConfirmation
+  issuedFor := (exact issuing live lease, its owner, its Open epoch,
+                expected revision, active invocation, operation,
+                exact member/descriptor identity where applicable,
+                immutable actual before/proposed images, exact endpoint evidence,
+                exact duplicate match set and explicit override if required)
+  lifetime := one applicable invocation, while its original proof remains valid
+  not persistent, transferable between Opens, reusable, or caller-supplied proof
+
+on confirm(proof, invokingLease, invocation)
+  require live applicable original issuing lease and invocation
+  require invokingLease == proof.issuingLease
+  require invokingLease.epoch == proof.issuingEpoch
+  require exact owner, expected revision and current relevant proof
+  mint private one-use intent only after confirmed actual effect is validated
+  correlate once to detached registered command and original issuing lease/epoch
+  under writer version and authority guard
+    require original issuing epoch as bound by the actual lease
+    require exact authorised materialised effect and applicable grants
+    consume protected intent once
+    install only the approved effect
+  otherwise refuse; no partial mutation, dirty/revision/history change or publication
+  do not redirect confirmation to another Open, accept an equivalent saved image,
+    treat matching owner/revision as issuing authority, synthesise or reuse a ticket
+
+discriminator R1 (within N4)
+  open same stored Document independently as A and B
+  establish same persisted owner, actual local endpoint identities,
+    relationship/descriptor IDs as applicable and equal revisions, distinct Open epochs
+  permit otherwise applicable native operation in both
+  issue actual relationship confirmation from A
+  attempt to apply that confirmation to B for the same proposed effect
+  expect refusal because the original issuing Open/lease does not match
+  verify BOTH A and B retain exact pre-attempt graph and history,
+    dirty/revision and publication state
+  positive control: ordinary independently confirmed authoring remains possible
+    in its own Open (reuse N1/N4 success, not a new journey)
+~~~
+
+### Approved narrow Core guard
 
 Simply removing `restoreOnly` would allow a structurally valid generic set to turn one edge into an accidental duplicate. [Resource.changeBlockProperty](../../chrysalis-i/application/lease.mts#L586-L599) bypasses registered command preparation. The existing [intent transfer](../../chrysalis-i/core/local-references.ts#L174-L228) serves assemblies only. [Current graph gates](../../chrysalis-i/core/graph.ts#L479-L510) and [property admission](../../chrysalis-i/core/graph.ts#L548-L571) cannot distinguish a confirmed edit from that set.
 
