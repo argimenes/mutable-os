@@ -26,8 +26,9 @@ export async function journey(page, url, file) {
   const read = async () => JSON.parse(await readFile(file, 'utf8'));
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  async function enter() {
-    await page.goto(url);
+  async function enter(reopen = false) {
+    if (reopen) await page.reload();
+    else await page.goto(url);
     await page.locator('#notice').filter({ hasText: 'Cabinet open' }).waitFor();
     if (!(await flow.isVisible()))
       await page.locator('.tree button').filter({ hasText: 'Thoughts.ink' }).click();
@@ -116,7 +117,7 @@ export async function journey(page, url, file) {
   const position = () => flow.evaluate((el) => el.getBoundingClientRect().top);
   const top = await position();
   await tab('Structure');
-  await field('Direction').selectOption('Outgoing');
+  await panel.getByRole('combobox', { name: 'Direction', exact: true }).selectOption('Outgoing');
   const branch = (id) =>
     panel
       .locator('.local-step')
@@ -134,7 +135,7 @@ export async function journey(page, url, file) {
   assert.equal(await selection(), d);
   assert.equal(await position(), top);
   assert.equal((await edgeIds()).length, 3);
-  await field('Extent').selectOption('Document');
+  await panel.getByRole('combobox', { name: 'Extent', exact: true }).selectOption('Document');
   const network = await edgeIds();
   assert.equal(new Set(network).size, 5);
   await panel.locator('svg').waitFor();
@@ -194,7 +195,7 @@ export async function journey(page, url, file) {
   await open();
   assert.equal(await revision(), before + 1);
   await tab('Graph');
-  await field('Extent').selectOption('Document');
+  await panel.getByRole('combobox', { name: 'Extent', exact: true }).selectOption('Document');
   assert.deepEqual(await edgeIds(), network);
   await click('Close');
   await flow.focus();
@@ -209,11 +210,11 @@ export async function journey(page, url, file) {
     target: b,
     predicate: 'invites',
   });
-  await enter();
+  await enter(true);
   await open();
   assert.deepEqual(await identities(), ids);
   await tab('Graph');
-  await field('Extent').selectOption('Document');
+  await panel.getByRole('combobox', { name: 'Extent', exact: true }).selectOption('Document');
   assert.deepEqual(await edgeIds(), network);
   assert.deepEqual(errors, []);
   console.log('PASS panel release, manual Save, reopened network, 4 Glosses, 3 uses, 5 edges');

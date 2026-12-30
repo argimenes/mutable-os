@@ -142,6 +142,23 @@ on Keep editing after draft discard question
 
 [IMP-I-034 · scoped acceptance](../../../verification/editor-root-independence-i/acceptance.md) — R2 preserves the volatile draft on withdrawal. Q2 restores native Text focus and selection on Keep editing.
 
+## Follow one local thought along several paths
+
+~~~algorithmica
+open one permitted Local References occurrence
+  read the two native membership roles and derive directed incident sets in memory
+  share one selected Gloss ID across projections, navigate source only on explicit reveal
+  Register → search demanded Type or Text, distinguish namesakes by ID
+  Structure → expand an adjacent page per path, stop at a repeated ancestor on that path
+  Graph → draw a bounded neighbourhood or Document slice, retain complete paged lists
+  membership publication → reconcile affected role and release departed subscribers
+  descriptor publication → replace that edge in old and new incident sets
+  caption demand → observe affected content only, preserve topology on wording changes
+  withdraw → release demand and ignore queued work for the retired occurrence
+~~~
+
+[Flint controls and local budgets](../../../verification/conceptual-relationship-and-graph-structure-recovery-i/presentation.stx) · [Observation D](../../../verification/conceptual-relationship-and-graph-structure-recovery-i/recovery.alg.md)
+
 ## Glossary
 
 - [Occurrence](../../../ontology/glossary.md#term-occurrence) — Current eligible mount and dependent local effects.

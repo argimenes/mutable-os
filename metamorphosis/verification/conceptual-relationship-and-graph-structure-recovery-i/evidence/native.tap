@@ -1,0 +1,35 @@
+(node:12052) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12053) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# R1 {"owner":"dcc99281-58c2-4f6f-bd45-06ff9897d90e","epochs":["94f777da-ab84-4de6-8a31-9528c8fec5a3","8fa5dfcd-cdf5-4931-8e9d-8fe1de8de678"],"revision":8,"id":"1f683b78-9754-4a02-96df-b920698f56b7","descriptor":"21bcc11e-130f-4d4d-bfb3-6f751b682918","matched":3,"publications":0}
+# Subtest: N1 directed edits preserve edge and descriptor through history
+ok 1 - N1 directed edits preserve edge and descriptor through history
+  ---
+  duration_ms: 65.707583
+  ...
+# Subtest: N2 exact collisions, parallel identities, expired consent and surviving Redo
+ok 2 - N2 exact collisions, parallel identities, expired consent and surviving Redo
+  ---
+  duration_ms: 25.207833
+  ...
+# Subtest: N3 detachment and complete incident retirement have separate effects
+ok 3 - N3 detachment and complete incident retirement have separate effects
+  ---
+  duration_ms: 20.652375
+  ...
+# Subtest: N4 final grants, actual generic bypasses, Save, fresh Open and R1 isolation
+ok 4 - N4 final grants, actual generic bypasses, Save, fresh Open and R1 isolation
+  ---
+  duration_ms: 46.891458
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 564.275125

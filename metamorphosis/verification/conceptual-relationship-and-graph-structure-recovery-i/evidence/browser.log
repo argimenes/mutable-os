@@ -1,0 +1,166 @@
+(node:12107) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Register, detached namesake, native editor [
+  '46558fa4-494d-4400-9c66-f4078b1ee0f9',
+  'bb5a9d23-da33-4801-a5ea-1da9e8ca5da5',
+  '55d18b54-ab34-4432-afec-cd0f6bdb080b',
+  'd6f1fc91-ef36-49ea-ae87-0c08eee9b18a'
+]
+Five authored arrows, revised 679ff94c-42fc-4dea-9b59-8b9e0616b253
+locator.selectOption: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('.satellite-editor').getByLabel('Direction', { exact: true })
+
+    at Module.journey (/Users/iianneill/Documents/GitHub/mutable-conceptual-relationship-i/metamorphosis/chrysalis-i/qualification/gloss-relations/browser.mjs:119:28)
+    at async file:///private/tmp/cgraph-MqXYVaoU/run.mjs:9:5 {
+  name: 'TimeoutError'
+}
+Mutable II
+Desktop
+Cabinet
+Save Workspace
+Profile
+Appearance
+Context default
+Slate
+Classic
+Cabinet
+Folio
+Flint
+Cabinet
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+Cardex
+Flint
+×
+Thoughts.ink •Route assigned
+New
+Open external
+Save
+Copy to Cabinet
+Block binding
+Ink authoring
+Create Gloss
+Inspect Gloss
+Unattached Glosses
+Local References
+Inspect annotation
+Annotations…
+Link to Entity…
+Venetian
+Contemporary
+Classic
+125% text
+Reading defaults
+Undo
+Redo
+Split view
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+Close tab
+Cabinet files
+↻
+▤ Thoughts.ink
+Thoughts.ink
+Alpha Beta Gamma Delta Epilogue
+Cabinet open · Cabinet
+Local References
+Close
+Updated · Undo available
+Register
+Structure
+Graph
+Selected · Inquiry · 46558fa4-494d-4400-9c66-f4078b1ee0f9Show in Register
+Root search
+Choose Root
+Inquiry · 46558fa4-494d-4400-9c66-f4078b1ee0f9
+Twin · bb5a9d23-da33-4801-a5ea-1da9e8ca5da5
+Twin · 55d18b54-ab34-4432-afec-cd0f6bdb080b
+Harmony · d6f1fc91-ef36-49ea-ae87-0c08eee9b18a
+Direction
+Incoming
+Outgoing
+Both
+Predicate
+All
+invites
+needs
+supports
+explains
+renews
+Inquiry · 46558fa4-494d-4400-9c66-f4078b1ee0f9
+← "renews" Harmony · d6f1fc91-ef36-49ea-ae87-0c08eee9b18a
+5e71f16e-9fc9-4074-b11f-a59382139a40
+Expand
+[Resumed in the same tab at Direction using the combobox role]
+Structure, cycle and diagram [
+  '679ff94c-42fc-4dea-9b59-8b9e0616b253',
+  '969482fa-93c1-4676-954c-06847e32e683',
+  '684b48df-08d2-4d16-b84d-5a53f77da484',
+  '9ef631e4-14cd-44b2-a565-bada472f46f4',
+  '5e71f16e-9fc9-4074-b11f-a59382139a40'
+]
+Keyboard fallback, explicit Beta reveal, navigation revision 11
+Ordinary principal edit {
+  readReferenceInventory: 0,
+  readEdge: 0,
+  drawLocalGraph: 0,
+  captureDocumentForSave: 0,
+  confirmRelation: 0,
+  prepareBlockPropertyChange: 0,
+  invalidateRelationshipReview: 1,
+  publishBlockChanges: 1
+}
+locator.waitFor: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#notice').filter({ hasText: 'Cabinet open' }) to be visible
+
+    at enter (<anonymous>:17:71)
+    at async eval (<anonymous>:143:3)
+    at async file:///private/tmp/cgraph-MqXYVaoU/run.mjs:13:5 {
+  name: 'TimeoutError'
+}
+pen external
+Save
+Copy to Cabinet
+Block binding
+Ink authoring
+Create Gloss
+Inspect Gloss
+Unattached Glosses
+Local References
+Inspect annotation
+Annotations…
+Link to Entity…
+Venetian
+Contemporary
+Classic
+125% text
+Reading defaults
+Undo
+Redo
+Split view
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+Close tab
+Cabinet files
+↻
+▤ Thoughts.ink
+Thoughts.ink
+Alpha Beta Gamma Delta Epxilogue
+Saved Thoughts.ink http://127.0.0.1:59192/
+ok
+[Resumed at the reopen checkpoint with page.reload()]
+PASS panel release, manual Save, reopened network, 4 Glosses, 3 uses, 5 edges
+ok
+ok

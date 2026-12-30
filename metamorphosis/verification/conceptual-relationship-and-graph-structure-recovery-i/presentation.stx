@@ -3,14 +3,16 @@
      ../../ontology/glossary.md#term-segment identifies a part of a source association.
      ../../ontology/glossary.md#concept-document owns the Glosses and their connections. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:gloss"
- id="LocalReferencesI" status="Design I proposal" lifetime="one invocation on one permitted Open">
+ id="LocalReferencesI" status="Human Approval II with R1, implementation submitted" lifetime="one invocation on one permitted Open">
  <stx:declarations>
   <d:source role="approved outcomes" href="commission.smp#LocalReferences"/>
+  <d:source role="implementation" href="../../chrysalis-i/mutable/providers/flint-local-references.mts"/>
+  <d:source role="directed diagram" href="../../chrysalis-i/mutable/providers/flint-local-graph.mts"/>
   <d:source role="writer and observation" href="recovery.alg.md"/>
   <d:source role="earlier B and C" href="../gloss-mode-local-references-i/presentation.stx#local"/>
   <d:source role="toolbar and panel" href="../../chrysalis-i/mutable/providers/flint-gloss.mts#L40-L114"/>
   <d:source role="SVG primitives" href="../../chrysalis-i/mutable/instruments.mjs#L227"/>
-  <d:budget status="proposed readability limits, no performance claim" page="24 rows per list or adjacency page"
+  <d:budget status="initial scoped readability limits, no performance claim" page="24 rows per list or adjacency page"
    structure="96 visible rows total and 12 steps per path" diagram="12 nodes and 16 edges"
    excerpt="48 Unicode scalars per label (at most 192 UTF-8 bytes before ellipsis) then visible ellipsis, full values in selectable details"/>
  </stx:declarations>
@@ -23,6 +25,7 @@
   <d:selection key="one exact Gloss ID across tabs" effect="highlight all eligible occurrences, retain focus and independent roots"
    hidden="identify filtered or off-page choice and offer Show in Register, never silently replace"
    navigation="selection alone never moves source, focuses an editor or writes"/>
+  <d:labels register="48 scalars plus ellipsis, full wording under details" diagram="16 node and 17 predicate scalars plus ellipsis, complete predicates and IDs in lists" fallback="below 490 CSS pixels of body width or predicted label overlap"/>
   <d:order nodes="Document Gloss membership order" edges="relation membership order"
    paging="Previous and Next, reset affected page on filter change, keep selection by ID"/>
   <d:register title="Register" controls="Find by text or Type, Clear"

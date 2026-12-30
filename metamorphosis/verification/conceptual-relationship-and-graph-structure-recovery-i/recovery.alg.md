@@ -1,17 +1,17 @@
 # Local References · Design I
 
-[Approval I and scope](commission.smp#Purpose) · [Presentation](presentation.stx) · [Focused proposal](qualification.md). [Human Approval II and R1](construction.smp) against semantica-chrysalis `2cccce3352404ca151ef28b2b2b3e01a6f14ddab`. Source links resolve in this review’s unchanged product tree.
+[Approval I and scope](commission.smp#Purpose) · [Presentation](presentation.stx) · [Authorised checks](qualification.md). [Human Approval II and R1](construction.smp) against semantica-chrysalis `2cccce3352404ca151ef28b2b2b3e01a6f14ddab`. Historical source links below resolve at the design pin. [Construction evidence and actual caller timeline](evidence.md) cover the submitted product.
 
 **Approved.** A reader can connect two admitted Glosses in one Document, change the connection and follow either direction. One thought can participate through many paths, even without a passage. Only deliberate authoring changes the Document. [Prior I](../gloss-mode-local-references-i/approval-i.smp), [II and R](../gloss-mode-local-references-i/approval-ii.smp#DeliberateDeletionAndRelations) and [accepted native authoring](../editor-root-independence-i/acceptance.md) stand.
 
-**Approved for construction.** Implement the production vocabulary, internal writer guard, primitive grants, comparison and bounded interaction below. These proposals leave the public SDK and wire schema intact. They add native provider keys and a private Core admission rule. The original proposal remains at a6d3e94fa74cba8f9d08e65376f189b5e4681845.
+**Approved for construction.** Implement the production vocabulary, internal writer guard, primitive grants, comparison and bounded interaction below. These decisions leave the public SDK and wire schema intact. They add native provider keys and a private Core admission rule. The original proposal remains at a6d3e94fa74cba8f9d08e65376f189b5e4681845.
 
 ## A · Give each connection its own identity
 
-Home on approval — [typology and composition](../../semanticon/blocks/typology-and-composition/behaviour.alg.md). [Incident fixture](../../chrysalis-i/extensions/gloss.mts#L69-L103) demonstrates a leaf with two exact references. [Its remit](../satellite-block-reconsideration-i/construction.smp#Scope) ends at deletion proof. [Stock admission](../../chrysalis-i/media/convert.mjs#L528-L556) installs only the Gloss member. [Omission control](../../chrysalis-i/test/satellite-a.test.mjs#L667-L681) requires stock refusal of fixture files.
+Home — [typology and composition](../../semanticon/blocks/typology-and-composition/behaviour.alg.md). [Incident fixture](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/extensions/gloss.mts#L69-L103) demonstrates a leaf with two exact references. [Its remit](../satellite-block-reconsideration-i/construction.smp#Scope) ends at deletion proof. [Stock admission](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/media/convert.mjs#L528-L556) installs only the Gloss member. [Omission control](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/test/satellite-a.test.mjs#L667-L681) requires stock refusal of fixture files.
 
 ~~~algorithmica
-propose extensions/gloss-relations.mts → production Contribution beside glossMember
+extensions/gloss-relations.mts → production Contribution beside glossMember
   mediaServices default → [glossMember(), conceptualRelationMember()]
   explicit contributions stay exact, register commands only with this provider and Gloss
   composeDocument installs one paired, non-reading, owned role gloss/relations@1
@@ -24,18 +24,18 @@ propose extensions/gloss-relations.mts → production Contribution beside glossM
     predicate = well-formed Unicode, at least one scalar outside Unicode White_Space
       reject C0/C1 controls and U+2028/U+2029 for single-line entry
       preserve every admitted scalar, including surrounding spaces and combining marks
-  authoring = dependentRelationship + proposed guarded authoring, never restoreOnly
+  authoring = dependentRelationship + guarded authoring, never restoreOnly
   non-reading membership rank carries no intellectual direction, category or parentage
   no automatic inverse, truth, inference, label, provenance, association or extra metadata
 ~~~
 
-Reuse [composition and namespace checks](../../chrysalis-i/extensions/document-members.mts#L24-L81), [bilateral membership and reference proof](../../chrysalis-i/core/local-references.ts#L93-L133) and [cold admission](../../chrysalis-i/core/graph.ts#L516). Reject malformed, missing, foreign or wrong-kind ends. Never coerce a caption into an ID. A valid repeated triple in a file represents distinct authored records. No stored override flag. Keep `gloss/links@1`, `gloss/link@1` and `gloss/local-link@1` fixture-only. Earlier stock hosts lacking the new provider may refuse an enriched file. Missing-provider handling must leave its bytes intact.
+Reuse [composition and namespace checks](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/extensions/document-members.mts#L24-L81), [bilateral membership and reference proof](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/core/local-references.ts#L93-L133) and [cold admission](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/core/graph.ts#L516). Reject malformed, missing, foreign or wrong-kind ends. Never coerce a caption into an ID. A valid repeated triple in a file represents distinct authored records. No stored override flag. Keep `gloss/links@1`, `gloss/link@1` and `gloss/local-link@1` fixture-only. Earlier stock hosts lacking the new provider may refuse an enriched file. Missing-provider handling must leave its bytes intact.
 
-**Why this shape.** A [WireRelation](../../chrysalis-i/application/wire.mts#L19-L55) has direction and identity but no free predicate field or corresponding native predicate edit. Encoding prose in registered roles would require vocabulary per spelling. A list on one Gloss would couple unrelated edge identities to replacement of one property and defeat existing incident closure. The leaf buys independent ID, replay and two validated ends for one Block, one descriptor and one owned membership. This choice applies only to this local feature. Two identical captions or two identical arrows must still survive removal of just one edge.
+**Why this shape.** A [WireRelation](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/application/wire.mts#L19-L55) has direction and identity but no free predicate field or corresponding native predicate edit. Encoding prose in registered roles would require vocabulary per spelling. A list on one Gloss would couple unrelated edge identities to replacement of one property and defeat existing incident closure. The leaf buys independent ID, replay and two validated ends for one Block, one descriptor and one owned membership. This choice applies only to this local feature. Two identical captions or two identical arrows must still survive removal of just one edge.
 
 ## B · Admit one confirmed effect
 
-Home — [authoring and history](../../semanticon/editor/authoring-and-history/behaviour.alg.md). Caller `mountFlintGloss` → Local References → extension preview / confirm → [Resource.dispatch](../../chrysalis-i/application/resource-contracts.mts#L180-L198) → [command admission](../../chrysalis-i/application/commands.mts#L342-L455) → [lease](../../chrysalis-i/application/lease.mts#L358-L414) → shared writer. Use the active lease’s read scope. [Grant](../../chrysalis-i/application/command-contracts.mts#L42) has no separate endpoint-read action. Endpoints are unchanged peers. No borrowed Open, Cabinet, AI, source Text edit or synthetic grant.
+Home — [authoring and history](../../semanticon/editor/authoring-and-history/behaviour.alg.md). Caller `mountFlintGloss` → Local References → extension preview / confirm → [Resource.dispatch](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/application/resource-contracts.mts#L180-L198) → [command admission](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/application/commands.mts#L342-L455) → [lease](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/application/lease.mts#L358-L414) → shared writer. Use the active lease’s read scope. [Grant](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/application/command-contracts.mts#L42) has no separate endpoint-read action. Endpoints are unchanged peers. No borrowed Open, Cabinet, AI, source Text edit or synthetic grant.
 
 ~~~algorithmica
 preview(lease, operation, edgeID?, proposed triple?)
@@ -71,7 +71,7 @@ confirm once, synchronously through a registered contextual command
   history grant → replay installed images, never rerun duplicate detection or allocate IDs
 ~~~
 
-The empty seed list follows [Gloss creation](../../chrysalis-i/extensions/gloss.mts#L272-L300). [Same-group set](../../chrysalis-i/core/block-properties.ts#L161) preserves descriptor identity. [Property replay](../../chrysalis-i/core/graph.ts#L68-L84) and [membership replay](../../chrysalis-i/core/structure.ts#L267-L327) already publish installed images. Preserve existing writer failure boundaries. A sealed installer or uncertain outcome is never a safe automatic retry.
+The empty seed list follows [Gloss creation](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/extensions/gloss.mts#L272-L300). [Same-group set](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/core/block-properties.ts#L161) preserves descriptor identity. [Property replay](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/core/graph.ts#L68-L84) and [membership replay](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/core/structure.ts#L267-L327) already publish installed images. Preserve existing writer failure boundaries. A sealed installer or uncertain outcome is never a safe automatic retry.
 
 ### R1 · Confirmation isolation
 
@@ -117,18 +117,18 @@ discriminator R1 (within N4)
 
 ### Approved narrow Core guard
 
-Simply removing `restoreOnly` would allow a structurally valid generic set to turn one edge into an accidental duplicate. [Resource.changeBlockProperty](../../chrysalis-i/application/lease.mts#L586-L599) bypasses registered command preparation. The existing [intent transfer](../../chrysalis-i/core/local-references.ts#L174-L228) serves assemblies only. [Current graph gates](../../chrysalis-i/core/graph.ts#L479-L510) and [property admission](../../chrysalis-i/core/graph.ts#L548-L571) cannot distinguish a confirmed edit from that set.
+Simply removing `restoreOnly` would allow a structurally valid generic set to turn one edge into an accidental duplicate. [Resource.changeBlockProperty](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/application/lease.mts#L586-L599) bypasses registered command preparation. The existing [intent transfer](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/core/local-references.ts#L174-L228) serves assemblies only. [Current graph gates](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/core/graph.ts#L479-L510) and [property admission](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/core/graph.ts#L548-L571) cannot distinguish a confirmed edit from that set.
 
 ~~~algorithmica
-proposed private delta, confined to opted-in dependent leaves
+approved private delta, confined to opted-in dependent leaves
   extensions/document-members.mts → admit guarded flag only with declared dependent references
     disallow restoreOnly, use, independent root or owned children in this combination
   extensions/gloss-relations.mts → mint protected intent only from verified ticket
     capture operation, epoch, root, exact member and descriptor, before and proposed images
   application/commands.mts → carry once across structuredClone
-    assembly → existing detachLocalIntent and lease bindReferenceStage
+    assembly → detachLocalIntent to detached plan, bindDependentEffect at actual lease
     blockProperty → transfer private proof to the detached inner command, bind current epoch
-  application/lease.mts → check issuing epoch also for guarded sets before runtime entry
+  application/lease.mts → require exact Resource, epoch and revision for guarded assembly or set
   core/local-references.ts → extend private intent and consume on this guarded invocation
     require exact plan shape and identities, existing active endpoints, no mixed operations
     consume guarded create/remove before first-use or R branches, never borrow R authority
@@ -161,11 +161,11 @@ fresh independent Open → registered properties, ownership, endpoint proof, new
   same authored IDs and direction, independent writer and history, no inferred reconstruction
 ~~~
 
-Reuse [preview](../../chrysalis-i/extensions/gloss.mts#L167-L234), [closure](../../chrysalis-i/core/local-references.ts#L376-L505), [visible deletion](../../chrysalis-i/mutable/providers/flint-gloss.mts#L588-L656), [wire capture](../../chrysalis-i/application/document.mts#L203-L254) and [independent Open and Save](../../chrysalis-i/application/resolver.mts#L185-L186). Existing last successful managed Save and opaque-property protections stand. No format revision, persisted projection, derived index or extra write.
+Reuse [preview](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/extensions/gloss.mts#L167-L234), [closure](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/core/local-references.ts#L376-L505), [visible deletion](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/mutable/providers/flint-gloss.mts#L588-L656), [wire capture](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/application/document.mts#L203-L254) and [independent Open and Save](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/application/resolver.mts#L185-L186). Existing last successful managed Save and opaque-property protections stand. No format revision, persisted projection, derived index or extra write.
 
 ## D · One demanded projection
 
-Home — [occurrences](../../semanticon/presentation/occurrences-and-projection/behaviour.alg.md) and [Flint](../../semanticon/applications/flint/presentation.stx#L161-L164). Add one extension-local reader and one Flint panel beside [mountFlintGloss](../../chrysalis-i/mutable/providers/flint-gloss.mts#L40-L78). Use [current file, Edition, withdrawal and native mount](../../chrysalis-i/mutable/providers/flint-tabs.mts#L588-L604). Share the existing single-panel slot. No new Application or resident lease.
+Home — [occurrences](../../semanticon/presentation/occurrences-and-projection/behaviour.alg.md) and [Flint](../../semanticon/applications/flint/presentation.stx#L161-L164). Add one extension-local reader and one Flint panel beside [mountFlintGloss](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/mutable/providers/flint-gloss.mts#L40-L78). Use [current file, Edition, withdrawal and native mount](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts#L588-L604). Share the existing single-panel slot. No new Application or resident lease.
 
 ~~~algorithmica
 on explicit opening → bind one lease, epoch, invoking panel and release signal
@@ -188,7 +188,7 @@ on explicit opening → bind one lease, epoch, invoking panel and release signal
     unavailable, stale or unpresentable → explain, never search by excerpt or change the edge
 ~~~
 
-[Edition Standoff navigation](../../chrysalis-i/extensions/edition-standoff.mts#L15-L34) is Entity-specific. Reuse [exact surface access](../../chrysalis-i/extensions/edition.mts#L144-L170) and [live Property resolution](../../chrysalis-i/application/lease.mts#L194-L211). For a source inside another Gloss open that exact native occurrence via the existing editor before resolving its Text. No fabricated reading placement. The panel’s source choice never resolves through a sibling Open.
+[Edition Standoff navigation](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/extensions/edition-standoff.mts#L15-L34) is Entity-specific. Reuse [exact surface access](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/extensions/edition.mts#L144-L170) and [live Property resolution](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/application/lease.mts#L194-L211). For a source inside another Gloss open that exact native occurrence via the existing editor before resolving its Text. No fabricated reading placement. The panel’s source choice never resolves through a sibling Open.
 
 ~~~algorithmica
 after coherent install or replay
@@ -206,15 +206,15 @@ after coherent install or replay
     paths, cursors and drawing, preserve existing independent Gloss draft lifetime
 ~~~
 
-Reuse [role events](../../chrysalis-i/sdk/records.ts#L99-L121), [descriptor subscriptions](../../chrysalis-i/application/lease.mts#L578-L585) and [local deltas](../../chrysalis-i/sdk/editing.ts#L62-L80). Coalesce after publication and recheck panel generation before applying a pending update. Draw only while Graph is visible. No owner-wide redraw. On reader failure withdraw the affected projection and offer explicit refresh.
+Reuse [role events](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/sdk/records.ts#L99-L121), [descriptor subscriptions](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/application/lease.mts#L578-L585) and [local deltas](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/sdk/editing.ts#L62-L80). Coalesce after publication and recheck panel generation before applying a pending update. Draw only while Graph is visible. No owner-wide redraw. On reader failure withdraw the affected projection and offer explicit refresh.
 
-**Cost.** For G Glosses, E edges and P predicate bytes, first demand and adjacency residency cost O(G + E + P) plus demanded text and subscriptions. No caption corpus copy required. Full search visits requested Gloss content. Role changes can reread the affected sibling array. Duplicate checks scan E records and compared strings per preview/confirmation. A changed descriptor retains two value images. [Structural staging](../../chrysalis-i/core/structure.ts#L101-L201) copies touched role sequences, so membership history can retain O(E) references per change. R builds a temporary reverse map over declared local references and reads relevant uses and subtree. Repeated removals can incur quadratic sibling splices. None runs on unrelated typing. Graph painting and path rows are capped separately from input enumeration. Manual Save keeps existing full-file cost. No network transport or new persistence.
+**Cost.** For G Glosses, E edges and P predicate bytes, first demand and adjacency residency cost O(G + E + P) plus demanded text and subscriptions. No caption corpus copy required. Full search visits requested Gloss content. Role changes can reread the affected sibling array. Duplicate checks scan E records and compared strings per preview/confirmation. A changed descriptor retains two value images. [Structural staging](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8f9d08e65376f189b5e4681845/metamorphosis/chrysalis-i/core/structure.ts#L101-L201) copies touched role sequences, so membership history can retain O(E) references per change. R builds a temporary reverse map over declared local references and reads relevant uses and subtree. Repeated removals can incur quadratic sibling splices. None runs on unrelated typing. Graph painting and path rows are capped separately from input enumeration. Manual Save keeps existing full-file cost. No network transport or new persistence.
 
 ## Scope carried forward
 
-[Earlier C1–2 and C3–5](../gloss-mode-local-references-i/decisions.md#L80-L81) retain exact edits, endpoint diagnostics, shared navigation and readable text. This commission narrows the B dependency to one Register. No import recovery. [Historical limits](../gloss-mode-local-references-i/README.md#L34) inform explicit omissions. Document view includes isolated nodes. Use native text selection and browser copy. The proposed fixed budgets and single-hop neighbourhood keep this first diagram small.
+[Earlier C1–2 and C3–5](../gloss-mode-local-references-i/decisions.md#L80-L81) retain exact edits, endpoint diagnostics, shared navigation and readable text. This commission narrows the B dependency to one Register. No import recovery. [Historical limits](../gloss-mode-local-references-i/README.md#L34) inform explicit omissions. Document view includes isolated nodes. Use native text selection and browser copy. The approved initial budgets and single-hop neighbourhood keep this first diagram small.
 
-[DW-078](../../semantica/deferred.md#dw-078-satellite-follow-on) reopens only C and its carrier for design. [DW-079](../../semantica/deferred.md#dw-079-native-draft-admission) and [IMP-I-034](../../semantica/implementation-register.xml#IMP-I-034) retain their existing scope. [DW-080](../../semantica/deferred.md#dw-080-gloss-interface) stays deferred under the [roadmap](../../specifications/chrysalis-i/roadmap.md#L190). No register closure or accepted Semanticon change at this gate.
+[DW-078](../../semantica/deferred.md#dw-078-satellite-follow-on) reopens only C and its carrier for the present review. [DW-079](../../semantica/deferred.md#dw-079-native-draft-admission) and [IMP-I-034](../../semantica/implementation-register.xml#IMP-I-034) retain their existing scope. [DW-080](../../semantica/deferred.md#dw-080-gloss-interface) stays deferred under the [roadmap](../../specifications/chrysalis-i/roadmap.md#L190). No register closure or accepted Semanticon change at this gate.
 
 ## Glossary
 

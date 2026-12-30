@@ -138,6 +138,21 @@ Contextual admission and [future composition](../../../verification/editor-root-
 
 [IMP-I-034 · scoped acceptance](../../../verification/editor-root-independence-i/acceptance.md) — D5 proves mandatory membership in the actual context of the same Gloss type.
 
+## Author a local relationship between Glosses
+
+~~~algorithmica
+register one production pair in the stock Document vocabulary
+  gloss/relations@1 owns non-reading leaf gloss/relation@1, distinct from the incident fixture
+  require a single direct gloss/triple@1 descriptor with source, predicate and target
+  prove both endpoint IDs against this owner's active gloss/container@1 members
+  admit free single-line spelling by A, including deliberate parallel records and loops
+  preserve leaf, descriptor and ordered membership IDs through Save and Open
+  detach last source → leave thought and all relationships intact
+  confirmed Gloss retirement → existing R closure, each incident leaf once
+~~~
+
+[Scoped A–C and R1](../../../verification/conceptual-relationship-and-graph-structure-recovery-i/recovery.alg.md) govern only this extension. Other dependent providers retain their own policies.
+
 ## Glossary
 
 - [Owner-qualified identity](../../../ontology/glossary.md#concept-owner-qualified-identity) — Actual owning/local native address.
