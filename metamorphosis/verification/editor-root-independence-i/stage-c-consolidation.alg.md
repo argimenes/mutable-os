@@ -1,8 +1,8 @@
 # Editor Root Independence · consolidation and standing retirement
 
-**[Integration accepted](acceptance.md).** The [standing local rule](../workspace-reclamation-ii/commission.smp#Standing-Policy) supersedes the earlier local approval gate. The design inventory and its proposed dispositions remain historical. [Exact branch, worktree, server, tag and other ref inventory](stage-c-inventory.md) · [Human direction](stage-c-design-commission.smp) · [Existing retention rule](../pivot-ii/approval-iii-and-workspace-reclamation-i.smp#Retention-Policy) · [Six earlier local dispositions](../facta-ii-workspace-reclamation/retirement.md).
+**[Integration accepted](acceptance.md).** The [ephemeral data rule](../workspace-reclamation-ii/ephemeral-data-policy-i.smp#Normative-Law) supersedes all earlier Mutable data retention conditions. The [standing local rule](../workspace-reclamation-ii/commission.smp#Standing-Policy) supersedes the earlier local approval gate. The design inventory and its proposed dispositions remain historical. [Exact branch, worktree, server, tag and other ref inventory](stage-c-inventory.md) · [Human direction](stage-c-design-commission.smp) · [Historical N1–N4](../pivot-ii/approval-iii-and-workspace-reclamation-i.smp#Retention-Policy) · [Six earlier local dispositions](../facta-ii-workspace-reclamation/retirement.md).
 
-There is more potential local benefit in retiring proven duplicate checkouts and builds than in shortening the branch list alone. The canonical checkout contains unique work, shared installations and user content. Protect it. No action on refs other than this review delivery, checkouts, jobs, fixtures, data or Git maintenance was taken.
+There is more potential local benefit in retiring proven duplicate checkouts and builds than in shortening the branch list alone. Protect the canonical checkout, independent source and shared installations. No action on refs other than this review delivery, checkouts, jobs, fixtures, data or Git maintenance was taken.
 
 ## Observations and limits
 
@@ -30,15 +30,25 @@ The inventory compares each branch to both canonical integration and the prospec
 The [Pins column](stage-c-inventory.md#branches) records a read-only full-hash search at accepted integration. The ELW keyboard lineage has eight cited commits outside integration, Facta Reconsideration has 26, and the early Document design has one. These sets can overlap. A cited tip inside integration remains reachable through that trunk. For each outside pin, inspect the cited assertion, its scope and any independent surviving recovery ref. Counting hash matches cannot establish equivalence or justify retirement.
 
 - Incorporate the independently accepted C result on the then-current semantica-chrysalis after resolving divergence. Preserve actual qualification pins, D1–D5, approval acts, agency correction, ordering and opaque-field findings, exact supported refusals and remaining work in canonical homes. Keep main stable until separately promoted.
-- The earlier Gloss branch has four commits outside B. Compare its source, failed controls and authorial dispositions with the clean replacement. Bring forward necessary historical findings, including rejected assumptions, without merging the rejected implementation. Preserve the original play state until disposition. The clean Satellite lineage is already ancestral to B.
+- The earlier Gloss branch has four commits outside B. Compare its source, failed controls and authorial dispositions with the clean replacement. Bring forward necessary historical findings, including rejected assumptions, without merging the rejected implementation. The old play session was retired under Workspace Reclamation II. The clean Satellite lineage is already ancestral to B.
 - Compare the eight initial Document design files with accepted II and three Gloss genealogy records with the canonical historical account. Keep unmatched authorial requirements and provenance. The ELW keyboard tip contains the ELW A tip plus two commits. Compare the actual behaviour and browser evidence to accepted ELW. An equivalent result requires explicit correspondence and acceptance.
 - Facta’s six remote experiment tips preserve existing recovery commitments. Earlier local retirement did not grant remote deletion. Check archive pins, PR evidence and experiment adoption separately. Hold the Confluence repairs, Renaissance work, annotation episode, PR 3 and symbolic-attributes work until owners identify unique material and accepted replacements. No automatic resurrection of missing upstreams.
 
 ## Standing retirement procedure
 
 ~~~algorithmica
+at the current development stage until explicit change by the Human Architect
+  all Mutable data → ephemeral for reclamation, including data entered by the Human Architect
+  Cabinet, vault, Document, import, fixture, database, index, derived data, log and session → same rule
+  authorial play, demonstration or test, saved or unsaved, modified or unchanged → same rule
+  never use authorship, uniqueness or database activity to block retirement
+  earlier preservation copies → discard by exact known provenance without opening content
+  no appraisal, permission, Save, export, backup, copy, relocation, archive or retained directory
+  original Codex backups and unrelated files → outside scope
+  no change to runtime persistence, editing, indexing or ownership
+
 at completion
-  separate the revision, evidence and authored knowledge from local physical copies
+  separate source, Semanticon, Semanticate and qualification evidence from local physical copies
   active development, open review or still needed play → retain actual dependencies
   verified published consolidation or express abandonment / supersession
     → execute safe local retirement without further human approval
@@ -51,9 +61,7 @@ refresh affected evidence at decision and before each effect
   compare pinned tips, accepted ancestry and verified semantic or cherry-pick equivalents
   enumerate all worktrees, owners, locks, operations, dependent links and active jobs
   examine staged, unstaged, untracked, ignored, generated, fixture and unique evidence status
-  verify open human reviews, Cabinets, in-memory state, unsaved work and shared builds
-  distinguish keep, authorised export with verified recovery, explicit discard, unknown hold
-  no refresh or server shutdown to test whether data survived
+  verify open reviews, exact path provenance, live operational use and shared builds
   measure free space and allocated bytes separately by the same methods
 
 for accepted consolidation, integrate first
@@ -61,7 +69,7 @@ for accepted consolidation, integrate first
   verify resulting product tree or requalify differences under authority
   verify Semanticon links, Algorithmica, Semantex, scenarios, evidence and register dispositions
   publish and verify canonical reachability of all required reviewed, tested and evidence pins
-  protect publication branch, canonical checkouts, milestones, shared dependencies and Cabinets
+  protect publication branch, canonical checkouts, milestones and shared dependencies
 
 for each eligible local materialisation
   trace incoming commit links, governing records, evidence, jobs and other branch dependencies
@@ -69,14 +77,10 @@ for each eligible local materialisation
   else migrate necessary findings, witness excerpts, limitations and provenance to accepted homes
     replace fragile operative links, label historic observations, verify canonical references
     never claim a discarded binary still runs, no blanket substitute tags or backup bundles
-  changed tip, unresolved review, uncertain data or missing recovery -> hold this item
-  separate authored material from its reproducible container
-    preserve minimum unique data in private durable custody with source and revision
-    verify bytes, structure, metadata and recovery before release, never overwrite or publish
-    no forced Save or shutdown probe, no inference from socket or index alone
-  unresolved owner, volatile state or dependency → hold affected item and continue
-  verified superseded agent job without live need or unpreserved work → stop exact job
-  retire only proven disposable generated outputs and fixtures, preserve real Cabinets
+  changed tip, unresolved review, unclear path or missing repository recovery → hold affected item
+  unresolved owner or operational dependency → hold affected item and continue
+  verified superseded agent job without live need → stop exact job
+  discard associated Mutable data and disposable outputs without preservation
   release clean idle unlocked worktree by ordinary Git removal, no force
   independent clone → first verify all refs, unpublished objects, configuration and dependencies
   recreate historical revision on demand, keep only genuinely required recovery
@@ -86,7 +90,7 @@ for each eligible local materialisation
 
 verify
   check canonical refs, recovery, active worktrees, surviving jobs, links and branch dependencies
-  inspect concurrent activity, backups, object reachability, reflogs and shared storage
+  inspect concurrent activity, Git object reachability, reflogs and shared storage
   defer ordinary maintenance until safe and separately permitted
   no indiscriminate GC, expiry, immediate pruning or shared LFS deletion
   record actual before and after free space and allocated bytes by comparable category

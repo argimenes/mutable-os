@@ -66,21 +66,37 @@ Before each commission, inspect existing checkouts and reuse a clean, idle, comp
 
 ### Standing local retirement policy
 
+**All Mutable OS data is ephemeral until the Human Architect explicitly changes this rule.** [Mutable Ephemeral Data Policy I](metamorphosis/verification/workspace-reclamation-ii/ephemeral-data-policy-i.smp#Normative-Law) supersedes every contrary data-retention instruction, including N1–N4, Workspace Reclamation II, Editor Root Independence and earlier specimen release conditions.
+
+> “I was concerned when you mentioned preserving unique authorial work. I have said before that all data in Mutable OS at this stage is ephemeral as I have the original Codex data backed up elsewhere. You must stop implying to Astra that Cabinet data and documents need preservation at all. Full stop.”
+
+~~~algorithmica
+on authorised retirement of obsolete Mutable work
+  all Cabinet, Document, vault, session, database, index, fixture and log data → discard
+  include imports, demonstrations, play and test content, saved or unsaved
+  authorship, modification, uniqueness and database writes → no effect on disposition
+  identify exact paths by provenance, discard previous preservation copies
+  no content appraisal, permission request, Save, export, backup, transfer or archive
+  no data-based hold on a process, build or checkout
+  keep current operational dependencies, source, semantic records and qualification evidence
+  exclude original Codex backups and unrelated personal files
+~~~
+
+This governs reclamation only. Runtime Save, Undo/Redo, Cabinet ownership, indexing and local-first persistence remain unchanged.
+
 [Workspace Reclamation II](metamorphosis/verification/workspace-reclamation-ii/commission.smp#Standing-Policy) updates [N1–N4](metamorphosis/verification/pivot-ii/approval-iii-and-workspace-reclamation-i.smp#Retention-Policy) and replaces the local batch gate. Apply the [consolidation procedure](metamorphosis/verification/editor-root-independence-i/stage-c-consolidation.alg.md#standing-retirement-procedure) at completion. The Human Architect asked “Agreed. Once a revision has been abandoned or consolidated why are we keeping its worktree on the disk?” and directed “Agreed! Let's capture this as a standing policy and prepare the revised reclamation Semantication for Astra. Approve L1–L2 and R32–R34 as well. Then let's get back to feature recovery. Come on, LFG!”
 
 Preserve intellectual work and recreate historical revisions on demand. After verified acceptance, consolidation and publication, or express authorial abandonment or supersession, retire eligible redundant local checkouts, generated builds, agent previews, disposable fixtures and redundant local refs in the same return. Execute without another local batch or individual approval. Retain active development, reviews, genuinely needed play and dependencies. A listener or an old generic hold alone establishes no current need. Age, ancestry and absence of open reviews cannot establish abandonment. Resolve conflicting current owner decisions before acting on the affected item.
 
-Verify actual local and published tips, review status, tested executable, evidence and necessary independent recovery pins. Preserve historical findings even for rejected work. Identify owner, path, dependent sessions, upstreams, linked installations, configuration, locks, ongoing operations, staged, unstaged, untracked and ignored material. Verify all refs, objects and dependencies of an independent clone. Protect the canonical repository, main, semantica-chrysalis and their working checkouts, shared stores, real Cabinets and unique work.
+Verify actual local and published tips, review status, tested executable, evidence and necessary independent recovery pins. Preserve historical findings even for rejected work. Identify owner, path, dependent sessions, upstreams, linked installations, configuration, locks, ongoing operations, staged, unstaged, untracked and ignored material. Verify all refs, objects and dependencies of an independent clone. Protect the canonical repository, main, semantica-chrysalis and their working checkouts, shared Git stores, unpublished source, Semanticon, Semanticate and useful qualification evidence.
 
-Separate unique material from rebuildable surroundings. When safe, preserve the minimum necessary data privately under user control with origin, revision, bytes, structure and metadata verified before releasing the container. Never overwrite, upload private content or archive an entire disposable checkout by default. Check volatile work through reliable non-destructive evidence. No reload, forced Save, reset or shutdown to discover state. A disconnected socket or clean index alone cannot clear a session.
+Recheck exact ownership, paths, active dependencies and repository recovery immediately before each effect. Stop only an identified superseded agent job. Discard its Mutable data and obsolete generated outputs. Never traverse shared dependency links. Use ordinary Git worktree removal and safe unattached local branch deletion. Retain a refused ref. No force, blanket clean, pruning, history rewrite or LFS cleanup. Preserve remote branches and tags unless a separate exact guarded exception is expressly granted. R32–R34 were one-time exceptions only.
 
-Recheck eligibility immediately before each effect. Stop only an identified, superseded agent job with no unpreserved state. Remove only proven disposable material. Never traverse shared dependency links. Use ordinary Git worktree removal and safe unattached local branch deletion. Retain a refused ref. No force, blanket clean, pruning, history rewrite or LFS cleanup. Preserve remote branches and tags unless a separate exact guarded exception is expressly granted. R32–R34 were one-time exceptions only.
-
-[Independent experiment retirement](metamorphosis/verification/facta-ii-workspace-reclamation/commission.smp#Approved-Reclamation-Refinement) applies the same safety checks to a completed experiment with explicit owner disposition for local retirement. Verify the exact tip and its tested, evidence and history pins through the experiment’s own published branch. Integration ancestry is unnecessary for this case. Keep the remote branch, milestones, independent findings and adoption status intact. Recheck current need and unique material. If ordinary local branch deletion refuses, keep the ref. Publication alone grants no retirement authority. Future commissions should identify actual holds and disclose new consequential assumptions for authorial confirmation.
+[Independent experiment retirement](metamorphosis/verification/facta-ii-workspace-reclamation/commission.smp#Approved-Reclamation-Refinement) applies the same safety checks to a completed experiment with explicit owner disposition for local retirement. Verify the exact tip and its tested, evidence and history pins through the experiment’s own published branch. Integration ancestry is unnecessary for this case. Keep the remote branch, milestones, independent findings and adoption status intact. Recheck current need, independent source and evidence. If ordinary local branch deletion refuses, keep the ref. Publication alone grants no retirement authority. Future commissions should identify actual holds and disclose new consequential assumptions for authorial confirmation.
 
 The [six specific local dispositions](metamorphosis/verification/facta-ii-workspace-reclamation/retirement.md) cover Facta II Checkpoint I, Economy I, Economy II, Native Admission I, Reconsideration I and the original S-expression graph spike only. They supersede their prior blanket local holds. Other independent work requires its own completion and owner disposition.
 
-Hold only unresolved items and continue safe work. Record each exception’s owner, path, size if known, concrete reason and reconsideration trigger. Report actual effects and partial failures, comparable same-volume free space before and after, separate allocation estimates and verified surviving recovery. Never infer remote savings from ref counts.
+Hold only items with unresolved operational, path, ownership or repository safety issues and continue safe work. Record each exception’s owner, path, size if known, concrete reason and reconsideration trigger. Report actual effects and partial failures, comparable same-volume free space before and after, separate allocation estimates and verified surviving recovery. Never infer remote savings from ref counts.
 
 ### Milestone tags
 

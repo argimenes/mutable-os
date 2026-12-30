@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Mutable-Ephemeral-Data-Policy-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="standing-policy-correction-and-immediate-reclamation"
+ date="2026-12-30">
+ <semanticate:authority><![CDATA[
+Human Architect, responding to the Architectural Assistant's repeated instructions to preserve purportedly unique authorial data in Mutable OS:
+“I was concerned when you mentioned preserving unique authorial work. I have said before that all data in Mutable OS at this stage is ephemeral as I have the original Codex data backed up elsewhere. You must stop implying to Astra that Cabinet data and documents need preservation at all. Full stop.”
+
+The Architect then directed: “Let's put this into a Semantication to make it crystal clear.”
+
+This is an explicit authorial correction, not a recommendation or a question. The Architectural Assistant acknowledges introducing an unauthorised normative preservation assumption. Withdraw it completely. ALL data in Mutable OS at this stage is ephemeral, including data entered by the Human Architect. The original Codex data is backed up elsewhere. No Cabinet or Document data needs to be preserved. No additional approval, preservation assessment, or export is required to discard obsolete Mutable data during authorised reclamation.
+ ]]></semanticate:authority>
+
+ <semanticate:mandate id="Normative-Law" title="All Mutable data is ephemeral">
+ <![CDATA[
+Record the exact Human Architect instruction in the existing authoritative standing workspace-retirement policy and applicable AGENTS.md / operational instructions, in Algorithmica. This supersedes ALL contrary prospective instructions in earlier Semantications, including Workspace Reclamation II, Editor Root Independence consolidation, previous N1–N4 retention formulations, specimen release conditions and any requirement to preserve “unique authorial work” insofar as it refers to data authored in Mutable OS. Historical records can remain as historical records; do not continue to apply their superseded obligations.
+
+~~~algorithmica
+standing data disposition (current Mutable OS development stage)
+  Mutable Cabinet data -> ephemeral
+  Mutable Documents -> ephemeral
+  all user-authored and agent-authored Mutable content -> ephemeral
+  saved or unsaved, modified or unmodified -> ephemeral
+  local databases, indexes, derived data, logs, fixtures, vaults and session data -> ephemeral
+  authorial-play, demonstration, imported and test Cabinets -> ephemeral
+  no distinction based on database writes, content uniqueness or authorship
+
+on retirement of an obsolete Mutable materialisation
+  discard its Mutable data
+  no inspect-content-to-assess-value step
+  no further permission request about data preservation
+  no export, backup, copy, relocation, archive, recovery bundle or retained-material directory
+  no need to Save an unsaved Mutable Document before retirement
+  no reason to retain a worktree, process or build on account of Mutable data
+
+previously preserved Mutable data under superseded instructions
+  identify exact preserved copies by known origin/path, not content inspection
+  discard them; do not transfer them to a different archive
+
+explicit exclusions
+  original Codex backups elsewhere -> outside reclamation scope
+  unrelated personal files -> outside reclamation scope
+  repository source changes, Semanticon, Semanticate, useful qualification evidence
+    -> existing intellectual-work/repository retention rules, NOT Mutable data
+  genuine currently needed running work -> do not disrupt for no reason
+    its Mutable contents remain ephemeral, not a reason for preservation
+
+policy remains in effect until the Human Architect explicitly changes it
+~~~
+
+There is no special protected category of “real user Cabinet”, “actual authorial data”, “unique Mutable Document”, “modified temporary Cabinet”, or “unsaved composition”. Do not recreate this distinction by changing its terminology. Do not presume to confer enduring value on Mutable data contrary to this explicit instruction. Do not ask whether an obsolete Mutable Cabinet contains something the author wishes to keep. This is the authorial disposition of ALL Mutable data at the present development stage.
+
+This is an operational reclamation policy, not a change to the product's Save, Undo/Redo, Cabinet ownership, indexing, local-first persistence or authorial interaction semantics. Do not remove features or alter runtime code. It does not authorise discarding independent source code changes, unpublished source/evidence, shared dependencies, protected Git refs, unrelated files, or the separately stored original Codex backups.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Immediate-Execution" title="Discard obsolete Mutable data, including previous preservation copies">
+ <![CDATA[
+Astra reported that corrected Flint is the sole remaining Node listener, 17 old listeners stopped, three temporary Cabinets with database writes after setup were preserved privately, and what remained of the older Cabinet Linked Text fixture (a release log and empty directories) was also preserved.
+
+The preservation rationale is explicitly withdrawn. Using the already known paths and provenance, discard those privately preserved Mutable Cabinet copies and the residual old fixture material, and any other retained copies of Mutable data made solely to satisfy the withdrawn policy. If small vault or Cabinet directories were copied out of obsolete worktrees to preserve “unique authored data”, they too are disposable Mutable data. No further reading or classification of their internal contents; identify the exact obsolete Mutable data paths and avoid unrelated files or original Codex backups. No new preservation location.
+
+Continue the previously authorised local reclamation immediately. A formerly held worktree or artifact may now be retired where its only blocker was Mutable data custody, database writes, unsaved content or preservation. Existing distinct safety requirements still apply to exact path/ownership, repository revisions and source/evidence, active dependencies and protected Git refs; do not allow these requirements to be repurposed as Mutable-data preservation duties. Current corrected Flint and actual active development may remain for operational continuity, not because their data is valuable. All five previously approved L1–L2/R32–R34 and local eligibility dispositions remain governed by the revised reclamation commission; other remote refs are not newly authorised for deletion.
+
+Record deletion of the previously preserved copies and any additional safely retired physical materialisations, actual free-space change if measured, and any real non-data blocker. Do not produce another inventory, data appraisal, qualification campaign or approval request. Publish the standing correction and concise execution result with the current reclamation handback.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Return" title="No more data-preservation loops; return to feature recovery">
+ <![CDATA[
+State exactly where the corrected standing policy has been installed and which obsolete preservation copies and held materialisations were discarded. If an unrelated path or repository dependency genuinely prevents an action, state that specific fact, not a new authorial-data exception. Report actual results rather than promise physical savings.
+
+No new product work or redesign is commissioned by this correction. IMP-I-034, DW-079 and DW-080 retain their accepted/deferred dispositions. Close housekeeping promptly and return to the planned conceptual relationship and Graph/Structure recovery programme. This is a final correction to an invented preservation rule, not a new design initiative.
+
+ALL MUTABLE DATA IS EPHEMERAL. FULL STOP.
+ ]]></semanticate:mandate>
+</semanticate:commission>
