@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Editor-Root-Independence-Stage-C-Correction-I-Return"
+ inResponseTo="Editor-Root-Independence-Stage-C-Correction-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="independent-review-and-authorial-play" date="2026-12-30">
+ <!-- Glossary. ../../ontology/glossary.md#term-occurrence means one mounted view.
+      ../../ontology/glossary.md#term-text-gap counts native Unicode scalars. -->
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="excluded-original-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="preserved-satellite-refinement" branch="review/satellite-block-reconsideration-i" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230"/>
+ <semanticate:baseline role="stage-b-tested-executable" revision="b52991359d0a2384638551818082d178e25c0737"/>
+ <semanticate:baseline role="stage-c-design" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c"/>
+ <semanticate:baseline role="stage-c-construction-authority" revision="be748da622c0263e24cd22317b19a7e57469f436"/>
+ <semanticate:baseline role="stage-c-tested-executable" revision="c194942db6167c00d15c6a778bb5a4d54163dbf5"/>
+ <semanticate:baseline role="stage-c-evidence" revision="295d01bf56a3092c32400835612147757036a0be"/>
+ <semanticate:baseline role="stage-c-published-handback" branch="review/editor-root-independence-i" revision="2cdb90ff24996a9edd679afa7fefcbcd3b859ff5"/>
+ <semanticate:baseline role="correction-authority" revision="c915070bfd1cc67329e6c8f982727396b34d3348"/>
+ <semanticate:baseline role="correction-red" revision="e5c92eecde6a54b29a37ae19b80f27c6abafa4f4"/>
+ <semanticate:baseline role="corrected-executable" revision="8776fc335f24806f18b785e3fd028b1940a76ec2"/>
+ <semanticate:baseline role="correction-evidence" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6"/>
+ <semanticate:artifact role="authority" revision="c915070bfd1cc67329e6c8f982727396b34d3348" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction.smp"/>
+ <semanticate:artifact role="Q1" revision="c915070bfd1cc67329e6c8f982727396b34d3348" path="metamorphosis/verification/editor-root-independence-i/stage-c-fidelity.alg.md"/>
+ <semanticate:artifact role="Q2" revision="c915070bfd1cc67329e6c8f982727396b34d3348" path="metamorphosis/verification/editor-root-independence-i/stage-c-commit.alg.md"/>
+ <semanticate:artifact role="presentation" revision="c915070bfd1cc67329e6c8f982727396b34d3348" path="metamorphosis/verification/editor-root-independence-i/stage-c-presentation.stx"/>
+ <semanticate:artifact role="assessment" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i.md"/>
+ <semanticate:artifact role="before.tap" revision="e5c92eecde6a54b29a37ae19b80f27c6abafa4f4" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i/before.tap"/>
+ <semanticate:artifact role="before.log" revision="e5c92eecde6a54b29a37ae19b80f27c6abafa4f4" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i/before.log"/>
+ <semanticate:artifact role="native.tap" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i/native.tap"/>
+ <semanticate:artifact role="borrow.tap" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i/borrow.tap"/>
+ <semanticate:artifact role="browser.log" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i/browser.log"/>
+ <semanticate:artifact role="build.log" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i/build.log"/>
+ <semanticate:record id="Preflight-Return"><![CDATA[
+Clean handback 2cdb90ff matched the tested C tree. Seven earlier listeners including original C on 63219, protected refs, worktrees and the unstaged canonical SQLite edit were preserved. Prior 115 native passes and 23 overlapping Chrome checkpoints remain historical.
+ ]]></semanticate:record>
+ <semanticate:record id="Q1-Return"><![CDATA[
+~~~algorithmica
+abcd + Bold [0,1) + hidden own meta
+  baseline -> mark installed, g 3→4, Redo lost
+  corrected -> Unsupported annotation.meta, exact G and D images and histories unchanged
+               zero transactions, deliveries and captures from refusal
+  valid Bold -> one draft transaction and mark, Undo restores, D unchanged
+~~~
+Check original own fields before detachment because spread erased the evidence. Existing final borrow and writer guards remain.
+ ]]></semanticate:record>
+ <semanticate:record id="Q2-Return"><![CDATA[
+~~~algorithmica
+second Text “workshop Ω🙂” at DOM 4→2 -> Cancel -> Keep editing -> x
+  baseline -> Type “atelierx”
+  corrected -> same mounted Text “woxshop Ω🙂”, Type “atelier”, D unchanged
+               draft Undo restores content, Save matches initial D
+  empty G -> Insert Text focused
+~~~
+The discard question holds only live draft focus and eligible endpoints. The old textarea call selected Type. Source restoration stays separate.
+ ]]></semanticate:record>
+ <semanticate:record id="Qualification-Return"><![CDATA[
+8776fc335f24806f18b785e3fd028b1940a76ec2 passed 17 Gloss tests including R4, two targeted shared borrow controls, TypeScript, isolated production build and one Chrome composition journey with three checkpoints including Commit, Undo, Redo, Save and reopen. Corrected Flint play on http://127.0.0.1:65188/ with private launch fragment supplied separately.
+ ]]></semanticate:record>
+ <semanticate:record id="Return-Return"><![CDATA[
+Evidence ef0e7c86039ac14bfd60cafc8cd87852f65b62d6. Publication pin supplied with this return. Implementing agent finds both approved obligations realised with no normative change or outstanding scoped failure. Recommend immediate independent assessment and Human Approval III following actual authorial play. DW-079 stays open. Consolidation and reclamation remain separately gated.
+ ]]></semanticate:record>
+</semanticate:response>
