@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Mutable-Workspace-Reclamation-II-and-Standing-Retirement-Policy-Return"
+ inResponseTo="Mutable-Workspace-Reclamation-II-and-Standing-Retirement-Policy"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="executed-and-published" date="2026-12-30">
+ <!-- Glossary. ../../ontology/glossary.md#concept-cabinet denotes local managed storage.
+      ../../ontology/glossary.md#term-qualification identifies the scoped witnesses retained. -->
+ <semanticate:baseline role="main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="before" branch="semantica-chrysalis" revision="61a6587c76c9b4ab2a4492fe952a167d36d3d04c"/>
+ <semanticate:baseline role="accepted" revision="10b73b260f47b61efcd712460eae32a8e2989f09"/>
+ <semanticate:baseline role="tested" revision="8776fc335f24806f18b785e3fd028b1940a76ec2"/>
+ <semanticate:baseline role="evidence" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6"/>
+ <semanticate:artifact role="authority" revision="b7f846430abfce9c09209746114b73ec92ea4cea" path="metamorphosis/verification/workspace-reclamation-ii/commission.smp"/>
+ <semanticate:artifact role="standing-policy" revision="b7f846430abfce9c09209746114b73ec92ea4cea" path="AGENTS.md"/>
+ <semanticate:artifact role="algorithmica" revision="b7f846430abfce9c09209746114b73ec92ea4cea" path="metamorphosis/verification/editor-root-independence-i/stage-c-consolidation.alg.md"/>
+ <semanticate:artifact role="published-execution" revision="8840e172dc04db79d692e08bef1f1893d8826db9" path="metamorphosis/verification/workspace-reclamation-ii/README.md"/>
+ <semanticate:record id="Standing-Policy-Return"><![CDATA[
+Eligible superseded local materialisations retire at completion under current proof. Preserve unique work privately, retain actual active dependencies and recreate recoverable history on demand. No repeat local approval. Remote exceptions remain explicit.
+ ]]></semanticate:record>
+ <semanticate:record id="Preflight-Return"><![CDATA[
+Verified the 9d397e2c ledger against publication, active work and current ownership. Verified executable, evidence, approvals, historical findings and recovery paths. No product run.
+ ]]></semanticate:record>
+ <semanticate:record id="Exact-Manifest-Approval-Return"><![CDATA[
+L1/L2 subsumed in W21/W22 after exact seven-file checks and verified private vault relocation. R32/R33/R34 deleted atomically against approved advertised IDs. Both published Pivot tags and all three ancestral tips survive. No other remote retirement.
+ ]]></semanticate:record>
+ <semanticate:record id="Local-Reclamation-Return"><![CDATA[
+22 → 10 worktrees, 23 → 18 local heads, 18 → 1 ledger listeners. Corrected Flint 65188 remains. Retained two vaults, three changed Cabinet sets and W07 remnants privately. Earlier W07 Cabinet files were absent at execution. Independent work and surviving dependencies are listed in the report. Both launcher exit races resolved by checking actual absence and exact fixture state.
+ ]]></semanticate:record>
+ <semanticate:record id="Verification-and-Return-Return"><![CDATA[
+Same-volume free KiB 7,722,576 → 15,005,460 (+7,282,884). Separate allocated checkout and build subtotal 5,132,288 KiB. Concurrent volume effects and provider savings unknown. Verified surviving custody, shared targets, canonical edit, corrected play and qualified tree 0233be30d5bc3313d459da7dbe5bdfa5131e5aca. Main unchanged. IMP-I-034 accepted, DW-079 satisfied in scope, DW-080 deferred. Ready for conceptual relationship and Graph/Structure recovery under its next commission. Further SatelliteBlocks follow separately.
+ ]]></semanticate:record>
+</semanticate:response>
