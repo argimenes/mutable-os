@@ -10,6 +10,7 @@
  * [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
  * [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
  */
+import { minimumAtRoot } from './local-references.ts';
 import type { Assembly, BlockAddress, Ref } from '../sdk.ts';
 import { requireOwnedRoles, type GraphLinks, type GraphNode } from './graph-node.ts';
 import type { RelationshipEdit } from './document-edit.ts';
@@ -212,7 +213,8 @@ export function prepareOwnershipAssembly<A extends BlockAddress = Ref>(
     }
     for (const roleRule of node.def.roles) {
       const count = links.counts.get(roleRule) ?? 0;
-      if (count < roleRule.min || count > roleRule.max) {
+      const independent = node === store.independentRoot && !links.membership;
+      if (count < minimumAtRoot(node.def, roleRule, independent, count) || count > roleRule.max) {
         throw Error('role cardinality');
       }
     }

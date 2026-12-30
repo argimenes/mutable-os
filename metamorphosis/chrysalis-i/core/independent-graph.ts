@@ -6,6 +6,7 @@
  * A [Placement](../../ontology/glossary.md#term-placement) indexes a role after
  * detachment. [Publication](../../ontology/glossary.md#term-publication) follows
  * installation of the entire native effect. */
+import { prepareBlockPropertyChange } from './block-properties.ts';
 import type {
   Assembly,
   CompositionBorrow,
@@ -14,9 +15,12 @@ import type {
   IndependentBlockReference as Address,
   IndependentComposition,
   IndependentGraph,
-  Registry,
+  InstalledVocabulary,
+  BlockPropertyCommand,
+  WriterPrimitive,
 } from '../sdk.ts';
 import {
+  prepareDescriptorReplay,
   admitInitialRelationships,
   bindNodeContent,
   buildDetachedNode,
@@ -41,7 +45,26 @@ interface Activation {
 
 /** Build and validate the initial component privately. Edge order within a role
  * is authored. Returning this handle creates neither a checkpoint nor a binding. */
-export function createIndependentGraph(registry: Registry, seed: IndependentComposition): IndependentGraph {
+export function createIndependentGraph(
+  registry: InstalledVocabulary,
+  seed: IndependentComposition,
+): IndependentGraph {
+  return createCompositionHolder(registry, seed).lifetime;
+}
+
+/** Internal host only. A fresh graph has neither a wire template nor hidden
+ * resource slots. Only the creator gets a complete read and root descriptor
+ * authority. Views and SDK callers receive the ordinary lifetime or borrow. */
+export function createCompositionHolder(
+  registry: InstalledVocabulary,
+  seed: IndependentComposition,
+  profile?: {
+    /** Validate raw fields before native descriptor/settings normalisation. */
+    admit(block: CompositionSeed, root: boolean): void;
+    /** Withhold annotations the profile cannot carry into another graph. */
+    validate(command: WriterPrimitive): void;
+  },
+) {
   const { work, detail } = createRuntimeCounters();
   const writer = new DocumentWriter(null, registry, work, detail, {});
   const active = new Map<string, Activation>();
@@ -71,10 +94,11 @@ export function createIndependentGraph(registry: Registry, seed: IndependentComp
     return entry;
   }
 
-  /** Neutral profile admits native Text and ordered content hosts only. Never
-   * change a declaration or interpret a resident membership as optional. */
+  /** Admit registered Text and content hosts. Only initial designation
+   * permits the exact opted-in member. The forest still proves all other ends. */
   function admitNode(block: CompositionSeed) {
     const input = { ...block };
+    profile?.admit(input, input.id === rootId && !reserved.has(rootId));
     if (Object.keys(input).some((key) => !['id', 'type', 'text', 'settings', 'properties'].includes(key)))
       throw Error('Unsupported independent seed field');
     const node = buildDetachedNode(
@@ -88,7 +112,8 @@ export function createIndependentGraph(registry: Registry, seed: IndependentComp
     );
     const { capabilities } = node.def;
     if (
-      memberRule(node.def) ||
+      (memberRule(node.def) &&
+        !(memberRule(node.def)?.independentRoot && node.ref.id === rootId && !reserved.has(rootId))) ||
       capabilities.includes('owner.root') ||
       !(capabilities.includes('standoff.text') || capabilities.includes('composition.host'))
     )
@@ -186,6 +211,9 @@ export function createIndependentGraph(registry: Registry, seed: IndependentComp
         index = request.index;
       const placement = { parent: parent.ref.id, role: 'content', index };
       if (request.kind === 'insert') {
+        // Check the caller's object before even a shallow copy can erase
+        // an unexplained own field. Admission checks the detached seed again.
+        profile?.admit(request.block, false);
         const block = { ...request.block };
         plan = { create: [block], place: [{ ...placement, child: block.id }] };
       } else {
@@ -292,7 +320,7 @@ export function createIndependentGraph(registry: Registry, seed: IndependentComp
           (release) => watch(entry, release),
           () => {},
           () => {},
-          readOnly,
+          readOnly || profile?.validate,
         );
       },
       dispatch(command, revision) {
@@ -326,7 +354,7 @@ export function createIndependentGraph(registry: Registry, seed: IndependentComp
       },
     });
   }
-  return Object.freeze<IndependentGraph>({
+  const lifetime = Object.freeze<IndependentGraph>({
     borrow,
     work: () => ({ ...work }),
     dispose() {
@@ -340,4 +368,104 @@ export function createIndependentGraph(registry: Registry, seed: IndependentComp
       reserved.clear();
     },
   });
+
+  /** Author the root descriptor at the graph revision. The normal revision
+   * notification covers edit and replay. Equal changes need no extra entry. */
+  function changeRoot(command: BlockPropertyCommand, revision: number) {
+    requireLive();
+    return writer.commitComponentEdit(revision, () => {
+      const after = prepareBlockPropertyChange(
+        registry,
+        root.def.capabilities,
+        'entity',
+        root.properties,
+        command,
+      );
+      return after === root.properties ? undefined : prepareDescriptorReplay(root, after, countFailure);
+    });
+  }
+
+  /** Read one complete active image on explicit submission. Cross-check every
+   * role, reverse membership and native mark against the writer catalogue.
+   * Inactive replay holds are outside the authored image. No provider is
+   * allowed to substitute a partially visible read. */
+  function capture(revision: number) {
+    function verify() {
+      requireLive();
+      if (writer.busy || writer.authority.revision !== revision) throw Error('Draft changed during capture');
+    }
+    verify();
+    if (!profile) throw Error('No closed profile');
+    const records: CompositionSeed[] = [];
+    const edges: { from: string; to: string; role: string }[] = [];
+    const marks = new Map<number, { block: string; mark: import('../sdk.ts').PropertySegmentSnapshot }>();
+    const seen = new Set<string>();
+    function visit(node: Node) {
+      const id = node.ref.id;
+      if (seen.has(id) || current(id).node !== node) throw Error('Repeated or inactive member ' + id);
+      seen.add(id);
+      const record: CompositionSeed = {
+        id,
+        type: node.def.key,
+        settings: node.settings,
+        properties: node.properties,
+        ...(node.content.kind === 'editor' ? { text: node.content.editor.read() } : {}),
+      };
+      profile!.admit(record, node === root);
+      records.push(Object.freeze(record));
+      if (node.content.kind === 'editor')
+        for (const mark of node.content.editor.marks()) {
+          if (marks.has(mark.segment)) throw Error('Duplicate Segment ' + mark.segment);
+          marks.set(mark.segment, { block: id, mark });
+        }
+      for (const [role, refs] of node.links.outgoing) {
+        if (role !== 'content') throw Error('Unsupported role ' + role);
+        refs.forEach((ref) => {
+          const child = current(ref.id).node;
+          if (
+            child.ref !== ref ||
+            child.links.membership?.parent !== node ||
+            child.links.membership.role !== role
+          )
+            throw Error('Invalid content endpoint ' + ref.id);
+          edges.push(Object.freeze({ from: id, to: ref.id, role }));
+          visit(child);
+        });
+      }
+    }
+    visit(root);
+    if (seen.size !== active.size || root.links.membership) throw Error('Incomplete membership inventory');
+    const properties = writer.authority.semantics.properties();
+    for (const header of properties) {
+      for (const part of header.segments) {
+        const found = marks.get(part.id);
+        if (
+          !found ||
+          found.block !== part.block ||
+          found.mark.id !== header.id ||
+          found.mark.type !== header.type ||
+          part.anchor.kind !== 'range' ||
+          found.mark.start !== part.anchor.start ||
+          found.mark.end !== part.anchor.end
+        )
+          throw Error('Segment or anchor mismatch ' + part.id);
+        marks.delete(part.id);
+        Object.freeze(part.anchor);
+        Object.freeze(part);
+      }
+      Object.freeze(header.owner);
+      Object.freeze(header.meta);
+      Object.freeze(header.segments);
+      Object.freeze(header);
+    }
+    if (marks.size) throw Error('Incomplete mark inventory');
+    verify();
+    return Object.freeze({
+      root: rootId,
+      blocks: Object.freeze(records),
+      edges: Object.freeze(edges),
+      properties: Object.freeze(properties),
+    });
+  }
+  return { lifetime, changeRoot, capture };
 }

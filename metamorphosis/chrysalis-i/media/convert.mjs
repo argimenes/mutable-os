@@ -531,7 +531,7 @@ export function mediaServices(contributions = [glossMember()]) {
     commands = commandRegistry();
   composeDocument(registry,contributions);
   const hasGloss = contributions.some(c => c.receiver.key === gloss.container);
-  if (hasGloss) installGlossCommands(commands);
+  if (hasGloss) installGlossCommands(commands,registry);
   installFolio(registry);
   installInkRepertoire(registry);
   installLegacyMediaProviders(registry);

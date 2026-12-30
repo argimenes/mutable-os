@@ -8,10 +8,10 @@ import { gloss } from '../../extensions/gloss.mts';
 
 /** Read exact committed local spellings once, including unattached roots.
  * A match offers only a spelling. Deliberate selection changes this field alone. */
-export function mountGlossType(host: HTMLElement, lease: Resource, initial = '') {
+export function mountGlossType(host: HTMLElement, lease: Resource | undefined, initial = '') {
   const doc = host.ownerDocument;
   const spellings = new Set<string>();
-  for (const root of lease.targets(lease.root, gloss.role))
+  if (lease && !lease.closed) for (const root of lease.targets(lease.root, gloss.role))
     for (const descriptor of lease.blockProperties(root))
       if (descriptor.type === gloss.type) spellings.add(String(descriptor.value));
   const label = doc.createElement('label');

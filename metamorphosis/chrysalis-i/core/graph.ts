@@ -12,8 +12,8 @@
  * [Structural assembly](../../ontology/glossary.md#term-assembly) — A plan that may create, place or retire Blocks together.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
  */
-import { captureAssemblyForProof, proveAssemblyReferences, proveLocalRecord, proveMemberEnds, memberRule,
- losePart, requireNoRemainingReferences, type ReferenceStage } from './local-references.ts';
+import { minimumAtRoot, captureAssemblyForProof, proveAssemblyReferences, proveLocalRecord, proveMemberEnds, memberRule,
+ takeInstallation, losePart, requireNoRemainingReferences, type ReferenceStage } from './local-references.ts';
 import type {
   Assembly,
   BlockAddress,
@@ -65,8 +65,8 @@ function cloneAndFreezeSettings(value: Readonly<Record<string, unknown>> = {}) {
 /** Keep only admitted images and the node in reversible history. The property
  * listener sees the new revision after all owner state is coherent. History
  * charges the serialized sizes of both images, including their array structure. */
-function prepareDescriptorReplay(
-  node: GraphNode,
+export function prepareDescriptorReplay<A extends BlockAddress>(
+  node: GraphNode<A>,
   after: readonly BlockPropertyDescriptor[],
   countListenerFailure: () => void,
 ): OwnerComponentEdit {
@@ -110,7 +110,9 @@ export function validateOwnershipForest<A extends BlockAddress>(
   const verifiedAncestors = new Set<GraphNode<A>>();
   for (const node of nodes) {
     for (const rule of node.def.roles) {
-      if ((node.links.counts.get(rule) ?? 0) < rule.min) {
+      const count = node.links.counts.get(rule) ?? 0;
+      const independent = node === designated && !node.links.membership;
+      if (count < minimumAtRoot(node.def, rule, independent, count)) {
         throw Error('missing role: ' + rule.name);
       }
     }
@@ -169,7 +171,7 @@ type BlockAdmission = 'restore' | 'create' | 'seed-authored';
 /** Validate one typed record and return an unlinked node. The caller owns
  * the address policy and binds any admitted text to its writer afterward. */
 export function buildDetachedNode<Owner extends string | null>(
-  registry: Registry,
+  registry: import('../sdk.ts').InstalledVocabulary,
   block: Omit<BlockAdmissionRecord, 'owner'> & { readonly owner: Owner },
   baseline: RuntimeAdmissionBaseline,
   admission: BlockAdmission,
@@ -669,9 +671,16 @@ export function createRuntime(
           origin,
           admit,
           () => {
+            // Only the protected mixed placement can add one active source
+            // to the new Text participants. Both enter one semantic patch.
+            if (references?.joint && references.first)
+              return writer.prepareAssemblyStandoff(
+                plan.standoff ?? [], id => authoredEditors.get(id), undefined, references.first,
+              );
             if(references?.first || references?.lost) return writer.prepareReferencePatch(references);
             if(plan.standoff) return writer.prepareAssemblyStandoff(plan.standoff,id=>authoredEditors.get(id));
           },
+          takeInstallation(request),
         );
       } finally {
         for (const editor of authoredEditors.values()) writer.closeInactiveEditor(editor);

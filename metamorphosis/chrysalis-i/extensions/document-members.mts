@@ -7,6 +7,8 @@ import { foundationBatch, types } from './foundation.ts';
 import { owned } from './topology.ts';
 
 export interface Contribution {
+  /** Only the designated independent root can omit this exact membership pair. */
+  independentRoot?: true;
   /** Versioned new Document membership. */ role: string;
   /** Extension-supplied receiver with its own child declarations. */ receiver: BlockType;
   /** Optional Block-local values. */ descriptors?: BlockPropertyType[];
@@ -25,9 +27,11 @@ export function composeDocument(registry: Registry, contributions: readonly Cont
   const referenced = new Set(contributions.flatMap((c) => Object.values(c.references?.fields ?? {})));
   const qualified = (s: string) => /^[\w.-]+\/[\w.-]+@[1-9]\d*$/.test(s) && !s.startsWith('core/');
   const rules: MembershipRule[] = [];
-  const receivers = contributions.map(({ role, receiver, descriptors, use, references, authoring }) => {
+  const receivers = contributions.map(({ role, receiver, descriptors, use, references, authoring, independentRoot }) => {
     if (
       !qualified(role) ||
+      (independentRoot !== undefined && (independentRoot !== true || !!references || !!authoring?.restoreOnly ||
+        receiver.roles.some(end => end.name === role))) ||
       !qualified(receiver.key) ||
       roles.has(role) ||
       !receiver.capabilities.includes(receiver.key) ||
@@ -57,6 +61,7 @@ export function composeDocument(registry: Registry, contributions: readonly Cont
       type: receiver.key,
       use: use?.key,
       authoring,
+      independentRoot,
       referenced: referenced.has(receiver.key),
       references,
     });

@@ -12,7 +12,9 @@ import path from 'node:path';
 import { createInterface } from 'node:readline';
 import { setTimeout as pause } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import { newDocument } from '../../application/index.mjs';
+import { makeBlock, relation } from '../../application/profile.mts';
+import { mediaServices } from '../../media/convert.mjs';
+import { newDocument, createResolver, memoryStorage, commandKey } from '../../application/index.mjs';
 
 const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.json', import.meta.url))(
   'playwright-core',
@@ -21,7 +23,8 @@ const root = await fs.mkdtemp(path.join(os.tmpdir(), 'satellite-a-'));
 const cabinet = path.join(root, 'Cabinet'),
   key = 'Native.ink',
   file = path.join(cabinet, key);
-const source = 'Verrocchio met Botticelli in Florence.';
+const composition = process.argv.includes('--composition');
+const source = composition ? 'five words again' : 'Verrocchio met Botticelli in Florence.';
 const read = async () => JSON.parse(await fs.readFile(file, 'utf8'));
 const roots = (f) => f.blocks.filter((b) => b.type === 'gloss/container@1');
 const uses = (f) => f.standoff.filter((p) => p.type === 'gloss/use@1');
@@ -56,7 +59,11 @@ async function journey(page, url) {
   const panel = page.locator('.satellite-editor');
   const button = (name, host = page) => host.getByRole('button', { name, exact: true }).first();
   const click = async (name, host) => button(name, host).click();
-  const draft = panel.getByLabel('Initial wording');
+  const draft = panel.locator('.gloss-draft .flow').first();
+  const writeDraft = async (value) => {
+    await draft.focus();
+    await page.keyboard.insertText(value);
+  };
   const input = panel.getByRole('combobox', { name: 'Gloss Type (optional)' });
   const child = panel.locator('.flow').first();
   const sequence = (f, g) =>
@@ -110,6 +117,191 @@ async function journey(page, url) {
   try {
     await page.goto(url);
     await enter();
+    if (composition) {
+      const peer = page.locator('article.folio:visible .flow').nth(1);
+      const flows = panel.locator('.gloss-draft .flow');
+      const readTexts = () => flows.allTextContents();
+      const panelAction = (name) => click(name, panel);
+      const original = await read();
+      await create(5, 10);
+      await input.fill('atelier');
+      await writeDraft('workshop Ω🙂');
+      await select(draft, 12, 10);
+      await panelAction('Mark Bold');
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll('.gloss-draft .flow *')].some(
+          (el) => el.textContent === '🙂' && Number(getComputedStyle(el).fontWeight) >= 600,
+        ),
+      );
+      await draft.focus();
+      await press('ControlOrMeta+z');
+      assert.equal(await draft.textContent(), 'workshop Ω🙂');
+      await press('ControlOrMeta+Shift+z');
+      assert.equal(await panel.getByRole('button', { name: 'Mark Red' }).count(), 0);
+      await panelAction('Insert Text');
+      await page.keyboard.insertText('  B  ');
+      await panelAction('Insert Container');
+      await panelAction('Insert Text');
+      await page.keyboard.insertText('C');
+      await flows.nth(1).focus();
+      await panelAction('Move to Container');
+      assert.deepEqual(await readTexts(), ['workshop Ω🙂', 'C', '  B  ']);
+      await panelAction('Undo');
+      await flows.nth(1).focus();
+      await panelAction('Move earlier');
+      await panelAction('Undo');
+      assert.deepEqual(await readTexts(), ['workshop Ω🙂', '  B  ', 'C']);
+      await panelAction('Redo');
+      assert.deepEqual(await readTexts(), ['  B  ', 'workshop Ω🙂', 'C']);
+      await input.fill('');
+      await draft.focus();
+      await panelAction('Undo');
+      assert.equal(await input.inputValue(), 'atelier');
+      await panelAction('Redo');
+      assert.equal(await input.inputValue(), '');
+      await panelAction('Undo');
+      await panelAction('Hide draft');
+      await close();
+      await click('Resume draft');
+      assert.deepEqual(await readTexts(), ['  B  ', 'workshop Ω🙂', 'C']);
+      assert.equal(await input.inputValue(), 'atelier');
+      await click('Cancel');
+      await click('Keep editing');
+      assert.deepEqual(await save((f) => !roots(f).length), original);
+      console.log(
+        'PASS native reversed emoji selection, Type replay, nested N, order, Hide, Resume, Keep editing and Save exclusion',
+      );
+      await select(peer, 0);
+      await page.keyboard.insertText('!');
+      assert.ok(await button('Commit').isDisabled());
+      assert.match(await panel.innerText(), /five words again/);
+      await click('Reconfirm source');
+      assert.ok(await button('Commit').isEnabled());
+      // Fail only the first post-install resident host in this page.
+      // Real writer, command and view recovery remain in use.
+      await page.evaluate(() => {
+        const set = Element.prototype.setAttribute;
+        Element.prototype.setAttribute = function (name, value) {
+          if (name === 'aria-label' && value === 'Gloss content') {
+            Element.prototype.setAttribute = set;
+            throw Error('fixture resident mount failure');
+          }
+          return set.call(this, name, value);
+        };
+      });
+      await button('Commit').evaluate((control) => {
+        control.click();
+        control.click();
+      });
+      assert.equal(await panel.getByRole('button', { name: 'Commit' }).count(), 0);
+      await click('Reopen Gloss');
+      await done();
+      const image = await save((f) => roots(f).length === 1);
+      const [g] = roots(image),
+        [B, A, N] = sequence(image, g),
+        [C] = sequence(image, { id: N });
+      assert.equal(type(image, g), 'atelier');
+      assert.equal(image.blocks.length, original.blocks.length + 5);
+      assert.equal(image.relations.length, original.relations.length + 5);
+      assert.equal(image.standoff.length, original.standoff.length + 2);
+      const spelling = (id) => image.blocks.find((b) => b.id === id).data.text;
+      assert.deepEqual(
+        [spelling(B), spelling(A), spelling(C), spelling('text'), spelling('peer')],
+        ['  B  ', 'workshop Ω🙂', 'C', 'five words again', '!Independent passage'],
+      );
+      for (const [kind, target, start, end] of [
+        ['core/bold@1', A, 10, 11],
+        ['gloss/use@1', 'text', 5, 10],
+      ]) {
+        const part = image.standoff.find((p) => p.type === kind).segments[0];
+        assert.equal(part.block, target);
+        assert.deepEqual(part.anchor, { kind: 'range', start, end });
+      }
+      await click('Undo');
+      await save((f) => !roots(f).length);
+      await click('Redo');
+      const replay = await save((f) => roots(f).length === 1);
+      assert.deepEqual(replay.standoff, image.standoff);
+      assert.deepEqual(sequence(replay, g), [B, A, N]);
+      await page.reload();
+      await enter();
+      await inspect(6);
+      await click('Edit Gloss');
+      assert.deepEqual(await panel.locator('.flow').allTextContents(), ['  B  ', 'workshop Ω🙂', 'C']);
+      await done();
+      console.log(
+        'PASS stale submission, explicit reconfirmation, receiving Commit, injected mount failure and reopen, Undo, Redo, manual Save, reopened resident editor',
+      );
+      await create(5, 10);
+      await writeDraft('retain this');
+      await input.fill('   ');
+      await click('Commit');
+      assert.match(await panel.innerText(), /non-blank Type/);
+      await input.fill('  Atelier: Ω  ');
+      await draft.focus();
+      const stale = await draft.elementHandle();
+      page.once('dialog', (dialog) => dialog.accept());
+      await panelAction('Remove');
+      assert.equal(await flows.count(), 0);
+      await panelAction('Undo');
+      await stale.evaluate((node) =>
+        node.dispatchEvent(
+          new InputEvent('beforeinput', {
+            inputType: 'insertText',
+            data: 'stale',
+            bubbles: true,
+            cancelable: true,
+          }),
+        ),
+      );
+      assert.equal(await draft.textContent(), 'retain this');
+      await select(flow, 0);
+      await page.keyboard.insertText('x');
+      await select(flow, 6, 11);
+      await click('Review new selection');
+      await click('Confirm new source');
+      assert.ok(await button('Commit').isEnabled());
+      await click('Cancel');
+      await click('Discard draft');
+      await close();
+      await flow.focus();
+      await save((f) => roots(f).length === 1);
+      await create(6, 11);
+      await input.fill('withdrawn type');
+      await writeDraft('held across withdrawal');
+      await click('Hide draft');
+      await click('Close tab');
+      await click('Resume draft');
+      assert.equal(await draft.textContent(), 'held across withdrawal');
+      assert.ok(await button('Commit').isDisabled());
+      assert.equal(await input.inputValue(), 'withdrawn type');
+      await panelAction('Undo');
+      assert.equal(await draft.textContent(), '');
+      await panelAction('Redo');
+      await click('Hide draft');
+      const windowClose = page.getByRole('button', { name: 'Close Flint', exact: true }).first();
+      for (const discard of [false, true]) {
+        const question = page.waitForEvent('dialog').then(async (dialog) => {
+          const prompt = dialog.message();
+          if (discard) await dialog.accept();
+          else await dialog.dismiss();
+          return prompt;
+        });
+        await windowClose.click();
+        assert.match(await question, /Gloss draft/);
+        if (!discard) {
+          await click('Resume draft');
+          assert.equal(await draft.textContent(), 'held across withdrawal');
+          await click('Hide draft');
+        }
+      }
+      await windowClose.waitFor({ state: 'hidden' });
+      assert.deepEqual(errors, []);
+      console.log(
+        'PASS review current selection, explicit discard, tab withdrawal and Window close cancel then confirm',
+      );
+      return;
+    }
     if (review) {
       const { inspectIndependentEditors } = await import('../editor-root/journey.mjs');
       const snapshot = await read();
@@ -119,8 +311,8 @@ async function journey(page, url) {
       assert.deepEqual(await read(), snapshot);
       await page.bringToFront();
       await flow.click();
-      const saved = await save(f => f.blocks.length === 2);
-      assert.equal(saved.blocks.find(b => b.id === 'text').data.text, source);
+      const saved = await save((f) => f.blocks.length === 2);
+      assert.equal(saved.blocks.find((b) => b.id === 'text').data.text, source);
       assert.deepEqual(saved.standoff, []);
       assert.equal(saved.rev, snapshot.rev);
       await sample.close();
@@ -132,7 +324,7 @@ async function journey(page, url) {
     assert.ok(await panel.getByRole('region', { name: 'Content' }).isVisible());
     assert.ok(await draft.evaluate((el) => el === document.activeElement));
     await input.fill('atelier');
-    await draft.fill('workshop');
+    await writeDraft('workshop');
     await button('Commit').focus();
     await press('Enter');
     await child.waitFor();
@@ -144,7 +336,7 @@ async function journey(page, url) {
     assert.equal(t.data.text, 'workshop');
     assert.equal(uses(first)[0].value, g.id);
     assert.equal(t.type, 'core/text@1');
-    console.log('PASS caret word, visible optional type, initial wording, native child, type and use');
+    console.log('PASS caret word, visible optional type, native draft, native child, type and use');
     await create(10, 0);
     await input.fill('at');
     assert.ok(await panel.getByRole('option', { name: 'atelier' }).isVisible());
@@ -160,12 +352,12 @@ async function journey(page, url) {
     await press('ArrowDown');
     await press('Enter');
     assert.equal(await input.inputValue(), 'atelier');
-    assert.equal(await draft.inputValue(), '');
+    assert.equal((await draft.textContent()).replaceAll('\u200b', ''), '');
     await input.fill('new label');
-    await draft.fill('atelier: literal');
+    await writeDraft('atelier: literal');
     assert.equal(await input.inputValue(), 'new label');
     await input.fill('');
-    await draft.focus();
+    await select(draft, 'atelier: literal'.length);
     await press('Enter');
     await page.keyboard.insertText('second line');
     await click('Commit');
@@ -287,29 +479,32 @@ async function journey(page, url) {
     console.log('PASS detach, source loss, unattached native edit, cancel, delete, Undo and Redo');
     await create(3);
     await input.fill('prior');
-    await draft.fill('why:  thought: Ω');
-    await click('Interpret type and wording');
+    await writeDraft('why:  thought: Ω');
     assert.equal(await input.inputValue(), 'prior');
-    await click('Replace entered type and split wording');
-    assert.equal(await input.inputValue(), 'why');
-    assert.equal(await draft.inputValue(), '  thought: Ω');
+    assert.equal(await draft.textContent(), 'why:  thought: Ω');
+    await click('Hide draft');
+    await close();
+    await click('Resume draft');
+    assert.equal(await input.inputValue(), 'prior');
+    assert.equal(await draft.textContent(), 'why:  thought: Ω');
+    await draft.focus();
     await press('Escape');
     await click('Discard draft');
     await close();
     await create(4);
     await input.fill('unsent type');
-    await draft.fill('unsent draft');
+    await writeDraft('unsent draft');
     await select(flow, 0);
     await page.keyboard.insertText('x');
-    await click('Commit');
+    assert.ok(await button('Commit').isDisabled());
     assert.match(await panel.innerText(), /Source changed/);
-    assert.equal(await draft.inputValue(), 'unsent draft');
+    assert.equal((await draft.textContent()).replaceAll('\u200b', ''), 'unsent draft');
     await draft.focus();
     const saved = await save((f) => f.blocks.find((b) => b.id === 'text').data.text.startsWith('x'));
     assert.ok(!JSON.stringify(saved).includes('unsent draft'));
     assert.ok(!JSON.stringify(saved).includes('unsent type'));
     assert.equal(await input.inputValue(), 'unsent type');
-    assert.equal(await draft.inputValue(), 'unsent draft');
+    assert.equal((await draft.textContent()).replaceAll('\u200b', ''), 'unsent draft');
     await press('Escape');
     await click('Discard draft');
     await close();
@@ -348,7 +543,7 @@ async function journey(page, url) {
     await input.fill('  aT');
     await panel.getByRole('option', { name: 'Atelier: Ω' }).click();
     assert.equal(await input.inputValue(), spelling);
-    assert.equal(await draft.inputValue(), '');
+    assert.equal((await draft.textContent()).replaceAll('\u200b', ''), '');
     await click('Cancel');
     await click('Discard draft');
     await close();
@@ -373,7 +568,26 @@ async function journey(page, url) {
 let server, browser, review;
 try {
   await fs.mkdir(path.join(cabinet, '.mutable'), { recursive: true });
-  await fs.writeFile(file, JSON.stringify(newDocument(crypto.randomUUID(), source), null, 2));
+  const initial = newDocument(crypto.randomUUID(), source);
+  if (composition) {
+    initial.blocks.push(makeBlock('peer', 'core/text@1', { text: 'Independent passage' }));
+    initial.relations.push({
+      ...relation(crypto.randomUUID(), 'owned', 'content', initial.root, initial.owner, 'peer'),
+      order: 1,
+    });
+    const storage = memoryStorage();
+    await storage.replace(key, null, JSON.stringify(initial));
+    const lease = await createResolver({ ...mediaServices(), storage }).openIndependentResource(key);
+    lease.dispatch(
+      lease.first,
+      commandKey('annotate'),
+      { type: 'core/italic@1', start: 0, end: 4 },
+      { epoch: lease.epoch, revision: lease.revision },
+    );
+    await lease.save();
+    lease.close();
+    await fs.writeFile(file, (await storage.read(key)).bytes);
+  } else await fs.writeFile(file, JSON.stringify(initial, null, 2));
   const main = fileURLToPath(new URL('../../mutable/server.mjs', import.meta.url));
   server = spawn(process.execPath, ['--experimental-strip-types', main, '--cabinet', cabinet], {
     env: { ...process.env, MUTABLE_PORT: '0', MUTABLE_SETTINGS_DIR: path.join(root, 'settings') },

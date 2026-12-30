@@ -1,6 +1,6 @@
 /** A single, on-demand Flint panel borrows one native occurrence. A draft
- * never enters the writer before explicit commitment. Body editors are real
- * occurrences of the same container and its children in the same Open.
+ * uses an independent writer until explicit Commit. Resident body editors
+ * borrow the received container and its children from the original Open.
  *
  * Glossary. [Occurrence](../../../ontology/glossary.md#term-occurrence) is one mounted view.
  * [Gap](../../../ontology/glossary.md#term-text-gap) counts scalars from this Block's start.
@@ -10,7 +10,7 @@ import { segmentLogicalWords } from '../../html/cell-runs.ts';
 import {
   gloss,
   validType,
-  interpretDraft,
+  beginGlossDraft,
   inspectGloss,
   previewRemoval,
   confirmRemoval,
@@ -18,6 +18,7 @@ import {
 import type { FlintTabs } from './flint-tabs.mts';
 import { prepareCharacterPlacement } from './flint-ink-authoring.mts';
 
+import { mountDraftContent, type HeldGloss } from './flint-gloss-draft.mts';
 import { mountGlossType } from './flint-gloss-type.mts';
 import { formattingControls, toggleInkFormatting } from './flint-context-menu.mts';
 import { inkInsert } from '../../extensions/ink-repertoire-commands.mts';
@@ -39,6 +40,30 @@ function captureWord(editor: Editor, at: number) {
 export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime: AbortSignal) {
   const doc = toolbar.ownerDocument;
   let active: HTMLElement | undefined;
+  let held: HeldGloss | undefined;
+  const resume = doc.createElement('button');
+  resume.hidden = true;
+  resume.textContent = 'Resume draft';
+  resume.onpointerdown = (e) => e.preventDefault();
+  resume.onclick = () => (active ? active.focus() : openPanel('Create Gloss', resume));
+  toolbar.append(resume);
+  const protectedWork = () =>
+    !!held &&
+    (held.draft.graph.revision > 0 ||
+      held.provisional !== undefined ||
+      ['pending', 'unresolved'].includes(held.draft.status()));
+  function disposeHeld() {
+    held?.draft.discard();
+    held = undefined;
+    resume.hidden = true;
+  }
+  lifetime.addEventListener(
+    'abort',
+    () => {
+      if (held?.draft.status() !== 'unresolved') disposeHeld();
+    },
+    { once: true },
+  );
   for (const mode of ['Create Gloss', 'Inspect Gloss', 'Unattached Glosses']) {
     const trigger = doc.createElement('button');
     trigger.textContent = mode;
@@ -54,7 +79,7 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
   }
   /** Capture before moving focus, then retain a bounded session. A stale
    * draft stays selectable until the author closes the panel. */
-  function openPanel(mode: string, trigger: HTMLButtonElement) {
+  function openPanel(mode: string, trigger: HTMLButtonElement, created?: Ref, returnFocus?: () => void) {
     const session = new AbortController();
     const signal = AbortSignal.any([session.signal, lifetime]);
     const panel = doc.createElement('section');
@@ -105,12 +130,10 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
       };
       return b;
     }
-    function field(parent: HTMLElement, label: string, initial = '') {
-      const control = element('textarea', element('label', parent, label));
-      control.setAttribute('aria-label', label);
-      control.value = initial;
-      control.rows = 2;
-      return control;
+    let presenting: HeldGloss | undefined;
+    function discardAndFinish() {
+      if (presenting) disposeHeld();
+      finish();
     }
     let hasUnsent = () => false;
     const discard = element('div', panel);
@@ -120,9 +143,11 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
       discard.hidden = true;
       content.querySelector('textarea')?.focus();
     });
-    button(discard, 'Discard draft', finish);
+    button(discard, 'Discard draft', discardAndFinish);
     function requestClose() {
-      if (!hasUnsent()) return finish();
+      if (presenting && ['pending', 'unresolved'].includes(presenting.draft.status()))
+        throw Error('Resolve the pending Commit before discard.');
+      if (!hasUnsent()) return discardAndFinish();
       discard.hidden = false;
       discard.querySelector('button')?.focus();
     }
@@ -138,14 +163,173 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
         requestClose();
       }
     };
+    /** A fresh panel borrows the same graph. Source status follows only
+     * the original lease, never a similarly named tab or a matching word. */
+    function showDraft(record: HeldGloss, releasePreview?: () => void) {
+      presenting = record;
+      const { draft } = record;
+      const lease = draft.lease;
+      const sameOpen = () =>
+        tabs.hasSelection() && tabs.currentFile().client.lease === lease && !lease.closed;
+      hasUnsent = protectedWork;
+      button(bar, 'Hide draft', finish);
+      const excerpt = element('blockquote', content);
+      const context = element('small', content);
+      const type = mountGlossType(
+        content,
+        sameOpen() ? lease : undefined,
+        record.provisional ?? draft.type(),
+      );
+      type.addEventListener('input', () => {
+        record.provisional = type.value;
+      });
+      function complete() {
+        if (composing) throw Error('Finish composing first');
+        draft.setType(type.value);
+        record.provisional = undefined;
+      }
+      for (const event of ['change', 'blur'])
+        type.addEventListener(event, () => {
+          if (type.value !== (draft.type() ?? '') || record.provisional !== undefined) {
+            record.provisional = type.value;
+            attempt(complete);
+          }
+        });
+      cleanup.push(
+        draft.graph.subscribe(() => {
+          if (record.provisional === undefined && type.value !== (draft.type() ?? ''))
+            type.value = draft.type() ?? '';
+        }),
+      );
+      element('strong', content, 'Content').className = 'gloss-content-title';
+      mountDraftContent(content, tabs.registry, draft, signal, button);
+      element('small', content, 'This draft stays in memory. Saving the Document excludes it.');
+      const actions = element('div', content);
+      const review = element('div', content);
+      const commit = button(actions, 'Commit', () => {
+        complete();
+        if (!sameOpen()) throw Error('Return to the original Open.');
+        let result: Ref;
+        try {
+          result = draft.commit(signal);
+        } catch (error) {
+          refreshSource();
+          throw error;
+        }
+        if (draft.status() === 'retained') {
+          refreshSource();
+          return;
+        }
+        // Resume may have come from a button that now disappears. Restore
+        // only the confirmed source on the same still-live occurrence.
+        const { block, start, end } = draft.source;
+        const surface = sameOpen() ? tabs.currentEdition()?.surfaceFor(block) : undefined;
+        const prior = restore;
+        restore = () => {
+          if (
+            surface &&
+            sameOpen() &&
+            !surface.signal.aborted &&
+            !surface.composing() &&
+            end <= surface.editor.length &&
+            surface.editor.readRange(start, end) === draft.source.wording
+          )
+            surface.restore(start, end, true);
+          else prior();
+        };
+        held = undefined;
+        resume.hidden = true;
+        close();
+        if (!lifetime.aborted && sameOpen()) openPanel('Edit Gloss', trigger, result, restore);
+      });
+      commit.className = 'gloss-commit';
+      const reconfirm = button(actions, 'Reconfirm source', () => {
+        draft.reconfirm();
+        refreshSource();
+      });
+      const checkResult = button(actions, 'Check result', () => {
+        message.textContent = draft.inspect();
+      });
+      const nominate = button(actions, 'Review new selection', () => {
+        const view = tabs.currentEdition(),
+          passage = view?.captureSelection(signal);
+        const block = passage?.selection?.block ?? passage?.caret?.block;
+        const surface = block && view?.surfaceFor(block);
+        if (!sameOpen() || !surface || !passage?.current?.() || !block || surface.composing())
+          throw Error(instruction);
+        const { start, end } = passage.selection ?? captureWord(surface.editor, passage.caret!.at);
+        prepareCharacterPlacement(lease, block, { kind: 'range', start, end });
+        const revision = lease.revision;
+        review.replaceChildren();
+        element('blockquote', review, surface.editor.readRange(start, end));
+        element('small', review, block + ' [' + start + ', ' + end + ')');
+        button(review, 'Confirm new source', () => {
+          if (!sameOpen() || surface.signal.aborted || revision !== lease.revision)
+            throw Error('Review the current selection again.');
+          draft.selectSource({ block, start, end });
+          previous = '';
+          releasePreview?.();
+          review.replaceChildren();
+          refreshSource();
+        });
+      });
+      nominate.onpointerdown = (e) => e.preventDefault();
+      /** Only a stale-state transition changes the panel. Do not reread the
+       * source for subsequent unrelated keystrokes or update a draft inventory. */
+      let previous = '';
+      function refreshSource() {
+        if (signal.aborted) return;
+        const status = draft.status();
+        if (status === 'pending') return;
+        const state = !sameOpen() && !['retained', 'unresolved'].includes(status) ? 'withdrawn' : status;
+        const { block, start, end, wording } = draft.source;
+        if (previous === state) return;
+        previous = state;
+        if (state !== 'ready') releasePreview?.();
+        excerpt.textContent = wording;
+        context.textContent = lease.key + ' · ' + block + ' [' + start + ', ' + end + ')';
+        if (state === 'reconfirm') {
+          const editor = lease.editor({ owner: lease.owner, id: block });
+          context.textContent +=
+            ' · ' + editor.readRange(Math.max(0, start - 24), Math.min(editor.length, end + 24));
+        }
+        commit.disabled = state !== 'ready';
+        reconfirm.hidden = state !== 'reconfirm';
+        checkResult.hidden = state !== 'unresolved';
+        nominate.hidden = !['changed', 'unavailable', 'reconfirm'].includes(state);
+        message.textContent =
+          state === 'ready'
+            ? ''
+            : state === 'withdrawn'
+              ? 'Original source withdrawn. This draft remains in memory.'
+              : state === 'reconfirm'
+                ? 'Document changed. Review the unchanged source and reconfirm.'
+                : state === 'unresolved'
+                  ? draft.inspect()
+                  : state === 'retained'
+                    ? 'Gloss committed · ' +
+                      draft.result?.id +
+                      '. ' +
+                      draft.notice +
+                      ' Draft retained. Copy before discarding.'
+                    : 'Source changed or unavailable. Select current text and review it.';
+      }
+      if (!lease.closed) cleanup.push(lease.subscribeOwner('revision', refreshSource, refreshSource));
+      refreshSource();
+    }
     doc.body.append(panel);
     panel.showPopover();
     attempt(() => {
+      if (mode === 'Create Gloss' && held) {
+        cleanup.push(tabs.onGlossWithdrawal(close));
+        showDraft(held);
+        return;
+      }
       const lease = tabs.currentFile().client.lease,
         view = tabs.currentEdition(),
         revision = lease.revision;
       if (!view) throw Error(instruction);
-      const unattached = mode === 'Unattached Glosses';
+      const unattached = !!created || mode === 'Unattached Glosses';
       const passage = unattached ? undefined : view.captureSelection(signal);
       const block = passage?.selection?.block ?? passage?.caret?.block;
       const surface = block ? view.surfaceFor(block) : undefined;
@@ -159,7 +343,7 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
         lease.subscribeOwner(
           'revision',
           () => {
-            if (!editingBody && !message.textContent)
+            if (!presenting && !editingBody && !message.textContent)
               message.textContent = 'Source changed. Reopen for current details.';
           },
           close,
@@ -169,7 +353,7 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
       function withdraw() {
         if (withdrawal.signal.aborted) return;
         withdrawal.abort();
-        if (editingBody || !content.querySelector('textarea')) {
+        if (presenting || editingBody || !content.querySelector('textarea')) {
           close();
           return;
         }
@@ -438,13 +622,19 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
             );
           // Show the actual field that makes each additional retirement
           // necessary. Outbound targets outside the plan remain independent.
-          const retired = new Set([...preview.selected.records.map(row => row.ref.id),
-            ...preview.edges.map(edge => edge.id)]);
+          const retired = new Set([
+            ...preview.selected.records.map((row) => row.ref.id),
+            ...preview.edges.map((edge) => edge.id),
+          ]);
           const peers = new Set<string>();
           for (const edge of preview.edges) {
-            const reason = edge.required.map(end => end.field + ' requires ' + end.id).join(', ');
-            element('p', content, 'Remove relationship ' + edge.id + ' (' + edge.type + ') because ' + reason + '.');
-            element('small', content, edge.ends.map(end => end.field + ' → ' + end.id).join(' · '));
+            const reason = edge.required.map((end) => end.field + ' requires ' + end.id).join(', ');
+            element(
+              'p',
+              content,
+              'Remove relationship ' + edge.id + ' (' + edge.type + ') because ' + reason + '.',
+            );
+            element('small', content, edge.ends.map((end) => end.field + ' → ' + end.id).join(' · '));
             element('small', content, JSON.stringify(edge.value));
             for (const end of edge.ends) if (!retired.has(end.id)) peers.add(end.id);
           }
@@ -460,6 +650,25 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
             finish();
           }).focus();
         });
+      }
+      if (created) {
+        if (returnFocus) restore = returnFocus;
+        // The result already exists. Drop any partial mount and offer
+        // only another view of that exact resident identity.
+        const boundary = cleanup.length;
+        function reopen() {
+          try {
+            editContent(created!);
+          } catch {
+            for (const release of cleanup.splice(boundary).reverse()) release();
+            content.replaceChildren();
+            hasUnsent = () => false;
+            message.textContent = 'Gloss committed · ' + created!.id + '. The editor could not open.';
+            button(content, 'Reopen Gloss', reopen);
+          }
+        }
+        reopen();
+        return;
       }
       if (unattached) {
         for (const root of lease.targets(lease.root, gloss.role)) if (!reach.has(root.id)) showActions(root);
@@ -485,71 +694,16 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
       }
       const { start, end } = passage.selection ?? captureWord(surface.editor, passage.caret!.at);
       const anchor = prepareCharacterPlacement(lease, block, { kind: 'range', start, end }).anchor;
-      const wording = surface.editor.readRange(start, end);
       const releasePreview = passage.preview([{ block, start, end }]);
       withdrawal.signal.addEventListener('abort', releasePreview, { once: true });
       cleanup.push(releasePreview);
-      element('blockquote', content, wording);
+      held = {
+        draft: beginGlossDraft(tabs.registry, lease, { block, start, end }),
+        identity: crypto.randomUUID(),
+      };
+      resume.hidden = false;
+      showDraft(held, releasePreview);
       const roots = lease.targets(lease.root, gloss.role);
-      const type = mountGlossType(content, lease);
-      const region = element('section', content);
-      region.setAttribute('role', 'region');
-      region.setAttribute('aria-label', 'Content');
-      element('strong', region, 'Content');
-      const raw = field(region, 'Initial wording');
-      raw.rows = 3;
-      element(
-        'small',
-        region,
-        'Commit opens the native Block editor for formatting and additional Blocks. Save excludes this draft.',
-      );
-      hasUnsent = () => !!(type.value || raw.value);
-      // Parsing is confined to a deliberate preview of this literal. Any
-      // change invalidates the proposal without editing either input.
-      const compact = element('div', content);
-      const reset = () => compact.replaceChildren();
-      raw.addEventListener('input', reset);
-      type.addEventListener('input', reset);
-      type.addEventListener('change', reset);
-      button(content, 'Interpret type and wording', () => {
-        reset();
-        const literal = raw.value,
-          prior = type.value;
-        const proposal = interpretDraft({ raw: literal, choice: 'prefix' });
-        element('p', compact, 'Type · ' + proposal.type + '\nWording · ' + proposal.text);
-        button(compact, prior ? 'Replace entered type and split wording' : 'Apply split', () => {
-          if (literal !== raw.value || prior !== type.value) throw Error('Review the current wording again.');
-          type.value = proposal.type!;
-          raw.value = proposal.text;
-          reset();
-          raw.focus();
-        });
-        button(compact, 'Keep fields as entered', reset);
-      });
-      button(content, 'Commit', () => {
-        check();
-        if (type.value && !validType(type.value)) throw Error('Enter a nonblank type or clear the field.');
-        const reading = type.value ? { choice: 'named', named: type.value } : { choice: 'plain' };
-        lease.dispatch(
-          local(block),
-          'gloss/create@1',
-          { block, start, end, wording, raw: raw.value, epoch: lease.epoch, revision, ...reading },
-          { epoch: lease.epoch, revision },
-          undefined,
-          undefined,
-          scope,
-        );
-        // Creation appends at the captured role length. Never retry an
-        // admitted command because mounting its new occurrence failed.
-        hasUnsent = () => false;
-        releasePreview();
-        content.replaceChildren();
-        const created = lease.targets(lease.root, gloss.role)[roots.length];
-        if (!created || lease.revision !== revision + 1)
-          throw Error('Gloss created. Inspect it at the source.');
-        reach.set(created.id, 1);
-        editContent(created);
-      }).className = 'gloss-commit';
       if (roots.length) {
         const reuse = element('details', content);
         element('summary', reuse, 'Reuse existing Gloss');
@@ -562,7 +716,7 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
                 showMeaning(row, root);
                 button(row, 'Reuse this Gloss', () => {
                   check();
-                  if (hasUnsent()) throw Error('Keep your draft or clear both fields before reusing.');
+                  if (hasUnsent()) throw Error('Discard this authored draft explicitly before reusing.');
                   lease.semantics.dispatch(
                     {
                       kind: 'createProperty',
@@ -574,14 +728,31 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
                     revision,
                     scope,
                   );
-                  finish();
+                  discardAndFinish();
                 });
               }
             });
         };
       }
-      raw.focus();
     });
     if (!panel.contains(doc.activeElement)) panel.focus();
   }
+  return {
+    dirty: protectedWork,
+    closeRevision: () =>
+      held ? [held.identity, held.draft.graph.revision, held.provisional, held.draft.status()] : null,
+    canClose() {
+      if (!held) return true;
+      if (['pending', 'unresolved'].includes(held.draft.status())) {
+        alert('Keep Flint open until the Gloss Commit is resolved.');
+        return false;
+      }
+      return (
+        !protectedWork() ||
+        confirm(
+          'Discard the unsaved Gloss draft, including Type, content and history, and close Flint? Cancel keeps it open.',
+        )
+      );
+    },
+  };
 }

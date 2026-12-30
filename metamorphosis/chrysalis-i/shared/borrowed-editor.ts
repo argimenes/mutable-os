@@ -13,7 +13,8 @@ export function createOccurrenceEditorPort<Address extends BlockAddress>(
   onClose: (cleanup: () => void) => () => void,
   invalidateSurface: (reason: unknown) => void,
   dispose: () => void,
-  readOnly = false,
+  // A closed authoring profile can narrow the exposed editor primitives.
+  readOnly: boolean | ((command: import('../sdk.ts').WriterPrimitive) => void) = false,
 ): Editor<Address> {
   /** Run the provider failure hook and invalidate this surface even if the hook throws. */
   function onProjectionFailure(handler?: (reason: unknown) => void) {
@@ -101,7 +102,12 @@ export function createOccurrenceEditorPort<Address extends BlockAddress>(
     },
     dispatch(cmd, base, origin, revalidate) {
       requireMounted();
-      if (readOnly) throw Error('This occurrence is read-only');
+      if (readOnly === true) throw Error('This occurrence is read-only');
+      if (typeof readOnly === 'function') {
+        cmd = {...cmd};
+        readOnly(cmd);
+        requireMounted();
+      }
       if (editor.target.owner !== null) return editor.dispatch(cmd, base, origin);
       return editor.dispatch(cmd, base, origin, () => {
         revalidate?.();

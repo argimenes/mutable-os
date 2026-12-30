@@ -170,7 +170,7 @@ export function flintDefinition(
         bindingStatus);
       toolbar.append(bindingControls);
       mountFlintInkAuthoring(toolbar, tabs, ctx.signal);
-      mountFlintGloss(toolbar, tabs, ctx.signal);
+      const gloss = mountFlintGloss(toolbar, tabs, ctx.signal);
       if (presentBindingPanel) {
         const panel = toolbar.ownerDocument.createElement('details');
         const label = toolbar.ownerDocument.createElement('summary');
@@ -283,7 +283,15 @@ export function flintDefinition(
       control('Close tab', 'resource.close', () => tabs.closeSelected());
       await window.loadFolders();
       await tabs.restoreTabs(input);
-      return tabs.instance;
+      // The same Window close decision covers volatile draft revisions.
+      // A tab switch releases only the presentation and its source preview.
+      const instance = tabs.instance;
+      return {
+        ...instance,
+        dirty: () => gloss.dirty() || !!instance.dirty?.(),
+        closeRevision: closing => JSON.stringify([instance.closeRevision?.(closing),gloss.closeRevision()]),
+        canClose: async (closing,reason) => gloss.canClose() && (await instance.canClose!(closing,reason)),
+      };
     },
   };
 }

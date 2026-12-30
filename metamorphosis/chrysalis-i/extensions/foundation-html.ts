@@ -63,6 +63,8 @@ export function installFoundationViews(
   > & Partial<Pick<ReturnType<typeof createViews>, 'registerComponentStylesheet' | 'registerIndependentText'>>,
   registry: InstalledVocabulary,
   options: TextViewOptions = {},
+  /** Omit trial controls in compositions limited to native Bold and Italic. */
+  independentStyles: 'all' | 'emphasis' = 'all',
 ) {
   views.registerComponentStylesheet?.({
     id: 'foundation/text-focus@1', scope: 'component',
@@ -102,7 +104,7 @@ export function installFoundationViews(
     mountText(port, [
       { type: registry.annotation(types.bold), highlight: 'independent-bold' },
       { type: registry.annotation(types.italic), highlight: 'independent-italic' },
-      ...styles,
+      ...(independentStyles === 'all' ? styles : []),
     ], controls);
   });
   views.register(types.text, (port) => {

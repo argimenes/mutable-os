@@ -26,7 +26,7 @@ import type {
   Editor,
   AnnotationType,
   PropertyChange,
-  Registry,
+  InstalledVocabulary,
   RuntimeAdmissionBaseline,
   ReplacementAnnotationCommand,
   Splice,
@@ -94,7 +94,7 @@ function requireActiveTextState(state: TextState) {
  * through a bound editor must first establish that its owner and Block are live. */
 export class DocumentWriter<Scope extends string | null = string> {
   /** Borrowed type registry used to admit annotation policies before the writer installs ranges. */
-  #registry: Registry;
+  #registry: InstalledVocabulary;
   /** Runtime-wide action and delivery counters shared by all its Document writers. */
   #work: Work;
   /** Monotonic owner publication number; replay increments it even when returning to previously
@@ -166,7 +166,7 @@ export class DocumentWriter<Scope extends string | null = string> {
   /** Admit the initial publication revision and history policy. Counters are borrowed from the runtime. A restored unsaved owner starts with a distinct saved token. */
   constructor(
     document: Scope,
-    registry: Registry,
+    registry: InstalledVocabulary,
     work: Work,
     detail: Diagnostics,
     baseline: RuntimeAdmissionBaseline,
@@ -728,6 +728,7 @@ export class DocumentWriter<Scope extends string | null = string> {
     drafts: readonly import('../sdk.ts').AssemblyPropertySeed[],
     findNewEditor: (block: string) => Editor | undefined,
     recordHandles?: Parameters<StandoffCatalogue['prepareAssemblyStandoff']>[2],
+    first?: import('../sdk.ts').AssemblyPropertySeed,
   ) {
     if (!this.#semanticAuthoring && drafts.length) throw Error('Semantic authoring disabled');
     return this.#catalogue.prepareAssemblyStandoff(drafts, block => {
@@ -735,7 +736,7 @@ export class DocumentWriter<Scope extends string | null = string> {
       const state = editor && this.#byEditor.get(editor);
       if (!state || state.lifetime !== 'retained') throw Error('Standoff seed requires a new Text Block');
       return state;
-    }, recordHandles);
+    }, recordHandles, first);
   }
   /** Stage only proved changes to active sources. Plain structure edits
    * have no reference patch and keep their existing admission path. */
@@ -765,6 +766,8 @@ export class DocumentWriter<Scope extends string | null = string> {
     origin?: EditOrigin,
     validateAdmission?: () => void,
     prepareAuthoredStandoff?: () => ReturnType<StandoffCatalogue['prepareAssemblyStandoff']>,
+    /** Optional one-shot private witness for a protected first placement. */
+    installation?: import('./local-references.ts').Installation,
   ) {
     return this.#atRevision(revision, () => {
       const captured = this.#captureOrigin(origin);
@@ -800,7 +803,7 @@ export class DocumentWriter<Scope extends string | null = string> {
       }
       validateAdmission?.();
       if (relationship)
-        this.#installAndPublishEdit(edit ?? { relationship }, 'move', prepared, captured);
+        this.#installAndPublishEdit(edit ?? { relationship }, 'move', prepared, captured, installation);
       return { revision: this.#revision, changed: !!relationship };
     });
   }
@@ -1048,6 +1051,7 @@ export class DocumentWriter<Scope extends string | null = string> {
     kind: CommitKind,
     prepared?: ReturnType<TextBuffer['prepareTextReplacement']>,
     origin?: EditOrigin,
+    installation?: import('./local-references.ts').Installation,
   ) {
     const wasDirty = this.#hasUnsavedChanges();
     const text = edit.text;
@@ -1071,7 +1075,16 @@ export class DocumentWriter<Scope extends string | null = string> {
       if (semantics) edit = { ...edit, semantics };
     }
     const revision = baseRevision + 1;
+    // Private plain data only. Never run provider code in this interval.
+    if (installation) {
+      installation.handles = edit.semantics!.headers.map(change => change.after!.id);
+      installation.phase = 'installing';
+    }
     this.#installPreparedEdit(edit, kind, revision, prepared, origin);
+    if (installation) {
+      installation.revision = revision;
+      installation.phase = 'installed';
+    }
     const metadata = Object.freeze({ revision, dirty: this.#hasUnsavedChanges() });
     this.#publication.publishBlockChanges(edit, baseRevision, metadata);
     edit.component?.publish(revision);

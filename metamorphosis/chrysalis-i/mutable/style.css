@@ -1520,3 +1520,9 @@ footer {
 .satellite-editor .gloss-commit { color: white; background: #26594a; padding-inline: 16px; }
 .satellite-editor .folio { max-height: 42vh; margin-block: 8px; }
 .satellite-editor .folio .flow { font-size: 17px; }
+/* The independent Gloss exposes native Text tools and local admission feedback. */
+.satellite-editor .gloss-draft .tools:not(:empty),
+.satellite-editor .gloss-draft output:not(:empty) { display: block; }
+.satellite-editor .gloss-draft .flow { min-height: 1.6em; white-space: pre-wrap; }
+.satellite-editor .gloss-draft [data-block] { min-height: 1em; }
+.satellite-editor blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }

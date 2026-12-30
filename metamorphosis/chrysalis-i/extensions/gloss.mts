@@ -3,6 +3,8 @@
  * Glossary. [Block](../../ontology/glossary.md#concept-block) owns native content.
  * [Gap](../../ontology/glossary.md#term-text-gap) counts preceding Unicode scalars.
  * [Property](../../ontology/glossary.md#term-property) identifies one use. */
+import {installGlossCompositionCommand} from './gloss-composition.mts';
+export {beginGlossDraft} from './gloss-composition.mts';
 import type { InstalledVocabulary, Ref } from '../sdk.ts';
 import type { CommandRegistry } from '../application/command-contracts.mts';
 import type { Resource } from '../application/resource-contracts.mts';
@@ -30,6 +32,7 @@ export const validType = (v: unknown): v is string => wellFormed(v) && /\S/u.tes
 export function glossMember(): Contribution {
   return {
     role: gloss.role,
+    independentRoot: true,
     authoring: { firstRange: true, wholeUse: true, confirmedClosure: true },
     receiver: {
       key: gloss.container,
@@ -232,7 +235,8 @@ export function confirmRemoval(
 
 /** Install contextual operations. The provider supplies intent. The
  * native writer proves actual membership, targets and mutation participants. */
-export function installGlossCommands(commands: CommandRegistry) {
+export function installGlossCommands(commands: CommandRegistry, registry: InstalledVocabulary) {
+  installGlossCompositionCommand(commands, registry);
   const text = { type: 'string' },
     gap = { type: 'integer', minimum: 0 };
   const createArgs = argumentsOf({

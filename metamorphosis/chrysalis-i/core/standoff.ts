@@ -601,13 +601,18 @@ export class StandoffCatalogue {
     drafts: readonly AssemblyPropertySeed[],
     requireNewTextBlock: CatalogueHost['requireActiveTextBlock'],
     recordHandles?: (property: number, segments: readonly StandoffSegment[]) => void,
+    first?: AssemblyPropertySeed,
   ): ReturnType<SemanticPlan['prepareOwnerEdit']> | undefined {
-    if (!drafts.length) return;
+    if (!drafts.length && !first) return;
+    // Mixed authoring uses one contiguous receiving order above existing
+    // native ranks, regardless of the allocator's next numeric handle.
+    let rank = this.#nextOrder;
+    if (first && !Number.isSafeInteger(rank + drafts.length)) throw Error('Property order exhausted');
     const plan = new SemanticPlan();
     for (const draft of drafts) {
       const id = this.#host.allocateSemanticId();
       const record = {
-        ...draft, id, document: this.document, order: id,
+        ...draft, id, document: this.document, order: first ? rank++ : id,
         segments: draft.segments.map((segment, index) => ({
           ...segment, id: index ? this.#host.allocateSemanticId() : id,
         })),
@@ -615,17 +620,20 @@ export class StandoffCatalogue {
       this.#stagePropertyCreation(plan, record, 'authoring', requireNewTextBlock);
       recordHandles?.(id, record.segments);
     }
+    if (first) this.#stageFirstUse(plan, first, rank);
     return plan.prepareOwnerEdit();
+  }
+  /** Resolve only the proved use on active Text. Its receiver is staged. */
+  #stageFirstUse(plan: SemanticPlan, first: AssemblyPropertySeed, order: number) {
+    const id = this.#host.allocateSemanticId();
+    this.#stagePropertyCreation(plan, {...first, id, order, document: this.document,
+      segments: first.segments.map(part => ({...part,id}))}, 'staged-target', this.#host.requireActiveTextBlock);
   }
   /** Build one inverse for the first active placement or for all actually
    * lost bindings. Surviving peers stay outside the mutation set. */
   prepareReferencePatch(stage:ReferenceStage){
     const plan=new SemanticPlan();
-    if(stage.first){
-      const id=this.#host.allocateSemanticId();
-      this.#stagePropertyCreation(plan,{...stage.first,id,order:this.#nextOrder,document:this.document,
-        segments:stage.first.segments.map(part=>({...part,id}))},'staged-target',this.#host.requireActiveTextBlock);
-    }
+    if (stage.first) this.#stageFirstUse(plan, stage.first, this.#nextOrder);
     for(const [property,parts] of stage.lost??[]){
       const header=this.#headers.get(property);
       if(!header||header.owner.kind!=='document')throw Error('Invalid retirement owner');
