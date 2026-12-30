@@ -1,0 +1,90 @@
+(node:97246) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:97247) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+(node:97247) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Q2 {"focused":false,"active":"Gloss Type (optional)","type":"atelierx","texts":["  B  ","workshop Ω🙂","C"],"source":"five words again","peer":"Independent passage","commit":true}
+Panel [
+  'Create GlossCancelHide draftwordsNative.ink · text [5, 10)Gloss Type (optional)ContentGloss1 Text2 Text3 Container3.1 TextUndoRedoInsert TextInsert ContainerMove earlierMove later3 ContainerMove to ContainerRemoveMark BoldMark ItalicUndoRedo  B  Standoff rangesMark BoldMark ItalicUndoRedoworkshop Ω🙂Standoff rangesRanges 1–20Bold · [10, 11)RemoveContainerMark BoldMark ItalicUndoRedoCStandoff rangesMove first Block to endThis draft stays in memory. Saving the Document excludes it.CommitReconfirm sourceCheck resultReview new selectionDiscard unsent changes? Keep editingDiscard draft'
+] Notice [ 'Cabinet open · Cabinet' ] []
+Mutable II
+Desktop
+Cabinet
+Save Workspace
+Profile
+Appearance
+Context default
+Slate
+Classic
+Cabinet
+Folio
+Flint
+Cabinet
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+Cardex
+Flint
+×
+Native.inkRoute assigned
+New
+Open external
+Save
+Copy to Cabinet
+Block binding
+Ink authoring
+Resume draft
+Create Gloss
+Inspect Gloss
+Unattached Glosses
+Inspect annotation
+Annotations…
+Link to Entity…
+Venetian
+Contemporary
+Classic
+125% text
+Reading defaults
+Undo
+Redo
+Split view
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+Close tab
+Cabinet files
+↻
+▤ Native.ink
+Native.ink
+five words again
+Independent passage
+Cabinet open · Cabinet
+Create Gloss
+Cancel
+Hide draft
+words
+Native.ink ·
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(focused)
+
+    at journey (file:///private/tmp/eri-correct-RvskTXUL/build/metamorphosis/chrysalis-i/qualification/satellite-a/browser.mjs:189:14)
+    at async file:///private/tmp/eri-correct-RvskTXUL/build/metamorphosis/chrysalis-i/qualification/satellite-a/browser.mjs:646:5 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v22.12.0

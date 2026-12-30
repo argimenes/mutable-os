@@ -707,3 +707,81 @@ test('R3 compare receiver by identity after publication, no retry on incomplete 
   refused(l, () => d.commit());
   d.discard();
 });
+
+test('Q1 hidden annotation metadata refuses before projection on a valid native range', async (t) => {
+  const { l, start, read } = await fixture(t);
+  const draft = start(),
+    g = draft.graph,
+    a = g.editor(children(g)[0]);
+  a.dispatch(replace('abcd'), g.revision);
+  // Leave a redo branch that an unintended successful annotation would destroy.
+  draft.setType('redo witness');
+  act(g, { kind: 'undo' });
+  let local = 0,
+    textChanges = 0,
+    receiving = 0;
+  g.subscribe(() => local++);
+  a.subscribe(() => textChanges++);
+  l.subscribeOwner('revision', () => receiving++);
+  const image = async () => ({
+    G: [
+      g.revision,
+      g.canUndo,
+      g.canRedo,
+      draft.work().transactions,
+      local,
+      textChanges,
+      children(g),
+      g.blockProperties(g.root),
+      a.read(),
+      a.marks(),
+      draft.captures,
+    ],
+    D: [
+      state(l),
+      receiving,
+      l.editor(l.first).read(),
+      l
+        .describe(l.root)
+        .filter((c) => c.action === 'history')
+        .map((c) => [c.key, c.available]),
+      await read(),
+    ],
+  });
+  const before = await image();
+  const intent = mark('bold', 0, 1);
+  Object.defineProperty(intent, 'meta', { enumerable: false, value: { origin: 'unsupported' } });
+  let refusal;
+  try {
+    a.dispatch(intent, g.revision);
+  } catch (error) {
+    refusal = error.message;
+  }
+  const after = await image();
+  console.log(
+    'Q1',
+    JSON.stringify({
+      before: before.G,
+      after: after.G,
+      refusal,
+      receivingUnchanged: JSON.stringify(before.D) === JSON.stringify(after.D),
+      history: after.D[3],
+    }),
+  );
+  assert.match(refusal ?? '', /Unsupported annotation\.meta/);
+  assert.deepEqual(after, before);
+  a.dispatch(mark('bold', 0, 1), g.revision);
+  const positive = await image();
+  assert.deepEqual(positive.D, before.D);
+  assert.deepEqual(positive.G.slice(0, 6), [before.G[0] + 1, true, false, before.G[3] + 1, 1, 1]);
+  assert.deepEqual(
+    a.marks().map(({ type, start, end }) => [type, start, end]),
+    [['core/bold@1', 0, 1]],
+  );
+  assert.equal(draft.captures, 0);
+  console.log('Q1 valid', JSON.stringify(positive.G));
+  act(g, { kind: 'undo' });
+  assert.equal(a.marks().length, 0);
+  assert.ok(g.canRedo);
+  draft.discard();
+});

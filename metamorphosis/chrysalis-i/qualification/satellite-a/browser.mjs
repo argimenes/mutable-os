@@ -165,8 +165,36 @@ async function journey(page, url) {
       await click('Resume draft');
       assert.deepEqual(await readTexts(), ['  B  ', 'workshop Ω🙂', 'C']);
       assert.equal(await input.inputValue(), 'atelier');
+      // Pick the second mounted Text, so a first-Text fallback cannot pass.
+      const target = flows.nth(1);
+      const occurrence = await target.elementHandle();
+      await select(target, 4, 2);
       await click('Cancel');
       await click('Keep editing');
+      const focused = await occurrence.evaluate((el) => el === document.activeElement);
+      const active = await page.evaluate(
+        () => document.activeElement.getAttribute('aria-label') || document.activeElement.tagName,
+      );
+      await press('x');
+      const result = {
+        focused,
+        active,
+        type: await input.inputValue(),
+        texts: await readTexts(),
+        source: await flow.textContent(),
+        peer: await peer.textContent(),
+        commit: await button('Commit').isEnabled(),
+      };
+      console.log('Q2', JSON.stringify(result));
+      assert.ok(focused);
+      assert.deepEqual(result.texts, ['  B  ', 'woxshop Ω🙂', 'C']);
+      assert.equal(result.type, 'atelier');
+      assert.equal(result.source, source);
+      assert.equal(result.peer, 'Independent passage');
+      assert.ok(result.commit);
+      await press('ControlOrMeta+z');
+      assert.deepEqual(await readTexts(), ['  B  ', 'workshop Ω🙂', 'C']);
+      assert.ok(await occurrence.evaluate((el) => el === document.activeElement));
       assert.deepEqual(await save((f) => !roots(f).length), original);
       console.log(
         'PASS native reversed emoji selection, Type replay, nested N, order, Hide, Resume, Keep editing and Save exclusion',
@@ -243,6 +271,9 @@ async function journey(page, url) {
       page.once('dialog', (dialog) => dialog.accept());
       await panelAction('Remove');
       assert.equal(await flows.count(), 0);
+      await click('Cancel');
+      await click('Keep editing');
+      assert.ok(await button('Insert Text', panel).evaluate((el) => el === document.activeElement));
       await panelAction('Undo');
       await stale.evaluate((node) =>
         node.dispatchEvent(
