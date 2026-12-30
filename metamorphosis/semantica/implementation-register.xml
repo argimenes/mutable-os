@@ -1066,4 +1066,30 @@
       <ref role="published-integration" revision="10b73b260f47b61efcd712460eae32a8e2989f09" path="metamorphosis/verification/editor-root-independence-i/acceptance.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-035" readiness="ready-for-construction" acceptedRevision="9d65cfbe4b52952663d7c3c4f4a8d8fec13e10fa">
+    <governing home="metamorphosis/semanticon/editor">
+      <ref path="metamorphosis/semanticon/editor/authoring-and-history/behaviour.alg.md"/>
+      <ref path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/recovery.alg.md"/>
+      <ref path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/presentation.stx"/>
+    </governing>
+    <origin revision="9d65cfbe4b52952663d7c3c4f4a8d8fec13e10fa" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/construction.smp" fragment="Approved-Design-I" decision="Approved-Design-I"/>
+    <related kind="implementation" id="IMP-I-034" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-034"/>
+    <related kind="deferred" id="DW-078" path="metamorphosis/semantica/deferred.md" fragment="dw-078-satellite-follow-on"/>
+    <delta classification="refined">
+      <before>Admitted Gloss authoring and dependent closure with an optional restore-only fixture.</before>
+      <after>Stock directed Gloss relationships, isolated confirmation under R1 and three projections in one Open.</after>
+      <disposition>Submit the bounded C recovery. Preserve IMP-I-034 and separate DW-080.</disposition>
+    </delta>
+    <materialisation status="submitted" revision="5c6c87d49b0d99e9985b4505e72249bffc0ed001"><scope>Production leaf, protected native effects, observation and Flint Local References.</scope></materialisation>
+    <schedule priority="unassigned" state="scheduled" decision="Approved-Design-I" commission="Conceptual-Relationship-and-Graph-Structure-Recovery-I-Construction"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-I" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/commission.smp" fragment="Purpose"/>
+      <ref role="Human-Approval-II" revision="9d65cfbe4b52952663d7c3c4f4a8d8fec13e10fa" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/construction.smp" fragment="Approved-Design-I"/>
+      <ref role="qualification-authority" revision="9d65cfbe4b52952663d7c3c4f4a8d8fec13e10fa" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/construction.smp" fragment="Conceptual-Relationship-I-Qualification-Authorised"/>
+    </authority>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="085475443a6e847d858060dcc0ceac5cf0facd00" witnessRevision="5c6c87d49b0d99e9985b4505e72249bffc0ed001" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/evidence.md">A–C including R1, limitations and browser driver corrections.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>

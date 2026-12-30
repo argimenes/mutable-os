@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Conceptual-Relationship-and-Graph-Structure-Recovery-I-Construction-Return"
+ inResponseTo="Conceptual-Relationship-and-Graph-Structure-Recovery-I-Construction"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="submitted-for-independent-review-and-human-approval-iii" date="2026-12-30">
+ <!-- Glossary. ../../ontology/glossary.md#term-epoch identifies an independent Open.
+      ../../ontology/glossary.md#term-qualification means evidence for the named scope. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="2cccce3352404ca151ef28b2b2b3e01a6f14ddab"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="reviewed-design-return" branch="review/conceptual-relationship-and-graph-structure-recovery-i" revision="b5585da4ef2d6fc88da3ad493eb59ce6bfdbffda"/>
+ <semanticate:baseline role="approval-and-r1" revision="9d65cfbe4b52952663d7c3c4f4a8d8fec13e10fa"/>
+ <semanticate:baseline role="tested-executable" revision="5c6c87d49b0d99e9985b4505e72249bffc0ed001"/>
+ <semanticate:baseline role="evidence" revision="085475443a6e847d858060dcc0ceac5cf0facd00"/>
+ <semanticate:artifact role="authority" revision="9d65cfbe4b52952663d7c3c4f4a8d8fec13e10fa" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/construction.smp"/>
+ <semanticate:artifact role="native-authoring" revision="5c6c87d49b0d99e9985b4505e72249bffc0ed001" path="metamorphosis/chrysalis-i/extensions/gloss-relations.mts"/>
+ <semanticate:artifact role="admission" revision="5c6c87d49b0d99e9985b4505e72249bffc0ed001" path="metamorphosis/chrysalis-i/core/local-references.ts"/>
+ <semanticate:artifact role="flint" revision="5c6c87d49b0d99e9985b4505e72249bffc0ed001" path="metamorphosis/chrysalis-i/mutable/providers/flint-local-references.mts"/>
+ <semanticate:artifact role="algorithmica" revision="085475443a6e847d858060dcc0ceac5cf0facd00" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="085475443a6e847d858060dcc0ceac5cf0facd00" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/presentation.stx"/>
+ <semanticate:artifact role="evidence-and-timeline" revision="085475443a6e847d858060dcc0ceac5cf0facd00" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/evidence.md"/>
+ <semanticate:record id="Approved-Design-I-Return"><![CDATA[
+IMP-I-035 submitted. The production vocabulary is separate from the optional fixture. The same identified native leaf survives retargeting and reversal. The active lease supplies the grants and the writer checks the actual materialised effect. Existing R, manual Save and independent Open govern. No public SDK, schema, grant or new store added.
+Algorithmica Balance. A defines the leaf and scalar spelling. B and R1 specify ordered confirmation, guard and refusal. C reuses the proved closure and persistence paths. D and LocalReferencesI cover demand, paths, limits and release. The operational phrase “same Open” is clarified by R1’s exact issuer test. Prose retains reasons, witnessed costs and qualification limits. No further semantic amendment proposed. Independent assessment requested.
+ ]]></semanticate:record>
+ <semanticate:record id="R1-Confirmation-Isolation-Return"><![CDATA[
+N4 opened the same saved owner twice at revision 8 with equal local identities, values and descriptor images. Epochs 94f777da-ab84-4de6-8a31-9528c8fec5a3 and 8fa5dfcd-cdf5-4931-8e9d-8fe1de8de678 differed. The actual helper consumed A’s review and refused B before command preparation. Neither Open changed or published. Fresh A consent succeeded. Direct set and unmarked create and retirement were refused separately at native admission.
+ ]]></semanticate:record>
+ <semanticate:record id="Return-And-Momentum-Return"><![CDATA[
+Four native cases, five targeted existing controls, TypeScript, production build and pilot validation passed. One Chrome journey demonstrated the diamond, cycle, fallback, separate reveal, one unrelated typing publication without projection work, manual Save and reopen. Two driver corrections resumed at the affected checkpoints in the same tab. See evidence.md and the original diagnostics. No second journey or broader coverage claim.
+Open the private launch link supplied to the Human Architect, then Thoughts.ink and Local References. Select Inquiry and expand both outgoing paths, or choose Document in Graph. The earlier live specimen remains undisturbed. No consolidation, promotion or retirement.
+ ]]></semanticate:record>
+ <semanticate:review-request id="Conceptual-Relationship-I-Human-Approval-III" status="pending">
+  <semanticate:scope>Independently assess the pinned construction, evidence and authorial play before seeking Human Approval III. Consolidation remains subject to authorisation.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
