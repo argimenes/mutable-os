@@ -211,7 +211,7 @@ export function mountDraftContent(
         target.contains(anchor) &&
         target.contains(head)
       )
-        selection.setBaseAndExtent(anchor, anchorOffset, head, headOffset);
+        selection.setBaseAndExtent(anchor, anchorOffset, head, focusOffset);
     };
   };
 }
