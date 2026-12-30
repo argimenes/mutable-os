@@ -20,7 +20,8 @@ export interface HeldGloss {
   /** A fresh draft may have the same revision as its predecessor during a close prompt. */ identity: string;
 }
 /** Lend an ordinary ordered occurrence. Rebuild the small choice list only
- * for structural publications. Typing observes history availability alone. */
+ * for structural publications. Typing observes history availability alone.
+ * Return a prompt-scoped focus capture for this occurrence only. */
 export function mountDraftContent(
   host: HTMLElement,
   registry: InstalledVocabulary,
@@ -159,6 +160,58 @@ export function mountDraftContent(
   installGlossView(views);
   const release = views.mountComposition(graph, graph.root, body);
   signal.addEventListener('abort', release, { once: true });
-  const first = body.querySelector<HTMLElement>('.flow');
-  (first ?? add).focus();
+  /** Entry stays inside this mount. A removed Text cannot regain authority
+   * through its ID after Undo. Empty content offers ordinary insertion. */
+  function focusEntry() {
+    if (signal.aborted || !body.isConnected) return;
+    const first = body.querySelector<HTMLElement>('.flow[contenteditable="plaintext-only"]');
+    const id = first?.closest<HTMLElement>('[data-block]')?.dataset.block;
+    const ref = id && members.get(id);
+    if (first?.isContentEditable && ref && !structural(ref)) first.focus();
+    else add.focus();
+  }
+  focusEntry();
+
+  /** Hold the browser's directed endpoints only while the discard question
+   * is open. Offsets are native DOM offsets in those exact nodes, never
+   * scalar gaps in another Text. No selection is fabricated for controls. */
+  return function rememberDraftFocus() {
+    const doc = host.ownerDocument;
+    const target = doc.activeElement;
+    if (!(target instanceof HTMLElement) || !host.contains(target)) return focusEntry;
+    if (!body.contains(target) || !target.isContentEditable) {
+      return () => {
+        if (signal.aborted) return;
+        if (host.contains(target) && target.isConnected && !target.matches(':disabled')) target.focus();
+        if (doc.activeElement !== target) focusEntry();
+      };
+    }
+    const id = target.closest<HTMLElement>('[data-block]')?.dataset.block;
+    const address = id && members.get(id);
+    const selection = doc.getSelection();
+    if (!selection) return focusEntry;
+    const { anchorNode: anchor, focusNode: head, anchorOffset, focusOffset } = selection;
+    const revision = graph.revision;
+    return () => {
+      if (signal.aborted) return;
+      if (
+        !address ||
+        members.get(address.id) !== address ||
+        !body.contains(target) ||
+        !target.isConnected ||
+        !target.isContentEditable
+      )
+        return focusEntry();
+      target.focus();
+      if (
+        doc.activeElement === target &&
+        graph.revision === revision &&
+        anchor &&
+        head &&
+        target.contains(anchor) &&
+        target.contains(head)
+      )
+        selection.setBaseAndExtent(anchor, anchorOffset, head, headOffset);
+    };
+  };
 }

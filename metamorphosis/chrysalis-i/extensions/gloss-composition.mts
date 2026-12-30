@@ -51,17 +51,48 @@ function admit(block: CompositionSeed, root: boolean) {
     }
   }
 }
-/** Accept only native intervals. Never silently drop supplied metadata or point affinity. */
-function validate(cmd: WriterPrimitive) {
-  if (cmd.kind === 'annotate' || cmd.kind === 'annotateMany') {
-    exact(
-      cmd,
-      cmd.kind === 'annotate' ? ['kind', 'type', 'start', 'end'] : ['kind', 'type', 'ranges'],
-      'annotation',
-    );
-    if (!styles.has(cmd.type)) throw Error('Unsupported annotation ' + cmd.type);
-    if (cmd.kind === 'annotateMany') for (const range of cmd.ranges) exact(range, ['start', 'end'], 'range');
+/** Capture only the exact original annotation fields. Reading own data
+ * descriptors keeps getters out of validation and retains hidden evidence. */
+function captureFields<T extends object>(raw: T, keys: (keyof T & string)[], path: string): T {
+  exact(raw, keys, path);
+  const copy = {} as T;
+  for (const key of keys) {
+    const field = Object.getOwnPropertyDescriptor(raw, key);
+    if (!field || !('value' in field)) throw Error('Expected own data field ' + path + '.' + key);
+    copy[key] = field.value;
   }
+  return copy;
+}
+
+/** Admit each original extent before detaching its scalar gaps. Non-annotation
+ * operations keep their shallow capture. Never use a getter to select the policy. */
+function captureCommand(cmd: WriterPrimitive): WriterPrimitive {
+  const kind = Object.getOwnPropertyDescriptor(cmd, 'kind')?.value;
+  if (typeof kind !== 'string') throw Error('Expected an explicit draft operation');
+  if (kind !== 'annotate' && kind !== 'annotateMany') {
+    const detached = { ...cmd };
+    if (detached.kind !== kind) throw Error('Draft operation changed during admission');
+    return detached;
+  }
+  const annotation =
+    kind === 'annotate'
+      ? captureFields(
+          cmd as Extract<WriterPrimitive, { kind: 'annotate' }>,
+          ['kind', 'type', 'start', 'end'],
+          'annotation',
+        )
+      : captureFields(
+          cmd as Extract<WriterPrimitive, { kind: 'annotateMany' }>,
+          ['kind', 'type', 'ranges'],
+          'annotation',
+        );
+  if (annotation.kind !== kind) throw Error('Annotation changed during admission');
+  if (!styles.has(annotation.type)) throw Error('Unsupported annotation ' + annotation.type);
+  if (annotation.kind === 'annotateMany')
+    annotation.ranges = Array.from(annotation.ranges, (range) =>
+      captureFields(range, ['start', 'end'], 'range'),
+    );
+  return annotation;
 }
 type Image = ReturnType<ReturnType<typeof createCompositionHolder>['capture']>;
 type Plan = Assembly & { kind: 'assemble' };
@@ -270,7 +301,7 @@ export function beginGlossDraft(registry: InstalledVocabulary, lease: Resource, 
       ],
       edges: [{ from: 'G', role: 'content', to: 'A' }],
     },
-    { admit, validate },
+    { admit, captureCommand },
   );
   const graph = holder.lifetime.borrow();
   let source: ReturnType<typeof nominate>;

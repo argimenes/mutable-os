@@ -136,22 +136,33 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
       finish();
     }
     let hasUnsent = () => false;
+    // The prompt borrows focus only. Keep this separate from the source
+    // selection restored on terminal panel dismissal.
+    let rememberAuthoringFocus: () => () => void = () => () => {};
+    let resumeEditing: (() => void) | undefined;
     const discard = element('div', panel);
     discard.hidden = true;
     element('span', discard, 'Discard unsent changes? ');
     button(discard, 'Keep editing', () => {
       discard.hidden = true;
-      content.querySelector('textarea')?.focus();
+      const resume = resumeEditing;
+      resumeEditing = undefined;
+      resume?.();
     });
     button(discard, 'Discard draft', discardAndFinish);
     function requestClose() {
       if (presenting && ['pending', 'unresolved'].includes(presenting.draft.status()))
         throw Error('Resolve the pending Commit before discard.');
       if (!hasUnsent()) return discardAndFinish();
+      if (discard.hidden) resumeEditing = rememberAuthoringFocus();
       discard.hidden = false;
       discard.querySelector('button')?.focus();
     }
-    button(bar, 'Cancel', requestClose);
+    const cancel = button(bar, 'Cancel', requestClose);
+    // Preserve the directed selection until requestClose can capture it.
+    cancel.onpointerdown = (event) => {
+      if (presenting && !composing) event.preventDefault();
+    };
     lifetime.addEventListener('abort', close, { once: true, signal: session.signal });
     panel.addEventListener('compositionstart', () => (composing = true));
     panel.addEventListener('compositionend', () => (composing = false));
@@ -202,7 +213,7 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
         }),
       );
       element('strong', content, 'Content').className = 'gloss-content-title';
-      mountDraftContent(content, tabs.registry, draft, signal, button);
+      rememberAuthoringFocus = mountDraftContent(content, tabs.registry, draft, signal, button);
       element('small', content, 'This draft stays in memory. Saving the Document excludes it.');
       const actions = element('div', content);
       const review = element('div', content);
@@ -450,6 +461,7 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
         );
         let descriptor = lease.blockProperties(g).find((p) => p.type === gloss.type);
         const type = mountGlossType(content, lease, descriptor?.value as string | undefined);
+        rememberAuthoringFocus = () => () => type.focus();
         const updateType = (remove: boolean) => {
           current();
           const before = lease.blockProperties(g).find((p) => p.type === gloss.type);

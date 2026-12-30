@@ -2,7 +2,7 @@
  * Glossary. [Occurrence](../../ontology/glossary.md#term-occurrence) means
  * one presentation. [Text gaps](../../ontology/glossary.md#term-text-gap)
  * count preceding Unicode scalars from this Text's start. */
-import type { BlockAddress, Editor } from '../sdk.ts';
+import type { BlockAddress, Editor, WriterPrimitive } from '../sdk.ts';
 
 // A captured command or subscription expires with its originating view.
 // Read methods expose immutable values from the resident owner.
@@ -13,8 +13,8 @@ export function createOccurrenceEditorPort<Address extends BlockAddress>(
   onClose: (cleanup: () => void) => () => void,
   invalidateSurface: (reason: unknown) => void,
   dispose: () => void,
-  // A closed authoring profile can narrow the exposed editor primitives.
-  readOnly: boolean | ((command: import('../sdk.ts').WriterPrimitive) => void) = false,
+  // A closed profile receives the original request and returns its admitted data.
+  readOnly: boolean | ((command: WriterPrimitive) => WriterPrimitive) = false,
 ): Editor<Address> {
   /** Run the provider failure hook and invalidate this surface even if the hook throws. */
   function onProjectionFailure(handler?: (reason: unknown) => void) {
@@ -104,8 +104,9 @@ export function createOccurrenceEditorPort<Address extends BlockAddress>(
       requireMounted();
       if (readOnly === true) throw Error('This occurrence is read-only');
       if (typeof readOnly === 'function') {
-        cmd = {...cmd};
-        readOnly(cmd);
+        // A spread here would erase unsupported non-enumerable fields.
+        // Recheck the borrow after capture and again at the writer barrier.
+        cmd = readOnly(cmd);
         requireMounted();
       }
       if (editor.target.owner !== null) return editor.dispatch(cmd, base, origin);

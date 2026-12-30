@@ -61,8 +61,8 @@ export function createCompositionHolder(
   profile?: {
     /** Validate raw fields before native descriptor/settings normalisation. */
     admit(block: CompositionSeed, root: boolean): void;
-    /** Withhold annotations the profile cannot carry into another graph. */
-    validate(command: WriterPrimitive): void;
+    /** Check original fields before detaching a command for the native writer. */
+    captureCommand(command: WriterPrimitive): WriterPrimitive;
   },
 ) {
   const { work, detail } = createRuntimeCounters();
@@ -320,7 +320,7 @@ export function createCompositionHolder(
           (release) => watch(entry, release),
           () => {},
           () => {},
-          readOnly || profile?.validate,
+          readOnly || profile?.captureCommand,
         );
       },
       dispatch(command, revision) {
