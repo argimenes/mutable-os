@@ -1027,4 +1027,42 @@
       <ref role="published-integration" revision="6cc94104bb3dd55d63de405c5ac3f23c6868c6f9" path="metamorphosis/verification/folio-distribution-and-threads-i/acceptance.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-034" readiness="ready-for-construction" acceptedRevision="19ae23f18fb2618ea1c3e5a75e878ab90fbb4734">
+    <governing home="metamorphosis/semanticon/editor">
+      <ref path="metamorphosis/semanticon/blocks/typology-and-composition/behaviour.alg.md"/>
+      <ref path="metamorphosis/semanticon/editor/authoring-and-history/behaviour.alg.md"/>
+      <ref path="metamorphosis/semanticon/editor/standoff/behaviour.alg.md"/>
+      <ref path="metamorphosis/semanticon/presentation/occurrences-and-projection/behaviour.alg.md"/>
+      <ref path="metamorphosis/semanticon/applications/flint/presentation.stx"/>
+      <ref path="metamorphosis/verification/editor-root-independence-i/stage-c-decisions.md"/>
+      <ref path="metamorphosis/verification/editor-root-independence-i/stage-c-correction.smp" fragment="Q1"/>
+      <ref path="metamorphosis/verification/editor-root-independence-i/stage-c-correction.smp" fragment="Q2"/>
+    </governing>
+    <origin revision="be748da622c0263e24cd22317b19a7e57469f436" path="metamorphosis/verification/editor-root-independence-i/stage-c-construction.smp" fragment="C0" decision="C0"/>
+    <related kind="deferred" id="DW-079" path="metamorphosis/semantica/deferred.md" fragment="dw-079-native-draft-admission"/>
+    <delta classification="refined">
+      <before>Neutral independent composition alone cannot establish contextual admission or faithful incorporation.</before>
+      <after>D5 and C1–C4 with R1–R4 and Q1/Q2 qualify native Gloss and atomic first use.</after>
+      <disposition>Accept basic authoring within the witnessed profile. Defer interface refinement to DW-080.</disposition>
+    </delta>
+    <materialisation status="accepted" revision="8776fc335f24806f18b785e3fd028b1940a76ec2"><scope>Editor Root Independence I through Stage C Correction I. Preserve earlier scoped acceptances.</scope></materialisation>
+    <schedule priority="unassigned" state="scheduled" decision="C0" commission="Editor-Root-Independence-Stage-C-Construction-I"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="be748da622c0263e24cd22317b19a7e57469f436" path="metamorphosis/verification/editor-root-independence-i/stage-c-construction.smp" fragment="C0"/>
+      <ref role="qualification-authority" revision="c915070bfd1cc67329e6c8f982727396b34d3348" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction.smp" fragment="Qualification"/>
+    </authority>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="a246747b9887b83d329fa0c2bc559f770124c5f0" witnessRevision="b52991359d0a2384638551818082d178e25c0737" path="metamorphosis/verification/editor-root-independence-i/stage-b-construction-i/native.tap">stage-b-construction-i · native.tap</evidence>
+      <evidence kind="empirical" revision="a246747b9887b83d329fa0c2bc559f770124c5f0" witnessRevision="b52991359d0a2384638551818082d178e25c0737" path="metamorphosis/verification/editor-root-independence-i/stage-b-construction-i/browser.log">stage-b-construction-i · browser.log</evidence>
+      <evidence kind="empirical" revision="295d01bf56a3092c32400835612147757036a0be" witnessRevision="c194942db6167c00d15c6a778bb5a4d54163dbf5" path="metamorphosis/verification/editor-root-independence-i/stage-c-construction-i/native.tap">stage-c-construction-i · native.tap</evidence>
+      <evidence kind="empirical" revision="295d01bf56a3092c32400835612147757036a0be" witnessRevision="c194942db6167c00d15c6a778bb5a4d54163dbf5" path="metamorphosis/verification/editor-root-independence-i/stage-c-construction-i/browser.log">stage-c-construction-i · browser.log</evidence>
+      <evidence kind="empirical" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6" witnessRevision="8776fc335f24806f18b785e3fd028b1940a76ec2" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i/native.tap">stage-c-correction-i · native.tap</evidence>
+      <evidence kind="empirical" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6" witnessRevision="8776fc335f24806f18b785e3fd028b1940a76ec2" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i/borrow.tap">stage-c-correction-i · borrow.tap</evidence>
+      <evidence kind="empirical" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6" witnessRevision="8776fc335f24806f18b785e3fd028b1940a76ec2" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i/browser.log">stage-c-correction-i · browser.log</evidence>
+    </qualification>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="84a9c745afdcf57d515d55a455bfdebd362636e0" path="metamorphosis/verification/editor-root-independence-i/approval-iii-and-consolidation-i.smp" fragment="Approval-III"/>
+      <ref role="approved-review" revision="19ae23f18fb2618ea1c3e5a75e878ab90fbb4734" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i-return.smp"/>
+    </implementationAcceptance>
+  </implementation>
 </implementationRegister>

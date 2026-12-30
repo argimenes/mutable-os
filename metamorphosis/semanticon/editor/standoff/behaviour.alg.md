@@ -286,6 +286,8 @@ on restricted native annotation
   detach only admitted intent and preserve final authority checks
 ~~~
 
+[IMP-I-034 · scoped acceptance](../../../verification/editor-root-independence-i/acceptance.md) — Q1 checks original annotation fields before projection. R4 preserves supported overlapping local Bold and Italic.
+
 ## Glossary
 
 - [Anchor handle](../../../ontology/glossary.md#term-anchor-handle) — Working reference to a scalar gap and affinity held by live local borrowers.

@@ -140,6 +140,8 @@ on Keep editing after draft discard question
   keep source intention separate, never revive retired authority or fall back to D
 ~~~
 
+[IMP-I-034 · scoped acceptance](../../../verification/editor-root-independence-i/acceptance.md) — R2 preserves the volatile draft on withdrawal. Q2 restores native Text focus and selection on Keep editing.
+
 ## Glossary
 
 - [Occurrence](../../../ontology/glossary.md#term-occurrence) — Current eligible mount and dependent local effects.

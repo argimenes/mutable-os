@@ -136,6 +136,8 @@ Contextual admission and [future composition](../../../verification/editor-root-
 
 [Stage C authority](../../../verification/editor-root-independence-i/stage-c-decisions.md) · D5 authorises only the opted-in independent designated root. All resident pairs stay mandatory.
 
+[IMP-I-034 · scoped acceptance](../../../verification/editor-root-independence-i/acceptance.md) — D5 proves mandatory membership in the actual context of the same Gloss type.
+
 ## Glossary
 
 - [Owner-qualified identity](../../../ontology/glossary.md#concept-owner-qualified-identity) — Actual owning/local native address.

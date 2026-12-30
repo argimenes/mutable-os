@@ -1,4 +1,4 @@
-# Neutral B accepted · contextual D5 and C commissioned
+# Neutral B accepted · contextual D5 and C accepted in scope
 
 [Historical wording](https://github.com/argimenes/mutable-os/blob/32c1aa975a83ef33d03d0f94687a58f2392145c4/metamorphosis/verification/editor-root-independence-i/future.alg.md) · [B acceptance](stage-b-acceptance.md) · [C design](stage-c-design.md)
 
@@ -8,7 +8,7 @@ B qualified and accepted
   native neutral Container and Text have ordered composition and shared history
   keep authority and lifetime distinct from presentation and persistence
 
-D5 and C authorised construction
+D5 and C accepted within the native Gloss profile
   compose Gloss under the same typology as its resident counterpart
   enforce required peers in their actual context, including outside a mounted subtree
   never weaken mandatory resident endpoints, synthesize an owner or require a hidden Document
@@ -39,7 +39,7 @@ future Gloss commitment
   first use remains an extension choice
 ~~~
 
-The [inventory probe](observations.md#opaque-slot) reached a generic reader. Ordinary media refused the unknown descriptor. Existing duplicate and detach remain limited. The fixed pair and separate seed and active-reference paths still constrain richer incorporation. Neutral B is constructed and accepted within its qualification. Contextual D5 and C are commissioned with [R1–R4](stage-c-decisions.md).
+The [inventory probe](observations.md#opaque-slot) reached a generic reader. Ordinary media refused the unknown descriptor. Existing duplicate and detach remain limited. The fixed pair and separate seed and active-reference paths still constrain richer incorporation. Neutral B is constructed and accepted within its qualification. [D5 and C accepted](acceptance.md) with [R1–R4](stage-c-decisions.md) and Q1/Q2. Broader fidelity cases above remain prospective.
 
 ## Glossary
 

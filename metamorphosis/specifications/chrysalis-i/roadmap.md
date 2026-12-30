@@ -184,3 +184,7 @@ Foundation consolidation requalifies the one-owner transaction, actor lease, pro
 ## 26 December 2026 · Programme order
 
 [Authorial sequence](../../verification/folio-references-i/commission.smp#Sequencing-Roadmap-And-Governance) — Complete Folio and the commissioned Probability work. [Distribution and Threads I](../../verification/folio-distribution-and-threads-i/acceptance.md) was accepted on 27 December within C1–C2. Gloss retains a separate identity and lifetime decision. Keep acquisition, marginality, pagination and source correspondence gates. Then resume Block Repertoire Recovery III for outstanding historical Mutable OS Block Types before Morphogenesis. Reuse the Canonical Vocabulary Survey, Semantic Excavation I, Block Recovery Register and realised Repertoire Recovery evidence. This schedule grants no construction or repeat investigation.
+
+## 30 December 2026 · Editor Root Independence
+
+[Human Approval III](../../verification/editor-root-independence-i/acceptance.md) covers basic Gloss authoring. After [batch disposition and reclamation](../../verification/editor-root-independence-i/approval-iii-and-consolidation-i.smp#Reclamation-Gate), commission conceptual relationship and Graph/Structure recovery next. Further SatelliteBlocks follow separately. DW-080 remains deferred.

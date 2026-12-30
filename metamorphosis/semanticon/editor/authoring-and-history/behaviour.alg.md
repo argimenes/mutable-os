@@ -203,6 +203,8 @@ on refused closed-profile annotation
 on admitted annotation -> ordinary native draft journal only
 ~~~
 
+[IMP-I-034 · scoped acceptance](../../../verification/editor-root-independence-i/acceptance.md) — One independent journal precedes a joint receiving edit for the fresh Gloss and first use. Source unlink preserves the Gloss.
+
 ## Glossary
 
 - [Commit](../../../ontology/glossary.md#term-commit) — Admitted native authored effect with coherent observation.

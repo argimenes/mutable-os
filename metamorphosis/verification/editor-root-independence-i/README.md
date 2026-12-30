@@ -1,8 +1,10 @@
 # Editor Root Independence I
 
+**[Human Approval III · IMP-I-034](acceptance.md)** · Basic Gloss accepted. Interface refinement deferred under DW-080.
+
 **[Stage C Correction I · original annotation fields and Keep editing](stage-c-correction-i.md)** · [Focused authority](stage-c-correction.smp) · Corrected Flint play on port 65188.
 
-**[Stage C Construction I · Flint play, correspondence and evidence](stage-c-construction-i.md)** · [Approved decisions](stage-c-decisions.md) · [Design](stage-c-design.md) · [B accepted in scope](stage-b-acceptance.md) · [Prospective consolidation](stage-c-consolidation.alg.md). Independent review and Human Approval III remain open. Consolidation is held.
+**[Stage C Construction I · Flint play, correspondence and evidence](stage-c-construction-i.md)** · [Approved decisions](stage-c-decisions.md) · [Design](stage-c-design.md) · [B accepted in scope](stage-b-acceptance.md) · [Prospective consolidation](stage-c-consolidation.alg.md). See the acceptance above for the disposition after correction.
 
 **[Stage B Construction I · native composition, play and evidence](stage-b-construction-i.md)** · [Human Approval II](stage-b-approval.md) · [Stage A corrections accepted](occurrence-refinements.md) · [Prior design](stage-b-design.md). The B handback records its original review state. Contextual admission and native Gloss are assessed separately in C.
 
@@ -12,12 +14,12 @@
 
 [Commission](commission.smp) · [Roots](roots.alg.md) · [Reproduction](reproduction.alg.md) · [Incorporation](incorporation.alg.md) · [Ordering](ordering.alg.md) · [Evidence matrix](contracts.md) · [Observations](observations.md) · [Decisions](decisions.md) · [Candidate presentation](presentation.stx)
 
-## AS-IS · findings
+## AS-IS · historical findings at commission
 
 * Reuse the native duplicate and detach work for supported subtrees. The browser clipboard carries plain text. No lossless native Gloss copy is installed.
 * Changing only Block enumeration changed the cold Text hint from A to C. Reading and navigation stayed A, B, C. Changing relationship ranks changed reading and navigation to C, B, A while the hint stayed A.
 * **Separate integrity finding.** With two explicit relationship declarations a confirmed removal left a reference to a retired edge. Memory Save succeeded and independent reopen refused. This combination is outside the normal vocabulary. See [incident probe](observations.md#relationship-as-target).
-* DW-079 remains open. Separate root presentation, independent composition and faithful incorporation. Preserve one-way adoption for cases promising the same individual.
+* DW-079 was open at investigation. Separate root presentation, independent composition and faithful incorporation. Preserve one-way adoption for cases promising the same individual.
 
 ## Five Whats
 
