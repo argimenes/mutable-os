@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Mutable-Workspace-Reclamation-II-and-Standing-Retirement-Policy"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="authorised-local-reclamation-and-specific-remote-retirement"
+ date="2026-12-30">
+
+ <semanticate:authority><![CDATA[
+Human Architect, following the published Editor Root Independence acceptance and reclamation manifest:
+
+“More generally, I think we need to explicitly release the superseded authorial-play specimens. Keeping 18 sessions alive indefinitely after their respective programmes have been accepted defeats the purpose of consolidation.” — Architectural Assistant's recommendation.
+Human Architect: “Agreed. Once a revision has been abandoned or consolidated why are we keeping its worktree on the disk?”
+
+The Architectural Assistant proposed reversing the default: active work/review retained; accepted-and-consolidated or explicitly abandoned/superseded local materialisations retired; historical revisions recreated on demand; unique unpublished/authorial data preserved before retirement. A running obsolete specimen is not by itself a retention justification. Preserve minimal unique data separately, not its entire reproducible checkout.
+
+Human Architect: “Agreed! Let's capture this as a standing policy and prepare the revised reclamation Semantication for Astra. Approve L1–L2 and R32–R34 as well. Then let's get back to feature recovery. Come on, LFG!”
+
+This is express authority for the new standing LOCAL materialisation retirement policy and its immediate execution across the actual existing Mutable workspaces. It supersedes blanket prior instructions to indefinitely preserve superseded local specimens and the requirement for another per-item human approval of locally eligible, safely classified materialisations. It also expressly releases superseded authorial-play specimens subject to the preservation safeguards below. It is not authorization to lose novel/unsaved authorial work or decide that an independent experiment has been abandoned merely because it is old, has no open PR, or has not been merged.
+
+Approve all five EXACT manifest rows L1, L2, R32, R33 and R34 at 9d397e2c, with no exclusions. R32–R34 are the sole explicit remote branch retirement exceptions; all other remote branches, tags and independently needed recovery refs retain the existing protected status unless separately authorised. No new general remote deletion policy, main promotion or history rewrite.
+
+Editor Root Independence, including Q1/Q2, is already accepted as IMP-I-034 and consolidated on semantica-chrysalis. DW-079 is satisfied within its qualified scope; DW-080 defers Gloss interface refinement. Do NOT re-open this programme, rerun product qualification or make product changes. This is the last intended substantial housekeeping increment before feature recovery. Preserve genuine active work and actual human material, safely reclaim proven obsolete local materialisations, return actual effects and remaining holds, and move immediately to conceptual relationship and Graph/Structure recovery as the next programme. A small number of genuinely unresolved candidates must not trigger another whole-repository review or block feature recovery.
+
+This is substantive authority to EXECUTE, not an instruction to produce another manifest and wait for further blanket approval. Recheck specific effects at execution time. Only a new actual ambiguity, conflicting owner decision, unique material whose safe custody cannot be established, or changed/unproved safety condition holds the affected item. Continue independently authorised safe items.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="qualified-editor-root" revision="8776fc335f24806f18b785e3fd028b1940a76ec2"/>
+ <semanticate:baseline role="accepted-editor-root-milestone" revision="10b73b260f47b61efcd712460eae32a8e2989f09"/>
+ <semanticate:baseline role="manifest" revision="9d397e2c6e1716f8d221d017fc1c55e09fd82298"/>
+ <semanticate:baseline role="latest-published-integration-observed" branch="semantica-chrysalis" revision="61a6587c76c9b4ab2a4492fe952a167d36d3d04c"/>
+ <semanticate:baseline role="review-editor-root-consolidated" revision="19ae23f18fb2618ea1c3e5a75e878ab90fbb4734"/>
+
+ <semanticate:artifact role="acceptance" revision="10b73b260f47b61efcd712460eae32a8e2989f09" path="metamorphosis/verification/editor-root-independence-i/acceptance.md"/>
+ <semanticate:artifact role="consolidation-handback" revision="61a6587c76c9b4ab2a4492fe952a167d36d3d04c" path="metamorphosis/verification/editor-root-independence-i/consolidation-i-return.smp"/>
+ <semanticate:artifact role="itemised-manifest" revision="9d397e2c6e1716f8d221d017fc1c55e09fd82298" path="metamorphosis/verification/editor-root-independence-i/reclamation-manifest-i.md"/>
+ <semanticate:artifact role="prior-consolidation-law" revision="61a6587c76c9b4ab2a4492fe952a167d36d3d04c" path="metamorphosis/verification/editor-root-independence-i/stage-c-consolidation.alg.md"/>
+ <semanticate:artifact role="previous-standing-retention-N1-N4" revision="61a6587c76c9b4ab2a4492fe952a167d36d3d04c" path="metamorphosis/verification/pivot-ii/approval-iii-and-workspace-reclamation-i.smp"/>
+ <semanticate:artifact role="previous-Facta-local-dispositions" revision="61a6587c76c9b4ab2a4492fe952a167d36d3d04c" path="metamorphosis/verification/facta-ii-workspace-reclamation/retirement.md"/>
+
+ <semanticate:mandate id="Standing-Policy" title="Preserve intellectual work, retire obsolete physical materialisations"><![CDATA[
+Read applicable AGENTS.md, existing operational/consolidation instructions, Constitution, Semanticate and N1–N4. Record the exact new Human Architect decision as a standing rule in the established authoritative project operational instructions and appropriate Algorithmica/consolidation home. Remove or qualify conflicting prospective blanket preservation and per-candidate local approval language. Historic commissions, witnessed results and actual prior protection decisions remain historical records; do not falsify them. No new taxonomy, universal workspace manager, lifecycle service, runtime behaviour or scheduled cleanup job. Use the existing project conventions. Make the revised rule easy for future Astra instances to find and apply at completion.
+
+~~~algorithmica
+standing retention (effective from this approval)
+  revision / evidence / authored knowledge ≠ local materialisation
+  recoverable published/tracked revision does not require live checkout, build or process
+  active development/review or actually needed active play -> KEEP
+  accepted + verified published consolidation -> retire superseded LOCAL materialisations
+  explicitly abandoned or expressly superseded revision -> retire superseded LOCAL materialisations
+    provided genuine knowledge/data and any still-needed recovery path are preserved
+  historical recoverable revision -> instantiate on demand, no permanent physical copy
+  unique unpublished work, actual user data, unresolved volatile work or shared dependency
+    -> preserve the specific material/dependency first; retire the redundant container when safe
+  mere age, no PR, unmerged ancestry, presence of a server, or old generic “preserve specimens”
+    -> neither proof of abandonment nor sufficient claim of current active use
+  actual owner/dependency/conflict uncertainty that cannot be resolved safely and proportionately
+    -> hold only affected item(s), name precise reason, owner and next trigger
+  valid local eligibility under this standing rule -> execute without another human approval loop
+  no automatic remote deletion; only explicit separately approved remote exceptions
+  consolidation / abandonment completion -> ordinary cleanup responsibility and concise result
+~~~
+
+Five distinctions to keep explicit:
+  - Superseded physical materialisation: proven safe duplicate/reconstructible checkout, generated output, process or disposable fixture, no independent authored meaning merely by existing.
+  - Abandoned revision: express authorial disposition of the implementation/experiment, not inferred from old date or disconnected ancestry. Necessary historical findings remain even when the rejected product is not carried forward.
+  - Unique authored data: actual authored/unpublished material, private vault/Cabinet data or unsaved composition, not an entire checkout by default. Preserve verified minimum necessary data separately, with correct custody and provenance.
+  - Current active work: actual ongoing user or agent purpose or dependency, not the mere fact that a process remains listening.
+  - Recoverability: a verified surviving revision, accepted/evidence pin or genuinely required independent recovery ref, not keeping every branch and worktree name. Local worktree can be retired while remote ref remains. A documented rejected result need not permanently pin a reconstructible executable; avoid redundant archive refs and whole-worktree copies merely to move clutter elsewhere.
+
+This supersedes the earlier one-batch manifest gate FOR LOCAL ELIGIBLE MATERIALISATIONS in the Editor Root programme and future ordinary consolidations. The current manifest remains useful as a scoped decision record, not the limit of this newly authorised local execution. Respect exact owner releases, protect the present corrected specimen and genuinely active/independent work. Do not expand remote exception authority beyond R32–R34. Never discard material whose uniqueness/authorial custody remains uncertain. Do not require a new permission merely because a clearly eligible local worktree was not previously enumerated as a retirement row.
+
+Examples:
+ - A fully integrated review plus an obsolete live demo -> verify no unsaved/unique work and no actual active purpose; stop its verified job, retire build and checkout, keep recoverable published evidence.
+ - An abandoned review whose required historical evidence is already durable, and whose implementation is intentionally superseded -> retire local materialisation; preserve useful provenance, no automatic remote-ref deletion.
+ - An obsolete worktree containing a small unique vault -> preserve that vault alone in safe private durable custody, verify recovery; retire the rest when eligible.
+ - Independent unmerged Facta/Renaissance/Confluence work with an actual recovery purpose -> keep that needed work; do not conflate unrelated ancestry with abandonment.
+ - A live session with unresolved unique authorial content -> hold session and required dependency only; don't kill/reload to test state.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Preflight" title="Use the reconciled manifest; verify only the state necessary for execution"><![CDATA[
+Use reclamation-manifest-i.md at 9d397e2c as the starting ledger. Verify actual current pins, published integration, accepted milestone, product/evidence reachability, worktree/owner state, local and remote dependencies before effects. Integration 61a6587c is the observed publication, not a promise that remote/local state has not advanced. Independently, GitHub comparison showed no product paths changed after 8776fc33, and R32–R34 have zero commits outside 61a6587c (each tip is its merge base). Reconfirm on the actual host. Protect main, semantica-chrysalis, actual integration checkout(s), canonical W01 with unique unstaged SQLite script modification, genuine shared node_modules targets, real user Cabinets, current relevant active work, and unique/unpublished/independently necessary archives. Do not reset or merge another owner's work.
+
+At manifest observation: 7,766,512 KiB available (7.41 GiB); compared with design 9,008,212 KiB, down approximately 1.18 GiB. 22 checkouts summed 17,047,876 KiB allocated; noncanonical 21 paths 8,318,324 KiB (about 7.93 GiB); shared/common object accounting included; physical recovery unknown. 18 Node listeners; 43 remote branches, 23 local heads. L1/L2 total 6,632 KiB (6.48 MiB). These were measurements, not a promise of physical recovery. Re-measure actual same-volume free space now and after effects. Use the existing ledger, current direct proof and modest checks; no fresh broad archaeology, large clone, scan outside known Mutable workspaces, stress test, product rerun or second sprawling candidate manifest.
+
+The purpose is material progress, not deletion for its own sake, and not a merely symbolic few-MiB cleanup while many safely eligible checkouts remain. Prioritise the largest safe local dispositions. Classify uncertain items narrowly and continue safe operations. Report actual storage changes without pretending shared/cloned allocated sums equal physical savings.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Exact-Manifest-Approval" title="Execute L1–L2 and R32–R34 with current per-effect guards"><![CDATA[
+The Human Architect approved all five rows without exclusions. Manifest hash/pin 9d397e2c6e1716f8d221d017fc1c55e09fd82298 controls exact scope. Before each effect, revalidate its actual expected tip, path, ownership, dependency, idle/lock/data state and surviving publication. Missing or changed facts -> hold affected row, report; continue others. These are execution authority, not a new request for confirmation.
+
+L1 / L2:
+ - L1 W21 / B43: speedy-semantex-consolidation, review/semantex-ii-c, tip 14835abe5c067633d3a5f1df9430ca47e6a899df, allocated 3,360 KiB. Sorted file-checksum hash 20e27554d017ab883babda9b2627a62c6991a67751ed21765c415cefff2d7ae6.
+ - L2 W22 / B42: speedy-semantex-i, review/semantex-convergence-i, tip f698da86d981ab13443b1f9669a622ade1ce7504, allocated 3,272 KiB. Sorted file-checksum hash 85700b1638ebdb827edf499b19faf505335508276fb30dbd654d38e5c9a4d9e2.
+ - Exact directories per manifest: metamorphosis/chrysalis-i/dist/mutable under the corresponding actual worktree. Verify all seven named ignored output files (app.js, index.html, style.css, browse.png, cardex.png, flint.png, search.png), no new content, no symlink or dependency target, current recovery and approved hash procedure. Remove only actual proven disposable artifacts, never follow a link. If whole worktree is subsequently safely retired under the new standing policy, L1/L2 are satisfied as part of that removal; count bytes once, record actual disposition.
+
+R32–R34: exact remote branch exceptions only:
+ - R32 B32 review/pivot-articulation-i, f14db354188a97ef32187b58d3b90ff91a45ea08.
+ - R33 B33 review/pivot-i, ab73bce530578f503fe1d386fe33299d08aa844a.
+ - R34 B34 review/pivot-ii, 7b4c7143b85b8babaf9bfee7d2aceb0187c8a05e.
+Verify each is still exactly the approved origin tip, survives through current published semantica-chrysalis ancestry, and durable published tags remain: pivot-i-cardex-source-navigation-i at accepted a96e4a727f04fae4949608009b6cfd29c9d124ae (R32/R33); pivot-ii-four-perspectives at 2282ba116e69f84fe83a291a5f3d52fb0daadd4c (R34). Confirm no new PR, local upstream consumer, active dependency, operative branch link or other owner's use. Branch-name bookmarks may cease to work; exact commit-pinned history/evidence survives. Use ordinary exact guarded deletion only where current-tip protection can be assured. No force rewriting, no tag deletion, no broad ref prune, no other remote deletions. Verify resulting remote absence and surviving ancestry/tag evidence. If exact guard unavailable or mismatched, do not override, hold that row. Do not attribute physical local or provider storage savings to removal of branch names.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Local-Reclamation" title="Retire genuinely superseded local sessions and worktrees now"><![CDATA[
+This mandate explicitly authorises the local retirement of safe candidates under the new standing rule, NOT merely further planning. The superseded specimen release means do not require separate historical preservation approval for each demonstrably obsolete session. Protect corrected Flint at port 65188 as the current authorial specimen, any actual active user-specified or independently needed session, current agent/editor work and shared resources. The 18 manifest listeners are historical. Re-evaluate their actual status and linked trees/builds. Do not assume other old session listeners are still needed merely because they are running. Equally, do not use lack of an established network connection, clean Git index, zero allocated bytes, or an accepted revision as proof that user-authored volatile state does not exist.
+
+~~~algorithmica
+for each known local Mutable materialisation/group in current ledger
+  establish exact identity, revision, ownership and actual purpose
+  if canonical/shared/real Cabinet/active or unique independent purpose -> retain needed item
+  else if published accepted/consolidated or expressly abandoned/superseded
+    verify published recovery of required history, executable/evidence and approved semantics
+    identify unique/unpublished/unsaved data and genuine independent dependencies
+    distinguish specific necessary content from its reproducible enclosing workspace
+    if minimal unique data can be preserved safely
+      preserve only it in verified durable appropriate custody; no overwrite, no public upload
+      verify exact recovery and provenance, then release redundant enclosing materialisation
+    if volatile work may exist
+      use available reliable non-destructive state/provenance/owner checks
+      preserve authorised recoverable authorial content before shutdown
+      no refresh, forced save, reset, disposal or server kill to discover state
+      if cannot establish no unpreserved authored work -> hold associated session/dependencies
+    require actual proven absence of other active use/locks/rebase/pending work
+    stop only exact obsolete agent-owned job once safety holds
+    remove exact generated/fixture data only after distinct verified classification
+    release clean ordinary Git worktree or redundant clone with verified recovery
+    safely retire unattached redundant local refs where appropriate, without force
+    preserve shared installations/common object store and necessary symlink targets
+  else -> keep actual independent work or hold precise uncertainty
+  no extra owner approval for otherwise safely classified local superseded work
+~~~
+
+Do not treat "no active human release recorded for each old listener" as the old blanket hold: the Architect has now expressly released superseded play specimens within standing safeguards. The current corrected Flint, original unaccepted/independent experiments that remain meaningful, unique state, and truly active dependency chains are exceptions. A separate item must be held only for a concrete remaining safety reason not resolved by this approval. If there is no reliable way to determine unsaved state of a specific old volatile instance, do not forcibly terminate it; identify that instance's exact blocker and next safe disposition. Unrelated eligible resources must continue.
+
+Priority W21/W22: reported 435,848 + 437,384 KiB (about 853 MiB combined) allocation, integrated tips, no live job in manifest. Apart from reproducible generated output and linked shared dependencies, their two small vault directories (~88 KiB each in manifest) require custody. The Architect now authorises preservation of the minimal unique local material separately as a means to retire superseded worktrees. Determine actual provenance and safe copying/relocation of those vaults and any other genuine unique ignored/unpublished files: preserve exact bytes, directory structure and relevant metadata, associate origin path/revision, keep private in appropriate durable local user-controlled custody outside retired checkouts, never overwrite an existing destination or publish private data. Use an existing suitable location when available; if none, a small clearly identified private retained-material directory outside disposable worktrees is permissible for exact unique material only. Record and verify recoverability before removal; do not copy full tracked checkouts or generated outputs as “backup”. A genuine unresolved dependency or custody ambiguity holds that item only. Recheck root dist/ignored state and symlinks before ordinary safe worktree retirement. Count L1/L2 within the actual removal, not again.
+
+Apply the same reasoning across W02–W20 and any actual current additional Mutable local groups, not only Semantex. Keep W01, W11/current integration, actual active W13 VS Code if still needed, and W05 as long as corrected Flint or other actual surviving dependencies require it. Use the manifest's exact B/W/port linkage; a current branch HEAD may differ from a launch pin. Do not drop live original Gloss or ELW/Facta/Confluence/Renaissance/annotation/PR/symbolic-attributes material whose independent required work or unique data is unresolved. Explicitly abandoned original implementation must not retain a whole idle local checkout merely because its historic published remote branch is protected, if actual user data and necessary knowledge/recovery are safe. No import of rejected implementation. Avoid extensive archaeology: preserve small necessary unique documentary evidence with its provenance or hold the particular unresolved semantic decision; a still-published branch can preserve history without a local checkout.
+
+For genuine Git worktrees use normal safe worktree removal and safe branch retirement if verified; remove only exact classified disposable ignored artifacts if required to make ordinary removal possible. For redundant independent clones verify actual local refs/objects/unpublished state and dependencies before removal. Do not force remove or reset a dirty checkout, delete a locked/in-flight worktree, pursue symlink targets, run indiscriminate git clean/rm/rf, expire reflogs, prune objects, remove shared LFS storage or perform maintenance to manufacture free space. Retain a local branch if ordinary safe deletion refuses; a cheap ref need not pin a separate physical checkout. No unapproved changes to canonical product or user data. Never make presence of a live server, tiny vault or historical branch name an unconditional permanent retention reason.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Verification-and-Return" title="Report actual reclamation, publish standing policy, immediately resume roadmap"><![CDATA[
+After execution verify accepted integration and exact tested evidence still reachable, corrected Flint and actual needed active sessions intact, canonical unique edit and shared paths preserved, required recovery and retained unique material byte/custody correspondence, and exact approved remote exceptions only. Record precise retired worktree/path/branch/job/fixture effects, statuses or partial failures, roll-up of actual free space before and after on the same volume, allocated local sizes separately, and unknown remote storage. Reconcile retained/held rows with concrete rationale, owner and next trigger, not a long new speculative inventory. Where worktree retirement was blocked despite generated file retirement, state exactly why. Report standing policy's authoritative path and published revision.
+
+~~~algorithmica
+return
+  actual policy installed + corresponding prospective rule superseded
+  L1/L2/R32/R33/R34 -> done | safely subsumed | held with exact reason
+  other eligible local worktrees/sessions -> actual retirement and preserved necessary material
+  remaining genuine exceptions -> explicit hold, concise owner/trigger
+  published accepted tree, evidence and protected state survive
+  measure actual same-volume free-space delta
+  no invented or double-counted physical/remote savings
+  accepted IMP-I-034, DW-079, deferred DW-080 unchanged
+  return promptly; no new broad audit, no additional batch approval for already eligible work
+  next programme -> conceptual relationship and Graph/Structure recovery
+~~~
+
+Publish the received commission, standing rule, execution report and Semanticate handback in appropriate existing repository operational/verification homes on accepted integration, using ordinary safe publication; main remains stable and no product tree modification. Preserve actual chronology/evidence of previous retention policy. No new product construction or validation run here. Any local retained material remains private, not committed or uploaded. Meaningful exceptions are allowed to remain; unresolved housekeeping is not a reason to stall feature recovery indefinitely. Do not open another discovery/design cycle to eliminate every last branch. The Human Architect has explicitly requested progress.
+
+Return exact results and, immediately thereafter, be ready for the next substantive Semantication: conceptual relationship and Graph/Structure recovery. Subsequent SatelliteBlocks later. Gloss interface refinement DW-080 remains deferred. No automatic scope expansion into those features on this housekeeping authority alone.
+
+LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>
