@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Conceptual-Relationship-and-Graph-Structure-Recovery-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="requirements-approved-focused-design-i"
+ date="2026-12-30">
+
+ <semanticate:authority><![CDATA[
+Human Architect, following the Architectural Assistant's explanation of the proposed recovery of relationships among Glosses, Local References Register, Structure and Graph, and the focused next implementation:
+
+“Ah, yes! I'm happy with all of this. Let's prepare the Conceptual Relationship and Graph/Structure Recovery I Semantication for Astra. Keep the scope and qualification focused. Let's go!”
+
+Human Approval I is granted for this bounded feature recovery. The previously approved Gloss semantics, including Approval I and II of Gloss Mode and Local References, remain in force. The Architect approves the functional destination, not a new universal representation of relationships, an exact visual design or an unexamined Core change.
+
+Commission a single tightly bounded Design I return suitable for Human Approval II and explicit qualification authorisation together. Reuse prior approved semantics and existing implementation/evidence; do not repeat genealogy, conduct a general architecture investigation, or invent additional stages. The design gate is limited to the outstanding implementation contracts and proposed exact qualification. Construction and executable qualification await that approval under Semanticate IV. Ordinary local implementation choices within the subsequent approved design need no further gate.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="2cccce3352404ca151ef28b2b3e01a6f14ddab"/>
+ <semanticate:baseline role="accepted-editor-root-independence" revision="10b73b260f47b61efcd712460eae32a8e2989f09"/>
+ <semanticate:baseline role="qualified-product" revision="8776fc335f24806f18b785e3fd028b1940a76ec2"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+
+ <semanticate:interpretation id="Purpose" inResponseTo="Conceptual-Relationship-and-Graph-Structure-Recovery-I">
+  <semanticate:meaning><![CDATA[
+We have recovered native independently authored Glosses alongside a Document. Recover the ability to connect those thoughts and explore the resulting network of meaning. This is the Document's conceptual dimension, distinct from textual order, owned Block composition, source annotations and Cabinet-wide Knowledge.
+
+Example (illustrative, not a required fixture or ontology): a reader creates four Glosses while studying Plato's Republic, then authors “Division of labour — supports → Justice as harmony”, “Tripartite soul — explains → Justice as harmony”, and “Individual freedom — challenges → Justice as harmony”. The reader can inspect and revise these links, navigate the same Gloss through more than one conceptual path, and deliberately reveal a corresponding source passage. A Gloss without a surviving passage remains a valid thought and relationship participant.
+
+Deliver the minimum coherent playable experience in native Flint, expressed through the existing Document/editor and extension contracts so that the capability is not intrinsically Flint-only. Do not implement another application in this commission. The names Register, Structure and Graph refer to complementary views of one authored local population, not three semantic models, separate stores or a compulsory argumentation system.
+  ]]></semanticate:meaning>
+ </semanticate:interpretation>
+
+ <semanticate:mandate id="Reuse-Established-Meaning" title="Recover, do not reinvent">
+ <![CDATA[
+Start from the actual latest canonical integration. Verify its tip and correspondence to the accepted product, preserving unrelated work and the protected publication branch. Read in place:
+
+- metamorphosis/verification/gloss-mode-local-references-i/{approval-i.smp,approval-ii.smp,decisions.md,README.md,recovery.alg.md,presentation.stx}: approved conceptual navigation, free predicates, deletion R, duplicate override and historical C1–C5 correspondence. Consult the linked historical controller/relationship and structure/graph evidence only where it directly informs a remaining decision.
+- metamorphosis/verification/satellite-block-reconsideration-i/construction.smp: genuine admitted relationship fixture for incident deletion closure, explicitly not the final relationship carrier.
+- metamorphosis/verification/editor-root-independence-i/acceptance.md and current Semanticon typology, authoring/history, Standoff, occurrences and Flint presentation. Native Gloss authoring, independent composition, associations, retention upon detachment and confirmed deletion have been qualified within their actual scope.
+- metamorphosis/semantica/deferred.md (DW-078, DW-079, DW-080) and the current roadmap. Do not re-open Gloss editor independence or final interface refinement.
+- AGENTS.md, Constitution, Semanticate IV and Algorithmica Balance Gate I. Standing retirement and ephemeral-data policies in 2cccce3352404ca151ef28b2b2b3e01a6f14ddab supersede earlier contrary specimen retention.
+
+Establish the actual current admitted relationship fixture, native reader/writer protection, reference validation, native Save/reopen and local Gloss enumeration. Distinguish already-satisfied from change-needed obligations. Reuse actual public SDK, extension and writer capabilities wherever adequate. One narrow inspection, no repeat historical programme.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Conceptual-Relationship" title="Native local authored relationships">
+ <![CDATA[
+The following expresses approved meaning, not a prescribed TypeScript interface, SQL schema, storage representation or permission API.
+
+~~~algorithmica
+concept LocalIntellectualRelationship
+  identity := a distinct authored local relationship identity
+  owner := the Document in which both endpoints are admitted
+  from, to := exact local Gloss identities in that Document
+  predicate := valid explicitly authored value, free vocabulary
+  direction := from acts toward to according to the author's predicate
+  independent of endpoint wording, type, source association, placement and view
+  not ownership, Mention, source association, Cabinet Claim or inferred assertion
+
+author relationship from selected Gloss
+  offer suggestions from available local or permitted reusable vocabulary
+  never require a predetermined ontology, classification or category
+  choose from, exact predicate and exact local to, including unattached Glosses
+  preview direction and chosen identities
+  require explicit confirmation of intended authoring effect
+  resolve admitted endpoints, actual applicable authority and current evidence
+  if exact directed duplicate under reviewed authored-predicate comparison
+      and no explicit override for this proposal
+    withhold creation; offer override or cancel
+    preserve actual history, identity and existing records
+  otherwise
+    install separately identified native relationship in one coherent writer effect
+  allow self-reference, cycles, multiple parents, different predicates and deliberate parallel edges
+  do not infer symmetry, inverse, equivalence, transitivity, truth or membership
+
+edit existing relationship
+  identify exact relationship ID, not matching names or triple
+  permit predicate edit, endpoint retarget and reversal
+  revalidate changed resulting relationship, duplicate policy and actual authority
+    excluding the edited record itself from duplicate comparison
+  preserve identity on edit; separately author a new record only on create
+  preserve both Glosses, their contents and associations
+remove relationship
+  explicitly target exact ID
+  remove only that relationship through native writer
+  undo / redo -> restore / replay accepted identities and effects
+refused, stale or unauthorised effect
+  no partial semantic mutation, dirty change, history or publication
+
+on loss of source wording or deliberate detachment
+  retain Gloss and conceptual relationships
+on explicit Delete Gloss
+  apply approved R: preview / confirm complete native closure
+  remove Gloss, its targeting source associations and all incident local relationships
+  count each edge ID once, including a self-link, distinct duplicates separately
+  retain neighbouring Glosses, principal text and unrelated relationships
+  incomplete or stale closure -> refuse effect intact
+  undo / redo -> exact authored identities and relationships
+on manual Save / fresh independent Open
+  include native relationship records with same identities, endpoints and authored predicates
+  rebuild needed derived views, not new authored objects
+  existing independent Opens and last successful managed Save stand
+~~~
+
+Exact value admissibility, comparison and override interaction remain design particulars to be disclosed. Do not silently normalise predicate spelling or infer conceptual equality. No new obligatory metadata, confidence, timestamp, provenance, audit record, inferred edges or global index. No mandatory relation on a Gloss; no compulsory edge-bearing family or automatic analogue for all SatelliteBlocks.
+
+A relationship authoring effect is local to the source Document and its writer. Determine the smallest honest production representation from the existing fixture and native vocabulary. Compare only materially viable alternatives when the current carrier does not suffice. Show how both endpoint references are admitted, how reverse/retarget and explicit retirement operate, how generic mutations and replay uphold integrity, and how identity roundtrips. Do not assume a relationship is necessarily a Block, infer the final carrier from the deletion fixture, or make a new general relationship platform. Any needed Core addition or public-contract/format change requires actual evidence, explicit disclosure and approval. No hidden Gloss knowledge in Core, Foundation or unrelated applications.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="LocalReferences" title="One population, three complementary projections">
+ <![CDATA[
+Recover a functional minimal Local References Instrument in Flint. It can be reached from existing Gloss authoring; reuse existing application/command, UI and occurrence services. Exact affordance placement is a design proposal, not an adopted final interface.
+
+~~~algorithmica
+scope := current Document in this Open and current permitted observation
+  actual committed native Glosses including unsaved and unattached
+  actual admitted local authored relationships
+  use stable individual identities, exact edge IDs and current source association evidence
+  never select or identify a concept by display text alone
+
+Register
+  enumerate and search local Glosses by useful existing text / type (aliases if already admitted)
+  select exact Gloss even if no association survives
+  open existing native editing; inspect incoming and outgoing relationships
+  add / edit / reverse / retarget / remove through shared local relationship authoring
+  show exact direction, predicate and distinguish endpoints with identical captions
+  explicitly reveal a chosen surviving source association when requested
+
+Structure
+  choose an eligible root; inspect incoming, outgoing or both as desired
+  follow actual adjacent relationships from the selected root or expanded path
+  show predicate and direction; preserve separate paths to one Gloss
+  terminal cycle or self-link -> finite, identifiable continuation marker
+  repeated edge -> distinct actual edge, not deduplicated by display string
+  path expansion is view-local; bounded by requested expansion
+  mark incomplete limits honestly; no inferred tree ownership
+
+Graph
+  visualise the same local identified nodes and directed labelled relationships
+  support selected neighbourhood and bounded Document view
+  preserve parallel edges, cycles, unanchored nodes and exact selection
+  eligible root / direction / predicate / extent controls as appropriate for a basic view
+  if diagram unavailable or limited -> readable relationship list / selection fallback
+  no separate explanatory graph persists as authority
+
+on selection of exact Gloss identity in any Local References tab
+  reflect selection in other tabs where eligible
+  do not implicitly navigate / scroll source, mutate or manufacture links
+on explicit reveal
+  resolve selected surviving association to actual current source; handle absent / stale target
+on authorised conceptual mutation
+  observe coherent writer publication; update affected demand from real membership and edge evidence
+  no unrelated typing-driven graph rebuild or secondary write
+on closing or replacing view / Open
+  release transient layout, subscriptions, cursors and demand
+  do not alter Document semantics or history merely by switching tabs
+~~~
+
+Provide basic readable Graph presentation with existing compatible rendering facilities; do not prescribe Mermaid, graph library, WebGPU or custom layout engine. A textual edge representation and ordinary selectable controls keep navigation available. Represent repeated paths and loops, not a compulsory single tree. Keep view state ephemeral and independent of Document history. Source reveal is separate from concept selection. A missing source association does not remove a node.
+
+The previous full B mode/margin/Register design is not being recommissioned. Use only the Register needed for C relationship authoring and navigation, retaining existing native Gloss edit and selection flows. The comprehensive interface design remains DW-080. No general scene layout, polished graph editor, drag-to-create semantics, export/package platform, alias authoring, taxonomic manager or full argument explorer. The previous C3–5 record includes textual representation and copy; whether an existing small copy affordance can be reused is a local design proposal, not authority for structured interchange or expansion.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Design-I-Return" title="One compact design return">
+ <![CDATA[
+Return the concrete smallest end-to-end implementation design, with one source-grounded decision on native carrier/admission and any material predicate or UI choices. Show exact owners and callers, actual required source delta, native effect and inverse, read model and demand lifetime, native persistence correspondence, and any unavoidable public-contract change. Prefer using accepted contracts rather than growing infrastructure. No new Core additions without explicit approval. If a particular obligation is already satisfied, cite the evidence and leave the source alone.
+
+In a small recovery.alg.md, locate the material algorithms where they belong in existing Semanticon. In a compact presentation.stx, express only the proposed changed Register/Structure/Graph interaction. Reconcile with the earlier C1–5 proposals and existing deferred items without claiming closure. Report relative costs of the proposed carrier, observation, history and diagram demand from actual structures; no new benchmark or economy programme. Avoid eager relayout or full inventory reads during unrelated ordinary typing. No persistent derived data or background service.
+
+Record consequential assumptions separately from approved requirements. Disclose alternate representations, rejected alternatives and implications where material; do not treat ordinary implementation detail as a new human choice. Apply Algorithmica Balance Gate I once in the return: identify actual algorithms, residual purpose/rationale prose, ambiguity and any proposed amendment; no additional ceremony.
+
+Publish the small reviewable design and reciprocal Semanticate on an isolated review lineage, with exact commit and links. Return for Human Approval II and explicit qualification authorisation in one decision. No executable construction, full qualification or consolidation under this Design I authority; no unrelated cleanup investigation.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Focused-Qualification-Proposal" title="Proposed qualification for the subsequent construction">
+ <![CDATA[
+The Human Architect wants focused qualification and forward momentum. Propose the following upper-level plan for explicit approval alongside the design. Adapt only if actual source reveals a material coverage gap; identify the specific delta for approval. This is a qualification proposal, not a record that the exact methods and cases have already been approved.
+
+A. One small native test group, using stock writer, admitted native records and actual persistence (combine related assertions where helpful).
+  N1 Create two or more Glosses and authored directed edges with a freely entered predicate; exact edits (predicate, target, reverse) and removal preserve identity as applicable and exercise Undo/Redo.
+  N2 Self-link, cycle, shared endpoint, equal display captions, default duplicate refusal and deliberate duplicate override. Distinguish actual edge IDs. Refusal preserves image and history.
+  N3 Unlink a source association / lose last valid source and retain local thought and incident links. Confirm Delete Gloss R with incoming/outgoing/self/parallel identities once each; neighbours and unrelated records survive; inverse restores identities. Reuse accepted R evidence for unaffected source mechanics.
+  N4 Real writer admission refusal on stale/invalid endpoint or denied applicable authority with no partial change; attempt the relevant actual generic bypass of any newly introduced representation. Roundtrip native Save/fresh Open and preserve exact identity, predicate and direction. Do not fabricate invalid state outside the native boundary merely to pass.
+
+B. One focused Chrome authorial journey in a small disposable native Flint Document, with the same local network used for multiple checkpoints.
+  Author several Glosses including identical captions or unanchored thought; use Register to create, edit and inspect relations. Switch to Structure and Graph; demonstrate shared exact selection and multiple paths, terminal cycle or self-link, separate deliberate source reveal, and readable fallback / honest bounds where exercised. Verify closure and reopening do not change authored meaning. Exercise one ordinary unrelated text edit without unsolicited relationship rebuild or write. Save and reopen and inspect the same network. Reuse native cases for the full combinatorial lifecycle rather than repeating them in Chrome.
+
+C. Targeted existing regression(s) at changed owner/SDK or view boundary, TypeScript check, production build and existing Semantica structural validation. No broad repeated whole-repository suites, overlapping browser grids, artificial benchmarks, multiple browsers, additional specimens or exhaustive combination tests. Existing evidence supplies unaffected obligations. If a genuine failure arises, isolate the affected boundary, report it and qualify a narrow correction rather than adding a new test programme.
+
+One evidence summary with actual tests/checkpoints, exact tested executable and evidence revision, correspondence, limitations and failures; one fresh live authorial-play specimen on a disposable Cabinet so the Human Architect can explore the relationships and views. No claim of broader coverage than the actual witnesses. A short focused authorial-play return enables independent assessment and subsequent Human Approval III, not automatic acceptance.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Boundaries-And-Momentum" title="Keep recovery moving">
+ <![CDATA[
+Do not implement Cabinet-wide Graph/Claims, ontology management, AI access or execution, cross-Document graph authoring, automatic inference, new imports or conversions, structured interchange, Note/Satellite follow-on, Folio adaptation, full Gloss Mode or interface refinement, label generation or reactive domain machinery. Do not introduce new storage, persistent indexes, audit/receipt history, separate files for Glosses, general relationship services or generic transaction mechanisms. Any independently necessary prospective Core, native format, authority or semantic decision requires disclosure and explicit approval, not silent normative expansion.
+
+The standing worktree retirement and ephemeral-data policy is final for this development stage: all Mutable OS data is ephemeral. No Cabinet/Document preservation, appraisal, archive, export, additional confirmation or data-only holds. Source, Semanticon, published review/evidence and actual active operational dependencies remain governed by existing repository policies. Maintain current needed authorial play until superseded/accepted under standing policy; obsolete local materialisations retire routinely after authorised verified consolidation or express abandonment. No duplicate historical listeners or specimens simply for data custody. Do not touch main, original Codex backups, unrelated files, independent active work or remote refs without applicable authority. No housekeeping commission here.
+
+After Human Approval II: one bounded construction and qualification return; independent assessment and Human Approval III before applicable consolidation. Consolidate and carry ordinary retirement under standing policy, then move onward to the next separately commissioned feature. Do not conflate deferred polish with acceptance of basic recovered functionality. LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>

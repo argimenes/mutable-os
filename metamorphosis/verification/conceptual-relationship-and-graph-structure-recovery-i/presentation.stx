@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. ../../ontology/glossary.md#term-occurrence means one mounted presentation.
+     ../../ontology/glossary.md#term-segment identifies a part of a source association.
+     ../../ontology/glossary.md#concept-document owns the Glosses and their connections. -->
+<d:composition xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:gloss"
+ id="LocalReferencesI" status="Design I proposal" lifetime="one invocation on one permitted Open">
+ <stx:declarations>
+  <d:source role="approved outcomes" href="commission.smp#LocalReferences"/>
+  <d:source role="writer and observation" href="recovery.alg.md"/>
+  <d:source role="earlier B and C" href="../gloss-mode-local-references-i/presentation.stx#local"/>
+  <d:source role="toolbar and panel" href="../../chrysalis-i/mutable/providers/flint-gloss.mts#L40-L114"/>
+  <d:source role="SVG primitives" href="../../chrysalis-i/mutable/instruments.mjs#L227"/>
+  <d:budget status="proposed readability limits, no performance claim" page="24 rows per list or adjacency page"
+   structure="96 visible rows total and 12 steps per path" diagram="12 nodes and 16 edges"
+   excerpt="48 Unicode scalars per label (at most 192 UTF-8 bytes before ellipsis) then visible ellipsis, full values in selectable details"/>
+ </stx:declarations>
+ <d:action label="Local References" location="Flint Gloss toolbar alongside Unattached Glosses"
+  gate="active Document and installed provider, no passage selection required"
+  effect="open in the existing single panel slot, focus existing panel if occupied, preserve Resume draft"/>
+ <d:instrument id="local" title="Local References" initial="Register" tabs="Register, Structure, Graph"
+  focus="tablist with arrows and Enter, Tab to controls and results, Escape cancels child first then closes to invoker"
+  lifetime="one onGlossWithdrawal release, cancel pending work and dispose on replacement, withdrawal or close">
+  <d:selection key="one exact Gloss ID across tabs" effect="highlight all eligible occurrences, retain focus and independent roots"
+   hidden="identify filtered or off-page choice and offer Show in Register, never silently replace"
+   navigation="selection alone never moves source, focuses an editor or writes"/>
+  <d:order nodes="Document Gloss membership order" edges="relation membership order"
+   paging="Previous and Next, reset affected page on filter change, keep selection by ID"/>
+  <d:register title="Register" controls="Find by text or Type, Clear"
+   rows="Type if present, wording excerpt or Empty Gloss, full ID, include unattached thoughts"
+   search="literal substring, explicit Find, include matching Text beyond excerpt, empty query shows all">
+   <d:action label="Edit Gloss" effect="lend panel to existing editContent for selected ID, return to refreshed Register on editor close"/>
+   <d:action label="Delete Gloss" effect="reuse full R consequences and confirmation, focus Cancel first, after removal clear selection and focus Register heading"/>
+   <d:action label="Passages" effect="read surviving uses now, show Property and part IDs with location and excerpt"
+    absent="No surviving passage on complete evidence only, keep Edit Gloss and relationships available"/>
+   <d:action label="Reveal passage" gate="explicit chosen part still resolvable"
+    effect="recheck actual target and extent, reveal current source occurrence and range"
+    failure="announce unavailable or changed and offer Refresh passages, no guessed location"/>
+   <d:group label="Relationships" controls="Incoming, Outgoing, Both" initial="Both"
+    rows="exact edge ID and full source ID → predicate → target ID with both captions, self once in Both, select either endpoint"/>
+   <d:action label="Add relationship" initial="from selected Gloss" fields="free predicate and searchable exact target, including self"
+    suggestions="optional distinct current local predicates, keep authored spelling, allow new value with no suggestions"/>
+   <d:actions labels="Edit relationship, Reverse, Remove relationship" target="exact edge ID"
+    edit="change predicate or search and replace either endpoint, allow unattached thoughts"
+    reverse="swap endpoints" remove="retain both Glosses"/>
+   <d:confirmation title="Review relationship" focus="Cancel"
+    fields="operation, existing ID where applicable, before and proposed directed values as applicable, both captions and full IDs, show predicate quoted with escaped boundaries and preserved spaces"
+    confirm="Create, Apply changes, Reverse or Remove according to operation, announce result and Undo on success"
+    cancel="discard proposal, return focus to surviving action or heading">
+    <stx:when test="same directed triple on another edge after comparison">
+     <d:status live="polite" label="This relationship already exists" details="all matching IDs, withhold normal confirmation"/>
+     <d:action label="Allow duplicate" effect="confirm only this reviewed proposal and match set, recheck once"/>
+    </stx:when>
+    <d:status when="invalid, changed, denied or stale" effect="explain, keep editable values while permitted, require fresh review, never auto-submit"/>
+   </d:confirmation>
+  </d:register>
+  <d:structure title="Structure" initial="selected root if eligible, Incoming" controls="Choose root, Incoming, Outgoing, Both, All or exact predicate"
+   rows="one page of direct neighbours per expansion, actual arrow and edge ID, self once in Both">
+   <d:action label="Expand" key="root then ordered edge IDs, endpoint IDs and traversal directions"
+    effect="one further level here only, preserve parallel edges and separate paths to shared endpoints"/>
+   <d:terminal when="next ID already on this path" label="Cycle to prior step" effect="identify step and ID, selectable without expansion"/>
+   <d:limit effect="show omitted count at each frontier, offer page, collapse or choose new root, release hidden descendants"/>
+  </d:structure>
+  <d:graph title="Graph" initial="Selected, Both" focus="seed from selection on first entry, change only by explicit choice" controls="Selected or Document, choose focus Gloss, All or exact predicate, direction in Selected">
+   <d:extent mode="Selected" population="focus Gloss and direct matching incident edges, direction relative to focus, deduplicate by edge ID only"/>
+   <d:extent mode="Document" population="all Glosses including isolated ones and all predicate-matching edges"/>
+   <d:drawing method="ordinary DOM controls and SVG arrows in fixed perimeter slots"
+    slice="focus first when applicable, visit edges in order admitting both ends together while slots and edge budget permit, fill free slots from eligible nodes"
+    paths="separate labelled lanes by unordered pair and edge ID, arrowheads at actual targets, self loops with distinct offsets"
+    safety="generated local tokens mapped to exact IDs for this generation, inert text only"
+    selection="pointer on node or keyboard equivalent in list, reveal full edge value and endpoint controls by edge ID"/>
+   <d:fallback always="selectable paged plain text nodes and directed edges over entire filtered extent, full IDs and predicates, ordinary browser copy"
+    when="narrow space, illegible overlap or drawing unavailable" effect="retain all text and selection controls, state diagram reason"/>
+   <d:limit effect="show drawn and eligible node and edge totals separately, disclose omissions and offer list even when drawing succeeds"/>
+  </d:graph>
+  <d:status live="polite" states="Loading, No Glosses, No matches, Partial, Stale, Unavailable, Updated"
+   rule="distinguish unknown coverage from empty, withhold actions needing missing evidence and offer Refresh"/>
+ </d:instrument>
+</d:composition>
