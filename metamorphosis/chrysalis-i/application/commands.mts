@@ -389,6 +389,9 @@ function createCommandCatalogue() {
           ? structuredClone(prepared)
           : { ...prepared };
       if (plan.kind==='assemble') detachLocalIntent(prepared,plan);
+      // The writer receives only the inner property command. Transfer private
+      // intent to that detached object, never to reusable caller arguments.
+      if (plan.kind==='blockProperty') detachLocalIntent(prepared,plan.command);
       const action = primitiveActions[plan.kind];
       if (
         action === 'edit' &&

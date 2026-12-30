@@ -10,7 +10,7 @@
  * [Grant](../../ontology/glossary.md#term-grant) — permission checked for an action and target.
  * [Pin](../../ontology/glossary.md#term-pin) — a claim keeping the resident alive through cleanup or I/O.
  */
-import { bindReferenceStage } from '../core/local-references.ts';
+import { bindDependentEffect, bindReferenceStage } from '../core/local-references.ts';
 import type { BlockPropertyCommand, Editor, Ref, Receipt, ReplacementAnnotationCommand, SegmentHit, SegmentQuery, SemanticCommand } from '../sdk.ts';
 import type { ResidentDocument } from './document.mts';
 import type { LeaseCommandServices, LeaseResidency } from './resolver.mts';
@@ -361,6 +361,7 @@ export function createResidentLease(
       assemble: (plan, revision, origin, revalidate) => {
         /** An assembly with a text truncation consumes edit authority as well as the structural
          * grant. Recheck both immediately before installation. */
+        bindDependentEffect(plan, resource, resident.epoch, revision);
         const changedSources = bindReferenceStage(plan, resident.epoch);
         function requireCurrentAssemblyGrants() {
           // The owner stages exact binding changes. A plain retirement
@@ -391,8 +392,10 @@ export function createResidentLease(
         return focus ? { ...receipt, focus } : receipt;
       },
       applyStandoff: dispatchLeasedStandoff,
-      applyBlockProperty: (command, revision, revalidate) =>
-        dispatchLeasedBlockProperty(resolvedRef, command, revision, revalidate),
+      applyBlockProperty: (command, revision, revalidate) => {
+        bindDependentEffect(command, resource, resident.epoch, revision);
+        return dispatchLeasedBlockProperty(resolvedRef, command, revision, revalidate);
+      },
       move: (args, revision) => runtime.move(root, args, revision),
       save: () => residency.save(),
       /** Ask the external authorizer about this actor and action, routing edits to text and

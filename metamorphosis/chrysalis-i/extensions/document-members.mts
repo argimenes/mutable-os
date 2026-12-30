@@ -39,6 +39,7 @@ export function composeDocument(registry: Registry, contributions: readonly Cont
       receiver.roles.some((r) => r.end === 'object' && r.kind === 'owned') ||
       // Only a declared leaf relationship may join another member's
       // confirmed retirement. A Text, container or use target has its own fate.
+      (authoring?.guarded && (!authoring.dependentRelationship || authoring.restoreOnly || independentRoot)) ||
       (authoring?.dependentRelationship &&
         (!references || use || receiver.capabilities.includes('standoff.text') ||
           receiver.roles.some(role => role.kind === 'owned'))) ||

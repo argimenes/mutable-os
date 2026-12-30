@@ -103,7 +103,7 @@ function refuse(leases, attempt, reason) {
     l
       .describe(l.root)
       .filter((d) => [commandKey('undo'), commandKey('redo')].includes(d.key))
-      .map((d) => d.status),
+      .map((d) => d.available),
   ];
   const before = leases.map(state);
   let publications = 0;

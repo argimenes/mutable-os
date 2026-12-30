@@ -12,7 +12,7 @@
  * [Structural assembly](../../ontology/glossary.md#term-assembly) — A plan that may create, place or retire Blocks together.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
  */
-import { minimumAtRoot, captureAssemblyForProof, proveAssemblyReferences, proveLocalRecord, proveMemberEnds, memberRule,
+import { proveDependentImage, proveDependentSet, minimumAtRoot, captureAssemblyForProof, proveAssemblyReferences, proveLocalRecord, proveMemberEnds, memberRule,
  takeInstallation, losePart, requireNoRemainingReferences, type ReferenceStage } from './local-references.ts';
 import type {
   Assembly,
@@ -489,6 +489,7 @@ export function createRuntime(
       requireRetirableBlock(node) {
         const rule=memberRule(node.def);
         if (rule && options.references?.intent.kind !== 'remove') {
+          proveDependentImage(node, options.references?.guarded, 'retire');
           if (rule.authoring?.confirmedClosure || rule.authoring?.restoreOnly)
             throw Error('Protected target requires confirmation');
           if (rule.use && writer.authority.semantics.headers(rule.use).some(h => h.value === node.ref.id))
@@ -559,6 +560,7 @@ export function createRuntime(
             command,
           );
           if(memberRule(node.def)?.references){
+            proveDependentSet(node,command,after);
             proveLocalRecord(node,requireActiveNode,after);
             if (after !== node.properties && memberRule(node.def)?.authoring?.restoreOnly)
               throw Error('Reference descriptor editing is unavailable');
@@ -653,6 +655,7 @@ export function createRuntime(
           writer.authority.semantics);
         return prepareDocumentMemberships(owner, writer, plan, block => {
           const node = buildDetachedOwnedNode({ ...block, owner }, plan.standoff ? 'seed-authored' : 'create');
+          proveDependentImage(node, references?.guarded, 'create');
           if (node.ref.id === destinationId) destination = node;
           if (plan.standoff?.length && node.content.kind === 'seed') {
             if (authoredEditors.has(node.ref.id)) throw Error('Duplicate new Text Block');

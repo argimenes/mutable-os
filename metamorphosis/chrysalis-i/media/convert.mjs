@@ -8,6 +8,7 @@
  * [Segment](../../ontology/glossary.md#term-segment) — the native half-open range or point produced here.
  */
 import { composeDocument } from '../extensions/document-members.mts';
+import { conceptualRelationMember, installRelationCommands, relation as conceptual } from '../extensions/gloss-relations.mts';
 import { gloss, glossMember, installGlossCommands } from '../extensions/gloss.mts';
 import { installFolio } from '../extensions/folio-profile.mjs';
 import { createRegistry } from '../index.ts';
@@ -525,13 +526,14 @@ function recordDateInterpretation(header, report) {
 
 /** Build a standard headless extension environment. The returned resolver services
  * have no browser, filesystem or knowledge-service dependency. */
-export function mediaServices(contributions = [glossMember()]) {
+export function mediaServices(contributions = [glossMember(), conceptualRelationMember()]) {
   // Shared stock providers keep Folio content available in continuous Flint.
   const registry = createRegistry(),
     commands = commandRegistry();
   composeDocument(registry,contributions);
   const hasGloss = contributions.some(c => c.receiver.key === gloss.container);
   if (hasGloss) installGlossCommands(commands,registry);
+  if (hasGloss && contributions.some(c => c.receiver.key === conceptual.type)) installRelationCommands(commands);
   installFolio(registry);
   installInkRepertoire(registry);
   installLegacyMediaProviders(registry);

@@ -1526,3 +1526,15 @@ footer {
 .satellite-editor .gloss-draft .flow { min-height: 1.6em; white-space: pre-wrap; }
 .satellite-editor .gloss-draft [data-block] { min-height: 1em; }
 .satellite-editor blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Local References shares the existing panel. Narrow readers keep the
+   complete text controls even when the diagram would crowd their labels. */
+.satellite-editor.local-references { width: min(680px, 86vw); overflow-anchor: none; }
+.local-references [role=tablist] { display: flex; border-bottom: 1px solid #c6d1cd; }
+.local-references [role=tab] { flex: 1; font-weight: 600; }
+.local-references [role=tab][aria-selected=true] { background: #26594a; color: white; }
+.local-references button, .local-references select { max-width: 100%; overflow-wrap: anywhere; }
+.local-references input, .local-references select { padding: 5px; max-width: 98%; box-sizing: border-box; }
+.local-references input { width: min(340px, 90%); }
+.local-references .local-edge, .local-references .local-step { padding: 6px 0 6px 12px; margin-top: 5px; border-left: 2px solid #9bad9d; }
+.local-references svg { display: block; width: 100%; }

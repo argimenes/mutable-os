@@ -14,6 +14,7 @@ import type {
   StandoffAuthority,
   BlockPropertyDescriptor,
 } from '../sdk.ts';
+import { equalSemanticValues } from './semantic-json.ts';
 import type { GraphNode } from './graph-node.ts';
 
 /** Independently installed receiver. A member has no implicit references. */
@@ -33,6 +34,7 @@ export interface MembershipRule {
     /** Provider permits explicit retirement as a dependent relationship.
      * A descriptor or restore-only restriction alone implies no such consent. */
     dependentRelationship?: true;
+    /** Enforce the provider’s exact one-use command on every live mutation. */ guarded?: true;
     /** Admit a restored fixture but withhold direct creation and editing. */ restoreOnly?: true;
   };
   /** If present, identify the mandatory reference-bearing descriptor. */
@@ -145,6 +147,7 @@ type Intent =
       /** Selected receiver. */ id: string;
       /** Complete use handles at the confirmed revision. */ uses: readonly number[];
     }
+  | { kind: 'guarded' }
   | { kind: 'source' };
 /**
  * The native writer alone advances this one-shot witness. Keep it off command
@@ -171,6 +174,133 @@ export function takeInstallation(plan: Assembly) {
   submissions.delete(plan);
   return witness;
 }
+/** The trusted provider selects one effect. The writer compares its actual
+ * admitted records. Neither a serialised ticket nor a matching owner suffices. */
+interface GuardedEffect {
+  /** Actual provider caller. Never clone the JavaScript authority. */ lease: object;
+  /** Resident lifetime of that exact lease. */ epoch: string;
+  /** Owner version reviewed by the caller. */ revision: number;
+  /** Receiving root and local address space. */ root: Ref;
+  /** Exact independent leaf, including a new allocation for creation. */ id: string;
+  /** Required registered receiver. */ type: string;
+  /** Existing installed descriptor, absent only on creation. */ before?: BlockPropertyDescriptor;
+  /** Intended installed descriptor, absent only on retirement. */ after?: BlockPropertyDescriptor;
+  /** Append position in the registered role on creation only. */ index?: number;
+}
+const proposedEffects = new WeakMap<object, GuardedEffect>();
+const boundEffects = new WeakMap<object, GuardedEffect>();
+
+/** Carry an immutable provider image across exactly one registered dispatch.
+ * The command router transfers it to the detached plan or inner set. */
+export function protectDependentEffect<T extends object>(plan: T, effect: GuardedEffect): T {
+  proposedEffects.set(plan, Object.freeze({ ...effect }));
+  return plan;
+}
+
+/** Require the original issuer before passing a guarded request to the
+ * writer. Ordinary requests carry no proof and cannot affect guarded leaves. */
+export function bindDependentEffect(plan: object, lease: object, epoch: string, revision: number) {
+  const proof = proposedEffects.get(plan);
+  if (!proof) return;
+  proposedEffects.delete(plan);
+  if (proof.lease !== lease || proof.epoch !== epoch || proof.revision !== revision)
+    throw Error('Expired guarded invocation');
+  boundEffects.set(plan, proof);
+}
+
+/** Consume once inside the writer guard. A descriptor ID alone cannot
+ * distinguish an edit of an existing relationship from a substituted value. */
+function takeDependentEffect(plan: object) {
+  const proof = boundEffects.get(plan);
+  boundEffects.delete(plan);
+  return proof;
+}
+function requireDescriptorImage(
+  actual: readonly BlockPropertyDescriptor[],
+  expected?: BlockPropertyDescriptor,
+) {
+  const [p] = actual;
+  if (
+    !expected ||
+    actual.length !== 1 ||
+    p.type !== expected.type ||
+    p.id !== expected.id ||
+    !equalSemanticValues(p.value, expected.value)
+  )
+    throw Error('Unexpected guarded descriptor image');
+}
+
+/** Verify materialised creation, set or explicit retirement by identity.
+ * Existing R proof admits its exact dependent closure separately. */
+export function proveDependentImage(
+  node: GraphNode,
+  proof: GuardedEffect | undefined,
+  operation: 'create' | 'retire' | 'set',
+  after?: readonly BlockPropertyDescriptor[],
+) {
+  if (!memberRule(node.def)?.authoring?.guarded) return;
+  if (
+    !proof ||
+    proof.root.owner !== node.ref.owner ||
+    proof.id !== node.ref.id ||
+    proof.type !== node.def.key ||
+    (operation === 'create') !== !proof.before ||
+    (operation === 'retire') !== !proof.after
+  )
+    throw Error('Guarded member requires confirmation');
+  if (operation !== 'create') {
+    if (node.links.membership?.parent.ref.id !== proof.root.id) throw Error('Wrong guarded owner');
+    requireDescriptorImage(node.properties, proof.before);
+  }
+  if (operation !== 'retire') requireDescriptorImage(after ?? node.properties, proof.after);
+}
+
+/** At descriptor staging compare both sides, including the group identity. */
+export function proveDependentSet(
+  node: GraphNode,
+  command: object,
+  after: readonly BlockPropertyDescriptor[],
+) {
+  proveDependentImage(node, takeDependentEffect(command), 'set', after);
+}
+
+/** One new leaf appended to the registered role, or one explicit retirement.
+ * Never smuggle another placement, new endpoint or text edit into this proof. */
+function proveDependentPlan(plan: Assembly, root: GraphNode, proof: GuardedEffect, registry: Registry) {
+  if (proof.root.id !== root.ref.id || proof.root.owner !== root.ref.owner || plan.truncate)
+    throw Error('Wrong guarded root or operation');
+  if (proof.before) {
+    if (
+      proof.after ||
+      plan.place.length ||
+      plan.create ||
+      plan.standoff ||
+      plan.retire?.length !== 1 ||
+      plan.retire[0] !== proof.id
+    )
+      throw Error('Invalid guarded retirement');
+    return;
+  }
+  const [move] = plan.place,
+    block = plan.create?.[0];
+  const rule = memberRule(registry.block(proof.type));
+  if (
+    !rule?.authoring?.guarded ||
+    !proof.after ||
+    plan.retire ||
+    plan.standoff?.length !== 0 ||
+    plan.create?.length !== 1 ||
+    block?.id !== proof.id ||
+    block.type !== proof.type ||
+    plan.place.length !== 1 ||
+    move.child !== proof.id ||
+    move.parent !== proof.root.id ||
+    move.role !== rule.role ||
+    move.index !== proof.index
+  )
+    throw Error('Invalid guarded creation');
+  requireDescriptorImage(block.properties ?? [], proof.after);
+}
 const instructions = new WeakMap<object, Intent>();
 /** Attach an internal instruction to a trusted provider result, never to its arguments. */
 export function withLocalIntent<T extends Assembly>(plan: T, intent: Intent) {
@@ -179,6 +309,11 @@ export function withLocalIntent<T extends Assembly>(plan: T, intent: Intent) {
 }
 /** Carry a detached instruction once, without accepting a wire proof flag. */
 export function detachLocalIntent(from: object, to: object) {
+  const proof = proposedEffects.get(from);
+  if (proof) {
+    proposedEffects.delete(from);
+    proposedEffects.set(to,proof);
+  }
   const intent = instructions.get(from);
   if (intent) {
     const witness = takeInstallation(from as Assembly);
@@ -192,6 +327,7 @@ export function detachLocalIntent(from: object, to: object) {
 export interface ReferenceStage {
   /** Only a correlated internal submission may mix staged and active targets. */
   joint: boolean;
+  /** Exact provider request after binding by the issuing lease. */ guarded?: GuardedEffect;
   /** Trusted intent for this single assembly. */ intent: Intent;
   /** Changed Text Blocks only, no unchanged validation peers. */ changed: Set<string>;
   /** Lost Segment handles grouped by Property. Created only on actual loss. */ lost?: Map<
@@ -208,6 +344,8 @@ const stages = new WeakMap<Assembly, ReferenceStage>();
 export function captureAssemblyForProof(request: Assembly): Assembly {
   const { truncate, standoff, create, place, retire } = request;
   const plan = { truncate, standoff, create, place, retire: retire && [...retire] };
+  const proof = takeDependentEffect(request);
+  if (proof) boundEffects.set(plan, proof);
   const stage = stages.get(request);
   if (stage) {
     stages.delete(request);
@@ -311,6 +449,8 @@ export function proveAssemblyReferences(
   lookup: (ref: Ref) => GraphNode,
   semantics: StandoffAuthority,
 ) {
+  const guarded = takeDependentEffect(plan);
+  if (guarded) proveDependentPlan(plan,root,guarded,registry);
   const stage = stages.get(plan);
   stages.delete(plan);
   const intent = stage?.intent;
@@ -327,6 +467,7 @@ export function proveAssemblyReferences(
   }
   for (const block of plan.create ?? []) {
     const rule = memberRule(registry.block(block.type));
+    if (rule?.authoring?.guarded && !guarded) throw Error('Guarded creation requires confirmation');
     if (rule?.authoring?.restoreOnly || (rule?.authoring?.firstRange && intent?.kind !== 'first'))
       throw Error('Protected member creation');
     if (rule?.references) {
@@ -336,6 +477,11 @@ export function proveAssemblyReferences(
           throw Error('Invalid reference target');
       }
     }
+  }
+  if (guarded) {
+    if (stage) throw Error('Mixed guarded command');
+    const guardedStage: ReferenceStage = { guarded, intent: { kind: 'guarded' }, joint: false, changed: new Set<string>() };
+    return guardedStage;
   }
   if (intent?.kind === 'first' && stage) {
     if (stage.joint) {

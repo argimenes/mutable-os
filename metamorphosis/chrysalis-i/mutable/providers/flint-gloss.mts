@@ -5,6 +5,7 @@
  * Glossary. [Occurrence](../../../ontology/glossary.md#term-occurrence) is one mounted view.
  * [Gap](../../../ontology/glossary.md#term-text-gap) counts scalars from this Block's start.
  * [Property](../../../ontology/glossary.md#term-property) identifies a complete association. */
+import { mountLocalReferences } from './flint-local-references.mts';
 import type { Ref, Editor } from '../../sdk.ts';
 import { segmentLogicalWords } from '../../html/cell-runs.ts';
 import {
@@ -64,7 +65,7 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
     },
     { once: true },
   );
-  for (const mode of ['Create Gloss', 'Inspect Gloss', 'Unattached Glosses']) {
+  for (const mode of ['Create Gloss', 'Inspect Gloss', 'Unattached Glosses', 'Local References']) {
     const trigger = doc.createElement('button');
     trigger.textContent = mode;
     toolbar.append(trigger);
@@ -79,7 +80,17 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
   }
   /** Capture before moving focus, then retain a bounded session. A stale
    * draft stays selectable until the author closes the panel. */
-  function openPanel(mode: string, trigger: HTMLButtonElement, created?: Ref, returnFocus?: () => void) {
+  function openPanel(
+    mode: string,
+    trigger: HTMLButtonElement,
+    created?: Ref,
+    returnFocus?: () => void,
+    reference?: {
+      selected: string;
+      remove?: Ref;
+      passage?: () => { block: string; start: number; end: number };
+    },
+  ) {
     const session = new AbortController();
     const signal = AbortSignal.any([session.signal, lifetime]);
     const panel = doc.createElement('section');
@@ -150,7 +161,9 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
       resume?.();
     });
     button(discard, 'Discard draft', discardAndFinish);
+    let cancelReferenceChild: (() => boolean) | undefined;
     function requestClose() {
+      if (cancelReferenceChild?.()) return;
       if (presenting && ['pending', 'unresolved'].includes(presenting.draft.status()))
         throw Error('Resolve the pending Commit before discard.');
       if (!hasUnsent()) return discardAndFinish();
@@ -340,7 +353,34 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
         view = tabs.currentEdition(),
         revision = lease.revision;
       if (!view) throw Error(instruction);
-      const unattached = !!created || mode === 'Unattached Glosses';
+      // Local navigation does not borrow the editable selection or read
+      // passage headers until explicitly asked for a source.
+      if (mode === 'Local References') {
+        cleanup.push(tabs.onGlossWithdrawal(close));
+        panel.classList.add('local-references');
+        cancel.textContent = 'Close';
+        cancelReferenceChild = mountLocalReferences(tabs, {
+          host: content,
+          message,
+          signal,
+          initial: reference?.selected,
+          openAgain() {
+            close();
+            openPanel(mode, trigger);
+          },
+          open(g, action, passage) {
+            const selected = passage ? (reference?.selected ?? g.id) : g.id;
+            close();
+            const back = () =>
+              openPanel('Local References', trigger, undefined, undefined, { selected });
+            if (action === 'delete')
+              openPanel('Delete Gloss', trigger, undefined, back, { selected, remove: g });
+            else openPanel('Edit Gloss', trigger, g, back, { selected, passage });
+          },
+        });
+        return;
+      }
+      const unattached = !!created || !!reference || mode === 'Unattached Glosses';
       const passage = unattached ? undefined : view.captureSelection(signal);
       const block = passage?.selection?.block ?? passage?.caret?.block;
       const surface = block ? view.surfaceFor(block) : undefined;
@@ -467,7 +507,8 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
           const before = lease.blockProperties(g).find((p) => p.type === gloss.type);
           if (before?.id !== descriptor?.id || before?.value !== descriptor?.value)
             throw Error('The stored type changed. Reopen this Gloss.');
-          if (!remove && !validType(type.value)) throw Error('Enter a nonblank type or choose Remove type.');
+          if (!remove && !validType(type.value))
+            throw Error('Enter a nonblank type or choose Remove type.');
           if (remove && !before) throw Error('This Gloss has no type.');
           lease.changeBlockProperty(
             g,
@@ -561,14 +602,23 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
                 undefined,
                 scope,
               );
-              occurrence.surfaceFor(target.id)?.restore(position?.anchor ?? 0, position?.head ?? 0, true);
+              occurrence
+                .surfaceFor(target.id)
+                ?.restore(position?.anchor ?? 0, position?.head ?? 0, true);
             });
             b.onpointerdown = (e) => e.preventDefault();
           }
-        } else element('small', tools, 'Block insertion is unavailable with the current structure grant.');
+        } else
+          element('small', tools, 'Block insertion is unavailable with the current structure grant.');
         button(content, 'Done', requestClose);
         const first = children()[0];
-        if (first) occurrence.surfaceFor(first.id)?.restore(0, 0, true);
+        if (reference?.passage) {
+          const { block, start, end } = reference.passage();
+          const target = occurrence.surfaceFor(block);
+          if (!target) throw Error('Passage unavailable');
+          target.restore(start, end, true);
+          target.element.scrollIntoView({ block: 'nearest' });
+        } else if (first) occurrence.surfaceFor(first.id)?.restore(0, 0, true);
       }
       function showActions(g: Ref, use?: number) {
         const row = element('section', content);
@@ -585,83 +635,90 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
           check();
           editContent(g);
         });
-        button(row, 'Delete Gloss', () => {
-          check();
-          const preview = previewRemoval(lease, tabs.registry, g);
-          content.replaceChildren();
-          showMeaning(content, g);
-          const parts = preview.uses.reduce((total, use) => total + use.segments.length, 0);
-          const count = (n: number, what: string) => n + ' ' + what + (n === 1 ? '' : 's');
+        button(row, 'Delete Gloss', () => showDeletion(g));
+      }
+      function showDeletion(g: Ref) {
+        check();
+        const preview = previewRemoval(lease, tabs.registry, g);
+        content.replaceChildren();
+        showMeaning(content, g);
+        const parts = preview.uses.reduce((total, use) => total + use.segments.length, 0);
+        const count = (n: number, what: string) => n + ' ' + what + (n === 1 ? '' : 's');
+        element(
+          'p',
+          content,
+          'Delete this Gloss and ' +
+            count(preview.selected.records.length - 1, 'child Block') +
+            '. Remove ' +
+            count(preview.uses.length, 'use') +
+            ' (' +
+            count(parts, 'part') +
+            ') and ' +
+            count(preview.edges.length, 'link') +
+            '. Source wording and other Glosses remain.',
+        );
+        for (const use of preview.uses) {
+          const details = element('details', content);
+          element('summary', details, count(use.segments.length, 'source part') + ' · details');
+          element('small', details, 'Use ' + lease.semantics.authoredId(use.id));
+          for (const part of use.segments) {
+            if (part.anchor.kind !== 'range') throw Error('Cannot verify this source range.');
+            const { start, end } = part.anchor;
+            const excerpt = lease.editor(local(part.block)).readRange(start, Math.min(start + 72, end));
+            element('blockquote', content, '“' + excerpt + (end - start > 72 ? '…' : '') + '”');
+            element(
+              'small',
+              details,
+              part.block + ' · part ' + part.id + ' · [' + start + ', ' + end + ')',
+            );
+          }
+        }
+        for (const { header, segment } of preview.sources)
+          element(
+            'small',
+            content,
+            'Also removing source part ' +
+              segment.id +
+              ' of ' +
+              header.type +
+              ' · ' +
+              lease.semantics.authoredId(header.id),
+          );
+        // Show the actual field that makes each additional retirement
+        // necessary. Outbound targets outside the plan remain independent.
+        const retired = new Set([
+          ...preview.selected.records.map((row) => row.ref.id),
+          ...preview.edges.map((edge) => edge.id),
+        ]);
+        const peers = new Set<string>();
+        for (const edge of preview.edges) {
+          const reason = edge.required.map((end) => end.field + ' requires ' + end.id).join(', ');
           element(
             'p',
             content,
-            'Delete this Gloss and ' +
-              count(preview.selected.records.length - 1, 'child Block') +
-              '. Remove ' +
-              count(preview.uses.length, 'use') +
-              ' (' +
-              count(parts, 'part') +
-              ') and ' +
-              count(preview.edges.length, 'link') +
-              '. Source wording and other Glosses remain.',
+            'Remove relationship ' + edge.id + ' (' + edge.type + ') because ' + reason + '.',
           );
-          for (const use of preview.uses) {
-            const details = element('details', content);
-            element('summary', details, count(use.segments.length, 'source part') + ' · details');
-            element('small', details, 'Use ' + lease.semantics.authoredId(use.id));
-            for (const part of use.segments) {
-              if (part.anchor.kind !== 'range') throw Error('Cannot verify this source range.');
-              const { start, end } = part.anchor;
-              const excerpt = lease.editor(local(part.block)).readRange(start, Math.min(start + 72, end));
-              element('blockquote', content, '“' + excerpt + (end - start > 72 ? '…' : '') + '”');
-              element(
-                'small',
-                details,
-                part.block + ' · part ' + part.id + ' · [' + start + ', ' + end + ')',
-              );
-            }
-          }
-          for (const { header, segment } of preview.sources)
-            element(
-              'small',
-              content,
-              'Also removing source part ' +
-                segment.id +
-                ' of ' +
-                header.type +
-                ' · ' +
-                lease.semantics.authoredId(header.id),
-            );
-          // Show the actual field that makes each additional retirement
-          // necessary. Outbound targets outside the plan remain independent.
-          const retired = new Set([
-            ...preview.selected.records.map((row) => row.ref.id),
-            ...preview.edges.map((edge) => edge.id),
-          ]);
-          const peers = new Set<string>();
-          for (const edge of preview.edges) {
-            const reason = edge.required.map((end) => end.field + ' requires ' + end.id).join(', ');
-            element(
-              'p',
-              content,
-              'Remove relationship ' + edge.id + ' (' + edge.type + ') because ' + reason + '.',
-            );
-            element('small', content, edge.ends.map((end) => end.field + ' → ' + end.id).join(' · '));
-            element('small', content, JSON.stringify(edge.value));
-            for (const end of edge.ends) if (!retired.has(end.id)) peers.add(end.id);
-          }
-          for (const id of peers) {
-            element('p', content, 'Retained peer ' + id);
-            if (lease.type(local(id)) === gloss.container) showMeaning(content, local(id));
-          }
-          if (preview.edges.length)
-            element('p', content, 'Confirm to remove all listed relationships, or cancel to keep them.');
-          button(content, 'Confirm deletion', () => {
-            check();
-            confirmRemoval(lease, preview, scope);
-            finish();
-          }).focus();
+          element('small', content, edge.ends.map((end) => end.field + ' → ' + end.id).join(' · '));
+          element('small', content, JSON.stringify(edge.value));
+          for (const end of edge.ends) if (!retired.has(end.id)) peers.add(end.id);
+        }
+        for (const id of peers) {
+          element('p', content, 'Retained peer ' + id);
+          if (lease.type(local(id)) === gloss.container) showMeaning(content, local(id));
+        }
+        if (preview.edges.length)
+          element('p', content, 'Confirm to remove all listed relationships, or cancel to keep them.');
+        button(content, 'Confirm deletion', () => {
+          check();
+          confirmRemoval(lease, preview, scope);
+          finish();
         });
+        cancel.focus();
+      }
+      if (reference?.remove) {
+        restore = returnFocus!;
+        showDeletion(reference.remove);
+        return;
       }
       if (created) {
         if (returnFocus) restore = returnFocus;
@@ -675,7 +732,10 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
             for (const release of cleanup.splice(boundary).reverse()) release();
             content.replaceChildren();
             hasUnsent = () => false;
-            message.textContent = 'Gloss committed · ' + created!.id + '. The editor could not open.';
+            message.textContent =
+              (reference ? 'Gloss unavailable · ' : 'Gloss committed · ') +
+              created!.id +
+              '. The editor could not open.';
             button(content, 'Reopen Gloss', reopen);
           }
         }
@@ -683,7 +743,8 @@ export function mountFlintGloss(toolbar: HTMLElement, tabs: FlintTabs, lifetime:
         return;
       }
       if (unattached) {
-        for (const root of lease.targets(lease.root, gloss.role)) if (!reach.has(root.id)) showActions(root);
+        for (const root of lease.targets(lease.root, gloss.role))
+          if (!reach.has(root.id)) showActions(root);
         if (!content.childElementCount) element('p', content, 'Every Gloss has a use.');
         return;
       }
