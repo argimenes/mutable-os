@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Mutable-Ephemeral-Data-Policy-I-Return" inResponseTo="Mutable-Ephemeral-Data-Policy-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="standing-policy-corrected-and-executed" date="2026-12-30">
+ <!-- Glossary. ../../ontology/glossary.md#concept-cabinet denotes managed local storage.
+      ../../ontology/glossary.md#concept-document denotes the logical document. -->
+ <semanticate:baseline role="pre-correction-integration" branch="semantica-chrysalis" revision="ff534f1e2411687edf1ca1792d117d03dcf7db9d"/>
+ <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:artifact role="authority" revision="c901500711df45fcc95d56ec27f80bc3b6679699" path="metamorphosis/verification/workspace-reclamation-ii/ephemeral-data-policy-i.smp"/>
+ <semanticate:artifact role="standing-policy" revision="c901500711df45fcc95d56ec27f80bc3b6679699" path="AGENTS.md"/>
+ <semanticate:artifact role="algorithmica" revision="c901500711df45fcc95d56ec27f80bc3b6679699" path="metamorphosis/verification/editor-root-independence-i/stage-c-consolidation.alg.md"/>
+ <semanticate:record id="Normative-Law-Return"><![CDATA[
+All Mutable OS data is ephemeral until the Human Architect explicitly changes the rule. AGENTS.md → Standing local retirement policy and the linked standing retirement procedure supersede earlier data-preservation conditions. Runtime semantics are unchanged.
+ ]]></semanticate:record>
+ <semanticate:record id="Immediate-Execution-Return"><![CDATA[
+Removed the entire “Retained material - Reclamation II 2026-12-30” directory under Mutable’s local Application Support folder, including receipts, W21/W22 vaults, Port-50631, Port-58920 and Port-63219 Cabinets and Port-58640 fixture remnants. Used recorded paths and operational checks without reading data contents or creating another copy.
+
+Removed 23 obsolete roots beneath the recorded temporary parent. Seven were the retained fixtures in Pivot II workspace-reclamation.md (QIXgdT, jV4WSC, gY0GA9, CqW1IX, vy7yQF, QQyoUD and 69l8ts). Eight were pivot-iii-3hI0Oo and the two elw-a-authorial and five elw-ii-a fixtures listed under Play, builds and data in reclamation-manifest-i.md. Empty-directory removal succeeded for all seven cardex-nexus test remnants and cardex-preview-diagnostic-3ctsio0q listed in the Pivot II record.
+
+Verified all paths absent. Same-volume df -k on /dev/disk3s5 at 19:51:53–19:51:59 AEDT recorded 14,774,608 → 14,777,396 KiB available (+2,788 KiB observed, concurrent activity possible).
+ ]]></semanticate:record>
+ <semanticate:record id="Return-Return"><![CDATA[
+No data-only hold remains. Existing worktrees serve active development, corrected Flint on 65188, shared dependencies or independent source and review work. No further worktree or ref retirement. Original Codex backups and unrelated files untouched. Main and Chrysalis unchanged. IMP-I-034 accepted, DW-079 satisfied in scope and DW-080 deferred. Ready for conceptual relationship and Graph/Structure recovery under separate authority.
+ ]]></semanticate:record>
+</semanticate:response>

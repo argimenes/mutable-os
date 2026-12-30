@@ -2,6 +2,8 @@
 
 [Authority](commission.smp) · [Standing rule](../../../AGENTS.md#standing-local-retirement-policy) · [Procedure](../editor-root-independence-i/stage-c-consolidation.alg.md#standing-retirement-procedure) · [Exact starting ledger](https://github.com/argimenes/mutable-os/blob/9d397e2c6e1716f8d221d017fc1c55e09fd82298/metamorphosis/verification/editor-root-independence-i/reclamation-manifest-i.md)
 
+**[Mutable Ephemeral Data Policy I](ephemeral-data-policy-i.smp#Normative-Law) supersedes the data custody instructions and holds below.** All Mutable data is ephemeral until the Human Architect explicitly changes this rule. [Execution and handback](ephemeral-data-policy-i-return.smp) records the subsequent removal of the retained copies and obsolete fixtures. The following account describes the earlier operation.
+
 **All five approvals executed.** Local retirement no longer waits for a batch after safe eligibility is established. The protected default for remote refs continues. The ledger’s B/W identifiers, absolute parent paths, tip pins and job identities apply below. At preflight W11/B45 had advanced through the expected documentary return to 61a6587c76c9b4ab2a4492fe952a167d36d3d04c. Other advertised refs agreed with the previous publication.
 
 ## Space
@@ -59,7 +61,7 @@ Removed only the superseded Chrysalis dist outputs from W05, W11 and W13 (6,972 
 
 ## Private custody
 
-The private user-owned directory named “Retained material - Reclamation II 2026-12-30” beneath Mutable’s local Application Support folder contains W21 and W22 vaults, Port-50631, Port-58920 and Port-63219 Cabinet records and Port-58640 provenance. Relocated on the same volume into fresh destinations beneath a mode 0700 directory. Rechecked structure, inode, ownership, permissions, flags, creation and modification times, sizes and SHA-256 for every regular file against private inventories. Original paths and source revisions remain with the material. No private payload, receipt or whole checkout was committed or uploaded.
+At that time the private user-owned directory named “Retained material - Reclamation II 2026-12-30” beneath Mutable’s local Application Support folder contained W21 and W22 vaults, Port-50631, Port-58920 and Port-63219 Cabinet records and Port-58640 provenance. Relocated on the same volume into fresh destinations beneath a mode 0700 directory. Rechecked structure, inode, ownership, permissions, flags, creation and modification times, sizes and SHA-256 for every regular file against private inventories. At that checkpoint the material included original paths and source revisions. No private payload, receipt or whole checkout was committed or uploaded.
 
 ## Remote and protected state
 
@@ -80,7 +82,7 @@ Main remains f2700039c2488bc857170316647d97ec886b97ee. The [accepted milestone](
 - **W01, W11, W13.** Keep canonical user work, shared installations, current integration and active VS Code checkout. Verified the W01 SQLite script diff unchanged. Revisit W13 after the editor and agent move. W01 and W11 stay protected.
 - **W05.** Current corrected Flint 65188, PID 97545 and launcher 97525, is the sole surviving ledger listener. Its isolated /private/tmp/eri-correct-RvskTXUL/build depends on W05 and W01. Both qualified asset hashes and links verified. Revisit after actual authorial supersession.
 - **W03/W04/W17/W18 and W06/W08.** Renaissance audit, Builder, QA and architecture owners retain separate roles and discussions. ELW original and keyboard experiments retain distinct witnesses outside integration. Revisit on explicit owner completion or supersession. See [starting sizes and ownership](../editor-root-independence-i/reclamation-manifest-i.md#worktrees).
-- **Independent records.** Keep Facta recoveries, Confluence archives, annotation, PR 3 and symbolic work under their existing owners. The two independent bare stores mutable-cleanup.git and mutable-verify.git under the same GitHub parent (259,252 and 259,068 KiB) each still have two unmatched tips. Require independent recovery and disposition before release. Preserve [unresolved documentary transfers](../editor-root-independence-i/reclamation-manifest-i.md#incorporate-first--separate-future-disposition) and [earlier temporary roots](../editor-root-independence-i/reclamation-manifest-i.md#play-builds-and-data) until the relevant research, experiment or diagnostic owner settles provenance. No import of rejected code.
+- **Independent records.** Keep Facta recoveries, Confluence archives, annotation, PR 3 and symbolic work under their existing owners. The two independent bare stores mutable-cleanup.git and mutable-verify.git under the same GitHub parent (259,252 and 259,068 KiB) each still have two unmatched tips. Require independent recovery and disposition before release. Preserve [unresolved documentary transfers](../editor-root-independence-i/reclamation-manifest-i.md#incorporate-first--separate-future-disposition) until the relevant research, experiment or diagnostic owner settles provenance. No import of rejected code.
 
 Next commission is conceptual relationship and Graph/Structure recovery. Further SatelliteBlocks follow separately. No additional housekeeping gate.
 
