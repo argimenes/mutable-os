@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Editor-Root-Independence-Approval-III-and-Consolidation-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="human-approval-iii-consolidation-and-itemised-reclamation-manifest"
+ date="2026-12-30">
+
+ <semanticate:authority><![CDATA[
+Following independent review of Stage C Correction I, the Architectural Assistant recommended Human Approval III, subject to human authorial play, and asked: “Are you happy with your authorial play and ready to grant Human Approval III? If so, let's prepare the acceptance and consolidation Semantication and finally put Editor Root Independence behind us.”
+
+Human Architect: “Yes, the Gloss interface is functional but will need more work later.”
+
+This is Human Approval III of Editor Root Independence and the recovered BASIC Gloss authoring functionality in its explicitly qualified scope. Record the exact authorial response. The Architect accepts the current functional interface, NOT final interaction design, aesthetic completeness or absence of future usability refinements. Do not claim the Architect performed every automated test or endorsed every presentation detail. Preserve the existing native and authorial contracts; record future Gloss interface refinement as deferred, to be separately specified when commissioned. It is not a blocker to acceptance, consolidation or progress onto subsequent feature recovery.
+
+The Architect previously approved the prospective consolidation plan at Stage C Design I, its separate integration and itemised housekeeping gates, and the subsequent Q1/Q2 correction commission, explicitly requesting momentum. This dispatch grants scoped acceptance and consolidation into semantica-chrysalis under the already approved plan, plus preparation of ONE current, actionable, itemised reclamation manifest. It does not yet authorise deleting the specific remote or local candidates, stopping live sessions, or disposing of potentially unique work in that manifest. The human will be asked to approve the manifest as a batch (or exempt individual items); no serial approval demanded for each item subsequently proven eligible under that exact approval. Keep main stable pending separate explicit promotion, consistent with the approved consolidation plan.
+
+Independent architectural/source-level assessment found D5/C1–C4 and R1–R4 realised within scope; Stage C Correction I closes Q1 (fidelity boundary) and Q2 (authorial focus). Red/green witnesses actually reproduced both failures. The Architectural Assistant reviewed the pinned source, GitHub comparisons, native and browser logs and documentary return; no independent rerun or manipulation of the live specimen. Astra reports qualification; human authorial acceptance is as stated above.
+
+No further product construction, redesign, extended qualification or benchmark is commissioned here. Preserve intellectual work and genuine active or unique authorial material, not every obsolete physical checkout or served preview. Consolidate, prepare safe reclamation decisions efficiently, then return immediately for batch disposition. Subsequent conceptual relationship and Graph/Structure recovery follow after the separately authorised reclamation; do not pre-empt that decision. LFG!
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="excluded-original-gloss-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="satellite-refinement" branch="review/satellite-block-reconsideration-i" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230"/>
+ <semanticate:baseline role="stage-a-corrected-executable" revision="08251da8bd7b59d84271b017c04fcab6df687d1f"/>
+ <semanticate:baseline role="stage-b-executable" revision="b52991359d0a2384638551818082d178e25c0737"/>
+ <semanticate:baseline role="stage-b-evidence" revision="a246747b9887b83d329fa0c2bc559f770124c5f0"/>
+ <semanticate:baseline role="stage-c-design" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c"/>
+ <semanticate:baseline role="stage-c-executable" revision="c194942db6167c00d15c6a778bb5a4d54163dbf5"/>
+ <semanticate:baseline role="stage-c-evidence" revision="295d01bf56a3092c32400835612147757036a0be"/>
+ <semanticate:baseline role="stage-c-handback" revision="2cdb90ff24996a9edd679afa7fefcbcd3b859ff5"/>
+ <semanticate:baseline role="correction-authority" revision="c915070bfd1cc67329e6c8f982727396b34d3348"/>
+ <semanticate:baseline role="correction-red" revision="e5c92eecde6a54b29a37ae19b80f27c6abafa4f4"/>
+ <semanticate:baseline role="corrected-tested-executable" revision="8776fc335f24806f18b785e3fd028b1940a76ec2"/>
+ <semanticate:baseline role="correction-evidence" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6"/>
+ <semanticate:baseline role="accepted-candidate-handback" branch="review/editor-root-independence-i" revision="19ae23f18fb2618ea1c3e5a75e878ab90fbb4734"/>
+
+ <semanticate:artifact role="stage-b-acceptance" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-b-acceptance.md"/>
+ <semanticate:artifact role="C-authority" revision="be748da622c0263e24cd22317b19a7e57469f436" path="metamorphosis/verification/editor-root-independence-i/stage-c-construction.smp"/>
+ <semanticate:artifact role="C-evidence" revision="295d01bf56a3092c32400835612147757036a0be" path="metamorphosis/verification/editor-root-independence-i/stage-c-construction-i.md"/>
+ <semanticate:artifact role="C-correction-authority" revision="c915070bfd1cc67329e6c8f982727396b34d3348" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction.smp"/>
+ <semanticate:artifact role="C-correction-evidence" revision="ef0e7c86039ac14bfd60cafc8cd87852f65b62d6" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i.md"/>
+ <semanticate:artifact role="C-correction-handback" revision="19ae23f18fb2618ea1c3e5a75e878ab90fbb4734" path="metamorphosis/verification/editor-root-independence-i/stage-c-correction-i-return.smp"/>
+ <semanticate:artifact role="approved-consolidation-plan" revision="295d01bf56a3092c32400835612147757036a0be" path="metamorphosis/verification/editor-root-independence-i/stage-c-consolidation.alg.md"/>
+ <semanticate:artifact role="inventory-starting-point" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-c-inventory.md"/>
+ <semanticate:artifact role="standing-local-retirement-policy" revision="19ae23f18fb2618ea1c3e5a75e878ab90fbb4734" path="metamorphosis/verification/pivot-ii/approval-iii-and-workspace-reclamation-i.smp"/>
+ <semanticate:artifact role="Facta-prior-dispositions" revision="19ae23f18fb2618ea1c3e5a75e878ab90fbb4734" path="metamorphosis/verification/facta-ii-workspace-reclamation/retirement.md"/>
+ <semanticate:artifact role="deferred-register" revision="19ae23f18fb2618ea1c3e5a75e878ab90fbb4734" path="metamorphosis/semantica/deferred.md"/>
+ <semanticate:artifact role="implementation-register" revision="19ae23f18fb2618ea1c3e5a75e878ab90fbb4734" path="metamorphosis/semantica/implementation-register.xml"/>
+
+ <semanticate:mandate id="Approval-III" title="Scoped human acceptance; defer presentation refinement"><![CDATA[
+Read applicable AGENTS.md, Constitution, Semanticate IV, existing Semanticon/Algorithmica/Semantex, deferred and implementation registers and consolidation conventions. Record this exact dispatch, independent assessment and Human Approval III in the governing existing review-lineage/canonical homes. Preserve actual authored decisions, source/evidence pins, historical red observations, qualification limitations and distinction between observations and accepted semantic intent.
+
+~~~algorithmica
+approve within qualified scope
+  prior O/R/A/P1/P2 and B.D1–D4 -> retained scoped acceptance
+  D5 same native Gloss typology + exact contextual membership proof
+  C2 native independent G + one shared writer/journal + optional Type
+     exact supported ordered native closure + local Bold/Italic
+     complete bounded capture -> fresh typed receiving individuals
+     unsupported content refused before loss; Q1 original-field validation
+  C3 one protected receiving Assembly, joint native semantic plan
+     complete G′ and first actual source association -> one coherent writer effect and inverse
+     source loss/unlink does not destroy G′; explicit confirmed deletion separate
+     manual Save and independent reopen retain native meaning and wire correspondence
+  R1 explicit source reconfirmation, strict final submission freshness
+  R2 independent volatile draft survives local occurrence/panel withdrawal
+     confirmation before intentional terminal authored loss, no persistent recovery
+  R3 private invocation-scoped acknowledgement after coherent installation, before publication
+     distinguish failure, definite success, ambiguity and sealed installer
+     no persistent receipt, automatic retry or hidden save
+  R4 exact overlapping native Bold and Italic preserved
+  Q2 Keep editing restores valid current native draft authoring focus and selection
+     next keystroke acts on intended Text, not Type or receiving Document
+  basic Flint Gloss functionality accepted by human
+  final interface design and future usability refinements -> deferred
+~~~ 
+
+Close or mark satisfied DW-079 only for the actually completed native draft admission/faithful incorporation obligation. Use actual register conventions and reconcile precisely; if its recorded scope contains other genuinely unresolved obligations, retain them explicitly rather than declare unqualified closure. Record the accepted implementation-register disposition with the next actual available identifier or existing appropriate entry; do not invent/reuse an unrelated ID, silently alter IMP-I-003/IMP-I-027, or broaden adjacent native instantiation acceptance. Preserve DW-078 and all other held follow-ons. Record a specific later Gloss interface refinement obligation in the existing appropriate deferred home, referencing the human's exact words and functional boundary. No new design specification or workshop now, no manufactured list of defects or UI redesign requirements. Future interface work must be separately authorised, not imply rejection of the native architectural recovery or block later conceptual relationship/Graph/Structure work.
+
+Qualification pins (do not aggregate as one fresh campaign):
+ - Stage B qualified neutral scope: 99 native tests, 20 overlapping mounted checkpoints, TypeScript/build, prior acceptance.
+ - Stage C at c194942d: 115 native tests including 16 C cases; 23 overlapping Chrome checkpoints (5 + 4 + 11 + 3), TypeScript/build.
+ - Correction at 8776fc33: 17 Gloss tests including R4 and Q1, plus two focused shared borrow controls (19 total); one Chrome composition journey with three checkpoints including Q2 and full Commit/Undo/Redo/Save/reopen; TypeScript/build.
+ - Red Q1: hidden field projected away, mark installed, revision 3→4, Redo branch lost. Green: precise refusal, both graphs/history unchanged; valid mark positive control.
+ - Red Q2: Type became atelierx. Green: same second Text's reverse selection restored, woxshop Ω🙂, Type atelier and D unchanged; native Undo and Save exclusion. Empty G authorable.
+ - No physical IME, device latency, heap retention, arbitrary provider/graph fidelity, cross-child annotation, broad interchange, process recovery or final UI polish qualification. Volatile draft, actual native cardinality, supported profile and source-intention limits remain explicitly qualified only as witnessed.
+
+No new normative design decisions. Record approval with Algorithmica Balance in proportionate documentary form, not a new formalisation exercise.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Integration" title="Consolidate the exact accepted product on current integration"><![CDATA[
+Preflight actual local and published review/editor-root-independence-i and semantica-chrysalis; confirm the handback at 19ae23f18fb2618ea1c3e5a75e878ab90fbb4734 and the qualified Chrysalis tree 0233be30d5bc3313d459da7dbe5bdfa5131e5aca at 8776fc33. GitHub review comparison established the two post-executable commits contain documentary, register and evidence changes only. Reverify actual pins, lineage, dirty/unique/upstream state, source/evidence correspondence and protected branches, including main, on the actual workspace. Do not reset unrelated work, disturb the canonical SQLite build-script modification, incorporate the excluded rejected Gloss experiment, rewrite history or force-push.
+
+~~~algorithmica
+candidate := exact accepted C Correction handback + documentary acceptance
+current := verified actual canonical integration
+require clean and appropriate integration scope
+if candidate lineage safely extends current
+  consolidate by ordinary fast-forward / existing approved canonical convention
+else
+  inspect actual divergence; preserve both
+  if material product or normative conflict, stop integration and return precise blocker
+  no unreviewed merge, no untested runtime changes, no automatic requalification campaign
+validate resulting product tree equals exact qualified tree
+  verify authorial approval, correspondence, Semanticon and register/deferred changes
+  verify structural/doc links, executable/evidence/approval pins reachable from accepted publication
+publish accepted semantica-chrysalis and verify remote acceptance
+  keep main stable until separately authorised promotion
+  preserve original experiment/refinement and independently needed work
+  no branch retirement or live shutdown in this step
+~~~
+
+Use an appropriate clean existing worktree or existing safe operational method; do not spawn unnecessary clones or reinstall dependencies. If current integration advanced, explain the difference and any permitted documentary-only reconciliation; a materially different product needs separately justified authority/qualification, not silent promotion. Only documentary/structural validation now: no repeat of 115 tests, no new product runs, builds, benchmark or speculative cleanup. Report exact accepted integration publication and verified product/evidence correspondence. If special promotion of main is desirable, put exact target and reason in the next batch disposition, not an implicit side effect of acceptance.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Manifest" title="One efficient, itemised consolidation and storage-reclamation manifest"><![CDATA[
+The approved stage-c-consolidation.alg.md is the operational plan. Its integration gate is satisfied by actual verified published consolidation, not merely this commission; the housekeeping gate still requires the specific manifest approval. Apply standing retention N1–N4 and the later whole-repository review plan. Do not repeat the lengthy design inventory from scratch: use stage-c-inventory.md as the starting record, refresh only the evidence needed for actionable current dispositions. Include all relevant Mutable review branches, worktrees, local experiment/build resources and active jobs, not only Editor Root Independence. Triage and group related materialisations so the human can authorise safe retirements in one batch.
+
+At design preflight (historical, not current): 31 remote review branches; 22 worktrees; 16 observed Node listeners; 16 preliminary retirement candidates; 17,452,662,784 allocated checkout bytes including common/shared categories and canonical 8,937,664,512; 548,151,296 allocated common Git object bytes; 9,008,212 KiB free. These are observations, not recoverable space. Prior seven reported specimens preserved through correction (ports 50631, 58920, 49990, 49991, 50476, 53605, 63219); corrected current specimen 65188. Verify actual state without reloading or shutting down a potentially volatile draft. Do not assume human acceptance releases every live session or discards its unsaved content.
+
+~~~algorithmica
+refresh actionable inventory once
+  current refs, relevant pull refs/tags, local upstreams/archive refs/reflogs/LFS dependencies
+  actual worktree paths, clean/dirty/untracked/ignored state, locks, operations, job ownership
+  source and evidence pins, incoming links, accepted ancestry or proved equivalence
+  current active work, real Cabinets, shared installations and generated vs unique data
+  classify each linked group and identify exact ref/path/PID as applicable
+  if unknown authorial work or unique data -> hold, do not inspect personal data unnecessarily
+  measure current volume free space and relevant exclusive/allocated sizes as available
+  avoid duplicated counting, expensive full clone, mass rerun or GC as measurement
+prioritise
+  largest proven disposable local superseded materialisations first
+  obsolete builds and shared-store-safe checkouts before merely reducing branch count
+  remote review refs separately (current policy protects them)
+return one actionable manifest
+  each candidate exact identity and current pin, disposition, reason, dependencies,
+    verified surviving recovery/evidence, data/owner/security state, approximate size,
+    effect to be authorised, current-state recheck and hold trigger
+  clear grouped batch recommendation + exceptions/unknowns + useful size totals
+  no deletions, shutdown, pruning, or ref retirement before specific approval
+~~~ 
+
+Required dispositions (mutually distinguishable):
+ - KEEP: canonical main/integration, real user Cabinets, active authorial state, unique pending work, active dependencies and actual current development.
+ - RETIRE after approved batch and current proof: redundant local clean checkouts/worktrees/tracking-compatible local review refs, Astra-owned genuinely obsolete processes and solely disposable generated builds/fixture Cabinets, with exact recovery path. No implied termination of all eight specimens. Identify which human needs or release still applies, including the corrected Flint specimen. If unique or unconfirmed work may remain, HOLD.
+ - INCORPORATE first: documentary knowledge, counterexamples, relevant witness excerpts, accepted semantic correspondence, precise provenance and unsupported scope that exist only on obsolete or non-integrated review lineages. Prepare compact evidence-disposition recommendations with exact citations and named canonical home. Ordinary documentary preservation of a useful historical finding is not merging its rejected product code. Do not mutate unrelated lineages or discard data merely to make refs disappear; include any necessary transfer/approval in the manifest.
+ - SPECIFIC remote exception: list exact remote branch name, tip, whether already reachable through accepted integration, actual recovery/evidence implications, incoming links, independent ownership, and reason to retire. Existing policy retains remote refs/tags. A merged branch may be specifically proposed for deletion only where all important evidence survives; an unmerged branch is not automatically valuable, nor automatically obsolete. No blanket remote-ref authorisation. No gratuitous archive tags/bundles or duplicate ref names to preserve obsolete implementation forever; retain a durable ref only if the actual historical executable/evidence remains independently needed and the human accepts that disposition.
+ - HOLD: uncertain, unique, active, unsaved or independently needed work, contested ancestry/equivalence, authorial or recovery commitments, shared dependency and LFS ambiguity. Give precise blocker, owner/next trigger and size if cheaply available. No obligation to resolve all held cases now.
+
+Review the specific plan's earlier Gloss branch (four commits outside B, rejected implementation not to merge), ELW keyboard and early Document initial design, Facta experimental/recovery tips, Confluence/Renaissance/annotation work, PR 3 and symbolic-attributes work. Refresh tip state and compare needed documentary discoveries and any currently accepted equivalents, not just branch names. Preserve unmatched requirements/provenance and active recovery commitments. Do not unilaterally close unrelated experiments; avoid turning this into another archaeology programme. If a candidate needs long substantive analysis, park it with reason and prioritise demonstrably safe large local gains. Reuse standing previous Facta dispositions without treating local retirement as authority for remote deletion. Protect exact new qualified evidence and accepted integration reachability.
+
+For each proposed action in the manifest, provide a short stable row/group identifier; exact branch+expected tip, workspace/path, associated server/build/fixture identities where known; data status, dependencies, disposition and reason; canonical surviving evidence or proposed documentary transfer; estimate of allocated size and whether actual physical savings unknown/shared; and exact authorisation requested. Make the human's choice easy: one batch approval for all listed eligible actions, with exclusions if desired, separate clearly identified remote exceptions, optional main promotion if applicable, and HOLD list not requiring decisions now. A row with unknown safety cannot be green-lit by blanket approval. No large attachments, duplicative generated archives or irrelevant personal-directory scan.
+
+Physical local recovery is distinct from removed paths, allocated byte sums, common-object accounting, volume free space and provider remote packs. Before actual later reclamation take comparable before/after measurements on same volume; do not promise estimated recovery, infer from GitHub list length or claim remote savings. No maintenance, arbitrary file cleanup, history rewrite, force, LFS deletion or indiscriminate GC/pruning. No cleanup in THIS dispatch. Any prior standing reclamation consent must not be used to circumvent the new itemised gate for the candidates in this programme.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Reclamation-Gate" title="Prepare immediate separately authorised execution, not another design cycle"><![CDATA[
+Record and respect stage-c-consolidation.alg.md. Supply the reviewed manifest in a form ready for a ONE-TURN batch authorisation and subsequent execution. Nothing in this advance commission authorises the future effects until exact itemised scope is approved.
+
+~~~algorithmica
+execute later only when
+  actual scoped approval and published integration verified
+  AND exact manifest batch/individual authorisation
+  AND item live current-state check passes (owner release, no unique work, recovery, dependencies)
+for each authorised eligible group
+  verify pins, current status, worktree and jobs, Cabinet/volatile data disposition
+  preserve required knowledge and actual recoverability first
+  stop only authorised proven superseded process
+  remove only verified disposable generated artifacts and fixture data
+  ordinary safe Git worktree/branch removal; no force, no wildcard, no shared symlink targets
+  remote refs only if exact approved exception and expected tip still current
+  missing/changed evidence -> leave item held, continue other safe authorised items
+verify published acceptance, evidence, protected work and dependencies survive
+record actual volume free space before/after, retired paths/refs/processes,
+  approximate sizes vs measured savings, failures/partials, explicit holds and reasons
+~~~ 
+
+No further authorial qualification campaign follows from successful acceptance, no new governance programme or universal cleanup manager. On later separately approved execution finish efficiently; then return for the next substantive feature-recovery commission. If safe eligible storage gains are modest, disclose that rather than weaken safeguards or require unnecessary research before proceeding. The next roadmap item is conceptual relationship and Graph/Structure recovery; subsequent SatelliteBlocks after that under separate authority. Deferred Gloss interface work remains for later as directed by the Architect, not a newly inserted blocking stage.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Return" title="Return consolidated acceptance and actionable batch decisions"><![CDATA[
+Publish exact received authority, accepted scope, corresponding governing records, deferred interface refinement, actual register dispositions and verified consolidation evidence on the appropriate accepted integration. If integration cannot be safely completed, report the precise blocker and retain prior scope. Do not claim consolidation that did not occur. Provide a short Semanticate handback with:
+  1. Human Approval III recorded, actual implementation/deferred disposition (including interface refinement) and exact accepted product/evidence/approved publication pins.
+  2. Exact verified integration revision and correspondence, main untouched or no unintended changes; protected refs/unique canonical work and existing authorial sessions intact.
+  3. One compact, current, itemised housekeeping manifest: recommended safe local batch, specific remote candidates only if justified, any necessary prior documentary transfers, actual held exceptions, current free space and comparable category estimates with unknown/shared/physical distinction.
+  4. Exact authority sought next, in one batch; any proposed main promotion separately labelled. No actual destructive housekeeping or implied human release.
+  5. Next roadmap: after batch disposition/reclamation return, commission conceptual relationship and Graph/Structure recovery; leave later Gloss UI refinements deferred.
+ 
+Record Algorithmica/Semanticon/registry correspondence in existing appropriate homes; validate structural references and exact revisions. No extra product qualification or polishing. Momentum is an explicit authorial preference: no gratuitous third design cycle or indefinite review of every historical experiment. Preserve evidence and genuine unique work, execute consolidation within authority and promptly seek one batch housekeeping decision.
+
+LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>
