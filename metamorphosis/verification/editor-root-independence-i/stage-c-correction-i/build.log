@@ -1,0 +1,14 @@
+8776fc335f24806f18b785e3fd028b1940a76ec2
+v22.12.0
+
+> check
+> tsc -p tsconfig.json
+
+exit 0
+
+> build:mutable
+> node mutable/build.mjs
+
+exit 0
+8c02e5ee9a25baefcee09d076d91fe937b1dcd50e78aa9a1a8f0e6506af08b74  dist/mutable/app.js
+c9bd397c4f3870c637e5565553634ccad5951fa3aa027cea01ddee83d2494e7d  dist/mutable/style.css
