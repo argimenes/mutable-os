@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. ../../ontology/glossary.md#term-occurrence is one mounted presentation.
+     ../../ontology/glossary.md#term-text-gap counts scalars from the start of one Text at capture.
+     ../../ontology/glossary.md#term-revision identifies the current state of one writer. -->
+<d:composition xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:ink-note"
+ id="ContextualNoteI" status="proposed" lifetime="one Flint Window, one held Note at most">
+ <stx:declarations>
+  <d:source role="capture and effect" href="recovery.alg.md"/>
+  <d:source role="point branch" href="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L358-L380"/>
+  <d:source role="panel and focus" href="../../chrysalis-i/mutable/providers/context-menu.mts#L413-L469"/>
+  <d:source role="occurrence" href="../../chrysalis-i/mutable/providers/flint-tabs.mts#L172-L194"/>
+  <d:source role="Window close" href="../../chrysalis-i/mutable/providers/flint.mts#L287-L296"/>
+  <d:source role="draft close precedent" href="../../chrysalis-i/mutable/providers/flint-gloss.mts#L813-L831"/>
+  <d:source role="native projection" href="../../chrysalis-i/extensions/ink-rich-views.mts#L221-L245"/>
+ </stx:declarations>
+ <d:action label="Create and link Note…" location="Flint point menu beside Link existing note"
+  when="B qualifies even with no existing notes" trigger="context click or keyboard menu"
+  exclude="range branch, IME, missing character boundary, missing Page, direct note child, expired command"/>
+ <d:panel kind="panel" frame="existing scoped child form, fit at menu anchor and scroll inside available height">
+  <d:sourceSummary value="Page and source identities, character gap, short neighbouring text for recognition only"/>
+  <d:select label="Placement" initial="Choose placement…" required="true"
+   options="Headnotes north | Footnotes south | Left notes west | Right notes east"
+   value="registered role" reveal="new group or append to first group with ID and slot, disclose alternatives present"/>
+  <d:select label="Insertion affinity" initial="After insertion" options="After insertion | Before insertion"
+   help="At this gap, keep the marker after or before text inserted here."/>
+  <d:editor label="Note" content="single native Text occurrence" history="draft Undo and Redo"
+   styles="Bold and Italic on local selection" focus="Placement first, Tab into editable flow"
+   keys="preserve native caret, selection, IME and text keys, prevent implicit form Commit from editing"/>
+  <d:status live="polite" value="Draft held in this Window. Cancel leaves it available. Discard removes it."/>
+  <d:button label="Commit" invoke="explicit activation only, freeze choices during C, prevent repeat"
+   success="advance only the focus bookmark to the verified receipt revision, close through stock host"/>
+  <d:button label="Cancel" invoke="end invocation, release borrowed view and return to live opener"/>
+  <d:button label="Discard draft" invoke="confirm loss of work and history, release holder and return to menu"
+   decline="retain exact work and restore live draft focus"/>
+ </d:panel>
+ <d:withdraw childEscape="Cancel outside IME" rootEscape="return to source if still eligible"
+  outside="preserve resulting focus" lifetime="invalidate on source or registration withdrawal, never revive the capture"
+  release="abort panel listeners, borrow and pending preparation, retain authored draft and history, release untouched empty holder"/>
+ <d:recovery refusal="local reason and intact editable draft, retry only with current authority"
+  stale="disable Commit, ask for a fresh eligible point invocation, including after an inverse"
+  resume="show held draft instead of replacing it, compare old and new source, explicitly Use this point then choose placement again"
+  restrict="same original live Open and lease, preserve affinity choice, no cross-Open reassignment"/>
+ <d:held location="Ink authoring, only while held" action="Review held Note"
+  purpose="allow inspection and explicit discard even after loss of the original source"
+  authority="one borrow at a time, no Commit through review, no transfer to a reopened file"
+  uncertain="show attempted ID and installation state, block Commit, discard and ordinary close while unresolved"
+  installedUnverified="report recorded success and verification problem, inspect retained draft, never resubmit"/>
+ <d:close include="holder identity, revision, choices, provisional input and status in existing Window close checks"
+  rule="confirm abandoning held work, recheck close decision, keep Gloss decision independent, no draft Save"/>
+ <d:return focus="only if menu held focus and same visible occurrence still qualifies, restore captured selection at verified revision"
+  changed="no stale selection replay or focus theft" result="ordinary editable Page edge child and native dagger at exact point"
+  history="Document Undo and Redo after Commit, manual Save only"/>
+</d:composition>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="SatelliteBlock-Contextual-Note-Creation-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="requirements-approved-focused-design-i"
+ date="2026-12-31">
+
+ <semanticate:authority><![CDATA[
+Following acceptance, consolidation and routine retirement of Conceptual Relationship and Graph/Structure Recovery I (IMP-I-035), Astra recommended separately commissioning DW-018, contextual Note creation and first source association. The Architectural Assistant agreed and explained the proposed authorial outcome: capture an intended source anchor, compose a Note using native editing, choose appropriate existing placement and commit the Note and its first association in one reversible Document edit. Reuse the previous native editor and writer investment, keep coupled retirement and broader layout/labels separate.
+
+Human Architect:
+“Agreed on all of your recommendations! Let's prepare the SatelliteBlock — Contextual Note Creation I (DW-018) Semantication for Astra. Keep the scope and qualification focused. LFG!”
+
+Human Approval I is GRANTED for the bounded recovery below. Commission one compact Design I return on the actual accepted integration, suitable for Human Approval II and explicit qualification authorisation together. Do not repeat genealogy, Editor Root Independence or broad SatelliteBlock investigation. The functional destination is approved; the exact native carrier/anchor, applicable authority, concrete implementation and qualification particulars remain to be grounded and reviewed. No executable construction or qualification before that design approval under Semanticate IV. Keep the next construction narrow and playable.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="bb5d9809df2fbd418175472ee1af6d956d858980"/>
+ <semanticate:baseline role="accepted-conceptual-recovery-milestone" revision="9302be3a2f66655a4a24d6e6836624b5506c265d"/>
+ <semanticate:baseline role="qualified-conceptual-recovery-product" revision="5c6c87d49b0d99e9985b4505e72249bffc0ed001"/>
+ <semanticate:baseline role="accepted-editor-root-independence" revision="10b73b260f47b61efcd712460eae32a8e2989f09"/>
+ <semanticate:baseline role="qualified-gloss-authoring" revision="8776fc335f24806f18b785e3fd028b1940a76ec2"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+
+ <semanticate:interpretation id="Purpose" inResponseTo="SatelliteBlock-Contextual-Note-Creation-I">
+  <semanticate:meaning><![CDATA[
+Recover a useful, missing ordinary authorial action: while editing an eligible passage, invoke Create Note, retain the intended exact source position, author the Note through native editing, choose its appropriate placement from the existing eligible arrangements, and commit the complete admitted Note and its first source association together.
+
+Today the stock Ink command can create a Page edge note, and the Annotation Drawer/contextual interface can link an existing eligible same-Page note to a character gap with affinity. These are two separately available operations; DW-018 concerns their coherent contextual composition. The earlier independently composed Gloss Commit and native writer qualification provide a strong precedent, not permission to copy Gloss-specific rules blindly.
+
+The Note is the supplementary authored individual; its source association and its placement are distinct relationships. The edge group is not the identity of every individual note. A contextual first association is required by this specific Create-and-Link action, not as a universal condition on Note existence or independent creation. Preserve the existing separately available authorial actions. The scope uses the existing eligible Page-owned Ink arrangement to deliver one playable stock experience, not a new law that every Note or SatelliteBlock must belong to a Page or possess a placement or source.
+  ]]></semanticate:meaning>
+ </semanticate:interpretation>
+
+ <semanticate:mandate id="Recover-Existing-Contracts" title="Inspect only the concrete remaining gap">
+ <![CDATA[
+Verify the actual current canonical integration and protected main, then work on an isolated review lineage. Reuse the accepted recovery and existing source. Read only the directly relevant parts:
+
+- metamorphosis/semantica/deferred.md: DW-018 combined contextual creation/association; DW-008 coupled retirement (separately held); DW-078 (other Satellite follow-on holds), DW-079 and DW-080. Current roadmap at metamorphosis/specifications/chrysalis-i/roadmap.md; conceptual relationship acceptance and consolidation.
+- metamorphosis/verification/context-menu-i-design/design.md#contextual-authoring-specimens and context-menu-i-construction/review.md: original held Create and link versus qualified Link existing note, exact point and affinity, authorial contextual capture, lifetime and revalidation.
+- metamorphosis/verification/satellite-block-reconsideration-i/ontology.alg.md#five-whats, and its linked actual Note precedent and earlier approval: NoteBlock and GlossBlock as distinct Satellite meanings with compatible native composition; independent Note identity distinct from owning group, source use and presentation preference. Establish the current native representation from source, do not force a new type, intermediate hierarchy or migration merely from the conceptual name.
+- Existing source: metamorphosis/chrysalis-i/extensions/ink-repertoire.mts (Page and note-edge roles, note annotation), ink-repertoire-commands.mts (inkAddNote, actual seed/placement), mutable/annotation-drawer/providers.mts (inkNotePage, mayAssociateInkNote, eligible-note discovery), actual contextual menu/Drawer point authoring, native admission and persistence paths. Identify the actual individual currently targeted (e.g. eligible Text/list item), as distinct from inkBlocks.notes as an edge grouping.
+- Accepted Editor Root Independence A–C and corrections: native independent composition, faithful incorporation of supported authored content and atomic first association; shared native writer, Standoff and history. Consult applicable current Semanticon rather than designing another editor, a special Note persistence platform or a general transaction facility.
+- Existing Note/Ghost/liminal qualification and deferred decisions only where they establish these actual contracts. Do not reopen DW-008, Ghost Text or all Satellite genealogy.
+- AGENTS.md, Constitution, Semanticate IV and Algorithmica Balance Gate I. Standing retirement and ALL Mutable OS data ephemeral policy at 2cccce3352404ca151ef28b2b2b3e01a6f14ddab remains applicable.
+
+Distinguish already-satisfied obligations and actual change-needed boundary. Confirm where the current independent creation and existing-note association commands diverge, actual owner and eligibility semantics, exact point coordinate/affinity, role cardinality, capture authority, writer installation/replay, reference proof and native save. The old evidence of an absent compound writer must not become a continuing assertion if today's accepted machinery suffices. Find the smallest honest path from current reality.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Contextual-Note-Authoring" title="One complete native Note and first association">
+ <![CDATA[
+The following Algorithmica is the approved purpose and semantic boundary, not a prescribed new SDK, storage format or actor permission. Render proposal particulars in the design using actual current operations.
+
+~~~algorithmica
+concept contextually created Note
+  individual := exact admitted independently identifiable supplementary Note
+  placement := actual eligible owned relationship in source's permitted context
+  association := separately identified native source reference targeting that individual
+  group := any existing edge container needed for that placement, not the Note identity
+  preserve distinction between content, owning placement, source use and view
+
+begin Create Note
+  from a current eligible authorial invocation in actual Open / lease
+  capture exact source Text identity, intended current native gap, affinity
+  preserve authorial intent, no guessed gap, offset or excerpt lookup
+  resolve eligible source owner and context from actual native records
+  offer appropriate existing Note placement arrangements; not mandatory universal typology
+  allow native composition/editing of the intended Note within the supported current profile
+  use existing native editor/admission/composition and occurrence contracts
+  no unrelated mutation to receiving Document merely from opening or typing in draft
+  no committed placeholder Note, extra source use, implicit Save or duplicate authoritative content
+
+commit this intentional create-and-associate action
+  requalify issuing application/occurrence, lease, epoch, intended source and current evidence
+  require exact chosen placement context, actual applicable mutation grants
+  if stale or source unavailable, displaced, ineligible or ambiguous
+    refuse intact; explicit current authorial reconsideration, no silent remapping
+  prepare actual native Note, its supported authored content/formatting,
+    exact eligible placement, necessary existing edge grouping and first native source association
+  preserve distinct fresh native identities for newly admitted participants
+  validate complete staged and current participants against real owner/reference rules
+  install together through one authorised coherent native Document writer effect
+    if needed, include creation of the previously absent eligible edge group
+    reuse existing eligible edge group when available
+    source reference targets exact newly installed Note, not group, excerpt or namesake
+    source anchor and affinity exact; the principal wording is not rewritten
+    only actual changes consume relevant grants
+  one successful effect -> one history entry, normal dirty/publication boundary
+    Undo -> reverse precisely this creation and first association, including only owned
+      members/placement actually created by that effect
+    Redo -> replay exact admitted identities and authored state
+  refusal/cancel -> no partial Note, no partial link, no unintended edge group, no
+    receiving Document/history/dirty/publication change
+  keep a recoverable draft on eligible refusal according to existing native semantics
+  uncertain post-installation outcome -> existing installation evidence/resolution;
+    never retry blindly or silently duplicate
+
+subsequent authoring
+  existing native Note edits and existing association/link/unlink operations remain
+  removing an association does not imply deleting its independent target
+  no automatic new rule for Note retirement, deletion, reparenting or source loss
+  Save only on authorial request
+  fresh independent Open -> same admitted Note/placement/association IDs,
+    authored content, exact point and affinity, existing ownership contracts
+~~~
+
+Existing native point (zero-width placement with affinity) is the proposed narrow anchor for the first actual witness because that is the prior qualified Note-link operation. Establish exact scalar-gap/affinity, admissible contexts and actual ownership using source. Do not introduce range-to-point heuristics, default numbering, inferred new anchor types, inline generated text, quantitative label semantics or an arbitrary universal ZWA rule. Preserve existing affinity and authorial choices; expose a material ambiguity or new default as a design decision.
+
+For this slice the author should be able to compose the Note using native editing before committing. Prefer direct reuse of the qualified native composition machinery where it fits the actual Note carrier. Design should name precisely the supported authored inventory (including any formatting it actually offers), meaning preservation, eligibility and root/receiver mapping. Do not assume every Note is a Gloss-shaped container, invent a second editor or require a separate temporary Document, prescribe an otherwise unwarranted native typology or force full arbitrary nested composition beyond the supported Note profile. If exact native composition cannot be achieved without a new material carrier or admission choice, return that decision with a concrete source-grounded alternative, not a two-step approximation. No hidden representation conversion.
+
+Use the existing contextual action/display and the established native Note editor/placement where possible. One meaningful functional affordance and one authorial journey are sufficient for this slice. No final design of marginality or broader Note typography. Preserve existing native authorial selection, focus and cancellation/withdrawal semantics; preserve unrelated Gloss drafts and current Local References. Do not declare a universal rule about the lifetime of all unpublished Note drafts; reuse existing applicable policy and disclose any new consequential choice.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Design-I-Return" title="A compact source-grounded design, no architectural excursion">
+ <![CDATA[
+Return one bounded design and the exact focused qualification proposal together for Human Approval II.
+
+1. Explain the existing Note individual, edge grouping, ownership/placement, point association and authoring flows, with exact current source sites. Resolve the proposed carrier/eligible owner profile without changing the approved conceptual sibling distinction or claiming a new taxonomy. Establish whether the existing stock representation is sufficient for the first playable action; demonstrate actual typed authority and eligibility, not a label or UI convention.
+2. Specify the minimal native authoring plan from capture through native composition, placement choice, final commit, precise reference admission (including staged newly created target), publication and inverse. Identify exact actual primitive grants, scope/lifetime/staleness of proof, order of staging and effect. Consider existing edge present/absent, actual receiving constraints, refused final participant and correspondent native re-open. Do not implement as two successive writes with compensating Undo or use unchecked caller flags. Reuse relevant independent composition and protected joint submission machinery; any new or widened Core, SDK, writer, format, identity or grant contract must be explicitly disclosed and separately approved before construction. No new general-purpose transaction, generic relationship, routing or persistence subsystem.
+3. Compact recovery.alg.md (purpose, actual algorithms, finite cases, authoritative state, admission and refusal) and minimal presentation.stx (source capture, native Note composer, appropriate existing placement choice, Commit/Cancel/recovery and return/focus). Show exact source delta, actual relevant owners/callers, relative cost and release boundaries. No per-keystroke receiving Document work, source mutation, whole-document scans, automatic Save or unnecessary new resident machinery. Reuse existing native invalidation contracts; no new benchmark.
+4. Disclose the consequential new or unresolved normative choices separately, with alternatives only when materially relevant. Prefer existing contracts. Do not make the first contextual creation action a universal restriction on all Notes or all Satellites. Apply Algorithmica Balance Gate I proportionately: locate real algorithms and faithful references, justify purpose/rationale prose, identify actual uncovered decisions and what requires approval. No separate general review chapter or additional gate.
+5. Publish exact review revision and links to compact design, Semantex, qualification proposal and reciprocal Semanticate on a dedicated review lineage. Return for Human Approval II and explicit qualification authorisation in one decision. No construction, runtime qualification, publication to main, accepted register closure or integration here.
+
+If existing functionality already satisfies a named obligation, preserve it and cite actual evidence. Do not revisit concluded IMP-I-034 or IMP-I-035. Keep DW-018 distinct from DW-008 and future Note/Gloss interface work.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Focused-Qualification-Proposal" title="Propose one small native group, one authorial journey">
+ <![CDATA[
+The Architect explicitly wants focused qualification. The following is a proposal for the later explicit authorisation with Design I, not authority to execute it now. Refine only where actual implementation boundary warrants a different discriminator.
+
+A · One focused native test group, using actual admitted stock Note operations, native writer and storage:
+  N1 Contextual create/first link succeeds in the exact eligible owner with chosen existing role, exact source gap and affinity, including the initial authored Note material. Cover absent edge group and a pre-existing eligible group within this group rather than separate journeys. Verify target is the individual, not the group, principal wording unchanged, one native effect and exact Undo/Redo, including the created group only where applicable. Preserve earlier siblings/independent Notes. Exercise the supported content/formatting capture offered by the design, without rebuilding general rich-editor qualification.
+  N2 Refused or cancelled submission: one discriminating stale/unavailable source or changed owner and one actual denied applicable final grant (combine where practical, but show the relevant admission failure). No partial note, group, link, history/dirty/publication change, preserve actual Redo if present; draft and explicit recovery remain correct where applicable. Target the actual boundary, including a native bypass only if a new guard or protected joint admission mechanism genuinely requires that witness. Do not invent fake records or new test platforms.
+  N3 Native manual Save and fresh independent Open: same admitted note and source association identities, exact point/affinity, content and eligible owned placement. Existing independent creation/link/unlink contract remains intact; unlink the first use without silently retiring the Note. Reuse earlier witnesses rather than repeat broader source/deletion suites; no coupled retirement witness.
+
+B · One focused Chrome authorial journey in one disposable stock Page/Document specimen:
+  position caret at an eligible existing source; invoke contextual Create and Link; compose supported native material, choose appropriate existing placement; Commit; inspect exact Note and visible source association; use Undo and Redo; manual Save and reopen; inspect the same content and link. Include one short Cancel or stale-refusal/recovery checkpoint if needed to distinguish the actual interaction, plus continued ordinary source/Note editing in the same specimen. No additional browser journey, massive combinations, layout study or performance campaign. Verify no unintended source mutation or premature persisted Note. One brief non-mutating or counter observation for absence of gratuitous receiver work during drafting if warranted by the actual changed boundary.
+
+C · Targeted existing control(s) only where the changed writer/owner/view boundary warrants them, TypeScript, production build and Semantica structural validation. Cite the actual existing tests and ensure matched cases run. Do not rerun broad previously qualified editor, Gloss, graph, Note or other application suites. Record genuine baseline gaps and real checks, scoped limitations and any failures. If a correction is necessary within subsequently approved scope, keep its rerun discriminating and narrow; no separate test programme.
+
+After approval, one pinned executable/qualification evidence and one fresh live disposable authorial-play specimen with concise directions, independently reviewed before Human Approval III. No construction or executable qualification in this design commission. No claim that design, structural validation or historical evidence proves a present new behaviour.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Boundaries-And-Momentum" title="Recover this action and proceed">
+ <![CDATA[
+DW-018 only: contextual Note creation and first source association. DW-008 is separate coupled retirement and remains held. Do not expand to automatic footnote numbering, Note mode or layouts, generated or reactive labels (Z1–Z2, CI-F30), generic Marginality or Satellite Space, new orientation ontology, forced class structure, broad nested/alternative ownership, migration, Folio adaptation, cross-Document relationships, AI, inference, Cabinet indexes or extra persistence/history. DW-078 beyond scoped work, DW-080 (including nested-passage return refinement), and all other deferred obligations retain their dispositions. Preserve accepted DW-079, IMP-I-034 and IMP-I-035. No mandatory Note source use or placement law; no artificial Note-specific editor.
+
+AGENTS.md and the standing retirement procedure apply. ALL Mutable OS data is ephemeral until the Human Architect explicitly changes that rule; no Cabinet/Document preservation, appraisal, export, backup, archive, data-based hold or further data-disposition permission. No change to runtime Save or local-first persistence meaning. Protect repository source/semantic records/useful qualification evidence, actual current operational dependencies, original Codex backups elsewhere and unrelated files. Routine eligible local retirement after authorised verified consolidation/publication or abandonment; remote refs protected except separate express exception. No new reclamation programme or redundant long-lived specimens.
+
+One design return, then (after Human Approval II and exact qualification authority) one focused construction and play return, then independent assessment and Human Approval III before consolidation. Keep momentum; no architectural detours. LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>
