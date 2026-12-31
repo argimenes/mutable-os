@@ -1094,6 +1094,7 @@
       <ref role="Human-Approval-III" revision="893777be444e0a9d2264d853e7b20267b5fbf9c7" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/approval-iii-and-consolidation.smp" fragment="Approval-III"/>
       <ref role="approved-review" revision="08de2d0ec0c7f4989326e1cef1da500370046e80" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/construction-return.smp"/>
       <ref role="scoped-acceptance" revision="893777be444e0a9d2264d853e7b20267b5fbf9c7" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/acceptance.md" fragment="accepted-scope"/>
+      <ref role="published-integration" revision="9302be3a2f66655a4a24d6e6836624b5506c265d" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/acceptance.md"/>
     </implementationAcceptance>
   </implementation>
 </implementationRegister>
