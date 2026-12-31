@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Conceptual-Relationship-and-Graph-Structure-Recovery-I-Approval-III-and-Consolidation"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="human-approval-iii-consolidation-and-routine-retirement"
+ date="2026-12-31">
+
+ <semanticate:authority><![CDATA[
+Following Astra's published construction return and the Architectural Assistant's independent assessment, the Assistant recommended Human Approval III of IMP-I-035 within the actual qualified scope, recording a non-blocking nested-passage return-selection refinement under DW-080, consolidating and applying the standing retirement policy, then continuing feature recovery.
+
+Human Architect:
+“Agreed! Let's grant Human Approval III, capture the navigation refinement under DW-080 and prepare the acceptance and consolidation Semantication for Astra, including routine retirement. Then let's move on to feature recovery. LFG!”
+
+Human Approval III is GRANTED. Accept the bounded Conceptual Relationship and Graph/Structure Recovery I implementation and its approved qualification, including R1. The Architect expressly approves deferring the identified navigation refinement under DW-080 and authorises consolidation into semantica-chrysalis and routine safe local retirement under the standing policy. Record the exact authorial response, not an invented account of individual human play actions. No new correction commission or runtime qualification is requested. The current acceptance is scoped to the actual qualified capability, not final interaction design, visual polish, broad nested navigation coverage or all conceptual graph instruments.
+
+The Architectural Assistant independently inspected the pinned executable source, approved Algorithmica and Semantex, native and browser evidence, relevant writer/lease/command and projection paths, and publication differences. No independent test rerun and no operation of the live specimen. Astra supplied the witnessed runs. The review confirmed the final handback changes after the tested commit were documentary and qualification-driver changes, with no runtime product changes. At review, the published semantica-chrysalis and main tips remained unchanged. Verify actual tips anew at execution.
+
+This dispatch grants acceptance, consolidation, publication of the integrated accepted milestone and routine local retirement, not separate promotion of main, remote ref deletion, renewed Gloss implementation or construction of the next feature.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration-before-consolidation" branch="semantica-chrysalis" revision="2cccce3352404ca151ef28b2b2b3e01a6f14ddab"/>
+ <semanticate:baseline role="accepted-editor-root-independence" revision="10b73b260f47b61efcd712460eae32a8e2989f09"/>
+ <semanticate:baseline role="approved-design" revision="a6d3e94fa74cba8f9d08e65376f189b5e4681845"/>
+ <semanticate:baseline role="reviewed-design-return" revision="b5585da4ef2d6fc88da3ad493eb59ce6bfdbffda"/>
+ <semanticate:baseline role="design-approval-and-r1" revision="9d65cfbe4b52952663d7c3c4f4a8d8fec13e10fa"/>
+ <semanticate:baseline role="tested-executable" revision="5c6c87d49b0d99e9985b4505e72249bffc0ed001"/>
+ <semanticate:baseline role="qualification-evidence" revision="085475443a6e847d858060dcc0ceac5cf0facd00"/>
+ <semanticate:baseline role="accepted-candidate-handback" branch="review/conceptual-relationship-and-graph-structure-recovery-i" revision="08de2d0ec0c7f4989326e1cef1da500370046e80"/>
+ <semanticate:artifact role="reviewed-implementation" revision="5c6c87d49b0d99e9985b4505e72249bffc0ed001" path="metamorphosis/chrysalis-i/extensions/gloss-relations.mts"/>
+ <semanticate:artifact role="qualified-evidence" revision="085475443a6e847d858060dcc0ceac5cf0facd00" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/evidence.md"/>
+ <semanticate:artifact role="reviewed-handback" revision="08de2d0ec0c7f4989326e1cef1da500370046e80" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/construction-return.smp"/>
+
+ <semanticate:mandate id="Approval-III" title="Accept IMP-I-035, within the qualified conceptual recovery">
+ <![CDATA[
+Record Human Approval III in the current recovery directory's acceptance.md and this dispatch. Update the implementation register entry IMP-I-035 from submitted to accepted, using existing register conventions and exact executable, evidence and acceptance pins. Preserve the adopted Design I authority and its native vocabulary, guard, grant, history and presentation contracts. DW-078: mark only scoped C relationship authoring and Graph/Structure carrier/projection recovery satisfied by IMP-I-035. Keep the entry open for its remaining separately held obligations (B beyond the Register, F, D3, Z1–Z2, CI-F30, interchange, indexing and later SatelliteBlock/Note questions). Preserve accepted IMP-I-034 and the scoped satisfaction of DW-079. DW-080 remains deferred and gains the specific navigation refinement below.
+
+Acceptance correspondence:
+~~~algorithmica
+A · independent conceptual identity
+  each relationship = its own admitted Document-local leaf
+  exactly one owner placement + required descriptor(source, predicate, target)
+  native provider independent of incident fixture, non-reading
+  endpoint local identity and predicate spelling exact
+  edit/reverse/retarget retains leaf and descriptor identity
+  equal labels or triples do not establish identity equivalence
+  cycles, self-links, explicit parallel edges allowed
+  exact duplicate withheld by default; explicit per-proposal override
+B · approved protected native authoring
+  extension owns authorial semantics and duplicate policy
+  Core checks exact protected effect and actual native integrity
+  actual applicable primitive grants, immutable review, original issuer
+  generic unconfirmed create/set/retirement refused
+  each actual success one reversible owner effect; replay installed images
+  R1 -> same owner and revision do not confer identity of an Open or its authority
+C · independence, retirement and persistence
+  loss/detachment of last source use -> Gloss and conceptual links remain
+  explicit Delete Gloss R -> exact closure, confirmed, reversible;
+     count all incident IDs once, retain peers and unrelated relationships
+  manual Save and fresh independent Open -> same admitted identities and meanings
+D · one local population, three demanded projections
+  Register: find, inspect, edit and author; include unattached
+  Structure: exact paths, shared target identity and finite cycle display
+  Graph: exact selection, labelled arrows, bounded drawing and complete paged fallback
+  concept selection independent of source navigation; separate explicit Reveal
+  unrelated ordinary principal typing -> no unsolicited topology inventory, redraw or write
+  observed bounds are witnesses, not claims about every possible workload or graph
+  release transient observation and view state with demand
+~~~
+
+Retain the actual limitation reported by Astra: R1's real negative attempt in N4 was refused by confirmRelation before command preparation, with otherwise matching owner, authored records and revision 8 at distinct epochs, no publication or changes in either Open, and a fresh A confirmation successful. Actual generic mutation refusals and lawful guarded authoring separately witness native admission. Do not claim that the cross-Open test injected a mismatched private writer token. The independent source review also confirmed original issuer binding through router and lease into writer.
+
+Evidence: four focused native cases N1–N4 (R1 within N4), five matching targeted regression controls, TypeScript, production build and structural validation. One Chrome journey witnessed Register, duplicate captions and unanchored thought, a diamond and cycle through Structure, shared exact selection, Selected and Document Graph, keyboard fallback, separate Beta reveal, manual Save and reload. One ordinary principal insertion with Graph visible produced zero readReferenceInventory, readEdge, drawLocalGraph, captureDocumentForSave, confirmRelation or prepareBlockPropertyChange calls, one ordinary publication and no automatic Save. This is a discriminating local witness, not a latency benchmark or all-workload proof.
+
+Two browser driver corrections resumed the same live journey at the affected checkpoints: selector via combobox role and actual reload. No change to the tested runtime or second journey; corrected combined driver was not rerun as a whole. Preserve that limitation and the originals. No exhaustive bounds, browser portability, nested passage coverage or backward admission claim in hosts missing the production provider. Structural validation alone does not establish behavioural truth.
+
+Independent Algorithmica balance assessment: A–D and R1 express operational identity, admission, history, effect, closure, observation and demand; Semantex expresses interaction and provisional presentation constraints. Prose supplies rationale, correspondence, evidence and limitations. Existing native mechanisms are reused; no need for additional algorithm, architectural platform or construction decision for acceptance. The approved private guard is opt-in, not a universal relationship authoring or Block-representation norm.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="DW-080-Navigation-Refinement" title="Record the nested-passage return selection limitation without construction">
+ <![CDATA[
+Update the existing DW-080 Gloss interface refinement entry in metamorphosis/semantica/deferred.md (anchor dw-080-gloss-interface); retain its original authorial purpose and provenance. Add a specific source-grounded, non-blocking navigation refinement, with a link to the new acceptance record. Do not create a new deferred-work duplicate or a defect-correction commission.
+
+Observation from independent review at tested executable 5c6c87d49b0d99e9985b4505e72249bffc0ed001:
+- metamorphosis/chrysalis-i/mutable/providers/flint-local-references.mts:375–378 resolves a selected target's source to the containing Gloss and opens that Gloss editor when the passage is nested.
+- metamorphosis/chrysalis-i/mutable/providers/flint-gloss.mts:371–378 computes the return selection using reference?.selected or the containing g.id, rather than necessarily the current exact conceptual target in the Local References panel.
+- Thus when navigating the passage of a selected Gloss G located inside another Gloss H, returning from H's native editor may select H or an earlier selection rather than G. This is a source-level potential navigation defect, not an observed/reproduced browser failure. Nested passage navigation was explicitly outside the qualified browser witness. The native graph, relationship identity and persisted content are unaffected by the inferred view-state issue.
+
+~~~algorithmica
+deferred desired refinement (DW-080; no execution authority here)
+  conceptual selection G -> Passages -> deliberate reveal inside Gloss H
+  require exact currently selected G identity captured at point of invocation
+  open exact source-containing H and resolve the requested current passage
+  on return to the same eligible Open and Local References context
+    restore conceptual selection G if still admitted
+    never substitute H merely because it contained the source
+    if G unavailable -> report and clear invalid selection, no guessed namesake
+  selection return is transient presentation only; no authored mutation
+  distinguish from source caret, actual source scope and independent Open identity
+~~~
+
+Reconsider when DW-080 interface refinement is separately commissioned or a demonstrated material navigation failure receives express earlier authority. Do not implement, run a separating experiment, start another design loop, or requalify the current accepted slice here. Keep other interface refinement deferred and continue feature recovery.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Consolidation" title="Consolidate the qualified accepted implementation without changing the product">
+ <![CDATA[
+Use the existing accepted consolidation procedure and current canonical semantica-chrysalis as the integration authority; follow AGENTS.md at 2cccce3352404ca151ef28b2b2b3e01a6f14ddab and applicable Semanticate governance. Confirm actual published tips, exact accepted candidate and current local state before integration. Include the reviewed handback and the acceptance/Nav refinement record, owning Semanticon/Algorithmica/Semantex correspondence, implementation-register disposition and roadmap updates. Reuse accepted design and actual evidence; no redesign or semantic expansion.
+
+~~~algorithmica
+preflight
+  confirm actual protected main; actual integration tip; accepted review tip
+  pin reviewed executable 5c6c87d49b0d99e9985b4505e72249bffc0ed001
+  pin evidence 085475443a6e847d858060dcc0ceac5cf0facd00
+  pin accepted candidate handback 08de2d0ec0c7f4989326e1cef1da500370046e80
+  compare product paths / inputs at tested executable and candidate
+  distinguish the eight/seven-line corrected qualification driver diff from runtime product
+  preserve the original tested revision and reported Chrysalis tree
+    91ef760f7969763b9a1413f5a14660843506d07a
+integrate accepted change and documentary disposition
+  do not replace current integration or lose independent accepted source/evidence
+  qualified runtime product must remain byte-identical to tested executable
+  no new product construction, cleanup or dependency change under this authority
+  if a real conflicting product delta prevents exact correspondence
+    identify affected paths, stop that integration effect, seek scoped disposition
+    do not silently requalify or author an alternative
+validate structural correspondence, changed references and register/roadmap dispositions
+  run existing Semantica structural validation only for integration documentation
+  verify actual links, milestones, exact tested and evidence revision reachability
+  preserve qualification driver corrections as documentary/evidence correspondence
+publish accepted milestone and final integration on semantica-chrysalis
+  descriptive annotated milestone identifies the actual accepted checkpoint
+  preserve published tags and references; no history rewriting
+  verify publication, qualified runtime correspondence and protected main
+  no main promotion, no new general qualification or build/test reruns
+~~~
+
+The prior tested/evidence/handback comparison already locates only the corrected browser driver and documentary changes after executable. Compare the actual runtime product paths rather than claiming the full Chrysalis tree is byte-identical when a qualification driver differs. Record the accepted milestone and final integration exact revisions, and an actual runtime correspondence result. A genuinely incompatible integration effect must be disclosed, not papered over. No additional feature qualification is authorised by this documentary acceptance.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Routine-Retirement" title="Retire eligible obsolete local materialisations in the same return">
+ <![CDATA[
+The Human Architect expressly includes routine retirement. Execute under the existing standing local retirement procedure (AGENTS.md#standing-local-retirement-policy; metamorphosis/verification/editor-root-independence-i/stage-c-consolidation.alg.md#standing-retirement-procedure; Mutable Ephemeral Data Policy I at 2cccce3352404ca151ef28b2b2b3e01a6f14ddab), not a new reclamation programme, manifest gate or approval cycle.
+
+The conceptual recovery play checkout and listener 59192 and earlier Corrected Flint play listener 65188 are candidates for routine release once their accepted work is consolidated/published or expressly superseded and actual operational/dependency/repository checks establish eligibility. Those ports, paths, ownership and tips are historical observations; verify current facts before effect. The earlier accepted specimen has been superseded for this feature's play; the newly accepted review requires no indefinitely running historical specimen. No blanket preservation of either. Re-create historical specimens on demand from verified published intellectual work, rather than indefinitely retaining local builds. A truly current operational need may retain the necessary checkout/listener for that concrete reason only. No obligation to run or manufacture a replacement spectator session.
+
+~~~algorithmica
+at verified acceptance + consolidation + publication
+  identify obsolete local checkout/build/preview/fixture candidates and dependent uses
+  verify actual exact local and published tips, active operations, ownership,
+    source/evidence recovery, shared dependencies and current work
+  eligible superseded local agent listener -> stop exact identified job
+  eligible obsolete generated build, play/test session and disposable fixture -> discard
+  eligible clean idle local worktree -> ordinary Git removal
+  redundant unattached local branch -> safe ordinary deletion; refusal means keep
+  do not delete remote refs/tags or run force, blanket cleanup, pruning, LFS or rewrite
+  never traverse shared dependency links, protected checkouts or unrelated files
+  unresolved genuine operational/path/ownership/repository safety concern
+    -> hold only affected item, concrete reason and trigger; continue safe work
+  no data-based preservation hold, no extra local batch approval
+
+ALL Mutable OS data at this stage -> ephemeral
+  all Cabinets, Documents, vaults, sessions, databases, indexes, fixtures and logs
+  authored by human or agent, imported, unique, modified, saved or unsaved -> same
+  obsolete data -> discard by exact provenance without content appraisal
+  no Save, export, archive, backup, relocation, preservation receipt or new permission
+  original Codex backups elsewhere and unrelated files -> outside scope
+  retain repository source, semantic records, useful qualification evidence,
+     actual current operational dependencies under existing rules
+  product runtime Save/Undo/Redo/persistence semantics unchanged
+
+report actual effects
+  same-volume free space before/after, separate allocation estimates where measured
+  paths/refs/listeners actually retired, actual remaining holds and why
+  protect canonical repository, main, integration and published recovery pins
+  no remote-storage claim inferred from local branch counts
+~~~
+
+Do not resurrect the superseded "unique authorial material" retention category, inspect Mutable data for value, ask further data-disposition permission or preserve ephemeral Cabinet files privately. Source/evidence correspondence in Git is not a mandate to preserve disposable test Cabinets or temporary logs. Do not repeat the prior workspace inventory exercise beyond the checks needed for eligible retirement. No separate batch gate for routine eligible local effects. Preserve remote branches by default; the earlier R32–R34 exceptions granted no standing remote deletion authority.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Feature-Recovery-Handback" title="Return once and move onward">
+ <![CDATA[
+Publish the acceptance, integrated result and compact reciprocal Semanticate return. Report exact milestone and final integration, unchanged qualified runtime, existing structural validation, IMP-I-035 accepted, C within DW-078 satisfied, remaining DW-078 held, DW-079 still satisfied within its accepted scope and DW-080 updated/deferred. Include actual retirement effects or specific unresolved safety holds and confirm the published protected main. No new correction, qualification, housekeeping programme or further approval for eligible routine local retirement.
+
+Update the existing roadmap to reflect completed scoped conceptual relationship and Graph/Structure recovery and the next separately commissioned further SatelliteBlock recovery. Use already recovered historical evidence, especially the remaining Note/SatelliteBlock questions and existing deferred register, to identify the next bounded feature in the handback. Do not silently grant construction of new UI, reactive labels, broad marginality, ontology, Folio or Note contracts. No repeat Gloss genealogy, no reopening accepted independent editor or conceptual relationship work. The next feature's material requirements and design receive their normal scoped authority; return ready to proceed, not proposing more housekeeping. LFG!
+ ]]></semanticate:mandate>
+
+</semanticate:commission>
