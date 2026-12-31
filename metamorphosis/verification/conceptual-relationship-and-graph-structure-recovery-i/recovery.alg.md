@@ -1,10 +1,10 @@
 # Local References · Design I
 
-[Approval I and scope](commission.smp#Purpose) · [Presentation](presentation.stx) · [Authorised checks](qualification.md). [Human Approval II and R1](construction.smp) against semantica-chrysalis `2cccce3352404ca151ef28b2b2b3e01a6f14ddab`. Historical source links below resolve at the design pin. [Construction evidence and actual caller timeline](evidence.md) cover the submitted product.
+[Approval I and scope](commission.smp#Purpose) · [Presentation](presentation.stx) · [Authorised checks](qualification.md). [Human Approval II and R1](construction.smp) against semantica-chrysalis `2cccce3352404ca151ef28b2b2b3e01a6f14ddab`. Historical source links below resolve at the design pin. [Construction evidence and actual caller timeline](evidence.md) cover the [accepted scope](acceptance.md#accepted-scope).
 
 **Approved.** A reader can connect two admitted Glosses in one Document, change the connection and follow either direction. One thought can participate through many paths, even without a passage. Only deliberate authoring changes the Document. [Prior I](../gloss-mode-local-references-i/approval-i.smp), [II and R](../gloss-mode-local-references-i/approval-ii.smp#DeliberateDeletionAndRelations) and [accepted native authoring](../editor-root-independence-i/acceptance.md) stand.
 
-**Approved for construction.** Implement the production vocabulary, internal writer guard, primitive grants, comparison and bounded interaction below. These decisions leave the public SDK and wire schema intact. They add native provider keys and a private Core admission rule. The original proposal remains at a6d3e94fa74cba8f9d08e65376f189b5e4681845.
+**Accepted in scope.** Retain the production vocabulary, internal writer guard, primitive grants, comparison and bounded interaction below. These decisions leave the public SDK and wire schema intact. They add native provider keys and a private Core admission rule. The original proposal remains at a6d3e94fa74cba8f9d08e65376f189b5e4681845.
 
 ## A · Give each connection its own identity
 
@@ -214,7 +214,7 @@ Reuse [role events](https://github.com/argimenes/mutable-os/blob/a6d3e94fa74cba8
 
 [Earlier C1–2 and C3–5](../gloss-mode-local-references-i/decisions.md#L80-L81) retain exact edits, endpoint diagnostics, shared navigation and readable text. This commission narrows the B dependency to one Register. No import recovery. [Historical limits](../gloss-mode-local-references-i/README.md#L34) inform explicit omissions. Document view includes isolated nodes. Use native text selection and browser copy. The approved initial budgets and single-hop neighbourhood keep this first diagram small.
 
-[DW-078](../../semantica/deferred.md#dw-078-satellite-follow-on) reopens only C and its carrier for the present review. [DW-079](../../semantica/deferred.md#dw-079-native-draft-admission) and [IMP-I-034](../../semantica/implementation-register.xml#IMP-I-034) retain their existing scope. [DW-080](../../semantica/deferred.md#dw-080-gloss-interface) stays deferred under the [roadmap](../../specifications/chrysalis-i/roadmap.md#L190). No register closure or accepted Semanticon change at this gate.
+[DW-078](../../semantica/deferred.md#dw-078-satellite-follow-on) is satisfied for C and its carrier only. [DW-079](../../semantica/deferred.md#dw-079-native-draft-admission) and [IMP-I-034](../../semantica/implementation-register.xml#IMP-I-034) retain their existing scope. [DW-080](../../semantica/deferred.md#dw-080-gloss-interface) stays deferred under the [roadmap](../../specifications/chrysalis-i/roadmap.md#conceptual-recovery-i), including [nested passage return](acceptance.md#nested-passage-return).
 
 ## Glossary
 

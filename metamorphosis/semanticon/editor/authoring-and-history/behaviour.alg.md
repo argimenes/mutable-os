@@ -207,7 +207,7 @@ on admitted annotation -> ordinary native draft journal only
 
 ## Confirm one local conceptual relationship
 
-[Approved B and R1](../../../verification/conceptual-relationship-and-graph-structure-recovery-i/recovery.alg.md) · [Authority](../../../verification/conceptual-relationship-and-graph-structure-recovery-i/construction.smp#R1-Confirmation-Isolation)
+[IMP-I-035 · scoped acceptance](../../../verification/conceptual-relationship-and-graph-structure-recovery-i/acceptance.md#accepted-scope) · [Approved B and R1](../../../verification/conceptual-relationship-and-graph-structure-recovery-i/recovery.alg.md) · [Authority](../../../verification/conceptual-relationship-and-graph-structure-recovery-i/construction.smp#R1-Confirmation-Isolation)
 
 ~~~algorithmica
 confirm one reviewed directed edge in the issuing invocation

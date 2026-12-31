@@ -164,6 +164,7 @@
       d:deletion="Preview the selected Gloss, children, uses and dependent relationships with required ends and retained peers. Cancel or confirm that complete plan once. A changed or unsupported plan requires new review."
       d:retirement="Keep editing returns to the live draft authoring target, falling back to draft Text or Insert Text. Hide and withdrawal release presentation. Resume retains the graph in this Window. Reconfirm unchanged source or review a new selection. Confirm terminal loss and block unresolved discard."
       d:work="explicit demand only, existing Standoff paint and native child editors"/>
+  <!-- IMP-I-035 accepted. Nested passage return selection stays deferred under DW-080. -->
   <d:interaction name="localReferences" source="../../../verification/conceptual-relationship-and-graph-structure-recovery-i/presentation.stx"
       d:sequence="Open Local References from the Gloss toolbar without a passage. Choose by ID in Register, Structure or Graph. Review the directed effect before confirmation. Passages then Reveal passage navigates separately."
       d:ownership="One selected Gloss per invocation. Roots, filters, expansion, diagram and paged text are transient. Deliberately repeated statements keep separate edge IDs."

@@ -188,3 +188,10 @@ Foundation consolidation requalifies the one-owner transaction, actor lease, pro
 ## 30 December 2026 · Editor Root Independence
 
 [Human Approval III](../../verification/editor-root-independence-i/acceptance.md) covers basic Gloss authoring. After [batch disposition and reclamation](../../verification/editor-root-independence-i/approval-iii-and-consolidation-i.smp#Reclamation-Gate), commission conceptual relationship and Graph/Structure recovery next. Further SatelliteBlocks follow separately. DW-080 remains deferred.
+
+<a id="conceptual-recovery-i"></a>
+## 31 December 2026 · Conceptual relationships and local navigation
+
+[Human Approval III · IMP-I-035](../../verification/conceptual-relationship-and-graph-structure-recovery-i/acceptance.md) completes scoped C in [DW-078](../../semantica/deferred.md#dw-078-satellite-follow-on). Native directed relationships and the Register, Structure and Graph share one Document population. The remaining SatelliteBlock work stays held. [DW-080](../../semantica/deferred.md#dw-080-gloss-interface) retains interface refinement including nested passage return.
+
+Next is separately commissioned SatelliteBlock recovery. Start with the [NoteBlock distinction](../../verification/satellite-block-reconsideration-i/ontology.alg.md#five-whats) and the [existing contextual Note specimen](../../verification/context-menu-i-design/design.md#contextual-authoring-specimens). The bounded candidate is DW-018, creating a Note with its first source association in one contextual submission. Determine eligible ownership, anchor and history from the existing Note contracts. Keep DW-008 coupled retirement a separate question. No construction, placement policy, generated labels or other interaction design is authorised here.

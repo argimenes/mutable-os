@@ -3,8 +3,9 @@
      ../../ontology/glossary.md#term-segment identifies a part of a source association.
      ../../ontology/glossary.md#concept-document owns the Glosses and their connections. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:gloss"
- id="LocalReferencesI" status="Human Approval II with R1, implementation submitted" lifetime="one invocation on one permitted Open">
+ id="LocalReferencesI" status="Human Approval III, scoped recovery with R1" lifetime="one invocation on one permitted Open">
  <stx:declarations>
+  <d:source role="accepted scope and deferred nested return" href="acceptance.md"/>
   <d:source role="approved outcomes" href="commission.smp#LocalReferences"/>
   <d:source role="implementation" href="../../chrysalis-i/mutable/providers/flint-local-references.mts"/>
   <d:source role="directed diagram" href="../../chrysalis-i/mutable/providers/flint-local-graph.mts"/>
