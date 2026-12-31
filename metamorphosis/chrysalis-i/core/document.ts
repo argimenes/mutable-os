@@ -730,7 +730,8 @@ export class DocumentWriter<Scope extends string | null = string> {
     recordHandles?: Parameters<StandoffCatalogue['prepareAssemblyStandoff']>[2],
     first?: import('../sdk.ts').AssemblyPropertySeed,
   ) {
-    if (!this.#semanticAuthoring && drafts.length) throw Error('Semantic authoring disabled');
+    // An unformatted joint point still authors Standoff on the active source.
+    if (!this.#semanticAuthoring && (drafts.length || first?.owner.kind === 'block')) throw Error('Semantic authoring disabled');
     return this.#catalogue.prepareAssemblyStandoff(drafts, block => {
       const editor = findNewEditor(block);
       const state = editor && this.#byEditor.get(editor);

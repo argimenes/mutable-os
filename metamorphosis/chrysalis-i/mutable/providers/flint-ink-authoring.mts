@@ -50,6 +50,7 @@ function labelField(host: HTMLElement, text: string, control: HTMLInputElement |
 export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, lifetime: AbortSignal) {
   const panel = appendElement('details', toolbar);
   appendElement('summary', panel, 'Ink authoring');
+  tabs.notes.mountReview(panel);
   const status = appendElement('output', panel);
   status.setAttribute('role', 'status');
   const body = appendElement('div', panel);

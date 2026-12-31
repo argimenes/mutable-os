@@ -7,7 +7,6 @@ import type {
   AssemblyPropertySeed,
   CompositionSeed,
   InstalledVocabulary,
-  WriterPrimitive,
   Ref,
 } from '../sdk.ts';
 import type { CommandRegistry } from '../application/command-contracts.mts';
@@ -19,15 +18,7 @@ import { gloss, validType } from './gloss.mts';
 
 const text = 'core/text@1',
   container = 'core/container@1';
-const styles = new Set(['core/bold@1', 'core/italic@1']);
-/** Reject unexplained authored slots before any constructor can project them away. */
-function exact(record: object, fields: string[], path: string) {
-  if (!record || Array.isArray(record) || ![Object.prototype, null].includes(Object.getPrototypeOf(record)))
-    throw Error('Invalid ' + path);
-  for (const key of Reflect.ownKeys(record))
-    if (typeof key !== 'string' || !fields.includes(key))
-      throw Error('Unsupported ' + path + '.' + String(key));
-}
+import {exact, captureCommand, translateStyles, styles} from './composition-emphasis.mts';
 /** Keep G's only descriptor native. Descendants have no transferable descriptors. */
 function admit(block: CompositionSeed, root: boolean) {
   exact(block, ['id', 'type', 'settings', 'properties', ...(block.type === text ? ['text'] : [])], block.id);
@@ -50,49 +41,6 @@ function admit(block: CompositionSeed, root: boolean) {
         throw Error('Unsupported descriptor ' + descriptor.type);
     }
   }
-}
-/** Capture only the exact original annotation fields. Reading own data
- * descriptors keeps getters out of validation and retains hidden evidence. */
-function captureFields<T extends object>(raw: T, keys: (keyof T & string)[], path: string): T {
-  exact(raw, keys, path);
-  const copy = {} as T;
-  for (const key of keys) {
-    const field = Object.getOwnPropertyDescriptor(raw, key);
-    if (!field || !('value' in field)) throw Error('Expected own data field ' + path + '.' + key);
-    copy[key] = field.value;
-  }
-  return copy;
-}
-
-/** Admit each original extent before detaching its scalar gaps. Non-annotation
- * operations keep their shallow capture. Never use a getter to select the policy. */
-function captureCommand(cmd: WriterPrimitive): WriterPrimitive {
-  const kind = Object.getOwnPropertyDescriptor(cmd, 'kind')?.value;
-  if (typeof kind !== 'string') throw Error('Expected an explicit draft operation');
-  if (kind !== 'annotate' && kind !== 'annotateMany') {
-    const detached = { ...cmd };
-    if (detached.kind !== kind) throw Error('Draft operation changed during admission');
-    return detached;
-  }
-  const annotation =
-    kind === 'annotate'
-      ? captureFields(
-          cmd as Extract<WriterPrimitive, { kind: 'annotate' }>,
-          ['kind', 'type', 'start', 'end'],
-          'annotation',
-        )
-      : captureFields(
-          cmd as Extract<WriterPrimitive, { kind: 'annotateMany' }>,
-          ['kind', 'type', 'ranges'],
-          'annotation',
-        );
-  if (annotation.kind !== kind) throw Error('Annotation changed during admission');
-  if (!styles.has(annotation.type)) throw Error('Unsupported annotation ' + annotation.type);
-  if (annotation.kind === 'annotateMany')
-    annotation.ranges = Array.from(annotation.ranges, (range) =>
-      captureFields(range, ['start', 'end'], 'range'),
-    );
-  return annotation;
 }
 type Image = ReturnType<ReturnType<typeof createCompositionHolder>['capture']>;
 type Plan = Assembly & { kind: 'assemble' };
@@ -119,35 +67,7 @@ function translate(image: Image, parent: string, index: number) {
     place.push({ child: target(edge.to), parent: target(edge.from), role: edge.role, index: offset });
     positions.set(edge.from, offset + 1);
   }
-  const headers = new Set<number>(),
-    segments = new Set<number>();
-  const standoff = image.properties.map((p): AssemblyPropertySeed => {
-    const [s] = p.segments;
-    if (
-      headers.has(p.id) ||
-      p.document !== null ||
-      !styles.has(p.type) ||
-      p.value !== true ||
-      Object.keys(p.meta).length ||
-      p.owner.kind !== 'block' ||
-      p.segments.length !== 1 ||
-      segments.has(s.id) ||
-      p.owner.block !== s.block ||
-      s.anchor.kind !== 'range' ||
-      s.anchor.start >= s.anchor.end
-    )
-      throw Error('Unsupported native Property ' + p.id);
-    headers.add(p.id);
-    segments.add(s.id);
-    const block = target(s.block);
-    return {
-      type: p.type,
-      owner: { kind: 'block', block },
-      value: true,
-      meta: {},
-      segments: [{ block, order: s.order, anchor: s.anchor }],
-    };
-  });
+  const standoff = translateStyles(image, target);
   return { id, plan: { kind: 'assemble' as const, create, place, standoff } };
 }
 /**

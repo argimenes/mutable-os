@@ -362,7 +362,7 @@ export function createResidentLease(
         /** An assembly with a text truncation consumes edit authority as well as the structural
          * grant. Recheck both immediately before installation. */
         bindDependentEffect(plan, resource, resident.epoch, revision);
-        const changedSources = bindReferenceStage(plan, resident.epoch);
+        const changedSources = bindReferenceStage(plan, resident.epoch, resource, revision);
         function requireCurrentAssemblyGrants() {
           // The owner stages exact binding changes. A plain retirement
           // consumes only structure and never requests speculative grants.

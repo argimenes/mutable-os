@@ -19,6 +19,7 @@
     <d:source role="window and Cabinet tree" href="../../../chrysalis-i/mutable/providers/flint-window.mts"/>
     <d:source role="document participation and tabs" href="../../../chrysalis-i/mutable/providers/flint-tabs.mts"/>
     <d:source role="split layout" href="../../../chrysalis-i/mutable/providers/flint-panes.mts"/>
+    <d:source role="DW-018 contextual Note" href="../../../verification/satellite-block-contextual-note-creation-i/presentation.stx#ContextualNoteI"/>
     <d:source role="Ink authoring" href="../../../chrysalis-i/mutable/providers/flint-ink-authoring.mts"/>
     <d:source role="mounted Edition and contextual source" href="../../../chrysalis-i/extensions/edition.mts"/>
     <d:source role="Text context and Entity link admission" href="../../../chrysalis-i/mutable/providers/flint-context-menu.mts"/>
@@ -56,6 +57,7 @@
           <d:StatusRegion live="polite" stx:bind-text="binding.status"/>
         </d:Disclosure>
         <d:Disclosure label="Ink authoring" d:refresh="explicit open or authoring action">
+          <stx:when test="ink.heldNoteOutsideMenu"><d:Button label="Review held Note" operation="reviewHeldNote"/></stx:when>
           <d:StatusRegion stx:bind-text="ink.status"/>
           <d:Select label="Ink Block" stx:bind-items="ink.blocks" stx:bind-value="ink.target"/>
           <d:Button label="Refresh Blocks"/>
@@ -153,6 +155,12 @@
       </d:SplitLayout>
     </d:Window>
   </stx:presentation>
+  <d:interaction name="createLinkedNote" source="flint-context-menu.mts / flint-notes.mts"
+      d:gesture="Create and link Note… on eligible Page Text point, even before any Note exists"
+      d:sequence="choose edge and affinity, compose native Text, submit one protected joint edit"
+      d:withdrawal="preserve authored draft in this Window, require fresh nomination in original Open"/>
+  <d:interaction name="reviewHeldNote" source="flint-ink-authoring.mts / flint-notes.mts"
+      d:sequence="inspect read-only independent content, close review or explicitly discard eligible work"/>
   <d:interaction name="openEntityLink" source="flint.mts / flint-tabs.mts / flint-context-menu.mts / context-menu.mts"
       d:sequence="restore the current pane position; resolve its mounted Text callback; capture directed selection and exact native revision; present the existing contextual Entity Linking Window directly"
       d:ownership="the selected Document Editor owns native writing and history; ELW owns query and preview; successful link joins normal Undo/Redo and dirty tracking; Save remains manual"

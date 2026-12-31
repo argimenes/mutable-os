@@ -149,6 +149,10 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
   pane: HTMLElement, show: ShowMenu, presentation: {
     /** Geometry and formatting preview from this mounted occurrence. */
     inspection?: PresentationInspection;
+    /** Window-owned draft survives dismissal of this occurrence. */
+    notes: ReturnType<typeof import('./flint-notes.mts').createFlintNotes>;
+    /** Only the current tab can nominate a new source point. */
+    activeNoteSource(): boolean;
     /** Edition's logical scope and already mounted preview surface. */
     walk(root: Ref): ReturnType<typeof import('../../extensions/edition.mts').walkOwnedEditionBlocks>;
     surfaceFor(block: string): TextSurface | undefined;
@@ -356,6 +360,13 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
           entityLinkControl(),
         ] });
       } else {
+        const createNote = presentation.notes.control(lease, source, hit, () => {
+          signal.throwIfAborted();
+          if (!presentation.activeNoteSource() || pane.hidden || surface.composing() ||
+              !isFlintTextVisible(element) || lease.revision !== revision)
+            throw Error('Choose a current Note source.');
+        }, installed => { restorableRevision = installed; });
+        if (createNote) items.push(createNote);
         const notes = createInkDrawerProviders(ctx).anchors(lease, source);
         if (notes.length) items.push({ id: 'ink/link-note', label: 'Link existing note…', glyph: 'link', kind: 'panel',
           prepare(host, scope) {

@@ -288,9 +288,9 @@ export function flintDefinition(
       const instance = tabs.instance;
       return {
         ...instance,
-        dirty: () => gloss.dirty() || !!instance.dirty?.(),
-        closeRevision: closing => JSON.stringify([instance.closeRevision?.(closing),gloss.closeRevision()]),
-        canClose: async (closing,reason) => gloss.canClose() && (await instance.canClose!(closing,reason)),
+        dirty: () => tabs.notes.dirty() || gloss.dirty() || !!instance.dirty?.(),
+        closeRevision: closing => JSON.stringify([instance.closeRevision?.(closing),gloss.closeRevision(), tabs.notes.closeRevision()]),
+        canClose: async (closing,reason) => tabs.notes.canClose() && gloss.canClose() && (await instance.canClose!(closing,reason)),
       };
     },
   };

@@ -1538,3 +1538,23 @@ footer {
 .local-references input { width: min(340px, 90%); }
 .local-references .local-edge, .local-references .local-step { padding: 6px 0 6px 12px; margin-top: 5px; border-left: 2px solid #9bad9d; }
 .local-references svg { display: block; width: 100%; }
+
+/* Contextual Ink authoring stays inside the menu's existing viewport bounds.
+   The native flow owns wrapping and the ordinary Standoff projection. */
+.context-menu .ink-note-composer {
+  width: min(330px, calc(100vw - 42px));
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ink-note-composer select { width: 100%; min-width: 0; }
+.ink-note-draft.folio {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 6em;
+  max-height: 32vh;
+  overflow-wrap: anywhere;
+}
+.ink-note-draft .tools:not(:empty), .ink-note-draft output:not(:empty) { display: block; }
+.ink-note-draft .tools button { font-size: 12px; padding: 3px 5px; }
+.ink-note-draft .flow { min-height: 2.8em; cursor: text; }

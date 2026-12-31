@@ -7,6 +7,7 @@
  * [Occurrence](../../../ontology/glossary.md#term-occurrence) — an independently mounted Document view.
  * [Workspace](../../../ontology/glossary.md#term-workspace-layout) — owner of durable participation routes.
  */
+import { createFlintNotes } from './flint-notes.mts';
 import type {
   ParticipantResources,
   ResourceClient,
@@ -147,6 +148,7 @@ export function createFlintTabs(
   // Installed vocabulary belongs to the resource composition. Existing
   // delivered clients can retain their presenters during Gateway replacement.
   const registry = resources.media.registry;
+  const notes = createFlintNotes(registry, ctx.signal);
   const pivot = createFlintPivot(ctx);
   const showMenu = createContextMenu(reading.ownerDocument, ctx.signal, pivot.conceal);
   /** One callback per eligible mounted native Text. Weak keys and surface
@@ -182,7 +184,8 @@ export function createFlintTabs(
             bindTextSurface: (surface, inspection) => {
               if (inspection) pivot.remount(element, surface, inspection);
               const invoke = bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
-                inspection,
+                inspection, notes,
+                activeNoteSource: () => active?.view === mounted,
                 holdContextSpace: pivot.hold,
                 pivotControls: (hit, pointer) => inspection && ctx.discover().some(item => item.key === 'mutable/pivot@1')
                   ? pivot.controls({ lease, pane: element, bound: () => !!client?.blockBindingScope,
@@ -584,7 +587,7 @@ export function createFlintTabs(
     },
     insertBinding: () => bindings.insert(current().file.client),
     duplicateBlock: () => bindings.duplicate(current().file.client),
-    registry,
+    registry, notes,
     onGlossWithdrawal(release:()=>void) {
       withdrawGloss=release;
       return () => { if (withdrawGloss===release) withdrawGloss=undefined; };

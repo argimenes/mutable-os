@@ -12,15 +12,8 @@ import { editionProperties, readableTypes } from '../../media/vocabulary.mjs';
 import type { KnowledgeRecord } from '../knowledge-contracts.mts';
 import type { AnnotationDrawerContribution, AnnotationDrawerProviders } from './annotation-drawer-contracts.mts';
 
-/** Resolve the nearest source Page without enumerating the Document. */
-export function inkNotePage(lease: Resource, source: Ref) {
-  let candidate: Ref | undefined = source;
-  while (candidate) {
-    if (lease.type(candidate) === inkBlocks.page) return candidate;
-    candidate = lease.parent(candidate)?.parent;
-  }
-}
-
+import { inkNotePage } from '../../extensions/ink-note-composition.mts';
+export { inkNotePage };
 /** Same-Page note association used by both Ink controls and this Instrument. */
 export function mayAssociateInkNote(lease: Resource, source: Ref, note: Ref) {
   const page = inkNotePage(lease, source);

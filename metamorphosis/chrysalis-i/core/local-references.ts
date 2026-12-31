@@ -136,7 +136,24 @@ export function proveLocalRecord(
 
 /** Prepared instructions are reachable only through the registered provider,
  * the command router's detached copy and the invoking lease, in that order. */
+interface JointPoint {
+  /** Private extension submission, never a public Assembly option. */ kind: 'point';
+  /** Exact dispatching Resource, held only through admission. */ issuer: object;
+  /** Original resident load. */ epoch: string;
+  /** Receiver revision at nomination. */ revision: number;
+  /** Closed provider image, detached before handing the command to the router. */ expected: Assembly;
+  /** Active Text ID. */ source: string;
+  /** Nearest eligible owner ID. */ page: string;
+  /** Installed owner type. */ pageType: string;
+  /** Installed edge container type. */ groupType: string;
+  /** Installed individual Text type. */ textType: string;
+  /** Permitted owning roles for this provider. */ roles: readonly string[];
+  /** Selected owning role. */ role: string;
+  /** Registered point annotation. */ annotation: string;
+  /** Single active placement bound to the fresh individual. */ seed: AssemblyPropertySeed;
+}
 type Intent =
+  | JointPoint
   | {
       kind: 'first';
       /** Captured resident identity. */ epoch: string;
@@ -319,7 +336,9 @@ export function detachLocalIntent(from: object, to: object) {
     const witness = takeInstallation(from as Assembly);
     if (witness) submissions.set(to, witness);
     instructions.delete(from);
-    instructions.set(to, structuredClone(intent));
+    // The point provider froze its private image. Cloning a lease would
+    // lose the very identity that distinguishes sibling actor grants.
+    instructions.set(to, intent.kind === 'point' ? intent : structuredClone(intent));
   }
 }
 /** Native mutation participants supplied by the writer, checked at the last
@@ -354,10 +373,19 @@ export function captureAssemblyForProof(request: Assembly): Assembly {
   return plan;
 }
 /** Bind a registered operation to the current lease before entering the writer. */
-export function bindReferenceStage(plan: Assembly, epoch: string) {
+export function bindReferenceStage(plan: Assembly, epoch: string, issuer: object, revision: number) {
   const intent = instructions.get(plan);
   if (!intent) return;
   instructions.delete(plan);
+  if (intent.kind === 'point') {
+    if (intent.issuer !== issuer || intent.epoch !== epoch || intent.revision !== revision)
+      throw Error('Wrong joint point issuer');
+    // Compare the complete detached request before captureAssemblyForProof
+    // projects just the structural fields. Even an extra focus is significant.
+    if (!equalSemanticValues(plan as unknown as import('../sdk.ts').JsonValue,
+        intent.expected as unknown as import('../sdk.ts').JsonValue))
+      throw Error('Changed joint point plan');
+  }
   if (intent.kind === 'first' && intent.epoch !== epoch) throw Error('Expired source Open');
   const stage: ReferenceStage = { intent, joint: submissions.has(plan), changed: new Set() };
   stages.set(plan, stage);
@@ -440,6 +468,49 @@ function proveJointPlacement(
   }
 }
 
+/** Check the exact staged point path against active ownership under the
+ * writer revision guard. The normal structure pass proves fresh identities,
+ * endpoint rules and slots. The Standoff pass checks the scalar anchor. */
+function proveJointPoint(plan: Assembly, proof: JointPoint, local: (id: string) => GraphNode) {
+  const source = local(proof.source);
+  let page = source.links.membership?.parent;
+  if (!source.def.capabilities.includes('standoff.text') || page?.def.key === proof.groupType)
+    throw Error('Ineligible point source');
+  while (page && page.def.key !== proof.pageType) page = page.links.membership?.parent;
+  if (!page || page.ref.id !== proof.page || !proof.roles.includes(proof.role))
+    throw Error('Point owner changed');
+
+  const existing = page.links.outgoing.get(proof.role)?.[0];
+  const group = existing && local(existing.id);
+  const created = plan.create ?? [];
+  const note = created.at(-1);
+  const destination = plan.place.at(-1);
+  const groupId = existing?.id ?? created[0]?.id;
+  const slot = group?.links.outgoing.get('content')?.length ?? 0;
+  if (group) {
+    const membership = group.links.membership;
+    if (group.def.key !== proof.groupType || membership?.parent !== page || membership.role !== proof.role)
+      throw Error('Point group changed');
+  } else {
+    const edge = plan.place[0];
+    if (created[0]?.type !== proof.groupType || edge?.child !== groupId ||
+        edge.parent !== page.ref.id || edge.role !== proof.role || edge.index !== 0)
+      throw Error('Invalid new point group');
+  }
+  const seed = proof.seed, [part] = seed.segments;
+  if (!note || note.type !== proof.textType || typeof note.text !== 'string' ||
+      !destination || destination.parent !== groupId || destination.role !== 'content' ||
+      destination.index !== slot || destination.child !== note.id ||
+      created.length !== (existing ? 1 : 2) || plan.place.length !== created.length ||
+      plan.truncate || plan.retire || !plan.standoff ||
+      seed.type !== proof.annotation || seed.value !== note.id || seed.owner.kind !== 'block' ||
+      seed.owner.block !== proof.source || seed.segments.length !== 1 ||
+      part.block !== proof.source || part.order !== 0 || part.anchor.kind !== 'point' ||
+      plan.standoff.some(p => p.owner.kind !== 'block' || p.owner.block !== note.id ||
+        p.segments.length !== 1 || p.segments[0].block !== note.id || p.segments[0].anchor.kind !== 'range'))
+    throw Error('Invalid joint point placement');
+}
+
 /** Recompute ownership and incident closure under the writer guard. No
  * caller callback or user-supplied list decides what may disappear. */
 export function proveAssemblyReferences(
@@ -482,6 +553,13 @@ export function proveAssemblyReferences(
     if (stage) throw Error('Mixed guarded command');
     const guardedStage: ReferenceStage = { guarded, intent: { kind: 'guarded' }, joint: false, changed: new Set<string>() };
     return guardedStage;
+  }
+  if (intent?.kind === 'point' && stage) {
+    if (!stage.joint) throw Error('Missing joint point witness');
+    proveJointPoint(plan, intent, local);
+    stage.first = intent.seed;
+    stage.changed.add(intent.source);
+    return stage;
   }
   if (intent?.kind === 'first' && stage) {
     if (stage.joint) {

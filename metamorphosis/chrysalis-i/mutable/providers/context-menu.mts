@@ -24,7 +24,11 @@ export type ContextControl = ControlLabel & (
   | { readonly kind: 'instrument'; /** Prepare a source-bound child without displacing the menu on refusal. */
       open(host: ContextInstrumentHost): void }
   | { readonly kind: 'panel'; /** Mount native draft controls; return the explicit submit action. */
-      prepare(host: HTMLFormElement, scope: AbortSignal): { apply(): unknown; label: string } }
+      prepare(host: HTMLFormElement, scope: AbortSignal): { apply(): unknown; label: string;
+        /** Optional draft-owned availability and return to this live parent. */
+        bindActions?(apply: HTMLButtonElement, cancel: HTMLButtonElement): void;
+        /** Reapply draft availability after the host releases its submit lock. */
+        afterRefusal?(): void } }
   | { readonly kind: 'group' | 'segment'; readonly direction?: 'row' | 'column'; readonly items: readonly ContextControl[] }
   | { readonly kind: 'info' | 'separator' }
 );
@@ -445,12 +449,18 @@ export function createContextMenu(document: Document, owner: AbortSignal, visibi
           const apply = document.createElement('button'); apply.type = 'submit'; apply.textContent = prepared.label;
           controls.append(cancel, apply);
           form.append(controls);
+          prepared.bindActions?.(apply, cancel);
           form.addEventListener('submit', event => {
             event.preventDefault();
             if (apply.disabled || scope.aborted) return;
             apply.disabled = true;
             void Promise.resolve().then(() => { scope.throwIfAborted(); return prepared.apply(); })
-              .then(() => closeMenu(true), error => { apply.disabled = false; publishFailure(node, error); });
+              .then(() => closeMenu(true), error => {
+                if (scope.aborted) return;
+                apply.disabled = false;
+                prepared.afterRefusal?.();
+                publishFailure(node, error);
+              });
           }, { signal: events.signal });
           node.append(form);
         } else for (const item of items) renderControl(node, item, surface);
