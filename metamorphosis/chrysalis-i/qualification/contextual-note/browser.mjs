@@ -68,8 +68,10 @@ export async function journey(page, url, cabinet) {
   const focused = (locator) => locator.evaluate((el) => el === document.activeElement);
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  async function open() {
+  async function open(restoring = false) {
     await page.locator('#notice').filter({ hasText: 'Cabinet open' }).waitFor();
+    // Reload can restore the same tab after Cabinet readiness. Avoid racing it.
+    if (restoring) await flow.waitFor({timeout: 2500}).catch(() => {});
     if (!(await flow.isVisible()))
       await page.locator('.tree button').filter({ hasText: name }).first().click();
     await flow.waitFor();
@@ -85,6 +87,9 @@ export async function journey(page, url, cabinet) {
   async function inspect() {
     assert.equal(await note.textContent(), phrase);
     assert.equal(await flow.textContent(), principal);
+    // After restoration the toolbar needs this occurrence as the active
+    // editing target. Activate it before placing the exact gap again.
+    await flow.click();
     await select(flow, 9);
     await button(page, 'Annotations…').click();
     const drawer = page.getByRole('region', { name: 'Annotations', exact: true });
@@ -109,16 +114,17 @@ export async function journey(page, url, cabinet) {
   await page.keyboard.type(phrase);
   await select(draft, 0, 7);
   await button(panel, 'Mark Bold').click();
-  const bold = () =>
-    draft.evaluate((el) => {
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      return Number(getComputedStyle(walker.nextNode().parentElement).fontWeight) >= 600;
-    });
-  assert.ok(await bold());
+  // Projection can publish on the next frame. Check the exact rendered run,
+  // independent of empty Text nodes left at a selection boundary.
+  const waitForBold = (expected) => page.waitForFunction(wanted =>
+    [...document.querySelectorAll('.ink-note-draft .flow *')].some(
+      node => node.textContent === 'Compare' && Number(getComputedStyle(node).fontWeight) >= 600
+    ) === wanted, expected);
+  await waitForBold(true);
   await button(panel, 'Undo').click();
-  assert.equal(await bold(), false);
+  await waitForBold(false);
   await button(panel, 'Redo').click();
-  assert.ok(await bold());
+  await waitForBold(true);
   const { result } = await cdp.send('Profiler.takePreciseCoverage');
   await cdp.send('Profiler.stopPreciseCoverage');
   await cdp.detach();
@@ -160,7 +166,7 @@ export async function journey(page, url, cabinet) {
   assert.equal(await affinity.inputValue(), 'before');
   await placement.selectOption(inkNoteEdges[1]);
   assert.equal(await draft.textContent(), phrase);
-  assert.ok(await bold());
+  await waitForBold(true);
   console.log('Cancel, opener and source focus, fresh nomination, retained Bold and affinity');
   await button(panel, 'Commit').click();
   await panel.waitFor({ state: 'detached' });
@@ -196,13 +202,14 @@ export async function journey(page, url, cabinet) {
   assert.ok(saved.standoff.some((p) => p.type === 'core/bold@1' && p.owner.block === point.value));
   console.log('Commit returned to gap 9, Undo/Redo, manual Save', JSON.stringify(point));
   await page.reload();
-  await open();
+  await open(true);
   await inspect();
   assert.equal(await note.evaluate((el) => el.closest('[data-block]').dataset.block), individual.id);
   for (const [field, text] of [
     [note, phrase],
     [flow, principal],
   ]) {
+    await field.click();
     await select(field, text.length);
     await page.keyboard.type('!');
     assert.equal(await field.textContent(), text + '!');

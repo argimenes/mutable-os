@@ -1,0 +1,37 @@
+(node:22991) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:22992) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# ink/north-notes@1 after {"grants":[["structure","f752bc3f-b42d-42c3-9485-8a4c687c348c"],["structure","f752bc3f-b42d-42c3-9485-8a4c687c348c"],["edit","5fee6375-e379-4537-89fe-37905465fad5"],["edit","f752bc3f-b42d-42c3-9485-8a4c687c348c"],["structure","f752bc3f-b42d-42c3-9485-8a4c687c348c"]],"point":{"id":1,"type":"ink/note-anchor@1","order":0,"document":"f752bc3f-b42d-42c3-9485-8a4c687c348c","owner":{"kind":"block","block":"5fee6375-e379-4537-89fe-37905465fad5"},"value":"c92323a4-cf11-4f0a-9798-ea62213684f9","meta":{},"segments":[{"id":1,"block":"5fee6375-e379-4537-89fe-37905465fad5","order":0,"anchor":{"kind":"point","at":4,"affinity":"after"}}]},"publications":1}
+# ink/south-notes@1 before {"grants":[["structure","f752bc3f-b42d-42c3-9485-8a4c687c348c"],["structure","f752bc3f-b42d-42c3-9485-8a4c687c348c"],["edit","5fee6375-e379-4537-89fe-37905465fad5"],["edit","f752bc3f-b42d-42c3-9485-8a4c687c348c"],["structure","f752bc3f-b42d-42c3-9485-8a4c687c348c"]],"point":{"id":4,"type":"ink/note-anchor@1","order":3,"document":"f752bc3f-b42d-42c3-9485-8a4c687c348c","owner":{"kind":"block","block":"5fee6375-e379-4537-89fe-37905465fad5"},"value":"19254ced-2d6f-4ff5-ba23-f1f2df9a6fb9","meta":{},"segments":[{"id":4,"block":"5fee6375-e379-4537-89fe-37905465fad5","order":0,"anchor":{"kind":"point","at":4,"affinity":"before"}}]},"publications":1}
+# stale Source changed. Choose a fresh point. at 6 deliveries 2
+# deny Primitive action unavailable at 6 deliveries 2
+# redirect Changed joint point plan at 6 deliveries 2
+# issuer Wrong joint point issuer at 6 deliveries 2
+# disabled Semantic authoring disabled at 6 deliveries 2
+# reopened 81060307-8b4d-4cff-ad25-abdc8d57bdaf [{"id":"p1","type":"core/bold@1","value":true,"meta":{},"owner":{"kind":"block","block":"81060307-8b4d-4cff-ad25-abdc8d57bdaf"},"order":0,"segments":[{"id":"s1","block":"81060307-8b4d-4cff-ad25-abdc8d57bdaf","order":0,"anchor":{"kind":"range","start":0,"end":3}}]},{"id":"p2","type":"core/italic@1","value":true,"meta":{},"owner":{"kind":"block","block":"81060307-8b4d-4cff-ad25-abdc8d57bdaf"},"order":1,"segments":[{"id":"s2","block":"81060307-8b4d-4cff-ad25-abdc8d57bdaf","order":0,"anchor":{"kind":"range","start":1,"end":4}}]},{"id":"p3","type":"ink/note-anchor@1","value":"81060307-8b4d-4cff-ad25-abdc8d57bdaf","meta":{},"owner":{"kind":"block","block":"4cf2ec87-d991-4dde-ab88-b8f650e9a275"},"order":2,"segments":[{"id":"s3","block":"4cf2ec87-d991-4dde-ab88-b8f650e9a275","order":0,"anchor":{"kind":"point","at":4,"affinity":"before"}}]}]
+# Subtest: N1 plain north and marked south install coherently and replay exactly
+ok 1 - N1 plain north and marked south install coherently and replay exactly
+  ---
+  duration_ms: 68.700292
+  ...
+# Subtest: N2 stale, last grant, redirected plan, actual issuer and first-only guard preserve Redo
+ok 2 - N2 stale, last grant, redirected plan, actual issuer and first-only guard preserve Redo
+  ---
+  duration_ms: 24.305667
+  ...
+# Subtest: N3 native save, fresh independent Open and unlink preserve editable Note
+ok 3 - N3 native save, fresh independent Open and unlink preserve editable Note
+  ---
+  duration_ms: 12.690333
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 382.5895

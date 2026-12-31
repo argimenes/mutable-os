@@ -1,0 +1,19 @@
+(node:22999) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:23000) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ink Page point, Note edit and unlink keep native ownership
+ok 1 - Ink Page point, Note edit and unlink keep native ownership
+  ---
+  duration_ms: 32.653542
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 282.256458

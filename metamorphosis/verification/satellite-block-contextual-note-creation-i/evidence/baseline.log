@@ -1,0 +1,3 @@
+bb5d9809 core/text@1 registered ink/create-linked-note@1 false
+stock create core/text@1 revision delta 1 links 0
+then existing association, cumulative revision delta 2 links 1

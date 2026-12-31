@@ -262,6 +262,22 @@ on deliberate Ink retirement
 
 These rules apply to the Stage A provider. Join, redirect, linked Note retirement and other conflicting type policies remain held.
 
+## Ink contextual first point · DW-018 under review
+
+[Protected proof and R1](../../../verification/satellite-block-contextual-note-creation-i/recovery.alg.md#first-only-admission) · [Receiving history](../authoring-and-history/behaviour.alg.md)
+
+~~~algorithmica
+only within this registered joint action
+  active source Text owns one point at its captured scalar gap and insertion affinity
+  require an exact character boundary, same nearest Page and eligible principal source
+  Property value → new Text child of the chosen edge group
+  detached new Text resolves its local Bold and Italic extents separately
+  disabled semantic authoring → refuse even a first point alone
+  install both sets in the same semantic patch
+~~~
+
+Independent creation and Link existing retain their own eligibility. The group is placement context. No new restriction on unlinked Notes follows.
+
 ## Editor Root Independence I · approved scope
 
 [Confirmed retirement](../../../verification/editor-root-independence-i/corrective.alg.md) must preserve all required surviving references including targets that are relationships. Charge only changed source participants. Independent Text uses its existing Block-owned Standoff.

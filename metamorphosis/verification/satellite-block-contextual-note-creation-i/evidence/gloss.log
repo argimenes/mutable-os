@@ -1,0 +1,20 @@
+(node:22997) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:22998) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# R4 [{"id":1,"type":"core/bold@1","order":0,"document":"314ddfa0-751d-4768-a2bb-4cfddd137daa","owner":{"kind":"block","block":"360bdb5e-90ca-4644-a598-865e09976d41"},"value":true,"meta":{},"segments":[{"id":1,"block":"360bdb5e-90ca-4644-a598-865e09976d41","order":0,"anchor":{"kind":"range","start":0,"end":3}}]},{"id":2,"type":"core/italic@1","order":1,"document":"314ddfa0-751d-4768-a2bb-4cfddd137daa","owner":{"kind":"block","block":"360bdb5e-90ca-4644-a598-865e09976d41"},"value":true,"meta":{},"segments":[{"id":2,"block":"360bdb5e-90ca-4644-a598-865e09976d41","order":0,"anchor":{"kind":"range","start":1,"end":4}}]},{"id":3,"type":"gloss/use@1","order":2,"document":"314ddfa0-751d-4768-a2bb-4cfddd137daa","owner":{"kind":"document"},"value":"6b4b786d-f5a2-4288-bfaa-761bb112f96a","meta":{},"segments":[{"id":3,"block":"text","order":0,"anchor":{"kind":"range","start":5,"end":10}}]}]
+# Subtest: R4 one receiving edit preserves two overlapping local marks plus the exact first use
+ok 1 - R4 one receiving edit preserves two overlapping local marks plus the exact first use
+  ---
+  duration_ms: 37.396042
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 283.141333
