@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="SatelliteBlock-Contextual-Note-Creation-I-Return"
+ inResponseTo="SatelliteBlock-Contextual-Note-Creation-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="awaiting-human-approval-ii-and-qualification-authorisation" date="2026-12-31">
+ <!-- Glossary. ../../ontology/glossary.md#concept-block identifies one constituent.
+      ../../ontology/glossary.md#term-text-gap counts scalars from the start of one Text at invocation.
+      ../../ontology/glossary.md#term-qualification means scoped checks against evidence. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="bb5d9809df2fbd418175472ee1af6d956d858980"/>
+ <semanticate:baseline role="accepted-conceptual-recovery-milestone" revision="9302be3a2f66655a4a24d6e6836624b5506c265d"/>
+ <semanticate:baseline role="qualified-conceptual-recovery-product" revision="5c6c87d49b0d99e9985b4505e72249bffc0ed001"/>
+ <semanticate:baseline role="accepted-editor-root-independence" revision="10b73b260f47b61efcd712460eae32a8e2989f09"/>
+ <semanticate:baseline role="qualified-gloss-authoring" revision="8776fc335f24806f18b785e3fd028b1940a76ec2"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="proposed-design" branch="review/satellite-block-contextual-note-creation-i" revision="3fd9193f17444362bd58800b1841f26a747b6c7f"/>
+ <semanticate:artifact role="authority" revision="3fd9193f17444362bd58800b1841f26a747b6c7f" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/commission.smp"/>
+ <semanticate:artifact role="algorithmica" revision="3fd9193f17444362bd58800b1841f26a747b6c7f" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="3fd9193f17444362bd58800b1841f26a747b6c7f" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/presentation.stx"/>
+ <semanticate:artifact role="qualification-proposal" revision="3fd9193f17444362bd58800b1841f26a747b6c7f" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/qualification.md"/>
+ <semanticate:assessment id="Recover-Existing-Contracts-Return" inResponseTo="Recover-Existing-Contracts" disposition="already-satisfied">
+  <semanticate:obligation>Preserve native individual identity, independent creation, same-Page linking, draft editing, replay and manual persistence.</semanticate:obligation>
+  <semanticate:basis>Verified published trunk, peeled milestone and protected main. The Chrysalis tree delta since 5c6c87d4 is confined to qualification/gloss-relations/browser.mjs. A locates stock placement, individual Text and list-item eligibility, source ownership and point policy. B and D identify reusable native facilities. Prior evidence covers those contracts only.</semanticate:basis>
+ </semanticate:assessment>
+ <semanticate:assessment id="Contextual-Note-Authoring-Return" inResponseTo="Contextual-Note-Authoring" disposition="change-needed">
+  <semanticate:obligation>Create a native Note and associate the intended source in one authorised edit.</semanticate:obligation>
+  <semanticate:basis>C requires one private, issuer-bound admission case. Standard seeded extents target detached Text. The protected Gloss proof requires a Document-owned range and direct member. The Ink point instead belongs to the active source and targets a fresh Text inside the chosen group. Existing joint staging, patch, history and installation witness suffice once this precise combination is proved. Explicitly cover semantic authoring disabled even with zero draft marks. No new public SDK, grant, type or persistence contract.</semanticate:basis>
+ </semanticate:assessment>
+ <semanticate:record id="Design-I-Return-Return"><![CDATA[
+Algorithmica Balance assessment by CodexAstra. In recovery.alg.md B lines 24–61 faithfully expresses the contextual hit and native capture. C lines 71–105 distinguishes proof, ordered staging and final authority. D lines 111–128 distinguishes refusal, interrupted installation and delivery after success. A's prose preserves provenance and the equal-worded sibling counterexample. E gives rationale and scope. presentation.stx specifies observable choices, focus and withdrawal.
+“Appropriate placement” needed a cardinality check. The actual ordered role permits multiple groups. Using the first follows inkAddNote. Requiring an explicit role and displaying the destination are proposals. “Recoverable draft” leaves ownership after withdrawal open. Propose a separate Window-held Text with Bold and Italic, intentional empty Commit allowed, original Open binding and explicit reselection on any receiver revision change. C's private proof is a substantive addition. Recommend approval of these bounded choices subject to independent architectural assessment and human decision. Runtime correspondence remains unproved.
+ ]]></semanticate:record>
+ <semanticate:record id="Focused-Qualification-Proposal-Return"><![CDATA[
+Request exactly qualification.md A–C after approval. One native group covers both placement branches, exact point and marks, inverse, refusal with real Redo and final denied authority, one redirected-plan witness and manual independent reopen. One Chrome journey includes Cancel and recovery. Two named stock controls, TypeScript, production build and structural checks complete the proposal. No executable construction or qualification performed.
+ ]]></semanticate:record>
+ <semanticate:record id="Boundaries-And-Momentum-Return"><![CDATA[
+Human Approval I received in commission.smp. DW-018 remains open. DW-008, DW-078–080, IMP-I-034 and IMP-I-035 retain their dispositions. Keep numbering, layouts, other ownership profiles, retirement, Gloss refinement and Folio outside this slice. Review branch only. No new checkout, specimen, data hold, register closure, integration or main publication. Standing ephemeral data and retirement instructions continue. Later return one pinned candidate, evidence and live play for independent assessment before Human Approval III.
+ ]]></semanticate:record>
+ <semanticate:review-request id="DW-018-Human-Approval-II" status="pending">
+  <semanticate:scope>Does the Human Architect grant Human Approval II to Design I including E and ContextualNoteI, explicitly approve C's private Core and lease admission changes including the first-only guard, and authorise focused construction and exactly qualification.md A–C at this design revision?</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
