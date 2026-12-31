@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="SatelliteBlock-Contextual-Note-Creation-I-Construction-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="human-approval-ii-granted-construction-and-focused-qualification"
+ date="2026-12-31">
+
+ <semanticate:authority><![CDATA[
+Human Architect:
+
+“OK, good! Let's grant Human Approval II, explicitly approve the Core extension, capture R1 in Algorithmica and prepare the DW-018 Construction I Semantication for Astra. Keep the qualification focused. LFG!”
+
+Human Approval II is GRANTED for the pinned DW-018 Design I, including recovery.alg.md B–E and presentation.stx. The exact private Core and lease admission extension in C, including the first-only semantic-authoring guard, is EXPLICITLY APPROVED. Construction I and execution of qualification.md A–C with precisely the R1 refinement below are AUTHORISED together.
+
+Independent architectural assessment checked the published design against stock Ink Note creation, point association, native joint admission and actual writer source. The review revision is two commits ahead of the accepted integration with only five commission/design/return files added; no executable changes at Design I. Build from that pinned design, capture R1 in its Algorithmica and qualification proposal, and proceed directly to construction. No additional Design II or approval cycle for R1.
+
+The Human Architect's further question about identity was resolved: there is no evidence that Astra confuses identity and content. Block identity is an inherited settled invariant, not a new design decision. Do not reopen it for approval or add identity qualification beyond the already approved discriminating fixture.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="bb5d9809df2fbd418175472ee1af6d956d858980"/>
+ <semanticate:baseline role="accepted-conceptual-recovery-milestone" revision="9302be3a2f66655a4a24d6e6836624b5506c265d"/>
+ <semanticate:baseline role="qualified-conceptual-recovery-product" revision="5c6c87d49b0d99e9985b4505e72249bffc0ed001"/>
+ <semanticate:baseline role="accepted-editor-root-independence" revision="10b73b260f47b61efcd712460eae32a8e2989f09"/>
+ <semanticate:baseline role="qualified-gloss-authoring" revision="8776fc335f24806f18b785e3fd028b1940a76ec2"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="approved-design-review" branch="review/satellite-block-contextual-note-creation-i" revision="69ff4219f4f1fc9bb639f26ee3cebed365f5a877"/>
+ <semanticate:artifact role="requirements-authority" revision="69ff4219f4f1fc9bb639f26ee3cebed365f5a877" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/commission.smp"/>
+ <semanticate:artifact role="approved-algorithmica" revision="69ff4219f4f1fc9bb639f26ee3cebed365f5a877" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/recovery.alg.md"/>
+ <semanticate:artifact role="approved-semantex" revision="69ff4219f4f1fc9bb639f26ee3cebed365f5a877" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/presentation.stx"/>
+ <semanticate:artifact role="approved-qualification" revision="69ff4219f4f1fc9bb639f26ee3cebed365f5a877" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/qualification.md"/>
+ <semanticate:artifact role="design-return" revision="69ff4219f4f1fc9bb639f26ee3cebed365f5a877" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/return.smp"/>
+
+ <semanticate:mandate id="Approval-II" title="Construct the approved authorial action">
+ <![CDATA[
+Verify the pinned lineage and applicable AGENTS.md, Constitution, Semanticate IV and Algorithmica Balance Gate I. Record the approval and this Semantication on the review lineage. Do not repeat the completed design investigation.
+
+Implement the approved Create and link Note… contextual action in Flint, independent of the availability of existing notes. Compose one ordinary native Text with the admitted Bold/Italic profile (intentional empty Commit permitted), bind the precise source character gap and explicitly chosen insertion affinity, and let the author choose one of the four existing roles. Use the stock first group for that role or create the missing group, with the actual destination disclosed. No default role, guessed anchor, forced relocation, or second authoritative content representation.
+
+Reuse the approved independent Text holder, native occurrence, draft history and real writer. Preserve the exact approved capture, eligibility, admission, recovery, focus and lifetime behaviour. The one volatile Note draft per Window is independent of Gloss and bound to its original live Open; explicit fresh nomination is required on receiving revision change. These are bounded interaction policies of this slice, not new universal rules for all drafts or Notes.
+
+Commit the whole admitted native Note, supported marks, actual placement, any needed group and exact first source-owned point use together. Reuse the normal reversible writer, publication, history, Save and independent Open semantics; no two-command approximation or compensation. Refusal leaves the receiving state unchanged; use the existing installation witness and resolution contract rather than guessing whether an effect installed. On verified success return through the existing eligible focus path. Keep independent Note creation, Link existing and unlink intact.
+
+The action must be playable as stock Ink functionality in Flint. No new general architecture and no broad Note/Gloss interface refinement.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Approved-Core-Delta" title="Explicit bounded Core and lease authority">
+ <![CDATA[
+Authorise only the new joint point admission case in recovery.alg.md C and necessary integration within the named existing machinery.
+
+The exact protected Ink command supplies the registered vocabulary and immutable private expected image. Reuse the one-use submission, actual issuer-binding, guarded plan capture, ReferenceStage, joint placement proof, existing structural and semantic staging, final grants, installation witness and native history. Extend bindReferenceStage/lease admission with actual issuer identity and revision as necessary for this case. Core does not acquire hardcoded Ink vocabulary.
+
+The proof must re-establish the exact eligible live source, Page, role, actual first-group-or-absence and slot, new native Text, expected whole plan and its source-owned point at the exact gap and chosen affinity. Reject incompatible effects, extra participants, changed or redirected plans and stale/wrong issuers. Bind authority to the actual issuing lease, epoch and revision, not just a copied descriptor or matching owner. Current occurrence, command, source/placement and draft evidence must survive final callbacks before installation. No proof flag from a caller or wire, no generalised mutation permission.
+
+Use existing primitive edit grants for the active source and receiving Document and structure grant for the receiving Document, with final revalidation as designed. Explicitly guard the Block-owned first-only semantic patch even when the authored Standoff seed array is empty. Preserve the existing Gloss joint path, generic independent creation, generic point admission and existing public contracts. No change to public SDK, wire, ID allocation, grant families or replay protocol.
+
+Any material Core change beyond this precise approved delta, or different normative behaviour, requires disclosure and authorisation; implementation details faithfully realising the approved requirements do not require another design turn.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="R1" title="Algorithmica refinement: directly witness new admission safeguards">
+ <![CDATA[
+Capture R1 in recovery.alg.md C (with a concise rationale and correspondence to N2) and qualification.md N2 before executable construction. R1 confirms the already approved private admission rules; it does not add another public feature, policy or test programme.
+
+~~~algorithmica
+admit new protected Note first-use submission
+  require actual issuing lease identity, epoch and receiving revision
+  consume private proof once, never authorise by matching owner/epoch/revision alone
+  if semantic authoring is disabled
+    refuse any authored Standoff seeds or the new proved Block-owned first use
+    even when the seed collection is []
+  retain ordinary guarded staging, final admission and single installation
+  on refusal
+    do not install a Note, edge group, membership, style or source point
+    preserve receiving revision, history, dirty state and publication count
+
+qualify R1 within N2 at the actual admitted boundary
+  a real prepared plain Note, with no formatting seeds
+    use actual writer with semantic authoring disabled
+    exercise the first-only protected path; require refusal for disabled semantic authoring
+    comparison := receiving state immediately before attempt equals state after refusal
+  a real prepared joint Note submission bound to lease L
+    present through distinct live lease L2 with otherwise matching owner, epoch and revision
+    require rejection by actual issuer binding, not an unrelated denial or stale revision
+    comparison := receiving state immediately before attempt equals state after refusal
+  preserve usable Redo where present; do not consume or mutate receiving history
+~~~
+
+Use the same existing N2 fixture pattern and immediate-pre-attempt comparisons. Reach the actual new guard using real admitted records and real writer/lease machinery, not manufactured proof flags, fake authority, production bypass switches or merely testing whether a UI button is hidden. If an assertion cannot reach the stipulated boundary in the available fixture, report that qualification gap honestly rather than counting an unrelated rejection as proof.
+
+The existing stale-revision, final grant denial and redirected-plan witnesses remain. Add only these two small native refusal assertions. No additional browser journey or broad admission matrix. Do not broaden the semantic-authoring guard or existing authority rules beyond the approved C path by inference.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Focused-Qualification" title="Authorised qualification A–C plus R1 only">
+ <![CDATA[
+Execute the pinned qualification.md A–C, with the R1 additions to N2; the full existing case details and controls are incorporated by reference. Record genuine baseline discriminators on bb5d9809 (including the missing contextual operation as distinct from a failing behavioural assertion). Reuse existing fixtures and established mechanics. Qualify the actual pinned candidate.
+
+A — One focused native group, test/contextual-note.test.mjs:
+  N1: absent north and existing south role paths, exact Unicode character gap and both affinities, plain and overlapping native Bold/Italic capture, existing siblings, actual grants, one receiving edit, one dirty transition and coherent publication, exact Undo/Redo.
+  N2: stale after edit and inverse, actual last structure grant denial, and redirected detached placement; immediate-state and history checks, including actual Redo. Add only the two R1 assertions above.
+  N3: native manual Save and fresh independent Open, durable identities, point and affinity, content, native ordered marks and placement. Unlink without coupled retirement; Note stays editable.
+
+B — One Chrome journey in one disposable stock Flint specimen, exactly the approved proposal: context invocation at eligible character boundary, Footnotes, Before insertion, native typing/Bold and draft Undo/Redo, no gratuitous receiving work or writes during drafting, one Cancel and explicit resume, one Commit, point and Note inspection, actual Document Undo/Redo, manual Save and reopen, continued Note and source editing. Verify the required focus/withdrawal checkpoints in this same journey. Do not add separate placement, refusal, performance or interface campaigns.
+
+C — Two named existing controls, TypeScript, production build, structural validation. From metamorphosis/chrysalis-i:
+  node --experimental-strip-types --test test/contextual-note.test.mjs
+  node --experimental-strip-types --test --test-name-pattern='^R4 one receiving edit preserves two overlapping local marks plus the exact first use$' test/gloss-composition.test.mjs
+  node --experimental-strip-types --test --test-name-pattern='^Ink Page point, Note edit and unlink keep native ownership$' test/satellite-a.test.mjs
+  npm run check
+  npm run build:mutable
+From repository root:
+  python3 metamorphosis/semantica/validate_pilot.py
+
+Confirm actual requested cases matched/executed; no zero-match success. Inspect new code/Algorithmica/Semantex correspondence and changed references, bounded native work, no semantic or vocabulary overreach. Use existing shared installation evidence for unchanged mechanisms. Report actual failures, corrections and limitations. Narrow corrections within authorised scope may rerun only their discriminators and affected required checks. No broad suites, exhaustive permutations or performance benchmarks. Do not reopen settled semantics as fresh requirements merely because a fixture exercises them.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Boundaries" title="DW-018 only; maintain momentum">
+ <![CDATA[
+No DW-008 coupled retirement, numbering, generated labels, Note layout redesign, generic Marginality, new hierarchy or typology, mandatory universal placement/source requirement, wider ownership/reparenting or range heuristics, cross-Document association, Folio work, migration, extra storage/history/queries, or unrelated refactor. DW-078–080, IMP-I-034 and IMP-I-035 retain accepted/deferred dispositions, including DW-080 Note/Gloss/interface and nested-passage navigation refinement. Do not close DW-018 or its implementation register entry as accepted until Human Approval III.
+
+Standing ephemeral-data policy is absolute at this stage: ALL Mutable OS data is ephemeral, including Cabinet files, Documents, authored or modified data, saved and unsaved, and drafts. Do not introduce preservation assessment, private retention, export, backup, archive, data-based hold or extra data-disposition approval. This does not change ordinary in-product draft/recovery/Save behaviour for the current running specimen. Protect actual repository source, semantic records, qualification evidence, original Codex backups elsewhere, unrelated files and live operational dependencies only. Apply standing routine eligible local retirement after verified consolidation or abandonment; no remote deletion outside express separate authorisation. Do not consolidate or prematurely retire the review specimen during this construction commission.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Construction-I-Return" title="One pinned construction and play return">
+ <![CDATA[
+Publish on the dedicated review lineage:
+  - precise tested executable revision and focused construction/qualification evidence;
+  - R1 recorded in Algorithmica and qualification proposal, and any necessary corresponding Semanticon and Semantex changes;
+  - actual commands/results, baseline discriminators, N1–N3 including both R1 outcomes, Chrome journey, controls and scoped limitations;
+  - compact reciprocal Semanticate and one working fresh disposable Flint authorial-play specimen with URL, exact file/source instructions, dependencies and routine retirement trigger.
+
+Keep the accepted integration and main unchanged. Report any checks not performed or failed honestly. No extra design iteration, parallel specimen fleet, acceptance claim or consolidation in this phase. Return for independent architectural assessment and Human Approval III following authorial play. LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>

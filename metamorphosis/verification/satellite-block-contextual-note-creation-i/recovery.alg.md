@@ -106,6 +106,18 @@ at command detachment and lease admission
 
 **Separate Core approval requested.** Add just this private joint case in [local-references](../../chrysalis-i/core/local-references.ts#L307-L366) and [reference proof](../../chrysalis-i/core/local-references.ts#L445-L494), passing actual issuer and revision from [lease assembly](../../chrysalis-i/application/lease.mts#L361-L412) following [existing issuer binding](../../chrysalis-i/core/local-references.ts#L178-L211). Supply type keys through trusted Ink registration. No caller-supplied permission, new vocabulary in Core or broadening of Gloss admission. For the new path explicitly guard first-only semantic authoring at [Document preparation](../../chrysalis-i/core/document.ts#L727-L745), where the mixed path currently checks seed count. When semantic authoring is disabled, refuse if drafts are present or the proved first use has a Block owner. Existing Gloss first uses are Document-owned. Preserve [command revalidation](../../chrysalis-i/application/commands.mts#L358-L457), [seed grants](../editor-root-independence-i/stage-c-commit.alg.md#L54), [relationship staging](../../chrysalis-i/core/structure.ts#L101-L201) and writer primitives. No grant on a draft, unchanged neighbour, group or Page. No change to public SDK, wire, ID allocation, replay protocol or grant families. Unmarked assemblies retain their existing independent authority and cannot install the private first patch.
 
+### R1 · Approved first-only admission
+
+~~~algorithmica
+consume once at actual issuer L, E, r
+  distinct lease even at identical owner, epoch and revision → refuse before staging
+  semantic authoring disabled and (styles present or proved Block-owned first use)
+    → refuse before installation even for []
+  either refusal → unchanged membership, styles, point, revision, history, dirty and publication
+~~~
+
+The same resident may serve two actors. A plain Note still authors the point. N2 distinguishes each refusal with real leases, immediate comparisons and preserved Redo. [Authority](construction.smp#R1)
+
 ## D · Effect and recovery
 
 ~~~algorithmica
