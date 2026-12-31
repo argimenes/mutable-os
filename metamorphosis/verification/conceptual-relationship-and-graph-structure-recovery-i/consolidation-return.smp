@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Conceptual-Relationship-and-Graph-Structure-Recovery-I-Approval-III-and-Consolidation-Return"
+ inResponseTo="Conceptual-Relationship-and-Graph-Structure-Recovery-I-Approval-III-and-Consolidation"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="accepted-consolidated-and-retired" date="2026-12-31">
+ <!-- Glossary. ../../ontology/glossary.md#term-epoch identifies a live Open.
+      ../../ontology/glossary.md#term-qualification means scoped evidence. -->
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="integration-before" branch="semantica-chrysalis" revision="2cccce3352404ca151ef28b2b2b3e01a6f14ddab"/>
+ <semanticate:baseline role="tested-executable" revision="5c6c87d49b0d99e9985b4505e72249bffc0ed001"/>
+ <semanticate:baseline role="evidence" revision="085475443a6e847d858060dcc0ceac5cf0facd00"/>
+ <semanticate:baseline role="accepted-handback" revision="08de2d0ec0c7f4989326e1cef1da500370046e80"/>
+ <semanticate:baseline role="accepted-milestone" branch="semantica-chrysalis" revision="9302be3a2f66655a4a24d6e6836624b5506c265d"/>
+ <semanticate:baseline role="integrated-disposition-before-reciprocal-return" branch="semantica-chrysalis" revision="11aa5ec8463fcc99bea8c4411d9d0512d439867d"/>
+ <semanticate:artifact role="authority" revision="893777be444e0a9d2264d853e7b20267b5fbf9c7" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/approval-iii-and-consolidation.smp"/>
+ <semanticate:artifact role="scope" revision="9302be3a2f66655a4a24d6e6836624b5506c265d" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/acceptance.md"/>
+ <semanticate:artifact role="retirement" revision="11aa5ec8463fcc99bea8c4411d9d0512d439867d" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/retirement.md"/>
+ <semanticate:record id="Approval-III-Return"><![CDATA[
+IMP-I-035 accepted within A–D and R1. Four native cases, five owner controls, TypeScript, production build, structural validation and one Chrome journey stand at their recorded scope. R1 refused an equivalent second Open at the confirmation helper before preparation. Separate lawful and generic paths exercised native admission. Both browser driver corrections resumed the same tab. The combined driver was not rerun. No new runtime qualification.
+ ]]></semanticate:record>
+ <semanticate:record id="DW-080-Navigation-Refinement-Return"><![CDATA[
+DW-080 retains the independent source observation about returning from a nested passage in H to the selected G. No reproduced browser failure or authored effect. Reconsider at separate interface commissioning or earlier express authority for a demonstrated material failure.
+ ]]></semanticate:record>
+ <semanticate:record id="Consolidation-Return"><![CDATA[
+Published annotated tag conceptual-relationship-and-graph-structure-recovery-i on the accepted milestone. Fast-forward ancestry preserves the exact design, authorisation, executable, evidence and review. The tested Chrysalis tree 91ef760f7969763b9a1413f5a14660843506d07a differs from integrated 7500bcb38e67e8e6cfaeb4292a3d09675bc5cf5c only in qualification/gloss-relations/browser.mjs, eight additions and seven deletions. Runtime identical. Structural validation passed with 3,264 references. A–D and R1 retain operational meaning, Semantex the interaction, and prose the evidence limits. This response is the sole change after the integrated disposition.
+ ]]></semanticate:record>
+ <semanticate:record id="Routine-Retirement-Return"><![CDATA[
+Retired both idle play sessions on 59192 and 65188, their disposable fixtures, verified dependent builds, two worktrees and two redundant local review branches. No remaining candidate hold. Published branches and tags preserved. Same-volume available space rose from 13,447,608 to 14,211,364 KiB against separate allocation estimates totalling 739,908 KiB.
+ ]]></semanticate:record>
+ <semanticate:record id="Feature-Recovery-Handback-Return"><![CDATA[
+Scoped C satisfies part of DW-078 only. Other holds stand. IMP-I-034 and scoped DW-079 remain accepted. The roadmap identifies further SatelliteBlock recovery. Recommend separately commissioning DW-018 contextual Note creation and first association, distinguishing existing ownership, anchor and history from DW-008 coupled retirement. No subsequent implementation authority inferred.
+ ]]></semanticate:record>
+</semanticate:response>
