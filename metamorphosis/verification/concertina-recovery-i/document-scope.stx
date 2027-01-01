@@ -4,9 +4,10 @@
      ../../ontology/glossary.md#term-segment identifies one native annotation extent. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1"
  xmlns:d="urn:mutable:semantex:design-candidate:concertina"
- id="ConcertinaDocumentScope" status="Revision I · Human Approval I · proposed design P1–P6"
+ id="ConcertinaDocumentScope" status="Revision I · Human Approval II · P1–P6 and V1"
  lifetime="one transient Entity List Window borrowing the invoking Edition publication">
  <stx:declarations>
+  <d:source role="Construction authority" href="document-scope-construction.smp"/>
   <d:source role="S1–S6" href="document-scope-revision-i.smp#M1"/>
   <d:source role="N1–N6" href="document-scope-revision-i.smp#M2"/>
   <d:source role="I1–I5" href="document-scope-revision-i.smp#M3"/>
@@ -22,7 +23,7 @@
       change="preserve row identity, focus, choices and reading cursor"/>
     <stx:when test="document.hasPages">
      <d:Checkbox label="Hide unmatched Pages" initial="checked" stx:bind-checked="window.hideUnmatched"
-       lifetime="P6 proposed Window preference, retained on Full view, never written"/>
+       lifetime="P6 Window preference, retained on Full view, never written"/>
     </stx:when>
     <stx:when test="session.hasSelections">
      <d:Button label="Full view" operation="clearAll" enabled="also when pending or no locations"/>
@@ -63,7 +64,7 @@
      <d:Page matching="one encountered Page internally compressed, other matching Pages natural"
        unmatched="omit body by default with actionable cue, preserve Tab controls"
        expanded="unmatched Page opens in ordinary flow, does not take the matching Page slot"/>
-     <d:Roles order="P2 proposed provider sequence" preserve="Notes at their edges, grid and table shells, Gloss in its own host"/>
+     <d:Roles order="P2 provider sequence" preserve="Notes at their edges, grid and table shells, Gloss in its own host bound to the invoking lease, independent of active file"/>
      <stx:each source="projection.regions" as="region" key="region.ownedPlacement">
       <stx:when test="region.foldable">
        <d:Button label="{region.expanded ? 'Collapse' : 'Expand'} {region.label}"
@@ -75,8 +76,11 @@
       <d:Branch stx:bind-visible="region.survivesOrHeldOrExpanded">
        <d:Text source="original native Text and marks" short="natural height"
          long="one representative excerpt with about two computed lines each side"
-         active="native range preview or point report" continuation="ellipsis at clipped edges"
-         editing="whole Text when required, protect exact interaction and ancestors"/>
+         active="native range preview or point report" continuation="independent native controls, one continuous excerpt"
+         editing="whole Text when required, protect exact interaction and ancestors">
+         <d:Button label="Expand above" alternate="Collapse above" when="upper clip applicable" operation="toggleUpper" stx:bind-expanded="region.upper"/>
+         <d:Button label="Expand below" alternate="Collapse below" when="lower clip applicable" operation="toggleLower" stx:bind-expanded="region.lower"/>
+       </d:Text>
       </d:Branch>
      </stx:each>
     </d:Document>
@@ -88,7 +92,7 @@
    scroll="P3 transfer internal compression automatically on encounter and return, keep cursor"
    tabs="switch without focusing Text, defer only unsafe live input, never for a dormant bookmark"/>
  <d:interaction name="Reveal" effect="P5 toggle one region independently, retain choices and cursor"
-   lifetime="follow exact foldable placement across scroll and remount, retire on match, loss or clear"/>
+   lifetime="follow exact foldable placement or representative and side independently across scroll and remount, retire on match, loss or clear"/>
  <d:interaction name="Edit" pointer="first native click places caret immediately"
    protect="directed selection, drag, composition, keyboard, formatting, Undo, Redo and manual Save"
    exit="recompute after safe input release, respect explicit reveals and current matches"/>

@@ -1,0 +1,8 @@
+(node:52359) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 366.3125, 32.296875, 710.53125, 1263.984375 ] native marks 12
+Cold Open, prior Text focuses 0 1 selected · Ordinary view · Choose text on a supported Page [ 366.3125, 32.296875, 710.53125, 1263.984375 ]
+Diagnostic after focus 1 selected · This Page · Michelangelo · 1 of 3 · 1 outside · 0 unsupported · 2 folded [ 143.59375, 32.296875, 151, 473.671875 ]
+After scroll true 1 selected · Ordinary view · Choose text on a supported Page 0
+PASS baseline

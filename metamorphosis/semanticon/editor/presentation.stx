@@ -11,7 +11,7 @@
     xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
     id="DocumentEditor" lifetime="EditionOccurrence">
   <stx:declarations>
-    <d:source role="Concertina Document scope Revision I · governing interaction proposal with independent reading cursor, scroll handoff and reversible folds"
+    <d:source role="Concertina Document scope Revision I · approved construction contract with independent reading cursor, scroll handoff and reversible folds"
         href="../../verification/concertina-recovery-i/document-scope.stx#ConcertinaDocumentScope"/>
     <d:source role="Historical Construction I presentation only, superseded by ConcertinaDocumentScope"
         href="../../verification/concertina-recovery-i/presentation.stx#ConcertinaI"/>

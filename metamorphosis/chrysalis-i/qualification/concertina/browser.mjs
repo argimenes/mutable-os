@@ -12,35 +12,36 @@ import { createResolver, memoryStorage } from '../../application/index.mjs';
 import { mediaServices } from '../../media/convert.mjs';
 import { localFolder } from '../../host/folder.mjs';
 import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
-import { inkInsert, inkCreateTypes } from '../../extensions/ink-repertoire-commands.mts';
+import { inkInsert, inkCreateTypes, inkAddNote } from '../../extensions/ink-repertoire-commands.mts';
 
 const title = 'Artists.ink';
 const scene = 'The stone was brought down from the mountain and laid beside the workshop. ';
 const passage =
-  '🌿 In Florence, Buonarroti carved the marble. ' +
+  '🌿 ' + scene.repeat(6) + 'In Florence, Buonarroti carved the marble. ' +
   scene.repeat(15) +
   'Years later he returned. ' +
   scene.repeat(4);
 const short = 'Michelangelo at work.';
 const other = 'Another Michelangelo was present.';
+const leo='cf6bc936-7612-4d57-9240-3ec389dce011';
 const a = 'df6bc936-7612-4d57-9240-3ec389dce010';
 const b = '8a1bf0ed-2b26-4c56-bffd-dbf6ac9de020';
 
 /** Build the same two Pages through installed Ink commands. Extra native identities
  * distinguish discontinuous, coincident, point and outside-only cases in Q1. */
-export async function fixture(cabinet, extra = false) {
+export async function fixture(cabinet, extra = false, flat = false) {
   const services = mediaServices();
   const storage = cabinet ? await localFolder(cabinet) : memoryStorage();
-  if (cabinet) {
+  if (cabinet && !flat) {
     const store = openCabinetKnowledge(cabinet);
     for (const [id, name] of [
       [a, 'Michelangelo'],
-      [b, 'Andrea'],
+      [b, 'Andrea'], [leo, 'Leonardo'],
     ])
       store.write({ id, operationId: randomUUID(), expected: null, fields: { name } });
     store.close();
   }
-  const l = await createResolver({ ...services, storage }).create(title, { text: 'Workshop records' });
+  const l = await createResolver({ ...services, storage }).create(flat ? 'Sketches.ink' : title, { text: 'Workshop records' });
   const children = (ref) => l.targets(ref, 'content');
   function append(parent, type) {
     l.dispatch(parent, inkInsert, { type: inkCreateTypes[type] }, { epoch: l.epoch, revision: l.revision });
@@ -50,6 +51,14 @@ export async function fixture(cabinet, extra = false) {
     l.editor(ref).dispatch({ kind: 'replace', start: 0, end: 0, text }, l.revision);
     return ref;
   }
+  if (flat) {
+    const one=write(append(l.root,'Text'),passage);
+    write(append(l.root,'Text'),scene.repeat(7));
+    const two=write(children(append(l.root,'Container'))[0],passage+' Later.');
+    for (const ref of [one,two]) mark(a,[location(ref,'Buonarroti')]);
+    await l.save();
+    return {l,registry:services.registry,one,two,a};
+  }
   const page = append(l.root, 'Page');
   const first = write(children(page)[0], short);
   const skip = append(page, 'Container');
@@ -57,6 +66,7 @@ export async function fixture(cabinet, extra = false) {
   const second = write(append(page, 'Text'), other);
   const keep = append(page, 'Container');
   const long = write(children(keep)[0], passage);
+  for(const label of ['Ledger','Inventory']) write(children(append(l.root,'Page'))[0],label+' '+scene.repeat(9));
   const end = append(l.root, 'Page');
   const last = write(children(end)[0], 'Michelangelo in Rome. ' + scene.repeat(45));
   function location(ref, word) {
@@ -70,6 +80,22 @@ export async function fixture(cabinet, extra = false) {
       l.revision,
     );
   }
+  // All specialised passages are created by the stock authoring commands.
+  const grid=append(page,'Grid');
+  const cell=write(children(children(children(grid)[0])[0])[0],'Leonardo, grid');
+  const role='ink/south-notes@1';
+  l.dispatch(page,inkAddNote,{role},{epoch:l.epoch,revision:l.revision});
+  const note=write(children(l.targets(page,role)[0])[0],'Leonardo, note');
+  const tabs=append(l.root,'Tab row');
+  const tabText=write(children(children(children(tabs)[0])[0])[0],'First section');
+  const nextTab=append(tabs,'Tab');
+  const tabHit=write(children(children(nextTab)[0])[0],'Leonardo, second section');
+  const source=children(l.root)[0];
+  const command={epoch:l.epoch,revision:l.revision};
+  l.dispatch(source,'gloss/create@1',{...command,block:source.id,start:0,end:8,wording:'Workshop',raw:'On Leonardo, a resident Gloss.',choice:'plain'},command);
+  const glossText=children(l.targets(l.root,'gloss/items@1')[0])[0];
+  for(const ref of [cell,note,tabHit,glossText]) mark(leo,[location(ref,'Leonardo')]);
+  write(append(l.root,'Text'), 'Afterword. '+scene.repeat(34));
   const early = location(long, 'Buonarroti'),
     late = location(long, 'he returned');
   late.anchor.end = late.anchor.start + 2;
@@ -100,7 +126,7 @@ export async function fixture(cabinet, extra = false) {
       l.revision,
     );
   await l.save();
-  return { l, registry: services.registry, page, first, second, skip, keep, long, end, last, a, b };
+  return { l, registry: services.registry, page, first, second, skip, keep, long, end, last, a, b,leo,cell,note,tabText,tabHit,glossText };
 }
 const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.json', import.meta.url))(
   'playwright-core',
@@ -214,15 +240,14 @@ async function journey(page, url, cabinet, baseline) {
       await document.fonts.ready;
       for (let n = 0; n < 6; n++) await new Promise(requestAnimationFrame);
     });
+  let focused=0;
+  await page.exposeFunction('recordTextFocus',()=>focused++);
+  await page.addInitScript(()=>document.addEventListener('focusin',e=>{if(e.target.matches('.flow')) window.recordTextFocus()},true));
   await page.goto(url);
   await page.locator('#notice').filter({ hasText: 'Cabinet open' }).waitFor();
   if (!(await first.isVisible()))
     await page.locator('.tree button').filter({ hasText: title }).first().click();
   await first.waitFor();
-  await page.getByText('Split view', { exact: true }).first().click();
-  await button('Split side by side').click();
-  await field(short, peer).waitFor();
-  await first.click();
   await settle();
   async function dimensions(scope) {
     return scope.evaluate(
@@ -240,13 +265,6 @@ async function journey(page, url, cabinet, baseline) {
   const near = (x, y) => assert.ok(Math.abs(x - y) <= 1, JSON.stringify({ x, y }));
   console.log('Ordinary separation, short, long, Page CSS px', heights, 'native marks', clean.marks.length);
   const launch = button('Entity List');
-  if (baseline) {
-    await settle();
-    assert.deepEqual(await dimensions(pane), heights);
-    assert.equal(await launch.count(), 0);
-    console.log('Baseline ordinary flow retained. Entity List absent.');
-    return;
-  }
   requests.length = 0;
   await launch.click();
   const panel = page.locator('.entity-list');
@@ -262,6 +280,20 @@ async function journey(page, url, cabinet, baseline) {
     B = 'Andrea';
   await row(A).waitFor();
   await row(B).waitFor();
+  const C='Leonardo';
+  await row(C).waitFor();
+  await settle();
+  if(baseline){
+    await toggle(A).click();await settle();
+    console.log('Cold Open, prior Text focuses',focused,await status.innerText(),await dimensions(pane));
+    await button('Full view').click();
+    await first.click();await toggle(A).click();await settle();
+    console.log('Diagnostic after focus',await status.innerText(),await dimensions(pane));
+    await pane.evaluate(el=>el.scrollTop=el.scrollHeight);await settle();
+    console.log('After scroll',await toggle(A).getAttribute('aria-pressed'),await status.innerText(),await pane.locator('[data-concertina-band]').count());
+    return;
+  }
+  assert.equal(focused,0);
   const order = async () => panel.locator('.entity-row').allInnerTexts();
   assert.match((await order())[0], /Michelangelo.*4/s);
   await sort.selectOption('Name');
@@ -270,12 +302,58 @@ async function journey(page, url, cabinet, baseline) {
   await settle();
   assert.deepEqual(await dimensions(pane), heights);
   await toggle(A).click();
-  await check(/1 of 3.*1 outside/s);
+  await check(/1 of 4/);assert.equal(focused,0);
   const reduced = await dimensions(pane);
   console.log('Compressed', reduced);
   assert.ok(heights[0] - reduced[0] > 24 && reduced[2] < heights[2]);
   near(reduced[1], heights[1]);
-  assert.deepEqual(await dimensions(peer), heights);
+  const expandPages=panel.page().getByRole('button',{name:'Expand Page',exact:true});
+  const pref=panel.getByLabel('Hide unmatched Pages');
+  assert.ok(await pref.isChecked());
+  assert.ok(await expandPages.count()>=2);
+  const cue=expandPages.first();
+  await cue.press('Enter');await settle();
+  assert.ok(await pane.getByText(/^Ledger /).first().isVisible());
+  await button('Collapse Page').click();
+  await pref.uncheck();await settle();
+  assert.ok(await pane.getByText(/^Ledger /).first().isVisible());
+  await pref.check();await settle();
+  const edges=long.locator('xpath=ancestor::*[@data-block][1]');
+  const edge=label=>edges.getByRole('button',{name:label,exact:true});
+  await edge('Expand above').click();await settle();
+  assert.ok((await dimensions(pane))[2]>reduced[2]);
+  await edge('Expand below').click();await settle();
+  near((await dimensions(pane))[2],heights[2]);
+  await edge('Collapse below').click();await settle();
+  assert.ok(await edge('Collapse above').isVisible());
+  const originalWrapper=await first.evaluateHandle(el=>el.closest('[data-viewport-row]'));
+  const lastText=pane.locator('.flow').filter({hasText:'Michelangelo in Rome.'}).first();
+  const scrollByWheel=async delta=>{
+    const box=await pane.boundingBox();
+    await page.mouse.move(box.x+40,box.y+100);
+    await page.mouse.wheel(0,delta);await page.waitForTimeout(120);await settle();
+  };
+  await scrollByWheel((await dimensions(pane))[3]+135);
+  await check(/1 of 4/);
+  await lastText.locator('xpath=ancestor::section[@data-concertina-band]').waitFor();
+  const reading=()=>lastText.evaluate(el=>el.closest('section').getBoundingClientRect().top);
+  const leading=await reading();await settle();near(await reading(),leading);
+  console.log('Second Page stable edge',leading,await status.innerText());
+  await scrollByWheel(8000);
+  assert.ok(!await originalWrapper.evaluate(el=>el.isConnected));
+  await scrollByWheel(-16000);
+  await check(/1 of 4/);
+  await edge('Collapse above').click();await settle();
+  await button('Previous occurrence').click();await check(/4 of 4/);
+  await button('Next occurrence').click();await check(/1 of 4/);
+  await button('Full view').click();await settle();
+  await page.getByText('Split view',{exact:true}).first().click();
+  await button('Split side by side').click();
+  await field(short,peer).waitFor();await settle();
+  const peerBefore=await dimensions(peer);
+  await toggle(A).click();await check(/1 of 4/);
+  assert.deepEqual(await dimensions(peer),peerBefore);
+  console.log('Omission, edges, retirement, wrap and peer verified');
   assert.ok(await pane.locator('[data-concertina-fold]').count());
   const band = async (word) =>
     long.evaluate((el, word) => {
@@ -306,18 +384,18 @@ async function journey(page, url, cabinet, baseline) {
   assert.ok(Number((await nativeStyle(first, 'Michelangelo'))[0]) >= 600);
   assert.equal((await nativeStyle(long, 'carved'))[1], 'italic');
   await toggle(B).click();
-  await check(/1 of 4/);
+  await check(/1 of 5/);
   assert.ok(await second.isVisible());
   for (const n of [2, 3, 4]) {
     await button('Next occurrence').click();
-    await check(new RegExp(n + ' of 4'));
+    await check(new RegExp(n + ' of 5'));
     if (n === 3) assert.ok(await band('Buonarroti'));
     if (n === 4) assert.ok((await band('he returned')) && !(await band('Buonarroti')));
   }
   await button('Previous occurrence').click();
-  await check(/3 of 4/);
+  await check(/3 of 5/);
   await toggle(B).click();
-  await check(/2 of 3/);
+  await check(/2 of 4/);
   assert.ok(await band('Buonarroti'));
   assert.deepEqual(await state(), clean);
   const untouched = await row(B).elementHandle();
@@ -369,7 +447,7 @@ async function journey(page, url, cabinet, baseline) {
   await button('Remove annotation').click();
   await settle();
   assert.match(await row(A).innerText(), /3/);
-  await check(/of 2/);
+  await check(/of 3/);
   assert.equal((await state()).marks.length, clean.marks.length - 1);
   assert.ok(await untouched.evaluate((el) => el.isConnected));
   assert.ok(!(await first.evaluate((el) => el.closest('[data-concertina-fold]'))));
@@ -396,29 +474,42 @@ async function journey(page, url, cabinet, baseline) {
   const natural = await dimensions(pane);
   const latest = await dimensions(peer);
   natural.forEach((x, i) => near(x, latest[i]));
-  assert.ok(natural[3] > heights[3]);
+  assert.ok(natural[3] > peerBefore[3]);
   console.log('Edited natural', natural, 'peer', latest);
-  const wrapper = await first.evaluateHandle((el) => el.closest('[data-viewport-row]'));
-  await toggle(A).click();
-  await settle();
-  await pane.evaluate((el) => (el.scrollTop = el.scrollHeight));
-  await settle();
-  await pane.locator('[data-viewport-row]').last().locator('.flow').click();
-  await pane.evaluate((el) => (el.scrollTop = el.scrollHeight));
-  await settle();
-  assert.ok(!(await wrapper.evaluate((el) => el.isConnected)));
-  await pane.evaluate((el) => (el.scrollTop = 0));
-  await settle();
-  near((await dimensions(pane))[3], latest[3]);
-  assert.equal(await pane.locator('[data-concertina-fold]').count(), 0);
-  assert.equal(await toggle(A).getAttribute('aria-pressed'), 'true');
-  assert.equal(await pane.evaluate((el) => el.scrollTop), 0);
-  await panel.focus();
-  await page.keyboard.press('Escape');
-  await page.keyboard.press('Escape');
-  await settle();
-  assert.deepEqual(await state(), restored);
-  assert.equal(await readFile(join(cabinet, title), 'utf8'), original);
+  assert.ok(await pref.isChecked());
+  await toggle(C).click();await check(/1 of 4/);
+  await button('Next occurrence').click();await check(/2 of 4/);
+  await button('Next occurrence').click();await check(/3 of 4/);
+  assert.ok(await pane.getByText('Leonardo, second section').first().isVisible());
+  await button('Next occurrence').click();await check(/4 of 4/);
+  const gloss=pane.locator('[data-concertina-gloss] .flow').first();
+  assert.equal(await gloss.textContent(),'On Leonardo, a resident Gloss.');
+  const beforeGloss=await state();
+  await clickGap(gloss,2);await page.keyboard.insertText(' artist');await settle();
+  const afterGloss=await state();
+  assert.equal(await gloss.textContent(),'On artist Leonardo, a resident Gloss.');
+  assert.equal(afterGloss.transactions,beforeGloss.transactions+1);
+  assert.ok(afterGloss.dirty);
+  assert.ok(afterGloss.marks.some(p=>p.segments.some(s=>s.anchor.start===10 && s.anchor.end===18)));
+  await button('Next occurrence').click();await check(/1 of 4/);
+  console.log('Native Gloss rebased after one edit, returned to principal grid');
+  await button('Full view').click();await settle();
+  assert.deepEqual(await state(),afterGloss);
+  assert.equal(await readFile(join(cabinet,title),'utf8'),original);
+  await page.locator('.tree button').filter({hasText:'Sketches.ink'}).first().click();await settle();
+  assert.equal(await panel.locator('.entity-row').count(),3);
+  await launch.click();await settle();
+  const flatList=page.locator('.entity-list').last();
+  await flatList.locator('.entity-row button').first().click();await settle();
+  assert.equal(await flatList.getByLabel('Hide unmatched Pages').isVisible(),false);
+  assert.match(await flatList.innerText(),/1 of 2/);
+  assert.equal(await pane.locator('[data-concertina-band]').count(),2);
+  await flatList.getByRole('button',{name:'Previous occurrence'}).click();await settle();
+  assert.match(await flatList.innerText(),/2 of 2/);
+  await flatList.getByRole('button',{name:'Full view'}).click();await settle();
+  assert.equal(await pane.locator('[data-concertina-band]').count(),0);
+  await flatList.focus();await page.keyboard.press('Escape');await settle();
+  console.log('Pageless and independent source checked');
   console.log(
     'Remount restored. Host calls',
     Object.fromEntries([...new Set(requests)].map((op) => [op, requests.filter((x) => x === op).length])),
@@ -431,7 +522,7 @@ async function journey(page, url, cabinet, baseline) {
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, cabinet, url] = process.argv.slice(2);
-  if (mode === 'seed') (await fixture(cabinet)).l.close();
+  if (mode === 'seed') { (await fixture(cabinet)).l.close();(await fixture(cabinet,false,true)).l.close(); }
   else {
     const browser = await chromium.launch({ channel: 'chrome' });
     const page = await browser.newPage({ viewport: { width: 1710, height: 1050 } });
