@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. ../../ontology/glossary.md#concept-document is the authored scope.
+     ../../ontology/glossary.md#term-occurrence is one independent mounted Edition.
+     A Page Tab selects a native Page within this Document. -->
+<d:composition xmlns:stx="urn:mutable:semantex:1"
+ xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
+ id="PageTabsDefault" status="Human Approval I · proposed for Human Approval II"
+ lifetime="one Edition occurrence, including ordinary reading outside Concertina">
+ <stx:declarations>
+  <d:source role="Human direction" href="page-tabs-default.smp#Confirmed"/>
+  <d:source role="Algorithms A–E" href="page-tabs.alg.md"/>
+  <d:source role="Existing editor providers" href="../../semanticon/editor/presentation.stx#DocumentEditor"/>
+  <d:source role="Preserved reader and input behaviour" href="document-scope.stx#ConcertinaDocumentScope"/>
+ </stx:declarations>
+ <stx:presentation>
+  <d:Document order="authored content, replacing each consecutive standalone Page run in place">
+   <d:TabRow source="existing authored row" preserve="labels, initial choice, independent Tab panels"
+     singlePageInTab="use that authored selector once" multiplePagesInTab="local Page group within this panel"/>
+   <stx:each source="role.pageRuns" as="group" key="group.placement">
+    <d:Section layout="one local strip above one displayed Page, including a standalone singleton">
+     <d:TabList role="tablist" aria-label="Pages" orientation="horizontal"
+       placement="outside editable Text and foldable body, inside measured wrapper"
+       overflow="scroll strip horizontally to the focused control without moving the Document"
+       keyboard="Tab enters on selected tab, Left or Right moves focus cyclically, Home or End reaches first or last, Enter or Space selects"
+       focus="visible outline, roving tab stop, focus movement alone leaves selection unchanged">
+      <stx:each source="group.orderedPages" as="page" key="page.qualifiedId">
+       <d:Tab role="tab" stx:bind-label="page.localOrdinalLabel" fallback="Page + one-based ordinal in group"
+         stx:bind-selected="page.isDisplayed" stx:bind-controls="group.panelId"
+         state="selected underline and weight, explicit omitted indicator when unmatched and hidden"
+         operation="selectPage" pointer="single click" focus="retain equivalent control on replacement"
+         omitted="remain available, selecting opens this Page naturally and offers Collapse Page"/>
+      </stx:each>
+     </d:TabList>
+     <d:TabPanel role="tabpanel" stx:bind-id="group.panelId" stx:bind-labelledby="group.selectedTabId"
+       identity="occurrence-local accessible IDs, retained across a panel swap">
+      <stx:when test="group.selectedPage.omitted">
+       <d:Button label="Expand Page" operation="expandSelectedPage" focus="equivalent Collapse Page"/>
+      </stx:when>
+      <stx:when test="group.selectedPage.exposed">
+       <stx:when test="group.selectedPage.individuallyExpanded">
+        <d:Button label="Collapse Page" operation="collapseSelectedPage" focus="equivalent Expand Page"/>
+       </stx:when>
+       <d:Page source="exact active native Page" preserve="content, four Note edges, native editing and nested roles"
+         concertina="only the elected matching Page reduces internally, independent Text edges and branch reveals"/>
+      </stx:when>
+     </d:TabPanel>
+     <d:StatusRegion live="polite" scope="disruptive switch" message="Finish input to change Page"/>
+     <stx:when test="group.hasDeferredManualChoice">
+      <d:Button label="Retry" operation="retryCurrentManualChoice"/>
+     </stx:when>
+    </d:Section>
+   </stx:each>
+   <d:Branch source="all other native content" placement="original sibling position"
+     pageless="no generated strip, existing whole Document Concertina"/>
+  </d:Document>
+  <d:Instrument key="mutable/entity-list@1" selection="independent of Page Tab focus"
+    directed="first hit, Previous and Next select the destination path, keep focus in the instrument"
+    manual="transfer reduction without changing ordinal, checked Entities or editing bookmark"
+    scroll="elect from displayed matching Pages, never cycle tabs"
+    fullView="keep displayed Page and ordinary Page Tabs, clear Concertina choices"
+    close="release Concertina, retain the Edition’s Page choice"/>
+ </stx:presentation>
+</d:composition>

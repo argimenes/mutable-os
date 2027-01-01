@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Page-Tabs-Default-I-Requirements" inResponseTo="Concertina-Recovery-I-Document-Scope-Construction-I-Return"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="human-approval-i">
+ <!-- Glossary. A Page is an owned Block in a Document (../../ontology/glossary.md#concept-document).
+      A Page Tab selects Page content within that Document. An authored Tab Row groups explicit Tabs.
+      An occurrence (../../ontology/glossary.md#term-occurrence) is one mounted presentation. -->
+ <semanticate:baseline role="tested-executable" branch="review/concertina-recovery-i" revision="a63be6b85a61f6d671dfb467beab01dfbe5c5e07"/>
+ <semanticate:baseline role="prior-handback" branch="review/concertina-recovery-i" revision="3b45c4faa6aca33428df033c3295f83e903ab369"/>
+ <semanticate:acknowledgement id="AuthorialDirection">
+  <semanticate:authority>I want Pages to be rendered as Page Tabs by default.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:interpretation id="Default" inResponseTo="AuthorialDirection">
+  <semanticate:meaning>Opening a Document should give the reader Page Tabs without asking the author to create a Tab Row first. The same default should apply to newly added Pages. Page selection is within the open Document. Existing Page identity, content and Notes remain intact.</semanticate:meaning>
+ </semanticate:interpretation>
+ <semanticate:assessment id="PresentationDelta" inResponseTo="Default" disposition="change-needed">
+  <semanticate:obligation>Provide the default for standalone Pages and reconcile the effect on Concertina.</semanticate:obligation>
+  <semanticate:basis>In Artists.ink four Pages are direct children and two are already in an authored Tab Row. The current renderer presents only the latter through tabs. Prior editor Add page created a named tab. Historical Keats contains a Page owning its own tabs. Flattening all tabs into a common strip could change that hierarchy. Rendering alone grants no authority to rewrite saved Documents.</semanticate:basis>
+ </semanticate:assessment>
+ <semanticate:artifact role="current-renderer" revision="a63be6b85a61f6d671dfb467beab01dfbe5c5e07" path="metamorphosis/chrysalis-i/extensions/ink-repertoire-html.mts"/>
+ <semanticate:artifact role="mixed-fixture" revision="a63be6b85a61f6d671dfb467beab01dfbe5c5e07" path="metamorphosis/chrysalis-i/qualification/concertina/browser.mjs"/>
+ <semanticate:artifact role="earlier-editor-examples" revision="842e69a0336e371a95e02b67ced0df6b494ee11d" path="src/rendering/page-creation.test.tsx"/>
+ <semanticate:artifact role="historical-observation" revision="842e69a0336e371a95e02b67ced0df6b494ee11d" path="metamorphosis/verification/semantic-excavation-i/repertoire.xml" fragment="SEI.InlineTabsAndPages"/>
+ <semanticate:artifact role="prior-qualification" revision="17e0e0af9b6c5eaeceaf365d076fba406af22d9a" path="metamorphosis/verification/concertina-recovery-i/document-review.md"/>
+ <semanticate:proposal id="Grouping">Show consecutive sibling Pages in a single local tab strip, one Page visible at a time. Keep intervening Text in place. Retain existing authored Tab Rows, labels and nested content. Avoid duplicate Page Tabs within a Tab already presenting a Page. Pageless Documents stay pageless.</semanticate:proposal>
+ <semanticate:proposal id="Reading">Keep Page Tabs during Concertina. Selecting a matching Page transfers compression without moving the occurrence cursor or caret. Previous and Next open the destination tab. Ordinary scrolling within a Page stays there. Continuous scrolling through matching Pages during Concertina is a separate alternative.</semanticate:proposal>
+ <semanticate:record id="Discriminator">Select Michelangelo in Artists.ink, then select the Rome Page manually. Under Reading, Rome becomes visible with its own reduction while the cursor stays at 1 of 4. Scrolling alone cannot reach a hidden sibling. N5 and P3 previously relied on consecutive visible Pages. S2 must preserve access to omitted Pages. Q2 proves the stacked handoff only. Existing evidence remains at its tested scope.</semanticate:record>
+ <semanticate:review-request id="Page-Tabs-Default-I-Approval-I" status="approved">
+  <semanticate:scope>Resolve mixed Document grouping and Concertina presentation for Human Approval I. The affected presentation, interaction and qualification require focused design review before construction. No change to the live specimen or acceptance status.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+ <semanticate:acknowledgement id="Confirmed" inResponseTo="Page-Tabs-Default-I-Approval-I">
+  <semanticate:authority>Agreed.</semanticate:authority>
+  <semanticate:record id="ConfirmedScope">Human Approval I confirms the recommendation to preserve authored Tab Rows, group consecutive standalone Pages as tabs with one Page visible per group, transfer compression on manual Page selection and automatically open the destination for Previous and Next. The reference to continuous scrolling in Reading records the unchosen alternative. The design and qualification plan require separate decisions.</semanticate:record>
+ </semanticate:acknowledgement>
+</semanticate:response>
