@@ -158,6 +158,10 @@
       </d:SplitLayout>
     </d:Window>
   </stx:presentation>
+  <d:interaction name="inspectGhostText" source="../../../verification/ghost-text-recovery-i/presentation.stx#GhostTextI"
+      d:gesture="Presentation R1–R4. Click the exact ◇ or inspect by caret menu. Retained passages… includes detached material"
+      d:sequence="Reveal native rich Text and × in a floating strip. Contextual details and confirmed removal. Restore from receiving caret"
+      d:withdraw="Same marker, × or Escape returns to live opener. Outside focus and stale occurrences withdraw silently. Inspection makes no edit"/>
   <d:interaction name="createLinkedNote" source="flint-context-menu.mts / flint-notes.mts"
       d:gesture="Create and link Note… on eligible Page Text point, even before any Note exists"
       d:sequence="choose edge and affinity, compose native Text, submit one protected joint edit"

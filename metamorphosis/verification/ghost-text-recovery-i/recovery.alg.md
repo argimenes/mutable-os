@@ -64,7 +64,9 @@ Unwrite(A)
 Inspect(P or F)
   resolve actual owner and D.content → G.content → F by typed identity
   from marker require current Block-owned segment and matching exact value
-  show F via existing disclosure plus saved origin and current association if present
+  mount F only for the open read-only peek, anchored to that glyph or secondary opener
+  on contextual request show saved origin and actual association if present
+  on withdrawal release projection and position work, preserve outside focus
   distinguish unavailable or mismatched link, never fall back to similarly worded text
   preserve imported settings, mark payloads, positions and affinities verbatim
   no writer, history, focus-based mutation or Save

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Ghost-Text-Recovery-I-Presentation-Refinement-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="human-approved-presentation-refinement-and-focused-qualification"
+ date="2027-01-01">
+
+ <semanticate:authority><![CDATA[
+Human Architect, following authorial play of Construction I:
+
+“I've tested out the changes and while Ghost Text appears to work I would suggest a few alterations:
+- Remove the '> Ghost Text' link and instead trigger the Ghost Text section by clicking on the diamond anchor
+- As you can see in the screenshot the Ghost Text section has a very unattractive UI: IMO it should simply show the ghost text itself, ideally in a floating box aligned with the diamond anchor (and a little below the sentence baseline) and even better a 'strip' of rich text if the ghost-text excerpt fits on one line. There should also be an 'x' icon to close the ghost-text section; even better, maybe clicking the anchor triggers an animation of a rectangle expanding to the dimensions of the ghost-text section into which the ghost-text is then rendered
+- In mentioning the 'strip' look I am thinking here of Ghost Text's origins as "digital liquid paper" - the idea is that one is *peeking* at something which was once part of the text stream but deliberately excised from it *but not deleted*.”
+
+“Agreed on all of your recommendations! Let's capture R1–R4 in Semantex and prepare the Ghost Text Recovery I — Presentation Refinement I Semantication for Astra. Keep the qualification focused. LFG!”
+
+Presentation Refinement I, R1–R4 below, construction and the scoped qualification are AUTHORISED. Human Approval III is NOT granted. Independent source/evidence assessment found no material architectural breach; the Human Architect's play confirmed functionality and identified the presentation deficiency. The previous construction R1 (historical derivation) and R2 (optional live association) remain approved and unchanged: references to R1–R4 below denote PRESENTATION refinements, not replacements of those semantic decisions.
+
+No Design II or further approval gate is necessary within this commission. Update the governing Semantex before changing executable presentation. The existing Algorithmica A–E and writer effects remain authoritative; only presentation/interaction correspondence, if necessary, may be aligned. No Core change is authorised.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="fe7693e4ea615c9640668785de6693a0e2a6bdf8"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="approved-construction-amendments" revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa"/>
+ <semanticate:baseline role="qualified-executable" revision="e3584bfba49038aab6a6ad4e402af91d4a2af85c"/>
+ <semanticate:baseline role="published-construction-return" branch="review/ghost-text-recovery-i" revision="77c9d3df5800b2775ef8744f79e24f305f288121"/>
+ <semanticate:artifact role="construction-authority" revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa" path="metamorphosis/verification/ghost-text-recovery-i/construction.smp"/>
+ <semanticate:artifact role="algorithmica" revision="e49ec9937842928a79300ec614072272a26e3195" path="metamorphosis/verification/ghost-text-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex-to-refine" revision="e49ec9937842928a79300ec614072272a26e3195" path="metamorphosis/verification/ghost-text-recovery-i/presentation.stx"/>
+ <semanticate:artifact role="accepted-qualification-evidence-for-reuse" revision="e49ec9937842928a79300ec614072272a26e3195" path="metamorphosis/verification/ghost-text-recovery-i/evidence.md"/>
+ <semanticate:artifact role="construction-return" revision="77c9d3df5800b2775ef8744f79e24f305f288121" path="metamorphosis/verification/ghost-text-recovery-i/construction-return.smp"/>
+
+ <semanticate:mandate id="Presentation-Principle" title="Digital liquid paper, not an administrative record">
+ <![CDATA[
+Verify actual published revisions/ancestry, AGENTS.md, Constitution, Semanticate IV, Normative Assumptions, Algorithmica Balance and applicable native presentation/occurrence contracts. Continue on review/ghost-text-recovery-i. Record this approval and the new Semantex before runtime work.
+
+Authoritative Semantex principle:
+  Ghost Text should appear to the author as a glimpse of an earlier state
+  of the text stream, rather than as a separate administrative object.
+
+The passage was deliberately withdrawn from reading sequence without deletion. This is a peeking interaction, not a Gloss, separate commentary, diagnostic report or change to the main textual flow. Retained identities, attribution, actual current point, read-only inspection, native rich-text content and existing authoring operations remain intact. The normal presentation serves the author; secondary inspection exposes technical detail only on demand.
+
+Use the existing native point/marker geometry, retained material projection, extension ownership and appropriate presentation host/occurrence lifetimes. No second authoritative text representation; no changes to annotation or persistence semantics, placement, native writer, or history. A floating presentation surface is not a second semantic association or permanent reading-sequence child. Reuse existing native layout, anchoring and accessibility facilities where suitable; do not build a new general popup/layout system.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="R1" title="Anchor-driven peeking">
+ <![CDATA[
+Replace GhostTextI's ordinary “Ghost Text” group disclosure / heading and entry list on the reading surface with direct activation of the native diamond (◇). A primary click on the diamond opens the exact associated retained fragment. Clicking the same anchor again toggles it closed; the visible close icon also dismisses it. Keep an accessible keyboard path to exact inspection using current registered point/occurrence and existing keyboard/context-menu conventions. Escape dismisses the peek with appropriate live-opener return; outside focus withdrawal must not steal the author's new focus.
+
+Use the actual rendered occurrence and exact point identity, not nearest text matching, historical source metadata, or a blind gap lookup. Preserve exact candidate selection where coincident markers cannot be individually resolved; coincident identities remain distinguishable without exposing bookkeeping in the ordinary peek. No mutation on open, toggle, dismissal, selection, or ordinary inspection; no new Document edit, dirty transition, implicit Save or change to Undo/Redo. Opening does not add height to the reading sequence or move the surrounding text. Close/release stale presentation when its occurrence or actual association disappears; do not resurrect a removed point or stale selection.
+
+Preserve the existing Unwrite authoring gesture, its immediate caret return, and its visible marker. No automatically opened inspector after Unwrite is commissioned.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="R2" title="Floating rich-text strip">
+ <![CDATA[
+Ordinary peek content = the actual read-only rich-text passage with its native typography and preserved Bold/Italic, plus one small × close control. No “Ghost Text” heading, UUID, source/Page/Block ID, timestamp, gap/affinity readout or permanent removal button. The same retained data remains available as appropriate through secondary inspection; hide clutter, do not alter the model.
+
+Position the floating rectangle in visual relation to the triggering diamond, beginning a little below the sentence baseline and horizontally aligned to that anchor. Use an unobtrusive paper-like surface, slight boundary/shadow as appropriate to the current Flint theme, and native rich-text styling. A short phrase should look like a strip of excised text, sized to its contents and close control rather than spanning the editing column. When necessary, wrap longer passages into a larger rectangle. Keep the peek legible and reachable at viewport edges by minimal placement adjustment/wrapping, without clipping its close control or making the surrounding reading sequence reflow. Do not create permanent duplicate DOM presentations of every retained fragment merely to measure them; use existing available layout information/on-demand projection. Refresh position using existing occurrence/layout invalidation where required and withdraw if the current occurrence is no longer live.
+
+Conceptual reference (not a pixel-perfect template):
+  The river ◇bends.
+            ╭──────────────────────╮
+            │ below the bridge   × │
+            ╰──────────────────────╯
+  In the actual UI, render the original native marks (e.g. Bold on “below”);
+  the diamond is the existing zero-width anchor and the box floats below
+  the baseline, aligned with it, without modifying the sentence or adding
+  document flow. Respect actual typography and available space.
+
+No precise palette, dimensions or new global theme convention imposed. Preserve the author's intended quiet, content-led visual treatment.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="R3" title="Reveal animation">
+ <![CDATA[
+Activation should visually reveal the strip from its anchor: a small rectangle expands to the dimensions needed by the passage, and its rich-text content is then revealed. Aim for a restrained 150–200 ms transition. Avoid transient layout shifts, text distortion, over-elaborate effects or a delay to authorial interaction. Reduced-motion preference bypasses the expansion and shows the same final strip promptly. Closing/toggling and occurrence withdrawal must remain reliable if an animation is still in progress. Timing/easing is a local presentation choice, not a new global animation policy. No mutation or semantic event should depend on animation completion.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="R4" title="Secondary operations and detached access">
+ <![CDATA[
+Expose Remove Ghost Text… and provenance/association inspection through a contextual menu on the peek, not in the ordinary strip. Retain explicit removal confirmation and existing eligibility/refusal rules, copy/origin semantics, native Undo/Redo and safe immediate focus return. Keep the receiving-caret Restore Ghost Text here… chooser and its exact-fragment selection available, including attached and detached Ghosts. Inspect origin from restored text remains usable: open the correct readable original or truthfully report unavailable historical origin. No tombstone, recreation or mandatory target.
+
+A detached retained fragment has no diamond and must still be discoverable, readable, restorable and removable through an accessible secondary presentation. Prefer existing chooser/inspection or contextual access to the retained inventory, including unsupported preserved read-only imported fragments where applicable. The ordinary reading surface must not regain the former always-visible disclosure/list simply to provide detached access. Do not create a new Detach/Reattach action, a new author-facing lifetime rule, or a false source location. Inspect by exact identity. A detached peek/inspection can use the existing secondary opener rather than invent an anchor. Preserve genuinely unsupported read-only material and existing refusal behaviour; no migration or broadened writer profile.
+
+Keep underlying provenance and association details available on demand, not absent from the model. Explicit removal is different from closing a peek. Existing Restore/Remove effects and historical origin inspection remain independent of the presence or lifetime of the presentation.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Semantex-Correspondence" title="Amend GhostTextI before executable change">
+ <![CDATA[
+In metamorphosis/verification/ghost-text-recovery-i/presentation.stx amend GhostTextI and its relevant governing presentation home using established Semantex vocabulary/conventions, marking R1–R4 as approved presentation authority. Replace the obsolete Inspect success (“expand Ghost Text disclosure”), d:disclosure and normal displayed metadata; update the entry action, origin inspection, withdrawal, marker projection and focus correspondence. In particular specify:
+
+  primary entry: actual ◇ → exact occurrence/identity → floating read-only rich-text peek
+  visible: rich passage + close ×; inline-sized where possible, wraps where needed
+  placement: anchor-aligned just below baseline, viewport-aware, out of reading flow
+  reveal: anchor-origin expansion ~150–200 ms; static equivalent for reduced motion
+  dismissal: same anchor, ×, Escape, appropriate withdrawal/staleness
+  secondary: contextual provenance and Remove; existing receiving-caret Restore
+  detached: explicit secondary inventory/inspection without a fabricated point
+  effect: none on Document for viewing/dismissal; existing authoring commands unchanged
+
+Use existing declaration/style of composition, source references and bindings; this is substantive Semantex, not a prose-only ticket or new DSL grammar. Update dependent presentation declarations as necessary. Maintain Algorithmica correspondence without reopening any approved writer decision. Explicitly distinguish this presentation R1/R2 from the prior semantic R1/R2. No other design policies silently added: document any material discretionary choice and raise actual conflicts requiring human decision. Straightforward bounded UI implementation need not pause.
+
+The previous evidence limits claims about selection bookmarks on every toolbar Undo/Redo replay, and independent review identified absent history origin/bookmarks in command dispatch. Do not turn this into a Core/history/focus-replay correction here. Preserve the documented limitation; retain it for DW-080 interface refinement disposition at acceptance. Ordinary peek dismissal and immediate focus handling are in scope, not universal replay-selection repair.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Focused-Qualification" title="One authorial Chrome journey, existing native Ghost cases">
+ <![CDATA[
+No repeat full Construction I qualification, archaeology, exploratory matrix, benchmark, broad regression campaign, or new design round. Record the baseline ordinary disclosure/metadata deficiency on the existing pinned specimen/source; it is a presentation mismatch, not a native writer failure.
+
+One focused Chrome journey on the refined Flint specimen (reuse River.ink and the existing authorial scenario/driver; amend its obsolete disclosure expectations, not its underlying meaning):
+  1. Unwrite “below the bridge” including the trailing space from the fixture with its Bold/Italic marks; check the normal text, caret and exact ◇. No ordinary Ghost Text disclosure or IDs/metadata displayed in the reading surface.
+  2. Primary click the diamond; the correct rich-text excerpt is visible with its actual formatting in a compact floating strip aligned under the anchor, no main-flow reflow. Observe the modest reveal. Click ×, reopen, toggle via the same anchor. Exercise keyboard inspection/dismissal in the same journey. Inspect the contextual detail only on demand. Opening/closing does not edit native state or affect dirty/history. A single screenshot of the open strip is useful for independent visual assessment.
+  3. In that same journey, use one longer retained excerpt or constrained available width to show a legible wrapped strip with a reachable close control. Observe reduced-motion equivalent in that same session if needed; no timing benchmark or browser matrix. Exercise detached secondary access using the existing legitimate native detached fixture preparation, not a new authoring UI or a fabricated detached object. Confirm actual content remains accessible, exact identity retained, and no invented source point.
+  4. Restore from the retained passage at an eligible caret, use its contextual Remove with explicit confirmation, and check one Undo/Redo (real native effects). Retain the original approved historical-copy and detached semantics; verify the surviving copy remains editable and origin unavailable after removal. Verify no stale peek/anchor persists on removal and that the secondary operation remains usable. One manual Save/reopen if needed in this journey to confirm the presentation still identifies the real retained material; use prior qualification for complete persistence coverage.
+
+Existing native regression:
+  from metamorphosis/chrysalis-i:
+    node --experimental-strip-types --test test/ghost-text.test.mjs
+    npm run check
+    npm run build:mutable
+  from repository root:
+    python3 metamorphosis/semantica/validate_pilot.py
+
+All actual G1–G3 must pass, not merely skip. Reuse the pinned passed owner-transaction and standoff-persistence controls and prior qualification for unchanged Core/writer/Save; no additional invocation of those controls required, because no Core or semantic effect change is authorised. If a real failure needs a narrow correction, run only its discriminator and directly affected checks. Record the actual results and any driver corrections honestly; do not manufacture checks or claim scope beyond the evidence. Verify unchanged Core, command/lease and provider writer contracts against e3584bfb, and check the amended Semantex references/structural validation. Report any unexpected boundary conflict rather than silently expanding the commission.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Boundaries-And-Return" title="One refined play specimen and compact return">
+ <![CDATA[
+DW-007 only. Preserve all prior semantic amendments and accepted product capabilities, DW-018/IMP-I-036, IMP-I-034/035, DW-079, DW-008 and remaining DW-078/DW-080 dispositions. No Core amendment, new durable data/inventory/index, tombstone, archive, provider authority or portability/Adoption extension. No general annotation, Gloss, Note or graph redesign. No new normative semantic assumptions. Preserve main and semantica-chrysalis integration unchanged; no acceptance or consolidation until independent assessment and explicit Human Approval III.
+
+Publish the presentation approval/updated Semantex, precisely pinned tested executable, compact evidence (one Chrome journey plus focused controls, actual commands/results, aesthetic screenshot and meaningful limits), and a reciprocal Presentation Refinement I return .smp on the existing review branch. Provide exactly one current disposable Flint play specimen: open River.ink, Unwrite, click ◇, inspect the strip, close/toggle, contextual provenance/Remove, Restore at a receiving caret. Give its actual link, owner, operational dependencies and retirement trigger. Keep the current specimen live pending authorial play/disposition. Once it is operational and the earlier Construction I specimen is superseded, retire the older local preview/build and temporary material routinely under standing policy (do not remove a checkout/branch or dependency still serving the current review).
+
+ALL Mutable OS data is ephemeral: no Cabinet/Document/data preservation, uniqueness evaluation, backup, archive, export, private retention, data-based holds or additional data-disposition approval. This is workspace reclamation policy, not a change to intended in-product Ghost Text or ordinary Save. Protect source/semantic records, useful verification evidence, unrelated files, original Codex backups elsewhere and actual current operational dependencies. No remote retirement without separate authority.
+
+Human Approval III remains pending following refined authorial play; DW-007 remains open. Proceed straight to the bounded presentation work. LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>
