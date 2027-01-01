@@ -205,7 +205,7 @@ on admitted annotation -> ordinary native draft journal only
 
 [IMP-I-034 · scoped acceptance](../../../verification/editor-root-independence-i/acceptance.md) — One independent journal precedes a joint receiving edit for the fresh Gloss and first use. Source unlink preserves the Gloss.
 
-## Contextual Note · DW-018 construction under review
+## Contextual Note · IMP-I-036 · accepted scope
 
 [Approval II and R1](../../../verification/satellite-block-contextual-note-creation-i/construction.smp#Approved-Core-Delta) · [Capture, journal, refusal and resolution](../../../verification/satellite-block-contextual-note-creation-i/recovery.alg.md)
 

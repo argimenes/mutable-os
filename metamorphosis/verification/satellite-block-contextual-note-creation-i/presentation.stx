@@ -3,7 +3,7 @@
      ../../ontology/glossary.md#term-text-gap counts scalars from the start of one Text at capture.
      ../../ontology/glossary.md#term-revision identifies the current state of one writer. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:ink-note"
- id="ContextualNoteI" status="proposed" lifetime="one Flint Window, one held Note at most">
+ id="ContextualNoteI" status="Human Approval III, scoped DW-018 with R1" lifetime="one Flint Window, one held Note at most">
  <stx:declarations>
   <d:source role="capture and effect" href="recovery.alg.md"/>
   <d:source role="point branch" href="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L358-L380"/>

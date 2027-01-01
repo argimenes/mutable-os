@@ -1097,4 +1097,39 @@
       <ref role="published-integration" revision="9302be3a2f66655a4a24d6e6836624b5506c265d" path="metamorphosis/verification/conceptual-relationship-and-graph-structure-recovery-i/acceptance.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-036" readiness="ready-for-construction" acceptedRevision="f8260d08a59d6ec673b3d529b1f1c8c5d6171070">
+    <governing home="metamorphosis/semanticon/editor">
+      <ref path="metamorphosis/semanticon/editor/authoring-and-history/behaviour.alg.md"/>
+      <ref path="metamorphosis/semanticon/editor/standoff/behaviour.alg.md"/>
+      <ref path="metamorphosis/semanticon/applications/flint/presentation.stx"/>
+      <ref path="metamorphosis/verification/satellite-block-contextual-note-creation-i/recovery.alg.md"/>
+      <ref path="metamorphosis/verification/satellite-block-contextual-note-creation-i/presentation.stx" fragment="ContextualNoteI"/>
+    </governing>
+    <origin revision="f8260d08a59d6ec673b3d529b1f1c8c5d6171070" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/construction.smp" fragment="Approval-II" decision="Approval-II"/>
+    <related kind="implementation" id="IMP-I-034" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-034"/>
+    <related kind="implementation" id="IMP-I-035" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-035"/>
+    <related kind="deferred" id="DW-018" path="metamorphosis/semantica/deferred.md" fragment="dw-018-contextual-note"/>
+    <delta classification="refined">
+      <before>Independent Page note creation and existing-note linking required separate edits.</before>
+      <after>Flint can author one native Text and its first source point at an explicit Page placement in one reversible edit.</after>
+      <disposition>Accept the scoped command and private joint point proof with R1. Preserve independent actions. DW-008 remains held.</disposition>
+    </delta>
+    <materialisation status="accepted" revision="45b9039fdb055a95c894f59e0591791d482f5e31"><scope>Window draft, Page edge and individual, source point, lease admission, first-only guard, history and native persistence.</scope></materialisation>
+    <schedule priority="unassigned" state="scheduled" decision="Approval-II" commission="SatelliteBlock-Contextual-Note-Creation-I-Construction-I"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-I" revision="69ff4219f4f1fc9bb639f26ee3cebed365f5a877" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/commission.smp" fragment="Purpose"/>
+      <ref role="Human-Approval-II" revision="f8260d08a59d6ec673b3d529b1f1c8c5d6171070" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/construction.smp" fragment="Approval-II"/>
+      <ref role="Core-delta" revision="f8260d08a59d6ec673b3d529b1f1c8c5d6171070" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/construction.smp" fragment="Approved-Core-Delta"/>
+      <ref role="R1" revision="f8260d08a59d6ec673b3d529b1f1c8c5d6171070" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/construction.smp" fragment="R1"/>
+      <ref role="qualification-authority" revision="f8260d08a59d6ec673b3d529b1f1c8c5d6171070" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/construction.smp" fragment="Focused-Qualification"/>
+    </authority>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="06f08fe579a3524ef9e8a75311e16172f0c3dd96" witnessRevision="45b9039fdb055a95c894f59e0591791d482f5e31" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/evidence.md">N1–N3 including R1, Chrome checkpoints with driver limitations and targeted controls.</evidence>
+    </qualification>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="1a6c47bcb1bd592b02533d69dab7f740d33e498e" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp" fragment="Approval-III"/>
+      <ref role="approved-review" revision="c0cbc2a0ba6caafd5c1ab03b0f66ecdc6beba668" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/construction-return.smp"/>
+      <ref role="scoped-acceptance" revision="1a6c47bcb1bd592b02533d69dab7f740d33e498e" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/acceptance.md" fragment="accepted-scope"/>
+    </implementationAcceptance>
+  </implementation>
 </implementationRegister>

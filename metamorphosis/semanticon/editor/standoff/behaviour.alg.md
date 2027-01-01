@@ -262,7 +262,7 @@ on deliberate Ink retirement
 
 These rules apply to the Stage A provider. Join, redirect, linked Note retirement and other conflicting type policies remain held.
 
-## Ink contextual first point · DW-018 under review
+## Ink contextual first point · IMP-I-036 · accepted scope
 
 [Protected proof and R1](../../../verification/satellite-block-contextual-note-creation-i/recovery.alg.md#first-only-admission) · [Receiving history](../authoring-and-history/behaviour.alg.md)
 

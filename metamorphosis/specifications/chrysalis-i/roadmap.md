@@ -195,3 +195,10 @@ Foundation consolidation requalifies the one-owner transaction, actor lease, pro
 [Human Approval III · IMP-I-035](../../verification/conceptual-relationship-and-graph-structure-recovery-i/acceptance.md) completes scoped C in [DW-078](../../semantica/deferred.md#dw-078-satellite-follow-on). Native directed relationships and the Register, Structure and Graph share one Document population. The remaining SatelliteBlock work stays held. [DW-080](../../semantica/deferred.md#dw-080-gloss-interface) retains interface refinement including nested passage return.
 
 Next is separately commissioned SatelliteBlock recovery. Start with the [NoteBlock distinction](../../verification/satellite-block-reconsideration-i/ontology.alg.md#five-whats) and the [existing contextual Note specimen](../../verification/context-menu-i-design/design.md#contextual-authoring-specimens). The bounded candidate is DW-018, creating a Note with its first source association in one contextual submission. Determine eligible ownership, anchor and history from the existing Note contracts. Keep DW-008 coupled retirement a separate question. No construction, placement policy, generated labels or other interaction design is authorised here.
+
+<a id="dw-018-accepted"></a>
+## 1 January 2027 · Contextual Note creation and Block Repertoire Recovery III
+
+[Human Approval III · IMP-I-036](../../verification/satellite-block-contextual-note-creation-i/acceptance.md) satisfies [DW-018](../../semantica/deferred.md#dw-018-contextual-note) in scope. DW-008 stays held.
+
+[Ghost Text Recovery I](../../verification/satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp#Ghost-Text-Recovery-I) opens Block Repertoire Recovery III before Morphogenesis. Human Approval I covers DW-007 only. Return Unwrite, Inspect, Restore copy and explicit Remove with the focused qualification proposal for Human Approval II. Construction and qualification await authority.
