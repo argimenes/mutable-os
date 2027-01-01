@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Concertina-Recovery-I-Document-Scope-Design" inResponseTo="Concertina-Recovery-I-Document-Scope"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="awaiting-focused-human-approval-ii-and-explicit-qualification-authority">
+ <!-- Glossary. ../../ontology/glossary.md#concept-document identifies the logical owner.
+      ../../ontology/glossary.md#term-segment identifies an annotation extent. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="842e69a0336e371a95e02b67ced0df6b494ee11d"/>
+ <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="previous-tested-executable" branch="review/concertina-recovery-i" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22"/>
+ <semanticate:baseline role="design-submission" branch="review/concertina-recovery-i" revision="ed2bba8900cbd49c17b42430b9b8b3ffed192b94"/>
+ <semanticate:artifact role="approval-i-amendment" revision="ed2bba8900cbd49c17b42430b9b8b3ffed192b94" path="metamorphosis/verification/concertina-recovery-i/document-scope.smp"/>
+ <semanticate:artifact role="investigation-algorithmica-qualification-proposal" revision="ed2bba8900cbd49c17b42430b9b8b3ffed192b94" path="metamorphosis/verification/concertina-recovery-i/document-scope.alg.md"/>
+ <semanticate:artifact role="semantex" revision="ed2bba8900cbd49c17b42430b9b8b3ffed192b94" path="metamorphosis/verification/concertina-recovery-i/document-scope.stx" fragment="ConcertinaDocumentScope"/>
+ <semanticate:artifact role="editor-home" revision="ed2bba8900cbd49c17b42430b9b8b3ffed192b94" path="metamorphosis/semanticon/editor/presentation.stx" fragment="DocumentEditor"/>
+ <semanticate:artifact role="misunderstanding" revision="ed2bba8900cbd49c17b42430b9b8b3ffed192b94" path="metamorphosis/semantica/misunderstandings.xml" fragment="MI-011"/>
+ <semanticate:assessment id="AccessDelta" inResponseTo="Concertina-Recovery-I-Document-Scope" disposition="change-needed">
+  <semanticate:obligation>Present references from the invoking Document without a prior Text gesture. Navigate matching Pages in authored order independently of editing.</semanticate:obligation>
+  <semanticate:basis>Native membership and parent access already work. Algorithmica A–B chose a Page through the last focused Text. Without that Page the presenter returned zero locations and the Window hid navigation. Q2 supplied focus before launch. Its positive result does not cover the newly required entry path.</semanticate:basis>
+  <semanticate:bind ref="assertion:MentionProjectionConsumerIndependence"/>
+ </semanticate:assessment>
+ <semanticate:proposal id="DocumentNavigation">Start at the first admitted native reference, retain one Document sequence and project one target Page at a time. Reuse subscription order and existing viewport reveal. Transfer R1 after release, preserve ordinary flow for direct Text, guard Tab changes against loss of input and cancel superseded movement. No new shared boundary. See the pinned proposal for tradeoffs.</semanticate:proposal>
+ <semanticate:record id="Balance">A–B express admission and ordered identity. D–E separate synchronous mount, scroll, fine positioning, cancellation and installed edits. Semantex replaces Page-local totals and control conditions. Prose explains the original inference, evidence and cost. Independent review should examine offscreen demand before Paint and protection during Tab transfer.</semanticate:record>
+ <semanticate:record id="Status">No executable change or qualification. Preserve the previous specimen and its evidence at original scope. Acceptance remains pending.</semanticate:record>
+ <semanticate:review-request id="DocumentScopeApprovalII" status="pending">
+  <semanticate:scope>Review the published design for focused Human Approval II and construction. Separately authorise the proposed Q1 native case, Q2 integrated Flint journey and Q3 checks, including pre-correction observations.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
