@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Page-Tabs-Default-I-Rome-Correction-Return"
+ inResponseTo="Page-Tabs-Default-I-Footnotes-Correction-Return"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-02" phase="awaiting-independent-review-and-human-approval-iii">
+ <!-- Glossary. ../../ontology/glossary.md#term-viewport is the visible pane.
+      Row edges use CSS pixels from the pane's inner top in one sampled frame. -->
+ <semanticate:baseline role="previous-return" branch="review/concertina-recovery-i" revision="a4ac01a228065533de5802df683cc400bf5e3dd2"/>
+ <semanticate:baseline role="failing-discriminator" branch="review/concertina-recovery-i" revision="224df246f646f89e4a69306f5c15209e5481d085"/>
+ <semanticate:baseline role="tested-executable" branch="review/concertina-recovery-i" revision="e030b07ec3777fd8e405e1e1ba87074ea99e6da6"/>
+ <semanticate:baseline role="evidence" branch="review/concertina-recovery-i" revision="6863dac32a1fc7429d11e6868972038c77db23a6"/>
+ <semanticate:artifact role="review-and-evidence" revision="6863dac32a1fc7429d11e6868972038c77db23a6" path="metamorphosis/verification/concertina-recovery-i/rome-review.md"/>
+ <semanticate:artifact role="chrome" revision="e030b07ec3777fd8e405e1e1ba87074ea99e6da6" path="metamorphosis/chrysalis-i/qualification/concertina/browser.mjs"/>
+ <semanticate:artifact role="clipping" revision="e030b07ec3777fd8e405e1e1ba87074ea99e6da6" path="metamorphosis/chrysalis-i/extensions/concertina-bands.mjs"/>
+ <semanticate:record id="AuthorialPlay">Fails on Page 4 with Michelangelo</semanticate:record>
+ <semanticate:assessment id="Rome-P3" inResponseTo="Page-Tabs-Default-I-Footnotes-Correction-Return" disposition="constructed-for-review">
+  <semanticate:obligation>Keep the surviving reading edge steady on return when the last native Text ends the Page.</semanticate:obligation>
+  <semanticate:basis>The previous check missed a partly visible paragraph whose excerpt would disappear above the pane. Preserve the following edge with the existing viewport owner. Both Page 4 and Page 1 stayed within one CSS pixel of the intended wheel movement with cursor 1 of 4. Native and selection checks passed. No additional Save. Physical trackpad behaviour remains unverified.</semanticate:basis>
+  <semanticate:bind ref="assertion:ViewportWholeBlockPresentation"/>
+ </semanticate:assessment>
+ <semanticate:review-request id="Page-Tabs-Default-I-Rome-Human-Approval-III" status="pending">
+  <semanticate:scope>Review e030b07ec3777fd8e405e1e1ba87074ea99e6da6 with evidence 6863dac32a1fc7429d11e6868972038c77db23a6 and earlier evidence at its actual scope. No acceptance, consolidation or retirement.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
