@@ -154,8 +154,8 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
     notes: ReturnType<typeof import('./flint-notes.mts').createFlintNotes>;
     /** Only the current tab can nominate a new source point. */
     activeNoteSource(): boolean;
-    /** Raise a virtualized group for explicit inspection only. */
-    revealGhost(id: string): void;
+    /** Use this exact occurrence and scalar selection for keyboard inspection and return. */
+    revealGhost(id: string, opener: TextSurface, input: {anchor:number;head:number}, segment?: number): void;
     /** Edition's logical scope and already mounted preview surface. */
     walk(root: Ref): ReturnType<typeof import('../../extensions/edition.mts').walkOwnedEditionBlocks>;
     surfaceFor(block: string): TextSurface | undefined;
@@ -308,7 +308,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
       }
       const items: ContextControl[] = presentation.pivotControls?.(hit, pointer ? { x: event.clientX, y: event.clientY } : undefined) ?? [];
       if (presentation.activeNoteSource()) items.push(...ghostControls(lease, source, input, {
-        pane, reveal: presentation.revealGhost,
+        reveal: (id, segment) => presentation.revealGhost(id, surface, input, segment),
         current() {
           signal.throwIfAborted();
           if (!presentation.activeNoteSource() || pane.hidden || surface.composing() ||

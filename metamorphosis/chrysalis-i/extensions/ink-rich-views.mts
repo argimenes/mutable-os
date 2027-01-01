@@ -131,16 +131,23 @@ function mountPlayerDescription(host: HTMLElement, lease: Resource, reference: u
 export function installInkRichViews(
   views: ReturnType<typeof createViews>, registry: InstalledVocabulary, lease: Resource, textOptions: TextViewOptions,
   bindRetained?: (port: ViewPort) => void,
+  retainedPeeks = false,
 ) {
   views.register(inkBlocks.surface, port => mountReversibleSurface(port, lease));
   views.register(inkBlocks.retainedFragments, port => {
+    // Flint mounts one requested fragment through the same registry. Publishers
+    // without secondary access still need their native reading fallback.
+    if (retainedPeeks && !port.retrieved) {
+      port.host.hidden = true;
+      return;
+    }
     const disclosure = appendElement('details', port.host);
     appendElement('summary', disclosure, 'Ghost Text');
     port.children('content', appendElement('div', disclosure));
   });
   views.register(inkBlocks.retainedText, port => {
-    // Borrow the established projection. Only an authoring host supplies controls.
     if (!port.retrieved) bindRetained?.(port);
+    // Neither a peek nor a reading fallback registers an authoring surface.
     mountText(port, port.markStyles(), { ...textOptions, readOnly: true, surface: undefined });
   });
   views.register(inkBlocks.listItem, port => {

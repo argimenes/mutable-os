@@ -4,7 +4,7 @@
  * Glossary. [Gap](../../../ontology/glossary.md#term-text-gap) counts scalars from Text start.
  * [Occurrence](../../../ontology/glossary.md#term-occurrence) is one mounted view. */
 import type { Resource } from '@metamorphosis/chrysalis-i1/application';
-import type { TextSurface, ViewPort } from '@metamorphosis/chrysalis-i1/html';
+import type { TextSurface } from '@metamorphosis/chrysalis-i1/html';
 import type { Ref } from '../../sdk.ts';
 import {
   association,
@@ -18,15 +18,15 @@ import { inkBlocks, inkMarks } from '../../extensions/ink-repertoire.mts';
 import type { ContextControl } from './context-menu.mts';
 
 interface Menu {
-  /** Only this pane may receive the inspection focus. */ pane: HTMLElement;
-  /** Materialise the group's existing virtual child. */ reveal(id: string): void;
+  /** Point inspections carry the current Segment. Historical origins need no point. */
+  reveal(id: string, segment?: number): void;
   /** Recheck the invoking surface after focus moves to the menu. */ current(): void;
   /** Advance the successful invocation bookmark to a post-edit scalar gap. */ installed(
     gap: number,
   ): void;
 }
 /** Current coordinates are independent of the historic IDs shown above them. */
-function status(l: Resource, id: string) {
+function ghostStatus(l: Resource, id: string) {
   try {
     const point = association(l, id);
     return point
@@ -109,15 +109,7 @@ export function ghostControls(
       run(scope) {
         scope.throwIfAborted();
         menu.current();
-        menu.reveal(id);
-        const entry = menu.pane.querySelector<HTMLElement>(
-          '[data-ghost-entry="' + CSS.escape(id) + '"]',
-        );
-        const details = entry?.closest('details');
-        if (!entry || !details) throw Error('Open Ghost Text in this Document.');
-        details.open = true;
-        entry.focus();
-        entry.scrollIntoView({ block: 'nearest' });
+        menu.reveal(id, marker ? segment.id : undefined);
       },
     });
   }
@@ -166,7 +158,7 @@ export function ghostControls(
               const source = (l.settings(ref).legacyTextMetadata as { ghost: { sourceBlockId: string } })
                 .ghost.sourceBlockId;
               preview.textContent =
-                'Source ' + source + ' · ' + status(l, ref.id) + '\n' + selected.text;
+                'Source ' + source + ' · ' + ghostStatus(l, ref.id) + '\n' + selected.text;
             } catch (e) {
               preview.textContent = String(e);
             }
@@ -190,96 +182,72 @@ export function ghostControls(
   return items;
 }
 
-/** Show the retained word sequence through its existing read-only Text view below
- * this heading. Confirm the exact fragment at the preview revision. If the source
- * vanished, return to the still-live disclosure instead of guessing a location. */
-export function bindGhostEntry(
-  port: ViewPort,
+/** Read provenance only for the secondary menu. The registered preview owns
+ * eligibility and confirmation, even for a detached or imported passage. */
+export function retainedControls(
   l: Resource,
-  view: { active(): boolean; surface(id: string): TextSurface | undefined },
-) {
-  const id = port.ref.id,
-    doc = port.host.ownerDocument,
-    life = new AbortController();
-  port.onClose(() => life.abort());
-  const heading = doc.createElement('h4');
-  heading.tabIndex = -1;
-  heading.dataset.ghostEntry = id;
-  heading.textContent = 'Ghost Text · ' + id;
-  const metadata = (port.settings().legacyTextMetadata as { ghost?: Record<string, string> } | undefined)
-    ?.ghost;
-  const origin = doc.createElement('small');
-  if (metadata)
-    origin.textContent = ['Source', metadata.sourceBlockId, metadata.sourcePageId, metadata.retiredAt]
+  fragment: Ref,
+  view: {
+    /** Refuse if the exact peek was withdrawn before dispatch. */ check(): void;
+    /** Recover the current mounted source after a successful retirement. */ surface(
+      block: string,
+    ): TextSurface | undefined;
+    /** Use a surviving control if no current source can accept a caret. */ fallback(): void;
+  },
+): ContextControl[] {
+  const id = fragment.id;
+  const metadata = (
+    l.settings(fragment).legacyTextMetadata as { ghost?: Record<string, string> } | undefined
+  )?.ghost;
+  const origin =
+    metadata &&
+    ['Source', metadata.sourceBlockId, metadata.sourcePageId, metadata.retiredAt]
       .filter(Boolean)
       .join(' · ');
-  const current = doc.createElement('p'),
-    review = doc.createElement('div');
-  review.setAttribute('role', 'status');
-  const button = (label: string) => {
-    const b = doc.createElement('button');
-    b.type = 'button';
-    b.textContent = label;
-    return b;
-  };
-  const remove = button('Remove Ghost Text…');
-  port.host.append(heading, origin, current, remove, review);
-  const disclosure = port.host.closest('details');
-  const options = { signal: life.signal };
-  function refresh() {
-    if (heading.isConnected) current.textContent = status(l, id);
-  }
-  heading.addEventListener('focus', refresh, options);
-  disclosure?.addEventListener(
-    'toggle',
-    () => {
-      if (disclosure.open) refresh();
-    },
-    options,
-  );
-  if (disclosure?.open) refresh();
-  remove.addEventListener(
-    'click',
-    () => {
-      const check = () => {
-        life.signal.throwIfAborted();
-        if (!view.active() || !heading.isConnected || !disclosure?.open)
-          throw Error('Reopen Ghost Text.');
-      };
-      try {
+  return [
+    { kind: 'info', id: 'fragment', label: 'Passage · ' + id },
+    { kind: 'info', id: 'source', label: origin || 'Source unavailable' },
+    { kind: 'info', id: 'point', label: ghostStatus(l, id) },
+    {
+      kind: 'panel',
+      id: 'remove',
+      label: 'Remove Ghost Text…',
+      lifetime: l.commandRegistration?.('ink/remove-ghost@1'),
+      prepare(host, scope) {
+        const check = () => {
+          scope.throwIfAborted();
+          view.check();
+        };
         check();
-        refresh();
-        const preview = previewRemoval(l, id, check);
-        const cancel = button('Cancel'),
-          confirm = button('Remove');
-        const close = () => {
-          review.replaceChildren();
-          remove.hidden = false;
-          remove.focus();
-        };
-        cancel.onclick = close;
-        review.onkeydown = (e) => {
-          if (e.key === 'Escape') {
-            e.preventDefault();
-            close();
-          }
-        };
-        review.replaceChildren(
+        let preview: ReturnType<typeof previewRemoval>;
+        try {
+          preview = previewRemoval(l, id, check);
+        } catch (reason) {
+          host.append(String(reason));
+          return {
+            label: 'Remove',
+            bindActions(apply) {
+              apply.disabled = true;
+            },
+            apply() {
+              throw reason;
+            },
+          };
+        }
+        host.append(
           'Remove this passage' +
             (preview.point ? ' and its current point' : '') +
-            '? Restored copies keep their origin ID. The original and external references may become unavailable. ',
-          cancel,
-          confirm,
+            '? Restored copies keep their origin ID. The original and external references may become unavailable.',
         );
-        remove.hidden = true;
-        cancel.focus();
-        confirm.onclick = () => {
-          try {
+        return {
+          label: 'Remove',
+          apply() {
             check();
-            confirm.disabled = true;
             const revision = l.revision;
             preview.confirm();
-            if (!view.active() || l.closed || l.revision !== revision + 1) return;
+            // The owner revision already withdrew this peek. Never replay its
+            // earlier selection against changed text or a replacement surface.
+            if (l.closed || l.revision !== revision + 1) return;
             const point = preview.point,
               surface = point && view.surface(point.block);
             if (
@@ -291,18 +259,10 @@ export function bindGhostEntry(
               !surface.element.closest('[hidden],[inert]')
             )
               surface.restore(point.at, point.at, true);
-            else disclosure?.querySelector('summary')?.focus();
-          } catch (e) {
-            if (heading.isConnected) {
-              close();
-              review.textContent = String(e);
-            }
-          }
+            else view.fallback();
+          },
         };
-      } catch (e) {
-        review.textContent = String(e);
-      }
+      },
     },
-    options,
-  );
+  ];
 }

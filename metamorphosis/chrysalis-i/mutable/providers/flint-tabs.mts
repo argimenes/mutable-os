@@ -34,7 +34,7 @@ import { readFlintState, readResourceOffer } from './flint-state.mts';
 import { createFlintPivot } from './pivot-context.mts';
 import { describeFlintScry } from './scry-publication.mts';
 import { createContextMenu } from './context-menu.mts';
-import { bindGhostEntry } from './flint-ghost.mts';
+import { bindGhostPeeks } from './flint-ghost-peek.mts';
 import { bindFlintContextMenu } from './flint-context-menu.mts';
 import { bindInlineEntityLinking } from './inline-scry.mts';
 import { createFlintPaneLayout, type FlintSplitDirection } from './flint-panes.mts';
@@ -125,6 +125,7 @@ export function createFlintTabs(
   function select(tab: FlintTab) {
     if (active && active !== tab) {
       withdrawGloss?.();
+      peeks.get(active.view)?.dismiss();
       showMenu.closeInstrument();
       active.view.annotationDrawer?.close();
       active.layout.hidden = true;
@@ -151,6 +152,8 @@ export function createFlintTabs(
   const registry = resources.media.registry;
   const notes = createFlintNotes(registry, ctx.signal);
   const pivot = createFlintPivot(ctx);
+  // Pane identity also distinguishes split occurrences of the same Document.
+  const peeks = new WeakMap<MountedEdition, ReturnType<typeof bindGhostPeeks>>();
   const showMenu = createContextMenu(reading.ownerDocument, ctx.signal, pivot.conceal);
   /** One callback per eligible mounted native Text. Weak keys and surface
    * withdrawal retire the toolbar route with the existing occurrence. */
@@ -182,15 +185,12 @@ export function createFlintTabs(
             virtualizeDocument: true,
             retainPanePosition: true,
             annotationDrawer,
-            bindRetained: port => bindGhostEntry(port, lease, {
-              active: () => active?.view === mounted,
-              surface: block => mounted.surfaceFor(block),
-            }),
+            retainedPeeks: true,
             bindTextSurface: (surface, inspection) => {
               if (inspection) pivot.remount(element, surface, inspection);
               const invoke = bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
                 inspection, notes,
-                revealGhost: id => mounted.focusBlock({owner:lease.owner,id}),
+                revealGhost: (id, opener, input, segment) => peeks.get(mounted)?.inspect(id, opener, input, segment),
                 activeNoteSource: () => active?.view === mounted,
                 holdContextSpace: pivot.hold,
                 pivotControls: (hit, pointer) => inspection && ctx.discover().some(item => item.key === 'mutable/pivot@1')
@@ -241,8 +241,14 @@ export function createFlintTabs(
               },
             } : undefined,
           });
+          if (mounted.mountRetained) peeks.set(mounted, bindGhostPeeks(lease, element, mounted,
+            () => active?.view === mounted, showMenu));
           editions.set(element, mounted);
-          return () => { editions.delete(element); mounted.close(); };
+          return () => {
+            peeks.get(mounted)?.dispose();
+            editions.delete(element);
+            mounted.close();
+          };
         },
       });
       ctx.signal.throwIfAborted();
@@ -604,6 +610,7 @@ export function createFlintTabs(
       mountEditionOccurrence(current().file.client.lease,element,{...presentation,registry,root}),
     currentFile: () => current().file,
     currentEdition: () => active?.view,
+    inspectRetained: (opener: HTMLElement) => peeks.get(current().view)?.inventory(opener),
     currentTarget: () => current().view.activeTarget(),
     paneCount: () => active?.panes.count ?? 0,
     addPane: (split: FlintSplitDirection) => current().panes.addPane(split),

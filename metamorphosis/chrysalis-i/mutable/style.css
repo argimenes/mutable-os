@@ -330,6 +330,48 @@ select {
 .standoff-drawing {
   pointer-events: none;
 }
+/* Only the native point label accepts a pointer. Keep the full annotation
+   drawing transparent to text selection and the paper outside reading flow. */
+.folio.ghost-peeks .standoff-drawing g[data-renderer="ink/retained-point@1"] > text {
+  pointer-events: bounding-box;
+  cursor: pointer;
+  fill: var(--focus);
+}
+.folio > .flint-ghost-peek {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(52ch, calc(100vw - 12px));
+  padding: 4px 5px 4px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  box-shadow: var(--instrument-shadow);
+  border-radius: 5px;
+}
+.flint-ghost-peek:popover-open {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.flint-ghost-peek > div {
+  min-width: 0;
+  max-height: min(55vh, calc(100vh - 24px));
+  overflow: auto;
+}
+.flint-ghost-peek .flow { margin: 0; }
+.flint-ghost-peek > button {
+  flex: none;
+  color: var(--focus);
+  border: none;
+  background: transparent;
+  font: 18px/26px system-ui, sans-serif;
+  padding: 0;
+  width: 26px;
+}
+.flint-ghost-peek > button:hover { background: var(--control-hover); }
 .ink-base {
   opacity: var(--ink-rest);
 }

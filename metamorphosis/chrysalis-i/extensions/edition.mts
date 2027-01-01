@@ -53,6 +53,7 @@ import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { installFolioViews } from './folio-profile.mjs';
 import { installContainerView } from './container-html.ts';
 import { installInkRepertoireViews } from './ink-repertoire-html.mts';
+import { inkBlocks } from './ink-repertoire.mts';
 import { installInkRichViews } from './ink-rich-views.mts';
 import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
 import { createEditionStandoffSource } from './edition-standoff.mts';
@@ -103,8 +104,10 @@ export interface EditionOptions extends EditionPresentationServices {
   /** Optional publisher-supplied Drawer. Registration adds no closed-drawer observations. */
   /** Bind optional publisher gestures as each eligible native Text occurrence mounts. */
   bindTextSurface?: (surface: TextSurface, inspection?: PresentationInspection) => void;
-  /** Optional stock controls on a native retained entry, scoped to this occurrence. */
+  /** Optional publisher controls for readers retaining the original inline view. */
   bindRetained?: (port: import('../html.ts').ViewPort) => void;
+  /** Flint supplies secondary access to retained Text outside the reading sequence. */
+  retainedPeeks?: boolean;
   annotationDrawer?: (source: DrawerEditionSource) => { toggle(): boolean; close(): void };
   /** Optional subtree root for a separately mounted source occurrence. */
   root?: Ref;
@@ -144,6 +147,8 @@ export interface BoundEditionPresentation {
   /** Source's acknowledged saved location when its publisher has one. */ savedSource?: EditionOptions['savedReferenceSource'];
 }
 export interface MountedEdition {
+  /** Mount one retained Text with this Edition's native read-only view. Release on peek withdrawal. */
+  mountRetained?(fragment: Ref, body: HTMLElement): () => void;
   /** Borrow a mounted local surface for a preview without hoisting or moving focus. */
   surfaceFor(block: string): TextSurface | undefined;
   /** Switch or retire the optional Drawer owned by this mount. */
@@ -538,7 +543,8 @@ export function mountEditionOccurrence(
     port.onClose(context.blockBinding.observe(port.ref, address, ({ lease: source, target: root, readOnly, echo, savedSource }) => {
       body.classList.toggle('resident-text-echo', !!echo);
       const borrowing = mountEditionOccurrence(source, body, {
-        ...context, root, echo, blockBinding: undefined, bindRetained: undefined, bindTextSurface: undefined, savedReferenceSource: savedSource,
+        ...context, root, echo, blockBinding: undefined, bindRetained: undefined, retainedPeeks: undefined,
+        bindTextSurface: undefined, savedReferenceSource: savedSource,
         virtualizeDocument: false,
         readOnly: readOnly || !!echo, nativeReadOnly: readOnly,
       });
@@ -580,8 +586,9 @@ export function mountEditionOccurrence(
   installLegacyMediaViews(views, ink);
   installScholarlyBlockViews(views, context.registry);
   installInkRepertoireViews(views, context.registry);
+  const peeks = context.retainedPeeks && !context.readOnly && !context.nativeReadOnly && !context.echo;
   installInkRichViews(views, context.registry, lease, textOptions,
-    context.readOnly || context.nativeReadOnly ? undefined : context.bindRetained);
+    peeks || context.readOnly || context.nativeReadOnly ? undefined : context.bindRetained, peeks);
   installEditionInk(views, ink);
   const typography = mountReadingTypography(
     scroll,
@@ -631,6 +638,12 @@ export function mountEditionOccurrence(
     typography.close();
   }
   return {
+    mountRetained: peeks ? (fragment, body) => {
+      lifetime.signal.throwIfAborted();
+      if (fragment.owner !== lease.owner || lease.type(fragment) !== inkBlocks.retainedText)
+        throw Error('Expected a retained passage in this Document.');
+      return views.mount(lease, fragment, body);
+    } : undefined,
     surfaceFor: block => surfaces.get(block),
     capabilities: editionCapabilities(view),
     annotationDrawer: !context.readOnly && !context.nativeReadOnly ? context.annotationDrawer?.({

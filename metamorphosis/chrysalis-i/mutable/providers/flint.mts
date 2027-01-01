@@ -248,7 +248,8 @@ export function flintDefinition(
       });
       unwrite.onpointerdown = event => event.preventDefault();
       unwrite.title = 'Retain the selected passage as Ghost Text';
-      toolbar.append(unwrite);
+      const retained = action('Retained passages…', () => tabs.inspectRetained(retained));
+      toolbar.append(unwrite, retained);
       const formatting = toolbar.ownerDocument.createElement('div');
       formatting.className = 'context-menu-segment embedded-formatting';
       formatting.setAttribute('role', 'group');
