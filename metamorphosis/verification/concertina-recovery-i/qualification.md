@@ -1,6 +1,6 @@
-# Concertina I · Proposed focused qualification
+# Concertina I · Authorised focused qualification
 
-[Revision II M4](design-revision-ii.smp#M4) · [Design](design.md) · [Algorithms A–E](recovery.alg.md) · [ConcertinaI](presentation.stx#ConcertinaI)
+[Construction I M4](construction.smp#M4) · [Design](design.md) · [Algorithms A–E](recovery.alg.md) · [ConcertinaI](presentation.stx#ConcertinaI)
 
 **[Authorised scope](construction.smp#M4).** One native case and one Chrome journey. Write the discriminators first. Record the accepted baseline’s native membership and natural geometry, unchanged paragraph separation and absent Entity List focus before implementation. An absent API alone cannot demonstrate compression or its failure.
 

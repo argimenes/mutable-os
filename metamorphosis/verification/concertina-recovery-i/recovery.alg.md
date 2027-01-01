@@ -258,7 +258,8 @@ while borrowed → join existing observation, retain affected keys and paths onl
     collect keys from observe, local damage via Edition's existing onPlacementDelta
     hook and affected parent changes from subscribeStructure. Capture IDs and damage
     synchronously. Never retain a publishing Delta for later detail reads.
-  at subscribeOwner('revision') → reconcile final groups once per affected key
+  during native membership publication → reconcile changed groups at the shared
+    projection callback. At subscribeOwner('revision') settle placement damage
     after all contributors publish. Coalesce paint across revisions, keep input immediate.
     initial observation and Cabinet rekey outside writer publication → settle directly
     using current groups. Never migrate a selection by matching display text.

@@ -1600,3 +1600,47 @@ footer {
 .ink-note-draft .tools:not(:empty), .ink-note-draft output:not(:empty) { display: block; }
 .ink-note-draft .tools button { font-size: 12px; padding: 3px 5px; }
 .ink-note-draft .flow { min-height: 2.8em; cursor: text; }
+/* Edition-owned Concertina. A fold keeps focus targets mounted. The cue is
+   generated outside native Text so the writer never sees presentation text. */
+.folio [data-concertina-fold] {
+  display: flow-root;
+  overflow: clip;
+  block-size: 0;
+  min-block-size: 0;
+  margin-block: 0;
+  padding-block: 0;
+  border-block: 0;
+}
+.folio [data-concertina-cue] { block-size: 1.5rem; }
+.folio [data-concertina-cue]::before {
+  content: attr(data-concertina-cue);
+  display: block;
+  font: italic .82rem/1.5rem system-ui;
+  opacity: .75;
+}
+.folio section[data-concertina-band] {
+  overflow: hidden;
+  height: var(--concertina-height);
+  overflow-anchor: none;
+}
+.folio [data-block]:has(> section[data-concertina-band]) { position:relative; }
+.folio [data-block]:has(> section[data-concertina-above])::before,
+.folio [data-block]:has(> section[data-concertina-below])::after {
+  position:absolute; inset-inline-start:-.95em; opacity:.75;
+  content:"…"; pointer-events:none;
+}
+.folio [data-block]:has(> section[data-concertina-above])::before { top:0; }
+.folio [data-block]:has(> section[data-concertina-below])::after { bottom:0; }
+.instrument.entity-list { display:flex; flex-direction:column; gap:.65rem; padding:.8rem; }
+.entity-list .entity-controls { display:flex; gap:.4rem; flex-wrap:wrap; }
+.entity-list .entity-location { font-size:.9rem; line-height:1.5; }
+.entity-list .entity-rows { overflow:auto; min-height:0; }
+.entity-list .entity-rows[data-empty]::before { content:attr(data-empty); }
+.entity-list .entity-row {
+  display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center;
+  gap:.35rem .65rem; padding:.65rem .25rem; border-top:1px solid #8885; overflow-wrap:anywhere;
+}
+.entity-list .entity-row small { grid-column:1/-1; opacity:.76; }
+.entity-list .entity-count { font-variant-numeric:tabular-nums; }
+.entity-list button[aria-pressed=true] { background:#215d54; color:white; }
+.entity-list button[aria-pressed=true]::before { content:"✓ "; }

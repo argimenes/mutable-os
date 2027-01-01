@@ -51,6 +51,7 @@ import { createOccurrenceInputModes } from './occurrence-input.mts';
 import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { installFolioViews } from './folio-profile.mjs';
+import { createConcertina } from './edition-concertina.mjs';
 import { installContainerView } from './container-html.ts';
 import { installInkRepertoireViews } from './ink-repertoire-html.mts';
 import { inkBlocks } from './ink-repertoire.mts';
@@ -147,6 +148,8 @@ export interface BoundEditionPresentation {
   /** Source's acknowledged saved location when its publisher has one. */ savedSource?: EditionOptions['savedReferenceSource'];
 }
 export interface MountedEdition {
+  /** Workspace scroll in ordinary CSS pixels, excluding temporary Page offsets. */
+  ordinaryScroll?(): number;
   /** Mount one retained Text with this Edition's native read-only view. Release on peek withdrawal. */
   mountRetained?(fragment: Ref, body: HTMLElement): () => void;
   /** Borrow a mounted local surface for a preview without hoisting or moving focus. */
@@ -249,6 +252,7 @@ export function mountEditionOccurrence(
   /** Raise the owning root child for an explicitly requested logical target.
    * Nested topology stays with the native lease and its registered views. */
   function revealTextBlock(id: string) {
+    view.concertina?.reveal(id);
     const existing = surfaces.get(id);
     if (existing || !viewport) return existing;
     const child = findViewportChild({ owner: lease.owner, id });
@@ -343,6 +347,11 @@ export function mountEditionOccurrence(
   /* <site id="edition.own-resonance-demand" contributes="assertion:MentionProjectionConsumerIndependence"/> */
   const mentions = createMentionProjection(view);
   view.mentions = mentions;
+  const concertina = createConcertina(view, {
+    selected: () => selected, viewport: () => viewport, geometryBySurface, surfacePeers,
+  });
+  view.concertina = concertina;
+  view.onPlacementDelta = concertina.placement;
   let previousPointer: string | undefined;
   function explore(surface: TextSurface, gap: number | undefined) {
     if (gap === undefined) {
@@ -404,7 +413,7 @@ export function mountEditionOccurrence(
   }
   const views = createViews(
     (graph, root) => navigatorFor(context.registry, graph, root),
-    undefined,
+    concertina.mountedBlock,
     {
       environments: context.environment,
       documentViewport: context.virtualizeDocument ? mounted => { viewport = mounted; } : undefined,
@@ -505,7 +514,7 @@ export function mountEditionOccurrence(
     },
   };
   installFoundationViews(views, context.registry, textOptions);
-  installContainerView(views);
+  installContainerView(views, concertina.reveal);
   // A panel may lend an explicit container root. The ordinary view mount
   // follows its live content sequence, including replay and reordering.
   if (context.registry.blockProperty(gloss.type))
@@ -585,7 +594,7 @@ export function mountEditionOccurrence(
   });
   installLegacyMediaViews(views, ink);
   installScholarlyBlockViews(views, context.registry);
-  installInkRepertoireViews(views, context.registry);
+  installInkRepertoireViews(views, context.registry, concertina.reveal);
   const peeks = context.retainedPeeks && !context.readOnly && !context.nativeReadOnly && !context.echo;
   installInkRichViews(views, context.registry, lease, textOptions,
     peeks || context.readOnly || context.nativeReadOnly ? undefined : context.bindRetained, peeks);
@@ -596,6 +605,7 @@ export function mountEditionOccurrence(
     context.themes ?? editionThemes,
     context.typography ?? {},
     () => {
+      concertina.layout();
       for (const inspection of typographicOccurrences) inspection.invalidateLayout();
     },
   );
@@ -645,6 +655,7 @@ export function mountEditionOccurrence(
       return views.mount(lease, fragment, body);
     } : undefined,
     surfaceFor: block => surfaces.get(block),
+    ordinaryScroll: concertina.ordinaryScroll,
     capabilities: editionCapabilities(view),
     annotationDrawer: !context.readOnly && !context.nativeReadOnly ? context.annotationDrawer?.({
       selected: () => selected,

@@ -32,10 +32,10 @@ export function appendActionButton(parent: HTMLElement, label: string, run: () =
   return control;
 }
 /** Install the shared single-role Container presenter. Commands act through the native port. */
-export function installContainerView(views: ReturnType<typeof createViews>) {
+export function installContainerView(views: ReturnType<typeof createViews>, reveal?: (id: string) => void) {
   /** A container presents its current content role. Only a structural notification can change
    * whether there are enough children to offer a reorder. */
-  views.registerOrdered(composite.container, (port) => {
+  const mount: Parameters<typeof views.registerOrdered>[1] = port => {
     const section = appendCompositeFrame(port, 'Container');
     const list = appendElement('div', section);
     port.children('content', list);
@@ -57,5 +57,16 @@ export function installContainerView(views: ReturnType<typeof createViews>) {
     refreshMoveButton();
     port.onStructure(refreshMoveButton);
     port.onClose(() => { move.onclick = null; });
+  };
+  // Only a Document Edition has a navigation gate. Keep the ordered provider
+  // available to independent graphs without extending their shared port.
+  if (!reveal) views.registerOrdered(composite.container, mount);
+  else views.register(composite.container, port => {
+    port.navigation?.gate(child => reveal(child.id));
+    mount({
+      host: port.host, settings: port.settings, targets: port.targets,
+      children: port.children, onClose: port.onClose, onStructure: port.onStructure,
+      moveChild: port.movable ? port.moveChild : undefined,
+    });
   });
 }

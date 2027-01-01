@@ -76,7 +76,7 @@ function presentTabs(port: ViewPort, setPolicy: (callback: (value: unknown) => v
 
 /** Install only paint, layout and mounting effects. Authored commands reach these
  * bindings through the owner revision, and each closure expires with its port. */
-export function installInkRepertoireViews(views: Views, registry: InstalledVocabulary) {
+export function installInkRepertoireViews(views: Views, registry: InstalledVocabulary, reveal?: (id: string) => void) {
   const tabPolicies = new WeakMap<HTMLElement, { apply(value: unknown): void; generation: number }>();
   const imageLocators = new WeakMap<HTMLElement, (value: unknown) => void>();
 
@@ -92,7 +92,10 @@ export function installInkRepertoireViews(views: Views, registry: InstalledVocab
       const content = appendElement(tag, port.host);
       content.setAttribute('data-ink-block', type);
       port.children('content', content);
-      if (type === inkBlocks.page) mountInkNoteEdges(port);
+      if (type === inkBlocks.page) {
+        if (reveal) port.navigation?.gate(child => reveal(child.id));
+        mountInkNoteEdges(port);
+      }
       port.presentBlockProperties?.({ content, semantics: port.host });
     });
   }

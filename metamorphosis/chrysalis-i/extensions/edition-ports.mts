@@ -57,7 +57,28 @@ export interface MentionRow {
   /** Source text at the current revision or the point marker label. */
   text: string;
 }
+/** Only Edition can interpret this borrower's row handles. */
+export interface ConcertinaReader {
+  /** Opaque, valid during continuous membership of this displayed key. */
+  row(key: string): object | undefined;
+  /** True when the current row's contribution was toggled. */
+  toggle(row: object): boolean;
+  /** Move through the union without moving a native selection. */
+  step(direction: 1 | -1): void;
+  /** Forget checked rows and return to ordinary flow. */
+  full(): void;
+}
+export interface ConcertinaStatus {
+  /** Exact projection keys currently checked. */ selected: string[];
+  /** One based Page position, zero when no placement survives. */ ordinal: number;
+  /** Number of distinct admitted Segment identities. */ locations: number;
+  /** Truthful Page, exclusion and placement summary for the Window. */ message: string;
+}
 export interface MentionSource {
+  /** Optional editable Page presentation. A repeated launch raises the original
+   * borrow and returns no new claim. Closing this borrower drops its effects. */
+  concertina?(signal: AbortSignal, report: (state: ConcertinaStatus) => void,
+    raiseWindow: () => void): ConcertinaReader | undefined;
   /** Listen for membership changes. The returned live index groups Segment IDs
    * by semantic referent and Property ID. The optional Cabinet comes from a
    * pinned Knowledge reader and supplies the scope of ordinary Codex GUIDs. */

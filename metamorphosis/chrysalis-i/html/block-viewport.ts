@@ -15,6 +15,14 @@ interface MountedRow {
   /** Retire the child and descendant presentation resources. */ releaseOccurrence(): void;
 }
 export interface BlockViewport {
+  /** Borrow the mounted root child's temporary in-flow height. One claimant per
+   * viewport. Loss revokes the claim before making an absent spacer. */
+  beginTransientExtent(rootChild: Ref, onLoss: () => void): {
+    /** Natural geometry may have changed, even inside a currently hidden branch. */
+    invalidateOrdinary(): void;
+    /** Drop the temporary contribution and await an actual ordinary sample. */
+    release(): void;
+  } | undefined;
   /** Raise one exact logical child synchronously for an impending focus or inspection. */
   reveal(ref: Ref): boolean;
   /** Retain the one root child that owns this pane's dormant input bookmark. */
@@ -148,7 +156,24 @@ export function mountBlockViewport(options: {
   /** Occurrences owned by the current role window and input pins. */
   const mounted = new Map<string, MountedRow>();
   /** Current ResizeObserver samples waiting for the shared measure phase. */
-  const measurements = new Map<string, number>();
+  const measurements = new Map<string, {
+    /** Positive native border box in unscaled CSS pixels. */ height: number;
+    /** Mounted identity and actual observing registration at delivery. */ wrapper: HTMLElement;
+    /** Also identifies the measurement generation at installation. */ registration: ResizeObserver;
+  }>();
+  // A previously isolated wrapper never rejoins its original observer. An entry
+  // delivered late by that observer cannot be distinguished by element alone.
+  const isolated = new Map<string, {
+    /** Replaced on every transition, including handback to ordinary observation. */
+    registration: ResizeObserver;
+    /** Only temporary observations bypass the ordinary height directory. */
+    phase: 'temporary' | 'restoring' | 'ordinary';
+  }>();
+  /** Single active row claim. Other rows, including ordinary return measurements,
+   * continue to participate in native demand independently. */
+  let claim: {key: string; loss(): void} | undefined;
+  // Reject a queued Layout based on prefixes from an earlier observation phase.
+  let extentGeneration = 0;
   /** Gap elements keyed by the following row's identity, or null at the role end. */
   const spacers = new Map<string | null, GapSpacer>();
   const demandKey = {}, reconcileKey = {}, revealKey = {};
@@ -200,6 +225,9 @@ export function mountBlockViewport(options: {
       const index = key === undefined ? undefined : ordinals.get(key);
       if (index !== undefined) wanted.add(index);
     }
+    // A spacer must start with the ordinary prefix even if eviction precedes
+    // the first natural resize notification (for example, after a Tab switch).
+    if (claim && !wanted.has(ordinals.get(claim.key) ?? -1)) claim.loss();
     const ordered = [...wanted].sort((a, b) => a - b);
     let changed = false;
     if (authoredOrderChanged) {
@@ -282,6 +310,9 @@ export function mountBlockViewport(options: {
   function retireRow(key: string) {
     const row = mounted.get(key);
     if (!row) return;
+    if (claim?.key === key) claim.loss();
+    isolated.get(key)?.registration.disconnect();
+    isolated.delete(key);
     mounted.delete(key);
     measurements.delete(key);
     resize.unobserve(row.element);
@@ -342,17 +373,21 @@ export function mountBlockViewport(options: {
     const measured = readViewport();
     const sampledOrder = children;
     const sampledRevision = geometryRevision;
-    for (const [key, height] of measurements) {
+    for (const [key, { height, wrapper, registration }] of measurements) {
       const index = ordinals.get(key);
-      if (index === undefined || !mounted.has(key)) continue;
-      heights.set(key, height);
+      const stream = isolated.get(key);
+      if (index === undefined || mounted.get(key)?.element !== wrapper ||
+          (stream?.registration ?? resize) !== registration) continue;
+      if (stream?.phase !== 'temporary') heights.set(key, height);
       extents.measure(index, height);
+      if (stream?.phase === 'restoring') observeRowPhase(key, wrapper, 'ordinary');
     }
     measurements.clear();
+    const installedGeneration = extentGeneration;
     const measuredDisplacement = readingDisplacement(measured);
     frame.enqueue('layout', reconcileKey, () => {
       if (!active) return;
-      if (children !== sampledOrder) {
+      if (children !== sampledOrder || installedGeneration !== extentGeneration) {
         scheduleDemand();
         return;
       }
@@ -385,16 +420,74 @@ export function mountBlockViewport(options: {
     frame.enqueue('measure', demandKey, measureDemand);
   }
 
-  const resize = new ResizeObserver(entries => {
-    geometryRevision++;
+  /** Queue only positive sizes from the currently registered row. Check again at
+   * Measure because a release may intervene before the next frame. */
+  function receiveSizes(entries: ResizeObserverEntry[], origin: ResizeObserver) {
+    if (!active) return;
+    let changed = false;
     for (const entry of entries) {
-      const key = (entry.target as HTMLElement).dataset.viewportRow;
-      if (key === undefined || mounted.get(key)?.element !== entry.target) continue;
+      if (entry.target === scroll) { changed = true; continue; }
+      const wrapper = entry.target as HTMLElement;
+      const key = wrapper.dataset.viewportRow;
+      if (key === undefined || mounted.get(key)?.element !== wrapper ||
+          (isolated.get(key)?.registration ?? resize) !== origin) continue;
       const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
-      if (height > 0) measurements.set(key, height);
+      if (height > 0) {
+        measurements.set(key, { height, wrapper, registration: origin });
+        changed = true;
+      }
     }
+    if (changed) {
+      geometryRevision++;
+      scheduleDemand();
+    }
+  }
+  const resize: ResizeObserver = new ResizeObserver(entries => receiveSizes(entries, resize));
+
+  /** Invalidate both queues before installing an observer with a fresh closure.
+   * Only this one wrapper changes stream. Its neighbours retain their samples. */
+  function observeRowPhase(key: string, wrapper: HTMLElement, phase: 'temporary' | 'restoring' | 'ordinary') {
+    resize.unobserve(wrapper);
+    isolated.get(key)?.registration.disconnect();
+    measurements.delete(key);
+    extentGeneration++;
+    geometryRevision++;
+    reading = undefined;
+    const registration: ResizeObserver = new ResizeObserver(entries => receiveSizes(entries, registration));
+    isolated.set(key, { registration, phase });
+    registration.observe(wrapper);
     scheduleDemand();
-  });
+  }
+
+  /** Lend one positive-height row to Edition. Keep its ordinary estimate until
+   * invalidated. On release restore just that prefix, then remeasure in flow.
+   * Example: a 300px Page edited at 67px returns provisionally at 44px until
+   * the new 420px sample arrives. Neither earlier stream can overwrite 420. */
+  function beginTransientExtent(rootChild: Ref, onLoss: () => void) {
+    const key = keyOf(rootChild);
+    const wrapper = mounted.get(key)?.element;
+    if (!active || claim || !wrapper || !ordinals.has(key)) return;
+    const session = { key, loss: () => finish(true) };
+    claim = session;
+    observeRowPhase(key, wrapper, 'temporary');
+    function finish(lost: boolean) {
+      if (claim !== session) return;
+      claim = undefined;
+      const index = ordinals.get(key);
+      if (index !== undefined) extents.measure(index, heights.get(key) ?? estimatedHeight);
+      if (active && mounted.get(key)?.element === wrapper)
+        observeRowPhase(key, wrapper!, 'restoring');
+      if (lost) onLoss();
+    }
+    return {
+      invalidateOrdinary() {
+        if (claim !== session) return;
+        heights.delete(key);
+        observeRowPhase(key, wrapper!, 'temporary');
+      },
+      release() { finish(false); },
+    };
+  }
   resize.observe(scroll);
   const signal = events.signal;
   scroll.addEventListener('scroll', scheduleDemand, { signal, passive: true });
@@ -416,7 +509,9 @@ export function mountBlockViewport(options: {
   doc.defaultView?.addEventListener('blur', releaseDrag, { signal });
 
   return {
+    beginTransientExtent,
     setChildren(next, releaseOnly = false) {
+      if (claim && !next.some(ref => keyOf(ref) === claim?.key)) claim.loss();
       reading = undefined;
       geometryRevision++;
       children = next;

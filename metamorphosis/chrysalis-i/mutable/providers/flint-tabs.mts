@@ -469,7 +469,7 @@ export function createFlintTabs(
       version: 1,
       tabs: [...tabs]
         .filter((t) => t.file.client.route && t.file.client.lease.stored)
-        .map((t) => ({ id: t.file.client.route, scroll: t.pendingScroll ?? t.panes.first.surface.scrollTop })),
+        .map((t) => ({ id: t.file.client.route, scroll: t.pendingScroll ?? t.panes.first.view.ordinaryScroll?.() ?? t.panes.first.surface.scrollTop })),
       active: active?.file.client.route,
     }),
     dirty: () => pending > 0 || [...tabs].some((t) => t.file.busy || t.file.client.lease.dirty),

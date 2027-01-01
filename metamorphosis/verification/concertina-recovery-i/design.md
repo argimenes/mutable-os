@@ -1,6 +1,6 @@
 # Concertina Recovery I · Design Revision II
 
-[Human Approval I amendment](design-revision-ii.smp) · [Algorithmica A–E](recovery.alg.md) · [Semantex](presentation.stx#ConcertinaI) · [Qualification proposal](qualification.md) · [Sequence](../../specifications/chrysalis-i/roadmap.md#selective-recovery)
+[Human Approval I amendment](design-revision-ii.smp) · [Algorithmica A–E](recovery.alg.md) · [Semantex](presentation.stx#ConcertinaI) · [Authorised qualification](qualification.md) · [Sequence](../../specifications/chrysalis-i/roadmap.md#selective-recovery)
 
 **[Human Approval II · Construction I](construction.smp).** Open **Entity List** in Flint. Toggle Michelangelo to bring together “Michelangelo”, “Buonarroti” and “he” where the author linked them. Add another Entity to read both sets together. Click a visible line once and type. Undo normally. **Full view** clears the toggles and leaves the list open.
 
@@ -14,7 +14,7 @@
 | [V1 service](https://github.com/argimenes/mutable-os/blob/3a6e3a7f3cb9d3f13da5476737db5930755f35ba/src/runtime/concertina.ts#L40-L75) · [derivation](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/src/runtime/concertina-derivation.ts#L31-L69) · [clipping](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/src/runtime/concertina.ts#L182-L246) · [tests](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/src/runtime/concertina.test.tsx#L35-L141) | Owner claim, protected ancestors, maximal hidden branches, short-Block preservation, active excerpt, reveal and release. The service blob matches the accepted checkout. Its Cell and mount assumptions cannot establish native viewport safety. |
 | [SEI.Concertina](../../verification/semantic-excavation-i/repertoire.xml#SEI.Concertina) · [SEI.Reading](../../verification/semantic-excavation-i/evidence.xml#SEI.Reading) | Historical observation only. No authored accordion, Ghost Text retirement, transclusion, deletion, permanent hiding or saved projection follows. |
 
-## Current facilities and approved recovery
+## Baseline facilities and approved recovery
 
 **D1 · Entity List Window.** The [historical row](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/src/features/entity-references/list-view.tsx#L70-L84) separates preview from Focus. Its [controller](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/src/features/entity-references/document-entity-list.ts#L282-L329) changes Entity, wraps navigation and clears on close. The [installed composition](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/mutable/app.mjs#L146-L168) has [LER](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/mutable/providers/instruments.mts#L64-L97), Scry, Pivot and the contextual [Entity Linking Window](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/mutable/providers/scry-context.mts#L78-L79). It lacks the Document Entity List Window.
 

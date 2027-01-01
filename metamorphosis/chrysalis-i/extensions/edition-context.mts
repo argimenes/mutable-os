@@ -77,6 +77,10 @@ export interface EditionSource {
   observeResonance?: MentionSource['observeResonance'];
   /** Edition-owned projection shared by local and borrowed consumers. */
   mentions?: ReturnType<typeof createMentionProjection>;
+  /** Occurrence-local reading claim. Extension-only, kept across borrow copies. */
+  concertina?: ReturnType<typeof import('./edition-concertina.mjs').createConcertina>;
+  /** Forward only deltas already delivered under live mention demand. */
+  onPlacementDelta?(delta: import('../sdk.ts').Delta): void;
   /** Update a single owner's transient emphasis. */
   emphasise(owner: symbol, properties?: Iterable<number>): void;
 }
@@ -111,6 +115,8 @@ function mentionSource(source: EditionSource): MentionSource {
     source.emphasise(owner, properties);
   }
   return {
+    concertina: source.concertina && ((signal, report, raise) =>
+      source.concertina!.borrow(source.signal, scopeToOccurrence(source, signal), report, raise)),
     get resonance() {
       source.signal.throwIfAborted();
       return source.resonance;
@@ -125,7 +131,10 @@ function mentionSource(source: EditionSource): MentionSource {
     },
     observe(changed, signal, cabinet) {
       const scope = scopeToOccurrence(source, signal);
-      return projection.observe(changed, scope, cabinet);
+      return projection.observe((keys: readonly string[]) => {
+        source.concertina?.membership(source.signal, keys);
+        changed(keys);
+      }, scope, cabinet);
     },
     savedReferenceSource() {
       const binding = source.savedReferenceSource?.();

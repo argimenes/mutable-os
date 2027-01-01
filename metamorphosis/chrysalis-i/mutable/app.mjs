@@ -17,6 +17,7 @@ import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWr
 import { relationshipInspection } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createDocumentGateway, requireDocumentGateway } from './document-gateway.mts';
 import { createIdentificationGateway, localIdentification, writeParticipation } from './identification-gateway.mjs';
+import { entityListDefinition } from './entity-list.mjs';
 import { createLERDefinition, createScryDefinition, createMinimapDefinition, createCardexDefinition, createRelationshipCitationDefinition } from './providers/instruments.mts';
 import { createPivotDefinition } from './providers/pivot-context.mts';
 import { createContextualScryDefinition, contextualScryKey } from './providers/scry-context.mts';
@@ -145,6 +146,7 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           };
         }),
         cabinetDefinition(requireDocumentGateway, { activate: shell.activate }, environment),
+        entityListDefinition(graphRead),
         createLERDefinition(context => requireKnowledge(context, graphReconcile, context.sourceSignal), {
           environment,
           declaredActor: context => context.service(localIdentification)?.declaredActor(),
