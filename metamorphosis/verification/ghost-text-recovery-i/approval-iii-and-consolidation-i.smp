@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Ghost-Text-Recovery-I-Approval-III-and-Consolidation-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="human-approval-iii-granted-acceptance-consolidation-and-routine-retirement"
+ date="2027-01-01">
+
+ <semanticate:authority><![CDATA[
+Human Architect:
+
+“Agreed! Let's grant Human Approval III, capture the history-selection refinement under DW-080 and prepare the acceptance and consolidation Semantication for Astra, including routine retirement. What's the next feature recovery?”
+
+Human Approval III is GRANTED for Ghost Text Recovery I, DW-007, comprising Construction I (including its semantic R1 and R2), the authorised toolbar follow-up and Presentation Refinement I (presentation R1–R4), within the reviewed and qualified scope. Acceptance, consolidation, publication to semantica-chrysalis, and routine local retirement following verified publication are AUTHORISED. The history-selection limitation is expressly deferred under existing DW-080.
+
+This commission is for acceptance and consolidation only. The question about the next feature is not a Human Approval I or construction commission for another feature. No additional design, implementation, qualification or remote retirement is authorised.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="fe7693e4ea615c9640668785de6693a0e2a6bdf8"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="approved-design" revision="e780d2f1499c9abc4286a80d2ad231c0009605ac"/>
+ <semanticate:baseline role="construction-authority-and-semantic-amendments" revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa"/>
+ <semanticate:baseline role="original-construction-executable" revision="e3584bfba49038aab6a6ad4e402af91d4a2af85c"/>
+ <semanticate:baseline role="original-construction-evidence" revision="e49ec9937842928a79300ec614072272a26e3195"/>
+ <semanticate:baseline role="original-construction-handback" revision="77c9d3df5800b2775ef8744f79e24f305f288121"/>
+ <semanticate:baseline role="toolbar-follow-up" revision="35bfb19d537cf13c920e77e51b5a762552098066"/>
+ <semanticate:baseline role="presentation-approval-and-semantex" revision="613f8fd2673d883ba307fb8838e96d0aa2e7a2a7"/>
+ <semanticate:baseline role="final-tested-executable" revision="bd2a705708f8f7538a2765b93ba408b61653e3d7"/>
+ <semanticate:baseline role="refinement-evidence" revision="231cb53da0220a65389484e84bf028c8ae3a981b"/>
+ <semanticate:baseline role="approved-review" branch="review/ghost-text-recovery-i" revision="b34a50b7594277d9176f730153b9e09ac373892d"/>
+
+ <semanticate:artifact role="construction-authority" revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa" path="metamorphosis/verification/ghost-text-recovery-i/construction.smp"/>
+ <semanticate:artifact role="construction-evidence" revision="e49ec9937842928a79300ec614072272a26e3195" path="metamorphosis/verification/ghost-text-recovery-i/evidence.md"/>
+ <semanticate:artifact role="construction-return" revision="77c9d3df5800b2775ef8744f79e24f305f288121" path="metamorphosis/verification/ghost-text-recovery-i/construction-return.smp"/>
+ <semanticate:artifact role="presentation-authority" revision="613f8fd2673d883ba307fb8838e96d0aa2e7a2a7" path="metamorphosis/verification/ghost-text-recovery-i/presentation-refinement.smp"/>
+ <semanticate:artifact role="governing-algorithmica" revision="613f8fd2673d883ba307fb8838e96d0aa2e7a2a7" path="metamorphosis/verification/ghost-text-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="governing-semantex" revision="231cb53da0220a65389484e84bf028c8ae3a981b" path="metamorphosis/verification/ghost-text-recovery-i/presentation.stx" fragment="GhostTextI"/>
+ <semanticate:artifact role="flint-semantex" revision="231cb53da0220a65389484e84bf028c8ae3a981b" path="metamorphosis/semanticon/applications/flint/presentation.stx"/>
+ <semanticate:artifact role="presentation-evidence" revision="231cb53da0220a65389484e84bf028c8ae3a981b" path="metamorphosis/verification/ghost-text-recovery-i/presentation-evidence.md"/>
+ <semanticate:artifact role="presentation-log" revision="231cb53da0220a65389484e84bf028c8ae3a981b" path="metamorphosis/verification/ghost-text-recovery-i/evidence/presentation.log"/>
+ <semanticate:artifact role="visual-evidence" revision="231cb53da0220a65389484e84bf028c8ae3a981b" path="metamorphosis/verification/ghost-text-recovery-i/evidence/peek.png"/>
+ <semanticate:artifact role="refined-browser-driver" revision="bd2a705708f8f7538a2765b93ba408b61653e3d7" path="metamorphosis/chrysalis-i/qualification/ghost-text/browser.mjs"/>
+ <semanticate:artifact role="reciprocal-return" revision="b34a50b7594277d9176f730153b9e09ac373892d" path="metamorphosis/verification/ghost-text-recovery-i/presentation-refinement-return.smp"/>
+ <semanticate:artifact role="deferred-register" revision="fe7693e4ea615c9640668785de6693a0e2a6bdf8" path="metamorphosis/semantica/deferred.md"/>
+ <semanticate:artifact role="standing-retirement-policy" revision="fe7693e4ea615c9640668785de6693a0e2a6bdf8" path="AGENTS.md" fragment="standing-local-retirement-policy"/>
+
+ <semanticate:mandate id="Approval-III" title="Accept DW-007 within qualified native and presentation scope">
+ <![CDATA[
+Independent assessment inspected the original native writer/lease/provider boundaries and G1–G3, the revised Semantex, presentation implementation, actual published screenshot and raw qualification evidence. Verified comparison e3584bfb..bd2a7057: the refinement left Core, application command/lease, SDK, Ink writer and repertoire contracts unchanged. Verified bd2a7057..b34a50b7: only documentary/evidence/locator changes, no executable delta. Verified the published review, integration and main pins. No independent execution of the private Flint specimen by the Architectural Assistant is claimed.
+
+Accept coherent native Unwrite, nonmutating Inspect, Restore copy and explicit confirmed Remove in the qualified single-principal-Text and supported-inventory profile. Preserve precise source association, admitted whole selection and Bold/Italic inventory, one committed native history unit per mutation, genuine refusal checks, manual Save and independent Open. Historical provenance and actual current association remain distinct:
+  semantic R1: Restore produces an independent editable copy, with historical attribution to the exact original, including when that original is unavailable after explicit Remove. No tombstone, archive or live-target requirement.
+  semantic R2: eligible retained fragments may be detached. Restore and Remove work without recreating an anchor or imposing speculative old-source authority. A live association, if present, uses its actual current owner, gap and affinity.
+
+Accept the expressly approved narrow Core delta from Construction I, not further Core or generalised retention/transaction authority. Accept the actual scoped toolbar Unwrite gesture. Accept the refined presentation:
+  presentation R1: exact native diamond activation and keyboard inspection; toggle, close and dismissal without editing or reflow.
+  presentation R2: native read-only marked passage in a floating content-sized strip below its anchor; wrapping and viewport-aware placement; ordinary presentation has only the passage and close control.
+  presentation R3: local 180 ms expansion/reveal, reduced-motion equivalent; no effect dependent on animation completion.
+  presentation R4: contextual provenance and confirmed removal, receiving-caret Restore, historical origin access and secondary Retained passages… inventory, including detached access without invented point.
+
+The human-approved metaphor governs presentation: digital liquid paper, a glimpse of deliberately withdrawn text, not a separate administrative object. Independently reviewed screenshot matches that intent. Reuse of native marker/geometry and the on-demand native retained Text projection, without a second data source or permanent mounts of unrelated retained passages, is exemplary.
+
+Native G1–G3 passed in the final refinement, 3/3 without skips; the approved single Chrome journey witnessed existing authoring plus presentation, wrapped/detached access, cancellation, historical copy, inverse/replay and manual Save/reopen. TypeScript, build and structural validation (3,264 references) passed. The two original named controls remain valid for the unchanged Core and semantic writer. Retain actual baseline/driver corrections and source-reviewed limits; do not represent earlier executables as the final tested executable. Coincident-marker and imported preservation-only paths were source-reviewed, not separately browser qualified. General asset relocation/Adoption, wider provenance/reference interoperability, broader transfer and association shapes, and universal replay selection are not qualified.
+
+Algorithmica balance: A–E and the scoped G1–G3 evidence remain authoritative. The refinement realised a presentation obligation without new writer machinery, semantic policy, persisted data or broad computational scope. Semantex expresses the changed interaction; no new Algorithmica abstractions, architecture or testing programme is justified for acceptance.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="DW-080-History-Selection" title="Defer the precise interaction refinement, not authored-state correctness">
+ <![CDATA[
+Amend the existing DW-080 entry (retain stable dw-080-gloss-interface anchor and earlier Gloss/nested-passage dispositions). Record Ghost Text's history-selection refinement with the originating source and evidence, not an invented additional defect or new Deferred Work ID.
+
+  Current obligation: the accepted design's ordinary history bookmarks include invocation origin and before/after focus/selection for replay.
+  Current implementation: the retained-passage nomination dispatch does not supply that history origin/bookmark information (extensions/ink-ghost.mts at e3584bfb, nomination; same writer/provider at bd2a7057). Immediate action focus returns and native Undo/Redo effects are qualified; selection/focus after every toolbar/history replay is not. The refined peek has a separate transient occurrence and dismissal lifetime.
+  Desired future review: determine how to furnish the applicable native origin and before/after focus/selection bookmarks for Ghost authoring/replay in the same eligible editor occurrence, without restoring stale selections or changing authored identity, text, marks, associations or history semantics. Reuse existing history/focus contracts; do not assume a new Core addition is needed.
+  Scope and trigger: separately commissioned DW-080 interface refinement, or expressly authorised earlier disposition of a demonstrated material usability failure. No correction, new test, Core modification or general history architecture commission now.
+
+Cross-link the actual Ghost acceptance, its evidence and the existing A–E/GhostTextI contracts. Disclose this as a known interface limitation, not as fully qualified selection behaviour. Keep prior DW-080 work untouched and open.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Consolidation" title="Record acceptance and publish the identical tested product">
+ <![CDATA[
+Follow AGENTS.md, Semanticate IV, Implementation Register, Semantic Reconciliation and Algorithmica Balance conventions. Verify actual review ancestry, accepted integration and protected main immediately before effect. If a material divergent product change or unresolved architectural conflict invalidates this approved correspondence, stop the affected integration and report it; do not manufacture a qualification or silently select new normative policy.
+
+Record this authority and scoped Human Approval III in metamorphosis/verification/ghost-text-recovery-i/acceptance.md and place this commission in that verification home. Mark DW-007 satisfied within the qualified scope (retain a stable anchor, previous evidence and semantic preservation-only limits outside scope). Reconcile accepted obligations with VincentGhostRetention and the actual governing Algorithmica, Semantex and source. Record the accepted implementation using the next available stable Implementation Register ID: IMP-I-037 is expected at the verified register ending IMP-I-036; verify actual availability, do not overwrite another entry. Preserve the requirements/approval-II authority, original bounded Core approval, semantic R1–R2, subsequent presentation authority R1–R4, exact tested executable, both evidence pins and acceptance/consolidation correspondence. Update DW-080 as directed and the roadmap to reflect DW-007 completion within scope. No new feature requirement or schedule is authorised by this acceptance.
+
+Use ordinary Git integration on semantica-chrysalis. Preserve meaningful reviewed/tested/evidence/acceptance pins and create a descriptive annotated milestone tag (suggest ghost-text-recovery-i; verify availability, never move an existing tag). Maintain main and unrelated refs/work unchanged. Verify runtime/production-tree identity to bd2a705708f8f7538a2765b93ba408b61653e3d7; distinguish documentary, generated location and verification artifacts from product files. The two commits after the tested executable are evidence/documentation/locations only. No product modification, new native or Chrome qualification, rebuild, archaeology or broad test campaign. Run structural validation on the final semantic records; refresh only legitimate changed locations if needed. Publish and verify actual accepted milestone and canonical integration before retiring local work. Preserve main at f2700039c2488bc857170316647d97ec886b97ee.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Routine-Retirement" title="Release the now superseded Ghost Text review specimen">
+ <![CDATA[
+The Human Architect authorises routine retirement following verified consolidation and publication. The final Ghost Text play specimen is released at that gate. No further individual local approval or data-preservation appraisal is required.
+
+Current evidenced candidates (verify actual state, owner, exact paths and operational dependencies before any effect):
+  review checkout /Users/iianneill/Documents/GitHub/mutable-ghost-i
+  Codex-owned listener previously PID 37114 on loopback 60748
+  associated temporary /tmp/ghost-peek.Jv7Dgmf1/Play and Play-settings, and its containing eligible obsolete temporary directory
+  checkout's metamorphosis/chrysalis-i/dist/mutable build and redundant local review ref
+  three dependency links into speedy-ts-reactive: remove eligible links with the checkout, NEVER traverse/delete their shared targets
+  earlier PID 35353 and /tmp/ghost-i.YUebQ2JP, qualification PIDs 36627/37066 and their disposable Cabinets already reported retired. Verify only any relevant remaining owned material; no repeated broad reclamation inventory.
+
+Apply standing policy and the existing retirement procedure. Verify published recovery refs, ownership, active sessions/dependencies, local working source/evidence, locks, staged/unstaged/untracked material relevant to intellectual work and actual listener identity including possible PID reuse. Stop only the identified agent-owned obsolete job; remove eligible generated output, temporary material and redundant checkout by ordinary safe local procedure; safely delete the unattached local review branch where permitted, retaining any refused ref. No force, blanket clean, pruning, LFS cleanup, history rewrite, deletion of shared installations, unrelated files or live dependencies. Keep canonical repo, main, semantica-chrysalis, published review and other remote branches/tags, accepted evidence and unpublished intellectual source intact. No remote deletion under this commission; prior individual exceptions remain individual exceptions.
+
+ALL Mutable OS data is ephemeral until the Human Architect explicitly changes that policy. Full stop. Cabinets, Documents, vaults, sessions, databases, indexes, fixtures, logs, imports, demo/play content and saved or unsaved material are disposable on eligible retirement. Human authorship, uniqueness, edits and database writes create no special status whatsoever. No Save, data uniqueness appraisal, copy, export, backup, archive, private preservation, data-based hold or additional data-disposition approval. Original Codex backups live elsewhere and are outside this commission. Protect repository source, Semanticon, Semanticate, actual useful qualification evidence, current operational dependencies and unrelated personal files. This concerns workspace reclamation, not in-product Ghost Text meaning or manual Save.
+
+Report actual effects and concrete exceptions only, with recovery pins, same-volume before/after free space and separate allocation estimates if useful. Continue eligible retirement despite a separate genuine source, path, ownership or operational safety exception; document actual hold and reconsideration trigger. No new live specimen needed after acceptance.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Return" title="Compact acceptance and consolidation handback">
+ <![CDATA[
+Publish acceptance, the canonical integration and descriptive annotated milestone, the scoped DW-007 and DW-080 register dispositions, evidence of unchanged tested runtime, structural validation and concise actual retirement report. Return one reciprocal Semanticate, giving exact reviewed/tested/evidence/accepted milestone/final integration pins, tag name, actual register ID and confirmation of protected main. Record reasons for any actual exception or discrepancy. No need to preserve the retired live authorial-play session.
+
+Preserve DW-008 (coupled Note retirement), DW-005 (Initialis), DW-006/DW-009 media, remaining DW-078, DW-079 accepted scope, DW-080 and other existing dispositions. Block Repertoire Recovery III remains the agreed programme before Morphogenesis; no new design or construction is authorised by this handback. Await a separate requirements commission for the next selected recovery. LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>
