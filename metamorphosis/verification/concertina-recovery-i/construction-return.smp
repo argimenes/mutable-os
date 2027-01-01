@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Concertina-Recovery-I-Construction-I-Return" inResponseTo="Concertina-Recovery-I-Construction-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="awaiting-independent-review-and-human-approval-iii">
+ <!-- Glossary. ../../ontology/glossary.md#term-occurrence denotes one mounted view.
+      ../../ontology/glossary.md#term-segment identifies one annotation extent.
+      ../../ontology/glossary.md#term-text-gap counts scalar boundaries from Text start. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="842e69a0336e371a95e02b67ced0df6b494ee11d"/>
+ <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="approved-design-revision-ii" branch="review/concertina-recovery-i" revision="13c48d228aa66c8bcb3f6386e2b1435032adf0f1"/>
+ <semanticate:baseline role="design-revision-ii-return" branch="review/concertina-recovery-i" revision="15427a9448c560776f82c7b9f9ae8889b82d134e"/>
+ <semanticate:baseline role="refinements-and-discriminators" branch="review/concertina-recovery-i" revision="45e5032285604887f5e9b67c6d520c7151a9d86c"/>
+ <semanticate:baseline role="tested-executable" branch="review/concertina-recovery-i" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22"/>
+ <semanticate:baseline role="evidence" branch="review/concertina-recovery-i" revision="9fcb81607ee2164f8d4721ff2837531aea390bf8"/>
+ <semanticate:artifact role="authority" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/verification/concertina-recovery-i/construction.smp"/>
+ <semanticate:artifact role="design" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/verification/concertina-recovery-i/design.md"/>
+ <semanticate:artifact role="algorithmica" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/verification/concertina-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/verification/concertina-recovery-i/presentation.stx" fragment="ConcertinaI"/>
+ <semanticate:artifact role="editor-home" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/semanticon/editor/presentation.stx" fragment="DocumentEditor"/>
+ <semanticate:artifact role="qualification" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/verification/concertina-recovery-i/qualification.md"/>
+ <semanticate:artifact role="window" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/chrysalis-i/mutable/entity-list.mjs"/>
+ <semanticate:artifact role="borrow" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/chrysalis-i/extensions/edition-concertina.mjs"/>
+ <semanticate:artifact role="projection" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/chrysalis-i/extensions/concertina-page.mjs"/>
+ <semanticate:artifact role="bands" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/chrysalis-i/extensions/concertina-bands.mjs"/>
+ <semanticate:artifact role="viewport" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/chrysalis-i/html/block-viewport.ts"/>
+ <semanticate:artifact role="native" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/chrysalis-i/test/concertina.test.mjs"/>
+ <semanticate:artifact role="chrome" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/chrysalis-i/qualification/concertina/browser.mjs"/>
+ <semanticate:artifact role="review-and-evidence" revision="9fcb81607ee2164f8d4721ff2837531aea390bf8" path="metamorphosis/verification/concertina-recovery-i/evidence.md"/>
+ <semanticate:artifact role="roadmap" revision="9fcb81607ee2164f8d4721ff2837531aea390bf8" path="metamorphosis/specifications/chrysalis-i/roadmap.md" fragment="selective-recovery"/>
+ <semanticate:assessment id="M1-M3" inResponseTo="Concertina-Recovery-I-Construction-I" disposition="constructed-for-review">
+  <semanticate:obligation>Keep native editing available while one invoking Edition presents the union of independently chosen live references. Restore current authored geometry.</semanticate:obligation>
+  <semanticate:basis>Algorithmica A–B govern D5. Each nominated Property contributes one Mention per row. Each eligible Property and Segment pair contributes one location. C and E govern D7. D and E protect the D6 input path through native edits and release. Semantex records the visible choices, counts, navigation, editing and restoration. The linked review maps each operation to its owner.</semanticate:basis>
+  <semanticate:bind ref="assertion:MentionProjectionConsumerIndependence"/>
+ </semanticate:assessment>
+ <semanticate:record id="R1">BlockViewport.beginTransientExtent is the sole shared HTML addition. Delivery and Measure require the current registration and wrapper. Layout checks the generation. A touched wrapper uses a separate ordinary observer after restoration. Invalidated estimates fall back to provisional sizing. No other shared, SDK or Core expansion.</semanticate:record>
+ <semanticate:record id="Defaults">One representative band with about two lines of surrounding context each way, natural short Text, endpoint stops, gap report and whole Text on unavailable point geometry, Page withdrawal with checks retained pending deliberate rebinding. These remain provisional.</semanticate:record>
+ <semanticate:record id="Q1">One native case passed. A had five Mentions across six Segments. Page counts for A, A+B and B were five, six and one. Rebase and removal changed zero and one rows. No extra measured root or Page walks. Controlled heights 300 → 67 → 420 survived late normal and transient deliveries. Remount used 44 provisionally and the neighbour stayed at 202.</semanticate:record>
+ <semanticate:record id="Q2">One Chrome journey passed after correction. Separation fell from 495.5 to 143.59 CSS pixels. A single click and insertion moved the anchor from 15 to 141. Undo, Redo, reference removal, protection until input moved and Undo succeeded. Five authoring transactions. Full view and peer measured 1900.39 pixels. Verified wrapper retirement and natural remount within one pixel. File bytes unchanged. Only Knowledge operations observed on /file.</semanticate:record>
+ <semanticate:record id="Q3">Native case, TypeScript, Mutable build, Q2 and pilot validation of 3264 references passed. Preserved failures include peer selection and guarded anchor comparison, typing errors, drawer targeting, hover iterator transport and shadowed binding, and generated locator drift. See evidence for corrections and affected reruns.</semanticate:record>
+ <semanticate:record id="Limits">Exact ordered anchors were compared natively. Browser observations cover the fixture’s owner, marks, visible bands and insertion caret. Internal index and Workspace writes, numeric Workspace offset, every possible role and affinity, subsequent caret positions, successor label races and general input or performance coverage remain unproved. No broader qualification.</semanticate:record>
+ <semanticate:record id="Play">Local Flint served the qualified bundle on port 63102 with matching hashes. Private launch link delivered separately. Open Artists.ink, click Page text, open Entity List, toggle Concertina beside Michelangelo and Andrea, use Next occurrence, click and type, then choose Full view. Keep this specimen available pending disposition. Product data remains ephemeral.</semanticate:record>
+ <semanticate:record id="Boundary">Published on the existing review branch. Integration and main unchanged. No acceptance, consolidation, retirement or register closure. Pageless and other unsupported scopes remain unfinished. Desktop Background Recovery I and Context Menu Refinement II remain prospective in that order.</semanticate:record>
+ <semanticate:review-request id="Concertina-Construction-I-Human-Approval-III" status="pending">
+  <semanticate:scope>Request independent review of the tested executable and evidence against D5–D7, including the stale normal stream and native input protection. Submit the reviewed result for Human Approval III. Await separate disposition on consolidation.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
