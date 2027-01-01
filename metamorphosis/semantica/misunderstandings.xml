@@ -151,4 +151,9 @@
     <correction authority="../verification/concertina-recovery-i/document-scope.smp#ApprovalI"
                 decision="../verification/concertina-recovery-i/document-scope.smp#Behaviour">Use the invoking Document for reference scope. Present selected references immediately and traverse matching Pages in Document order independently of the caret.</correction>
   </entry>
+  <note>Related correspondence for MI-011. Construction I also used the lifetime of a mounted Page to end its presentation while retaining the selection. The Human Architect reported collapse on scroll. The source confirms a withdrawal path, without identifying which callback fired in that session. N4 and N5 require an independent reading cursor and automatic transfer between matching Pages.
+    <source locator="../verification/concertina-recovery-i/document-scope-revision-i.smp#M2"/>
+    <source locator="https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/extensions/concertina-page.mjs#L537-L546"/>
+    <source locator="https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/extensions/edition-concertina.mjs#L92-L105"/>
+  </note>
 </misunderstandings>

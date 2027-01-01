@@ -1,6 +1,8 @@
 # Concertina Recovery I · Design Revision II
 
-[Human Approval I amendment](design-revision-ii.smp) · [Algorithmica A–E](recovery.alg.md) · [Semantex](presentation.stx#ConcertinaI) · [Authorised qualification](qualification.md) · [Sequence](../../specifications/chrysalis-i/roadmap.md#selective-recovery)
+> **Construction I history.** [Document scope Revision I](document-scope.alg.md) and [current Semantex](document-scope.stx#ConcertinaDocumentScope) govern review. They supersede focus and Page prerequisites, stopping at endpoints, withdrawal on departure, ordinary visibility of unmatched Pages, blanket role exclusions and informational-only folds. Retain compatible D5–D7. [Original qualification](https://github.com/argimenes/mutable-os/blob/9af14ea1d28d98bbeb688a61920dfd33c791eb11/metamorphosis/verification/concertina-recovery-i/qualification.md) applies only to that earlier executable.
+
+[Human Approval I amendment](design-revision-ii.smp) · [Algorithmica A–E](recovery.alg.md) · [Semantex](presentation.stx#ConcertinaI) · [Authorised qualification](https://github.com/argimenes/mutable-os/blob/9af14ea1d28d98bbeb688a61920dfd33c791eb11/metamorphosis/verification/concertina-recovery-i/qualification.md) · [Sequence](../../specifications/chrysalis-i/roadmap.md#selective-recovery)
 
 **[Human Approval II · Construction I](construction.smp).** Open **Entity List** in Flint. Toggle Michelangelo to bring together “Michelangelo”, “Buonarroti” and “he” where the author linked them. Add another Entity to read both sets together. Click a visible line once and type. Undo normally. **Full view** clears the toggles and leaves the list open.
 

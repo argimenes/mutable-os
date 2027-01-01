@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Approved structural Semantex. The d namespace describes this composition.
+<!-- Historical Construction I Semantex. See document-scope.stx for current rules. The d namespace describes this composition.
      Glossary. ../../ontology/glossary.md#term-occurrence means one mounted Edition.
      ../../ontology/glossary.md#term-text-gap counts scalars within one Text.
      ../../ontology/glossary.md#term-ime covers provisional keyboard composition. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1"
  xmlns:d="urn:mutable:semantex:design-candidate:concertina"
- id="ConcertinaI" status="Human Approval II · Construction I" lifetime="invoking Edition, Window borrow and current membership">
+ id="ConcertinaI" status="Historical Construction I · scope and interaction superseded" lifetime="invoking Edition, Window borrow and current membership">
  <stx:declarations>
+  <d:source role="Superseding scope, movement, input, folds and lifecycle" href="document-scope.stx#ConcertinaDocumentScope"/>
   <d:source role="Approved D5–D7" href="construction.smp#M1"/>
   <d:source role="M1–M5" href="design-revision-ii.smp"/>
   <d:source role="A–E" href="recovery.alg.md"/>

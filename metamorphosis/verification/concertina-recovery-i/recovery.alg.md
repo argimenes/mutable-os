@@ -1,6 +1,8 @@
 # Concertina I · Construction I algorithms
 
-[Design decisions D1–D4](design.md) · [Non-mutation and ownership](commission.smp#M3) · [ConcertinaI](presentation.stx#ConcertinaI) · [Witnesses](qualification.md)
+> **Construction I history.** [Document scope Revision I](document-scope.alg.md) and [current Semantex](document-scope.stx#ConcertinaDocumentScope) govern review. They supersede focus and Page prerequisites, stopping at endpoints, withdrawal on departure, ordinary visibility of unmatched Pages, blanket role exclusions and informational-only folds. Retain compatible D5–D7. [Original qualification](https://github.com/argimenes/mutable-os/blob/9af14ea1d28d98bbeb688a61920dfd33c791eb11/metamorphosis/verification/concertina-recovery-i/qualification.md) applies only to that earlier executable.
+
+[Design decisions D1–D4](design.md) · [Non-mutation and ownership](commission.smp#M3) · [ConcertinaI](presentation.stx#ConcertinaI) · [Witnesses](https://github.com/argimenes/mutable-os/blob/9af14ea1d28d98bbeb688a61920dfd33c791eb11/metamorphosis/verification/concertina-recovery-i/qualification.md)
 
 The [Document Editor](../../semanticon/editor/presentation.stx#DocumentEditor) owns one editable projection per Edition occurrence. [Revision II](design-revision-ii.smp#M1) governs input, selection and lifetime. [Construction I](construction.smp) approves D5–D7 and the provisional presentation defaults here.
 

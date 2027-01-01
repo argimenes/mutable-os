@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Concertina-Recovery-I-Document-Scope-Design-Revision-I"
+ inResponseTo="Concertina-Recovery-I-Document-Scope-Design"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ date="2027-01-01"
+ phase="human-approval-i-normative-dispositions-and-targeted-documentary-design">
+  <semanticate:authority><![CDATA[
+Human Architect's report after authorial play:
+"I have found another bug. After an Entity is toggled and the user scrolls to the next page the Concertina effect collapses while also leaving the Entity's Concertina button active. Why should the Concertinas collapse just because the user scrolls the Document?"
+
+The Human Architect has now completed the 20-item Concertina normative assumptions review, including the follow-up dispositions N4, N5 and N6. The exact decisions are recorded in M1–M4. They supersede incompatible earlier design rules, including the proposed withdrawal upon ordinary Page departure, endpoint stopping, Page-only scope, categorical exclusions of specialised Blocks, informational-only folds and the assumption that unmatched Pages remain in ordinary view.
+
+This is authority to reconcile the semantic sources, investigate the concrete native architecture and return a focused design and proposed qualification. It is NOT approval of an unexamined implementation or of a wider shared boundary. The new user decisions are approved requirements; their implementation mechanisms must be justified and explicitly submitted for Human Approval II. Previous construction and its evidence remain at their actual tested scope. No new executable modifications or execution of qualification, no consolidation or acceptance (Human Approval III), and no commission of later roadmap items are granted by this handoff.
+  ]]></semanticate:authority>
+
+  <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="842e69a0336e371a95e02b67ced0df6b494ee11d"/>
+  <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="previous-tested-executable" branch="review/concertina-recovery-i" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22"/>
+  <semanticate:baseline role="document-scope-design" branch="review/concertina-recovery-i" revision="ed2bba8900cbd49c17b42430b9b8b3ffed192b94"/>
+  <semanticate:baseline role="document-scope-handback" branch="review/concertina-recovery-i" revision="9af14ea1d28d98bbeb688a61920dfd33c791eb11"/>
+
+  <semanticate:reference role="scope-authority" href="https://github.com/argimenes/mutable-os/blob/ed2bba8900cbd49c17b42430b9b8b3ffed192b94/metamorphosis/verification/concertina-recovery-i/document-scope.smp#Behaviour"/>
+  <semanticate:reference role="scope-algorithmica" href="https://github.com/argimenes/mutable-os/blob/ed2bba8900cbd49c17b42430b9b8b3ffed192b94/metamorphosis/verification/concertina-recovery-i/document-scope.alg.md"/>
+  <semanticate:reference role="scope-semantex" href="https://github.com/argimenes/mutable-os/blob/ed2bba8900cbd49c17b42430b9b8b3ffed192b94/metamorphosis/verification/concertina-recovery-i/document-scope.stx#ConcertinaDocumentScope"/>
+  <semanticate:reference role="scope-return" href="https://github.com/argimenes/mutable-os/blob/9af14ea1d28d98bbeb688a61920dfd33c791eb11/metamorphosis/verification/concertina-recovery-i/document-scope-return.smp"/>
+  <semanticate:reference role="misunderstanding" href="https://github.com/argimenes/mutable-os/blob/ed2bba8900cbd49c17b42430b9b8b3ffed192b94/metamorphosis/semantica/misunderstandings.xml#MI-011"/>
+  <semanticate:reference role="original-algorithmica" href="https://github.com/argimenes/mutable-os/blob/13c48d228aa66c8bcb3f6386e2b1435032adf0f1/metamorphosis/verification/concertina-recovery-i/recovery.alg.md"/>
+  <semanticate:reference role="original-semantex" href="https://github.com/argimenes/mutable-os/blob/13c48d228aa66c8bcb3f6386e2b1435032adf0f1/metamorphosis/verification/concertina-recovery-i/presentation.stx#ConcertinaI"/>
+  <semanticate:reference role="original-qualification" href="https://github.com/argimenes/mutable-os/blob/13c48d228aa66c8bcb3f6386e2b1435032adf0f1/metamorphosis/verification/concertina-recovery-i/qualification.md"/>
+  <semanticate:reference role="viewport" href="https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/html/block-viewport.ts"/>
+  <semanticate:reference role="owning-editor" href="https://github.com/argimenes/mutable-os/blob/ed2bba8900cbd49c17b42430b9b8b3ffed192b94/metamorphosis/semanticon/editor/presentation.stx#DocumentEditor"/>
+
+  <semanticate:mandate id="M1" title="Authorised spatial and presentation dispositions S1–S6"><![CDATA[
+S1 — APPROVE: Only one Page can be compressed at a time.
+S2 — OTHER: "Configurable but default to hiding unmatched pages". Supersede the assumption that unmatched Pages remain in ordinary view.
+S3 — APPROVE: Only one contextual excerpt is visible within a long TextBlock at a time.
+S4 — APPROVE: Approximately two lines of context are displayed on either side of a match.
+S5 — REJECT restriction to Documents containing Pages: "If a Document has no Pages then the Concertina scope applies to the whole Document."
+S6 — REJECT the categorical exclusion of Notes, Glosses, grids and other specialised Blocks from compression.
+
+Interpret S1 and S2 together: distinguish the one matching Page undergoing internal contextual compression from omitted unmatched Pages elsewhere in the Document. Do not infer that the Document-wide omission rule is forbidden by the one-Page rule, or that the author has authorised simultaneous internal compression of multiple matching Pages. Omission is a transient presentation effect, not deletion, reparenting, authored visibility or persistence.
+
+When Pages exist, scope reference discovery and navigation to the invoking logical Document; when none exist, the compression scope is the whole Document. Do not synthesise a Page merely to run the algorithm. A Page-based implementation limit is not authority to exclude pageless Documents. Retain S3 and S4 rather than embark on multi-band TextBlock rendering or an arbitrary context configuration programme.
+
+S6 removes categorical exclusion; it does not authorise a single indiscriminate clipping algorithm across all Block types, borrowed mounts or authoring roles. Investigate the actual extension-owned presentation and native role contracts and propose a principled bounded path to support the affected specialised Blocks, disclosing concrete limitations, unsupported paths and any necessary contract changes before construction. Preserve their authored structure, native semantics and authorial capabilities. Do not silently redefine the ontology, treat satellites as ordinary principal reading content, or infer their navigation order.
+
+When no Entity is selected or none has an eligible location, preserve the previously approved ordinary-view behavior and truthful status rather than deriving an empty, inaccessible Document.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M2" title="Authorised navigational dispositions N1–N6"><![CDATA[
+N1 — APPROVE: Activating Concertina automatically navigates to the first matching occurrence.
+N2 — REJECT stopping at endpoints: "Wrap around". Previous from first reaches last; Next from last reaches first, across the Document sequence.
+N3 — APPROVE: Previous and Next navigation is the principal means of exploring matching passages. This does not forbid ordinary scrolling or native editing movement.
+N4 — APPROVE the clarified proposal: "Maintain one reading cursor for Previous and Next, independent of Entity selection, manual scrolling and the editing caret."
+N5 — APPROVE the clarified proposal: "Automatically transfer compression to the current matching Page when scrolling. Preserve the selected Entities and the reading cursor."
+N6 — APPROVE the clarified proposal: "Switch Tabs normally. Defer only when switching would disrupt an ongoing native input interaction that cannot safely be preserved."
+
+Semantic scope, selected union, navigational cursor, current presented Page and native authorial position are distinct. A selected key supplies exact live native references; the reading cursor identifies one reference within their Document-ordered union; a projection compresses the currently encountered matching Page (or the pageless Document). A manual scroll can transfer presentation without retargeting the reading cursor or changing selected keys, and without imposing an editing focus dependency. On activation, begin at the first eligible native reference in authored order, irrespective of any Text focus or caret. Never confuse actual native identity with name, count, display wording or mount order.
+
+Supersede D–E of the submitted document-scope.alg.md where scrolling away ends presentation. Normal scrolling is not session withdrawal. Moving between matching Pages must preserve the logical active state and automatically transfer the one matching Page compression. Returning to a previously visited matching Page restores its compression as it becomes current. Derive and maintain the approved S2 omission policy independently. No mandatory Text gesture, automatic deselection, reopen, synthetic input, or stale reflow/scroll replay.
+
+The user specifically approved one Page at a time and an independent reading cursor. Explain how the current matching Page is identified during real scroll, including multiple visible Pages, transitions, a temporarily visible unmatched Page, pending geometry, and independently expanded folds. Do not introduce a different scroll-selection policy without approval. Propose a stable pane-local handoff that honours the user's actual scroll intent and avoids displacement, reflow feedback loops, reference-dependent scrolling or cancellation of real input.
+
+A mere caret, selection bookmark or prior Text focus is not an ongoing input conflict. Only genuine native input that would otherwise be disrupted and cannot safely be preserved justifies deferral under N6. Where active input prevents a Tab switch, disclose how the proposed destination and ordinal are represented until it can be presented. Recommendation for design review (not an additional independently approved policy): keep the last committed navigational ordinal if such a transition is refused and retain the requested target as retryable; distinguish a genuinely unavailable destination that should permit further stepping. Likewise propose conditional current-position restoration after cross-Page reading; do not assume replay of the activation scroll offset. Retain existing native safe editing and R1 generation guarantees.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M3" title="Authorised interaction and lifecycle dispositions I1–I5"><![CDATA[
+I1 — APPROVE: Clicking into a compressed excerpt expands the entire TextBlock when editing requires more space.
+I2 — APPROVE: An expanded editing passage automatically recompacts when the editing interaction leaves it.
+I3 — REJECT informational-only fold cues: "Independently expandable".
+I4 — APPROVE: Closing the Entity List Window terminates Concertina.
+I5 — APPROVE: Full view restores the ordinary presentation and clears the selected Entities.
+
+Preserve the existing first-click-native-editing requirement, exact caret, live selection, drag/composition safety and ordinary history/Save. Input expansion accommodates a real editing action, not a prerequisite gesture, new editor, secondary writer, or a copied Text. Automatic recompaction occurs only after input has safely left the affected passage, evaluated against current membership; no stale refold. Ordinary navigation, scrolling, editing and remount are not substitutes for explicit Full view or Window/source withdrawal.
+
+Propose independently actionable fold indicators that can reveal an individual omitted region without clearing all selected Entities or terminating Concertina. Identify the exact role/identity of the region and safe native reveal mechanism, including whether an omitted Page can be revealed and how that is presented. Do not presume a lifetime, persistence, default recollapse gesture, global reveal registry or effect of a different Entity union on voluntary expansion; expose the smallest coherent choices (including their interaction with S1, S2, I2, automatic Page transfer, remount and Full view) for Human Approval II. Distinguish explicit region expansion from temporary authorial input protection.
+
+Retain one transient ELW borrow for its invoking Edition occurrence; other independent occurrences retain their own presentation. Full view clears the selected set and owned projection without closing the Window (as previously approved). Window close and actual source/owner/epoch/publication loss end the claim and its delayed work. Ordinary scroll and legitimate edits do not. No presentation-induced authored mutation, history, dirty transition, Cabinet/storage/index write or persisted Document/Workspace state is authorised. The user's configurable unmatched-Page preference is approved in S2; its placement and lifetime (including whether persistable) still require explicit design authority. Do not infer permission to write a preference or authored property.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M4" title="Authorised live membership dispositions L1–L3"><![CDATA[
+L1 — APPROVE: Removing the last reference to a selected Entity discards its Concertina selection, even if that removal is subsequently undone.
+L2 — APPROVE: A passage that ceases to match automatically folds once native input protection ends.
+L3 — APPROVE: Adding a reference to a selected Entity immediately incorporates its passage into Concertina.
+
+Retain the already-approved exact native membership and incremental update semantics, one shared MentionSource, existing native Property-based ELW count and distinct Segment locations, name/frequency sorting, every displayed row eligible, and simultaneous union selection. A returning row after removal is not automatically reselected, even under Undo; other selected identities survive. If a new reference is to a still-selected Entity, it participates immediately in its union, order, affected Page/pageless membership and appropriate projection; do not require reopening or reactivation. A new match does not by itself authorise an auto-scroll to another Page, changed reading cursor, edited selection, new writer action, or irrelevant row/name work.
+
+Reconcile the actual new union with existing live input and user-expanded regions before painting. Preserve a surviving current reference; disclose the previously proposed replacement rule if the reading-cursor identity disappears and identify any changes necessitated by the new semantics rather than assuming approval of a new policy. Separate membership/topology, anchor rebase and layout changes; ordinary unrelated typing must not cause Document rescans, broad row rebuilds, name lookups or wholesale rederivation.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M5" title="Targeted architectural investigation and Algorithmica/Semantex reconciliation"><![CDATA[
+On review/concertina-recovery-i verify exact heads and standing instructions. If material divergence, report before proceeding. Record this commission and all twenty dispositions as an authoritative traceable amendment. Preserve prior pinned publication and MI-011. Confirm by source inspection the reported scroll-collapse behavior and its dependence on design assumptions, distinguishing observed source facts from reproduction claims. Record the misunderstanding/correspondence in the established register only as warranted by actual evidence, with an exact pointer to the human correction; invent no ID or unsupported observation.
+
+Reconcile the existing owning Algorithmica and Semantex, document-scope.alg.md and document-scope.stx, with their earlier counterparts and the Editor presentation contract where applicable, avoiding parallel contradictory normative rules. Explicitly mark superseded Page-only, focus, stop-at-endpoint, departure-withdrawal, no unmatched Page omission, specialised-role exclusion and informational-only fold rules. D5–D7 from Construction I remain in force insofar as compatible, including ordinary/temporary measurement distinction and stale observer invariant; do not assume the original narrow root-row extension suffices for revised omission/pageless scope. The existing semantic source and native membership are the baseline, not a framework to rewrite.
+
+Investigate the minimum concrete engineering changes implied by:
+  1. S1/S2/N4/N5: stable Document-wide Page omission and scrolling handoff of a singular internally compressed matching Page, including virtualised remount and a no-jump reading anchor.
+  2. S5: derived whole-Document compression with no Pages, including omission and exact native navigation of root-level Text/Containers and other supported owned paths.
+  3. S6: specialised extension-owned roles and presentation, native reference admission and order, protected ancestry, ordinary authoring and reveal, preserving ownership. Distinguish genuine implementation gaps from semantic exclusion.
+  4. I3: independent authored-region presentation reveal with native hit readiness and correct viewport demand; state its lifetime and relation to automatic compression and user intent.
+  5. D5–D7, N1–N6 and L1–L3: current live identity/order, wraparound, scroll-independent reading cursor, ordinary input, cross-Tab reveal without synthetic focusing, incremental live membership and restoration.
+
+Mixed Page and direct-root/satellite content, specialised role reading order, exact Page-current determination, how omitted and manually revealed regions interact with S1, preference lifetime/location, and explicit reveal lifetime remain concrete design issues, not blank grants to impose new normative rules. Present only consequential recommendations with tradeoffs and necessary decisions. For instance, when a Document contains both Pages and direct root Text, prior natural-reveal support is not authority to silently omit it or prohibit compression; disclose the required decision. If all selected references vanish or are unsupported, honour the previously approved ordinary view/no-location status.
+
+Reuse existing native APIs, extension registration and ownership. Virtualisation chooses rendering residency, not the logical selected set. Edition/Editor retains presentation responsibility; ELW remains a bounded producer, never a writer. Preserve independent occurrences, native identity, normal authorial access, nonmutation, bounded affected work and shared observer/caching correctness. No default invention of global service, new index, second editor, custom authoring mode, generic projection framework or permanent geometry. Identify any required shared HTML viewport or SDK/Core change with exact owner, source evidence, minimal contract, alternative and qualification discriminator. Existing R1 authority was narrow and singular; expanded requirements are not blanket authority to modify shared owners. No executable changes under this commission.
+
+Submit one coherent design, optionally a reasoned staged implementation proposal if the newly approved scope genuinely exceeds the earlier correction, with all twenty decisions retained as requirements and any partial slice explicitly identified as incomplete. Do not silently defer approved behavior or treat a prior technical limitation as an architectural rule. Preserve the Algorithmica balance gate and focused Semantex.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M6" title="Focused proposed qualification and handback; no construction authority"><![CDATA[
+Revise the earlier Q1–Q3 proposal, do not execute it. Preserve Construction I evidence and the reported authorial-play failures at actual scope. Propose compact discriminators rather than a general programme. The previously approved one native case, one integrated Flint Chrome journey and standard checks are the starting discipline; explain if a specific newly approved obligation truly cannot be discriminated in that scope and request express authority for the minimal addition or stage, not an automatic matrix.
+
+Essential new discriminators:
+  - Cold Open before ANY prior native Text focus; demonstrate exact membership and genuine visible compression on first toggle, with no synthetic click or focus-taking path. A positive test after preselecting a Text is not sufficient.
+  - Ordinary scrolling from matching Page A to matching Page B and back, observing automatic compression handoff, stable toggles and reading cursor; the old Page can return to ordinary extent but the logical Concertina mode must not collapse. Demonstrate actual scroll/presentation continuity, including changed layout, no stale return, no spurious editorial focus, accurate natural extent after Full view and genuine retirement/remount if relevant.
+  - Default omitted unmatched Page(s), configurable ordinary visibility, independently expandable omitted region(s), and restoration, with no authored changes. Confirm omission is more than just a status label or highlight. Show the chosen scope/visibility interaction at fixed checkpoints.
+  - Logical whole-Document scope for a genuinely pageless Document; source and role handling for representative affected specialised content. Propose focused, meaningful evidence for these newly authorised requirements, identifying any staged or uncovered path honestly instead of multiplying unrelated cases or claiming unobserved coverage.
+  - Wrap navigation both directions over Document order, independent reading cursor/editing state, cross-Page and Tab movement and genuine input-conflict handling; no unnecessary prior focus prerequisite.
+  - Preserve necessary earlier controls: exact live identities and counted Properties, union and independent deselection, first click ordinary typing and Undo/Redo, actual reference removal and recovery with L1 selections surviving only where applicable, L2 folding after input release, L3 new matches joining the selected union, affected-only updates, independent occurrence, true native rich-text rendering, zero additional projection-caused writes, scoped R1 generation/invalidation/withdrawal/remount correctness, Full view and closure. Use existing fixtures or compact representative variants and combine checkpoints rather than create a broad test suite.
+  - Standard Q3 TypeScript, production build and Semantica structural validation. No performance, storage or browser matrix; baseline and actual evidence only where they distinguish the obligations.
+
+Publish on the review branch a concise documentary revision and exact pinned source/evidence/authority links, updated Algorithmica, Semantex, proposed qualification and reciprocal Semanticate handback. Report concrete current constraints, newly required contract changes and approval choices; keep semantic decisions distinct from verified executable behavior. Documentary structural validation permitted. Do not change executable code, run a product test, publish a new executable specimen, close Implementation Register/deferred items, merge integration/main, consolidate or retire the branch. Keep the existing qualified/tested specimen and its actual evidence available for review. Do not treat it as accepted.
+
+Roadmap remains Concertina Recovery I → Desktop Background Recovery I → Context Menu Refinement II. Later commissions are not granted. All Mutable OS product data and temporary fixtures are ephemeral; no data backups, preservation, appraisal, archival or retirement holds. Preserve required semantic and qualification records, not user/product-data collections. Await Human Approval II of the revised concrete design, any requisite shared-boundary extension and explicit construction/qualification authority. Human Approval III remains reserved for authorial review. LFG!
+  ]]></semanticate:mandate>
+</semanticate:commission>

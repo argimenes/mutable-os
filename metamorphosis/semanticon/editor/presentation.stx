@@ -11,9 +11,9 @@
     xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
     id="DocumentEditor" lifetime="EditionOccurrence">
   <stx:declarations>
-    <d:source role="Concertina Document scope and independent caret, proposed interaction amendment"
+    <d:source role="Concertina Document scope Revision I · governing interaction proposal with independent reading cursor, scroll handoff and reversible folds"
         href="../../verification/concertina-recovery-i/document-scope.stx#ConcertinaDocumentScope"/>
-    <d:source role="Construction I editable Page, retained presentation and historical Page scope"
+    <d:source role="Historical Construction I presentation only, superseded by ConcertinaDocumentScope"
         href="../../verification/concertina-recovery-i/presentation.stx#ConcertinaI"/>
     <d:source role="Edition composition and native input binding" href="../../chrysalis-i/extensions/edition.mts"/>
     <d:source role="Document and Text provider registration" href="../../chrysalis-i/extensions/foundation-html.ts"/>
