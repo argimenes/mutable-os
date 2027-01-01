@@ -112,6 +112,8 @@
               d:opens="../../instruments/entity-linking/presentation.stx#EntityLinkingWindow"
               d:refusal="Select text in this Flint document first."/>
         </stx:when>
+        <d:Button label="Unwrite" operation="ink/unwrite@1" d:preservePointerSelection="true"
+          d:source="visible selected passage in the active Flint Text" d:returns="caret at the cut"/>
         <d:Segment label="Formatting" role="group">
           <d:Button label="Bold" glyph="bold" iconOnly="true"/><d:Button label="Italic" glyph="italic" iconOnly="true"/>
           <d:Button label="Underline" glyph="underline" iconOnly="true"/>

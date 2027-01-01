@@ -27,6 +27,7 @@ import { mountFlintGloss } from './flint-gloss.mts';
 import { mountFlintInkAuthoring } from './flint-ink-authoring.mts';
 import { createAnnotationDrawer } from '../annotation-drawer/controller.mts';
 import { createInkDrawerProviders } from '../annotation-drawer/providers.mts';
+import { capturePassage } from '../../extensions/ink-ghost.mts';
 import { formattingControls, toggleInkFormatting } from './flint-context-menu.mts';
 import { paintContextControl } from './context-menu.mts';
 import { contextualScryKey } from './scry-context.mts';
@@ -211,6 +212,43 @@ export function flintDefinition(
         linkEntity.onpointerdown = event => event.preventDefault();
         toolbar.append(linkEntity);
       }
+      // A toolbar click is an alternative to the selection menu on keyboards
+      // where macOS consumes F10. Preserve the live range through pointerdown.
+      // Never cut a dormant pane's remembered selection. Inspect only the active
+      // Text on invocation, then recheck its directed scalar gaps at admission.
+      const unwrite = action('Unwrite', () => {
+        const edition = tabs.currentEdition();
+        const target = edition?.activeTarget();
+        const surface = target && edition?.surfaceFor(target.id);
+        const selection = surface?.selection();
+        if (!surface || !selection || selection.anchor === selection.head) {
+          shell.notice('Select a passage in this Flint document first.');
+          return;
+        }
+        const { anchor, head } = selection;
+        const { element, signal, editor } = surface;
+        const { lease } = tabs.currentFile().client;
+        const revision = lease.revision;
+        const requireSelection = () => {
+          signal.throwIfAborted();
+          const native = element.ownerDocument.getSelection();
+          const current = surface.selection();
+          if (tabs.currentEdition() !== edition || edition?.surfaceFor(editor.target.id) !== surface ||
+              !element.isConnected || element.closest('[hidden],[inert]') || surface.composing() ||
+              !native || native.isCollapsed || !element.contains(native.anchorNode) ||
+              !element.contains(native.focusNode) || current?.anchor !== anchor || current.head !== head)
+            throw Error('Select a passage in this Flint document first.');
+        };
+        requireSelection();
+        capturePassage(lease, editor.target, anchor, head, requireSelection).unwrite();
+        const gap = Math.min(anchor, head);
+        if (!signal.aborted && tabs.currentEdition() === edition && lease.revision === revision + 1)
+          surface.restore(gap, gap, true);
+        shell.notice('Passage retained as Ghost Text.');
+      });
+      unwrite.onpointerdown = event => event.preventDefault();
+      unwrite.title = 'Retain the selected passage as Ghost Text';
+      toolbar.append(unwrite);
       const formatting = toolbar.ownerDocument.createElement('div');
       formatting.className = 'context-menu-segment embedded-formatting';
       formatting.setAttribute('role', 'group');

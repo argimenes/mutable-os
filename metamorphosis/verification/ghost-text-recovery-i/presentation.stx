@@ -12,7 +12,8 @@
   <d:source role="retained presentation" href="https://github.com/argimenes/mutable-os/blob/fe7693e4ea615c9640668785de6693a0e2a6bdf8/metamorphosis/chrysalis-i/extensions/ink-rich-views.mts#L135-L142"/>
   <d:source role="point paint" href="https://github.com/argimenes/mutable-os/blob/fe7693e4ea615c9640668785de6693a0e2a6bdf8/metamorphosis/chrysalis-i/extensions/ink-rich-views.mts#L227-L232"/>
  </stx:declarations>
- <d:action label="Unwrite" where="selection menu" when="A range by secondary click within selection or keyboard menu"
+ <d:action label="Unwrite" where="Flint toolbar next to formatting, or selection menu" when="A live selection by toolbar click, secondary click within selection or keyboard menu"
+  pointer="preserve native selection on toolbar press, reject an empty or inactive selection"
   success="close menu, return to S at cut, announce retained passage, show ◇"/>
  <d:action label="Inspect Ghost Text" where="point menu at exact ◇ gap by pointer hit or keyboard caret"
   match="resolve segment and target, list coincident identities separately, no nearest match"

@@ -67,7 +67,7 @@ async function select(flow, start, end = start) {
 
 /** Drive only stock controls. Compare the saved wire identities with the entry
  * revealed by the exact marker before retirement and with the surviving copy. */
-export async function journey(page, url, cabinet) {
+export async function journey(page, url, cabinet, toolbarOnly = false) {
   const bytes = () => readFile(join(cabinet, name), 'utf8');
   const original = await bytes(),
     file = JSON.parse(original);
@@ -127,11 +127,30 @@ export async function journey(page, url, cabinet) {
   }
   await page.goto(url);
   await open(principal);
-  await menu(flow, 10, 10 + phrase.length);
-  await item('Unwrite').click();
+  // A pointer press must preserve the native selection across the Bold run.
+  // Exercise the toolbar without sending any function key to the operating system.
+  const unwrite = button('Unwrite');
+  await unwrite.waitFor();
+  await select(flow, 10);
+  await unwrite.click();
+  await page.locator('#notice').filter({ hasText: 'Select a passage' }).waitFor();
+  assert.equal(await flow.textContent(), principal);
+  await select(flow, 10 + phrase.length, 10);
+  await unwrite.click();
   await caret(flow, 10);
   assert.equal(await flow.textContent(), after);
   await marker.waitFor();
+  if (toolbarOnly) {
+    await button('Undo').click();
+    assert.equal(await flow.textContent(), principal);
+    await button('Redo').click();
+    assert.equal(await flow.textContent(), after);
+    await marker.waitFor();
+    assert.equal(await bytes(), original);
+    assert.deepEqual(errors, []);
+    console.log('PASS toolbar Unwrite, empty selection refused, backward selection, caret 10, marker, Undo/Redo, no Save');
+    return;
+  }
   await menu(flow, 10);
   await item(/Inspect Ghost Text/).click();
   await inspect.waitFor();
@@ -218,13 +237,13 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, cabinet, url] = process.argv.slice(2);
   if (mode === 'seed') await seed(cabinet);
   else {
-    assert.equal(mode, 'run');
+    assert.ok(mode === 'run' || mode === 'toolbar');
     const browser = await chromium.launch({ channel: 'chrome' });
     const page = await browser.newPage({ viewport: { width: 1510, height: 990 } });
     page.setDefaultTimeout(6000);
     console.log('Chrome', browser.version());
     try {
-      await journey(page, url, cabinet);
+      await journey(page, url, cabinet, mode === 'toolbar');
     } catch (error) {
       console.error((await page.locator('body').innerText()).slice(-1200));
       throw error;
