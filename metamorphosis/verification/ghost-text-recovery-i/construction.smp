@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Ghost-Text-Recovery-I-Construction-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="human-approval-ii-granted-construction-and-focused-qualification"
+ date="2027-01-01">
+
+ <semanticate:authority><![CDATA[
+Human Architect:
+
+“Agreed on both recommendations! Let's grant Human Approval II, explicitly approve the Core extension, capture R1 and R2 in Algorithmica and Semantex, and prepare the Ghost Text Recovery I Construction Semantication for Astra. LFG!”
+
+Human Approval II is GRANTED for Ghost Text Recovery I Design I A–E and GhostTextI, as amended by the two approved refinements below. The bounded Core, command, lease/authority and Ink range additions in E are EXPLICITLY APPROVED, including the necessary zero-or-one-point retirement effect under R2. Construction I and the precise qualification.md A–C amended below are AUTHORISED together.
+
+R1 and R2 supersede conflicting provisions of C, D, E, GhostTextI and G2. They are authoritative corrections to proposed authorial policy, not optional suggestions. Record them in Algorithmica, Semantex, qualification and relevant governing semantic homes before implementing. No fresh Design II or approval cycle for these already decided refinements.
+
+Independent assessment reviewed the pinned documentary design against actual retained-fragment registration, fixed-role staging, native text splice, typed semantic preparation and current joint point writer. The need for a coherent interior cut plus retained material and first point is established from current source, not presumed on the basis of historical failures. The review head is documentary only. No Ghost Text executable qualification has run.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="fe7693e4ea615c9640668785de6693a0e2a6bdf8"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="dw-018-qualified-runtime" revision="45b9039fdb055a95c894f59e0591791d482f5e31"/>
+ <semanticate:baseline role="approved-design-content" revision="bd9927961d6156bf72de87397b99ccfd66cdb324"/>
+ <semanticate:baseline role="approved-review" branch="review/ghost-text-recovery-i" revision="e780d2f1499c9abc4286a80d2ad231c0009605ac"/>
+ <semanticate:baseline role="historical-ghost-authoring" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba"/>
+ <semanticate:artifact role="requirements-authority" revision="1a6c47bcb1bd592b02533d69dab7f740d33e498e" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp"/>
+ <semanticate:artifact role="dw-018-consolidation-return" revision="fe7693e4ea615c9640668785de6693a0e2a6bdf8" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/consolidation-return.smp"/>
+ <semanticate:artifact role="approved-design-as-amended" revision="e780d2f1499c9abc4286a80d2ad231c0009605ac" path="metamorphosis/verification/ghost-text-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="approved-presentation-as-amended" revision="e780d2f1499c9abc4286a80d2ad231c0009605ac" path="metamorphosis/verification/ghost-text-recovery-i/presentation.stx"/>
+ <semanticate:artifact role="approved-qualification-as-amended" revision="e780d2f1499c9abc4286a80d2ad231c0009605ac" path="metamorphosis/verification/ghost-text-recovery-i/qualification.md"/>
+ <semanticate:artifact role="design-return" revision="e780d2f1499c9abc4286a80d2ad231c0009605ac" path="metamorphosis/verification/ghost-text-recovery-i/return.smp"/>
+
+ <semanticate:mandate id="Approved-Design-I" title="Construct the four native Ghost Text actions">
+ <![CDATA[
+Verify actual published integration, protected main, review ancestry and applicable AGENTS.md, Constitution, Semanticate IV, Normative Assumptions and Algorithmica Balance. Work on the existing isolated review lineage. Record this construction authority and R1–R2 before changing runtime.
+
+Implement the approved stock Flint design for Unwrite, Inspect, Restore copy and explicit Remove. The bounded first profile is a single principal native Text occurrence with a nonempty exact whole-character selection, complete local Bold/Italic marks as admitted in A, and no clipping or silent loss. Preserve the actual registered mark keys and ordering. Use existing ink/retained-fragments@1, ink/retained-text@1 and ink/retained-point@1 representations with actual owning relationships, preserved source provenance and a before-affinity first point. Support creation of the absent retained group or append to the sole eligible existing group; keep the group even when empty. Preserve the existing imported preservation-only profile without migration or retroactive rejection; do not infer transfer of unsupported inventory.
+
+Each mutation has one coherent reversible native Document edit, including the required text splice, semantic and membership effects. Requalify current lease, source/receiver, registration, occurrence, character coordinates and actual affected participants. Native Undo/Redo, normal dirty/publication boundary and manual Save/fresh independent Open apply. No compensation, implicit Save, or second authoritative retained copy. Inspect is nonmutating; render the existing read-only retained content with source and association status and precise identity, not text search.
+
+The approved limited authoring profile is not a universal Ghost ontology. Preserve existing stock operations and all prior qualified scope. R1 and R2 are the only intentional changes to the published Design I policy.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="R1" title="Origin attribution is historical derivation, not a live dependency">
+ <![CDATA[
+Correction to C and D: restoration is copying, not transclusion. The proposed rule "Block Remove while any restored passage refers to F" is REJECTED. A restored passage is an independent editable authored passage. Its recorded origin is a truthful attribution even after the original Ghost has been explicitly retired. It is not proof of verbatim textual equality after editing, not an ownership relation and not authority to constrain the lifetime of the original Ghost.
+
+~~~algorithmica
+Restore(F, T, current eligible insertion gap c)
+  establish actual eligible retained F as in R2 and current receiving authority
+  insert a faithful copy of the admitted inventory at c
+  create the proposed T-owned ink/restored-from@1 range identifying exact F.id
+    meaning = derivation from F, not a live content read or guarantee of identical wording
+  leave F, its placement and any current source association intact
+  use ordinary registered range semantics on subsequent authorial editing
+  one coherent native edit, Undo/Redo and normal Save
+
+Remove(F, confirmed current intent)
+  require actual eligible F and valid removal authority as in revised D and R2
+  restored-from attribution whose value is F.id → not a removal dependency
+  preserve all such surviving passages, their content, origin values and extents unchanged
+  retire the admitted fragment and its supported current source association, if present
+  retain unrelated native records, group and siblings
+  preserve precise native inverse and replay
+
+InspectOrigin(origin value F.id)
+  if the exact eligible origin is live and readable → inspect that fragment
+  if the original is no longer present → truthfully report original no longer available
+    retain the recorded attribution and its exact origin ID
+    no guessing, text-based recovery or redirect to another fragment
+  no writer effect, no automatic clearing or rewriting of attribution
+~~~
+
+The proposed ink/restored-from@1 annotation is approved with this meaning and scoped registration: its origin value is allowed to name a retired fragment. Do not impose a universal live-target invariant on it at cold Open, Save, authoring or presentation. Undo may make that exact origin available again; Redo may make it unavailable again. Do not retain any invisible original, tombstone, extra history, archive, content snapshot or new persistence mechanism solely to support attribution resolution. Ordinary writer history remains ordinary.
+
+The existing genuine removal constraints for other live reference/ownership dependencies within the approved D scope still apply. Do not mistake historical provenance for such a dependency, or confer broad deletion authority. No cross-Document reference census or implicit cascade. Make the distinction explicit in Algorithmica, Semantex and governing annotation semantics.
+
+Adapt the removal confirmation and origin inspection affordance: surviving restored copies are not a blocking condition. Communicate that a recorded origin may become unavailable while the restored passage remains. If an origin no longer resolves, the UI must not represent ordinary historical attribution as corrupted or force repair.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="R2" title="Current source association is optional after retention">
+ <![CDATA[
+Correction to C and D: distinguish the retained fragment, its historical source provenance and its current source association (if any). A live first point is required for the particular Unwrite effect in B, not as a universal existence or authoring condition for a retained Ghost. Historical Ghost authoring included detached fragments. A source point may later be absent independently of a still valid retained fragment.
+
+~~~algorithmica
+ResolveRetainedForWrite(D,F)
+  prove actual admitted D.content → G.content → exact active F and supported inventory
+  validate recorded historical origin fields using the approved profile
+    sourceDocumentId belongs to D; sourceBlockId and optional sourcePageId describe origin
+    original source Block/Page need not be live or still carry any association
+  resolve actual current retained-point association(s) by exact F.id in D
+    zero → valid detached fragment
+    one eligible, well-formed live source point → use actual current owner, gap and affinity
+      do not require its owner to equal historical sourceBlockId
+      do not rewrite existing valid affinity to before
+    multiple, nested, foreign, malformed or otherwise unsupported → explain scoped refusal
+  keep preserved imported records outside the approved write profile readable/saveable
+  do not require a live point merely to establish F’s eligibility
+
+Restore(F,T,c)
+  require current exact eligible receiving invocation and valid F
+  proceed with R1 whether F has a current point or not
+  read the existing point if present; leave it unchanged
+  no edit grant on unchanged or historical source; no recreation of a missing point
+
+Remove(F)
+  explicit confirmation with exact F and actual current association status
+  prove eligible removal and genuine dependencies at one current revision
+  stage retirement of F only and removal of its one eligible live P if present
+    if none → no point mutation, no speculative edit grant on the old source
+    if present → require edit authority on its actual source S and structure on D
+  preserve R1 attribution and copies, group, source wording and siblings
+  install once with native inverse/replay, restoring only participants actually changed
+  return focus to the eligible current source if one existed and can safely be restored
+    else return to an appropriate eligible surviving opener/control; never replay stale focus
+~~~
+
+The current narrow writer profile may refuse unsupported multiple/nested associations and incompatible inventory. This is a qualification boundary, not a requirement that all Ghosts forever have at most one association. Do not invent mandatory new source or placement laws.
+
+Keep before affinity for newly created B points. The valid current anchor is not historical origin metadata, and an absent source does not invalidate otherwise applicable provenance. No automatic reattachment, relocation or creation of an anchor during Restore/Inspect. No new Detach/Reattach user interface or general reassociation machinery in this increment. Exercise a detached fixture through existing legitimate native association-removal machinery, not a new author-facing action.
+
+Represent detached status in existing retained-fragment inspection and chooser; it is not itself a reason to disable Restore or Remove. Removal preview identifies the current point only when present. Source recognition may display historical origin separately. Record R2 in Algorithmica, Semantex and applicable authority/participant conditions.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Explicit-Core-Approval" title="Approved narrow guarded native writer effects">
+ <![CDATA[
+Explicitly authorise E's private scoped additions and the small R1/R2 adjustments required to realise them. This is not approval of a generic transaction facility.
+
+Use the existing native writer guard, preparation, structural membership, semantic catalogue, text splice, publication and history. For Unwrite stage full interior deletion, exact retained fragment placement and its styles, transferred source style losses, and new source point on prospective post-cut S. For Restore stage exact receiving caret insertion and its typed copied marks plus R1 attribution. For Remove stage verified F retirement and at most its actual present P's removal; with detached F there is no source semantic change. Coalesce local mark and semantic membership edits so that the implicit local-membership fallback cannot drop a retirement when explicit semantics exist. One edit and normal inverse for each mutation; no intervening observer or compensating operation.
+
+Authorise the protected fixed-role append/detach in the actual G only; keep existing movableRoles and generic retirement policy unchanged. Reuse registered extension-supplied vocabulary; no Ink-specific vocabulary in Core. Extend private intent transfer/binding, graph staging, fixed-role proof, command contracts/dispatch/lease and guarded DocumentWriter/StandoffCatalogue preparation exactly where E requires. Bind actual issuing lease identity, epoch, revision, operation, source/receiver paths, immutable intended image and confirmation; compare detachment, prove endpoints and slots under writer guard, reject mixed or redirected plans and revalidate at the last grant callback. Keep existing Note/Gloss joint paths and split contracts intact.
+
+Require semantic authoring at the applicable approved semantic mutation boundary even for plain Unwrite/Restore. Retain actual source edit and root structure/seed edit authority for Unwrite, actual receiving Text edit authority for Restore, root structure and actual changed-point source edit where present for Remove. R2 detached removal must not consume speculative authority on historical S or a nonexistent point. R1 unchanged copied passages require no edit grant and no authoring mutation. Provider eligibility, native type and annotation policy, exact coordinate and final-participant validation remain essential. Do not use UI-only checks or untrusted caller flags as authority.
+
+Use ordinary coherent receipt/history and existing fail-closed writer rules for internal interruption as designed; never present acknowledged installation as retryable refusal, compensate with a second edit or invent another durable receipt system. Existing first-placement witness is not appropriate for arbitrary retirement headers. No new public SDK splice builder, grant family, provider registry scheme, durable wire format, cache/index, transport or cross-owner transaction.
+
+The new registered Ink origin range uses existing Standoff wire representation. Preserve Save and native independent Open including attribution whose target is no longer live. As explicitly disclosed in Design I, this new type is not qualified for asset relocation/Adoption or wider derivation interoperation; preserve existing unknown-type refusal and record the limitation. No general portability or clone rebasing commission.
+
+Any materially broader change or different normative choice requires human authority. Straightforward implementation of these approved contracts does not require another design cycle.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Focused-Qualification" title="Authorised A–C with R1/R2 replacing G2 restrictions">
+ <![CDATA[
+Execute the approved qualification.md A–C with the amended G2 and browser checkpoints below. One native group, one Chrome journey, two exact existing controls, TypeScript, production build and structural validation. Do not add a blanket suite or a new qualification programme.
+
+A — test/ghost-text.test.mjs:
+  Before implementation record the actual baseline missing command and interior-cut/suffix mismatch or mixed-seed rejection on fe7693e4. Distinguish absent action from behavioural failure. Retain the genuine compact discriminator and reuse actual native writer/lease registration.
+  G1 unchanged: A🌱BC [1,3), complete stock Bold and overlapping Italic; exact AC, 🌱B, before point, group, provenance and style transfer, coherent first observer, one publication/revision/dirty/history effect, exact Undo/Redo. One adjacent insertion witnesses point remapping and the bounded-work observation specified in the proposal.
+  G2 amended:
+    Restore the first eligible F into a second eligible Text, verify exact copied authored material and origin range, unchanged F and current P, one native edit and exact inverse/replay.
+    Explicitly remove this first F despite surviving restored copy; verify original F and its P retired, copy content and exact recorded origin unchanged. Origin resolution truthfully unavailable; Undo restores F/P and resolvability, Redo retires them again while the copy survives.
+    Use the second plain Unwrite into existing G already in the proposed G2 to exercise its fixed-role branch; remove its point through existing legitimate native association-removal machinery to establish a detached eligible F. Restore from that F without a point; verify no recreated point, unchanged historical origin and retained fragment. Explicitly remove it without requiring a live source or edit grant on the old S; verify only the admitted retirement, exact Undo/Redo and no unintended source change. Reuse the existing group and fixture; no additional browser scenario. Preserve unrelated material and copies, including attribution to retired origins.
+    Manual Save and independent Open verify surviving native records, exact identities, wording, ordered marks and origin values, absence of retired fragments/points, legitimate unresolved historical attribution and ordinary subsequent editing.
+    These replace the proposed test that removal is blocked by restored-from and the requirement to remove only an un-restored Ghost. No expanded matrix. Use real records/writer, not a fake detached state or test-only production bypass.
+  G3 unchanged: one real unsupported crossing-mark refusal, final source-edit grant denial after staging on valid Unwrite, and issuer refusal through the distinct sibling lease on identical resident coordinates. Compare exact receiving preimages, revision, dirty, membership, history, publications and exercise actual Redo. No forged tokens.
+
+B — one disposable Flint Chrome journey, same approved basic scenario:
+  Unwrite selected phrase, check source, exact caret and ◇; inspect retained entry via marker; Undo/Redo. Restore copy at another caret, inspect origin and retained original. Explicitly remove the restored passage's original F despite its surviving copy. Verify copy still editable and its origin shows unavailable, Undo and Redo through exact same participants; keep surviving historical attribution on manual Save/reopen. Exercise the second ordinary Unwrite/existing group checkpoint in the same journey as appropriate to the original scenario; no new detach/re-attach interface or separate browser journey to exercise R2 (native G2 covers it). Verify intended focus, continued ordinary editing, and absence of removed fragments/points after reopen. Preserve the original scenario's nonmutating inspection, native formatting and publication boundaries. No broadened layout/performance campaign.
+
+C — from metamorphosis/chrysalis-i:
+  node --experimental-strip-types --test test/ghost-text.test.mjs
+  node --experimental-strip-types --test --test-name-pattern='^the earliest observer sees coherent content, ownership, revisions, history and checkpoint identity on commit and replay$' test/owner-transaction.test.mjs
+  node --experimental-strip-types --test --test-name-pattern='^replace and annotate publishes the new text and its typed extent as one history unit$' test/standoff-persistence.test.mjs
+  npm run check
+  npm run build:mutable
+From repository root:
+  python3 metamorphosis/semantica/validate_pilot.py
+
+Confirm actual one requested passing declaration per filtered control, not skipped or zero matches. Check changed source/contract and location references, Algorithmica and Semantex correspondence, Glossaries and bounded affected work. Reuse accepted Vincent/Gloss/Note/Graph evidence at its actual scope. Record real results, limits and any corrections; only discriminating reruns for necessary narrow corrections. No repeat archaeology, broad regression suite or performance benchmarks.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Boundaries-And-Return" title="Keep momentum; one construction and play return">
+ <![CDATA[
+DW-007 only. Preserve DW-018/IMP-I-036, IMP-I-034/035, DW-079 and accepted prior behaviour. DW-008 coupled Note retirement, remaining DW-078, DW-080 and other deferred dispositions remain separate. No new nested Ghost, multi-Block extraction, comprehensive clipping/annotation transfer, mandatory source dependency, tombstone/audit service, automatic retirement, broad lifetime law, detached/reattached authorial interface, migration, Morphogenesis, Folio or UI redesign. R1 and R2 concern this actual recovery, not a universal programme for every reference provider. Preserve prior semantic decisions.
+
+ALL Mutable OS data remains ephemeral under AGENTS.md and the standing local retirement procedure. No Cabinet/Document/data preservation, uniqueness appraisal, backup, archive, export, private retention, data-based hold or further data-disposition approval. This governs reclamation, not the intended in-product Ghost feature or ordinary Save. Protect repository source/semantic records/useful qualification evidence, unrelated files, original Codex backups elsewhere and actual current operational dependencies. No premature retirement of the single new live specimen before its disposition.
+
+Return one pinned tested executable and qualification evidence, updated Algorithmica including R1/R2 and matching Semantex, exact commands/results, actual baseline discriminator, scoped limitations and a compact reciprocal Semanticate. Provide one fresh disposable live Flint play specimen with concise Unwrite/Inspect/Restore/Remove directions, owner, dependencies and routine retirement trigger. Keep the integration and main unchanged until independently assessed and authorised under Human Approval III. DW-007 remains open; no acceptance, consolidation or remote retirement now.
+
+Proceed directly to construction on the approved scope. No further design iteration. LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>

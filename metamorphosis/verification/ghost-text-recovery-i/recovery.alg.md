@@ -1,6 +1,6 @@
 # Ghost Text Recovery I · DW-007 · Design I
 
-[Human Approval I](../satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp#Ghost-Text-Recovery-I) authorises design. [Programme](../../specifications/chrysalis-i/roadmap.md#dw-018-accepted) · [Open DW-007 and separate DW-008](../../semantica/deferred.md#L13-L14) · [Semantex](presentation.stx) · [Proposed witnesses](qualification.md). Source baseline is published integration `fe7693e4ea615c9640668785de6693a0e2a6bdf8`. A–E are proposals for Human Approval II.
+[Human Approval I](../satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp#Ghost-Text-Recovery-I) authorises design. [Programme](../../specifications/chrysalis-i/roadmap.md#dw-018-accepted) · [Open DW-007 and separate DW-008](../../semantica/deferred.md#L13-L14) · [Semantex](presentation.stx) · [Proposed witnesses](qualification.md). Source baseline is published integration `fe7693e4ea615c9640668785de6693a0e2a6bdf8`. A–E approved for construction with [R1](construction.smp#R1) and [R2](construction.smp#R2).
 
 ## Evidence and semantic delta
 
@@ -70,18 +70,20 @@ Inspect(P or F)
   no writer, history, focus-based mutation or Save
 ~~~
 
-[Native point images](../../chrysalis-i/core/ranges.ts#L35-L60) keep P before text inserted at a. Inserting X into AC there yields A◇XC with P at 1. Earlier insertions translate it. A cut covering P carries it to the left seam. P is the live former location. Source IDs and time describe the retirement event and never relocate P. New marks use fresh identities because ownership changes. Preserve the exact originals for Undo. Propose passage-level provenance only for new copies. No inferred property lineage or new legacy role spelling on new G.
+[Native point images](../../chrysalis-i/core/ranges.ts#L35-L60) keep P before text inserted at a. Inserting X into AC there yields A◇XC with P at 1. Earlier insertions translate it. A cut covering P carries it to the left seam. P is the live former location. Source IDs and time describe the retirement event and never relocate P. New marks use fresh identities because ownership changes. Preserve the exact originals for Undo. Use passage-level provenance only for new copies. No inferred property lineage or new legacy role spelling on new G.
 ## C · Restore a copy
 
 ~~~algorithmica
 ResolveForWrite(D,F)
   repeat Inspect path under live revision, require recognized G and nonempty F
   require B settings on F, G empty settings or exact converted role, no extra Block properties
-  require source IDs matching D and current P owner S
-  find P by D’s retained-point type set and exact F.id, require one live match
-  require B’s single before point on principal S at a valid gap
+  prove historical D.owner, recorded source ID, optional Page ID and retirement instant
+  resolve current retained points by F.id independently of those historical IDs
+    zero → detached, no source read or grant
+    one → require exact local principal Text owner, valid gap, preserve either affinity
+    otherwise → refuse unsupported associations
   require A’s inventory over all F and no extra properties, settings or attachments
-  refuse foreign, multiple, detached, nested, mismatched or opaque evidence
+  refuse foreign, multiple, nested, mismatched or opaque evidence
   imported material outside this profile stays readable and saveable
 
 Restore(A,T,c,F)
@@ -95,26 +97,31 @@ Restore(A,T,c,F)
   verify P and F survive, commit E, focus T at c+n
 ~~~
 
-Propose a registered Ink range with a nonempty string value, excluded edges and ordinary [range transformation](../../chrysalis-i/core/ranges.ts#L47-L88). It identifies the origin of an editable passage. Later interior typing belongs to the passage, exterior typing stays outside, and deletion of its last extent ends this dependency. Show the origin via an exact range hit and resolve in D. A second restore copies current F again. S can have changed since Unwrite. Reacquire its current P and never require old wording, frozen offsets or an edit grant on an unchanged S. Copy leaves both P and F available.
+Use a registered Ink range with a nonempty string value, excluded edges and ordinary [range transformation](../../chrysalis-i/core/ranges.ts#L47-L88). It identifies the origin of an editable passage. Later interior typing belongs to the passage, exterior typing stays outside, and deletion of its last extent ends the attribution. Show the origin via an exact range hit and resolve in D. A second restore copies current F again. S can have changed since Unwrite. Resolve any current P and never require old wording, frozen offsets or an edit grant on an unchanged S. Copy leaves both P and F available.
 
-## D · Remove one Ghost with only its original point
+## D · Remove one Ghost and any current point
 
 ~~~algorithmica
 Remove(exact F)
   preview ResolveForWrite(D,F) and consequences at r
-  use D’s active typed header sets to resolve all retained points and restored-from uses of F
-  require sole P with B payload, no restored-from use and no other declared dependency
+  require no other declared live dependency, exclude restored-from historical attribution
   check incident relationships, declared incoming descriptor roles and direct local bindings
   if coverage or meaning is uncertain → explain and refuse
-  show exact F, source and P, require explicit confirmation at r
-  repeat proof inside E, stage removal of P’s exact Property and retirement of F only
+  show exact F, origin and current P or detached status, require explicit confirmation at r
+  repeat proof inside E, stage removal of P’s exact Property if present and retirement of F only
   retain G even empty, all siblings, source wording and unrelated anchors
-  commit E, focus live S at former P, restore exact slot, F and P on Undo
+  commit E, focus safe current S at former P or surviving opener, Undo restores exact participants
 ~~~
 
 Use [type traversal](../../chrysalis-i/core/standoff.ts#L297-L329), [structural constraints](../../chrysalis-i/core/structure.ts#L192-L221) and [retirement checks](../../chrysalis-i/core/graph.ts#L489-L510). [Descriptor protection](../../chrysalis-i/core/local-references.ts#L647-L663) only sees registered roles on its parent. F has no automatic incoming-use proof. Inspect stock root [binding addresses](../../chrysalis-i/extensions/block-binding.mts#L17-L44) for matching owner and Block, refusing possible local matches. Other Documents’ independent external addresses retain ordinary unavailable-source behaviour. Disclose that limit before confirmation. No reachability claim across Cabinets, scan of closed files or rewriting of external records.
 
-**Decision.** Block Remove while any restored passage refers to F. A copied name alone loses the live attribution. Deleting F then would leave a dangling target. A historical snapshot or V1 tombstone could permit it at the cost of new durable semantics. Neither is proposed. No automatic point detachment elsewhere, nested deletion, repair of old records or DW-008 cascade. Unsupported old provenance remains intact.
+~~~algorithmica
+InspectOrigin(recorded F.id) · R1
+  resolve exact live readable F → Inspect(F)
+  absent → show original no longer available and exact ID
+  keep independent editable copies, extent and attribution through removal and replay
+  never redirect by wording or create an archive, tombstone or repair write
+~~~
 
 ## E · One installation under existing authority
 
@@ -128,13 +135,13 @@ Ink provider → command admission → actor lease → revision guard → one na
     B → ownership patch + prepared deletion + one semantic patch for lost styles,
          F styles and P on prospective S, including the plain-text case
     C → prepared insertion + one semantic patch for translated styles and provenance
-    D → detach/retire F through native lifetime + remove P in the same semantic patch
+    D → detach/retire F through native lifetime + remove only a present P in that edit
   coalesce by Text, rebase old anchors once, install new anchors in final coordinates
-  require semantic authoring enabled even for plain text, registered providers and types
+  require semantic authoring for B, C even plain and D only when P exists, registered providers and types
   validate final-segment rules, IDs, role/cardinality and affected grants
     B → structure D, edit D for authored seeds, edit S for splice and point
     C → edit T for splice and every new extent, read existing F and S under L
-    D → structure D for F retirement, edit S for P removal
+    D → structure D for F retirement, edit actual S only for P removal
   after external grants recheck lease, registration, participant image and invocation
   install once as a separate non-typing history unit with origin and before/after focus, ordinary dirty checkpoint and history
   publish one coherent owner change, return actual receipt even if the view then closes
@@ -144,14 +151,14 @@ Ink provider → command admission → actor lease → revision guard → one na
   internal installer fault → existing fail-closed owner rule, no compensating second edit
 ~~~
 
-**Explicit Core and command-contract request.** Ink owns labels, eligibility, provenance, inventory and consequences. Register through stock Ink alongside [the Note extension](../../chrysalis-i/extensions/ink-note-composition.mts#L112-L152). Request only these additions.
+**Approved Core and command contract.** Ink owns labels, eligibility, provenance, inventory and consequences. Register through stock Ink alongside [the Note extension](../../chrysalis-i/extensions/ink-note-composition.mts#L112-L152). Limit changes to these additions.
 
 * B and D use existing structure commands. Extend [private intent transfer](../../chrysalis-i/core/local-references.ts#L318-L396), [graph staging](../../chrysalis-i/core/graph.ts#L620-L689) and fixed-role admission for the proven append or detach in G only. Keep `movableRoles` unchanged. No arbitrary active seeds or generic retirement exception. F’s own styles become inactive with F and return on replay. No direct F edit. If independent semantic loss is needed, refuse.
 * C needs one dedicated edit preparation for an exact retained copy in [command contracts](../../chrysalis-i/application/command-contracts.mts#L134-L164), [dispatch](../../chrysalis-i/application/commands.mts#L358-L457) and [lease](../../chrysalis-i/application/lease.mts#L361-L412). Bind the same private issuer and full detached image through the last [participant check](../../chrysalis-i/application/lease.mts#L166-L190). No public SDK splice builder, new grant family, cross-Application dispatch or generic caller-provided admission flag.
 * Add guarded preparation in [DocumentWriter](../../chrysalis-i/core/document.ts#L937-L974) and [StandoffCatalogue](../../chrysalis-i/core/standoff.ts#L502-L637). Combine the splice’s membership losses and typed creations explicitly. [Installation](../../chrysalis-i/core/document.ts#L1052-L1118) otherwise skips local membership preparation when semantics already exist. The first-placement witness reads every `after.id` and cannot represent retirements. Use the ordinary receipt and command liveness here, with no first-placement witness. Keep existing Note, Gloss and split rules intact.
 * Register the one new range in Ink, validate target identity during the scoped operations and keep the native wire shape. Existing Save and independent Open require that registration. No migration or retroactive cold rejection. [Asset relocation](../../chrysalis-i/media/asset-references.mjs#L123-L142) has a separate closed vocabulary. Leave unknown-type refusal there. No new Adoption, copy-provider or generic integrity guarantees.
 
-**Residence and cost.** Invocation holds one capture and selected evidence through dispatch. Read affected Text only, allowing whole participating Text for character seam validation. Reuse range indexes, actual owner paths, root child list and G’s touched role array. Explicit resolution may traverse D’s typed P headers, Remove also its provenance headers and relevant reference roles. No global index. Stage selected text, local marks and inverse images in memory. History owns inactive nodes until ordinary release. Persist surviving native records on manual Save only. No new transport, per-keystroke discovery, polling, snapshots or second editor service. [Scope of qualification](qualification.md) includes checking these paths.
+**Residence and cost.** Invocation holds one capture and selected evidence through dispatch. Read affected Text only, allowing whole participating Text for character seam validation. Reuse range indexes, actual owner paths, root child list and G’s touched role array. Explicit resolution may traverse D’s typed P headers, Remove also relevant reference roles. No global index. Stage selected text, local marks and inverse images in memory. History owns inactive nodes until ordinary release. Persist surviving native records on manual Save only. No new transport, per-keystroke discovery, polling, snapshots or second editor service. [Scope of qualification](qualification.md) includes checking these paths.
 
 ## Glossary
 

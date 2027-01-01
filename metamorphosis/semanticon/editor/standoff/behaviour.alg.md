@@ -318,3 +318,18 @@ on restricted native annotation
 1. The current lease checks owner, epoch and lifetime, detaches input, and enters the existing revision guard. The catalogue accumulates one SemanticPlan. Share single creation policy, metadata capture, removal preparation and per-Block participants. Reject an empty set, duplicate existing handle, invalid placement or inadmissible member. Reserved numeric handles may have gaps.
 2. Admit every participant and recheck lifetime before a single install. Until then the plan is private. Record one existing inverse with the original identities. Publish affected headers together, including several on one Block. Undo and Redo replay history without repeating any external read. Never retry uncertain delivery.
 3. Preparation follows elected headers, JSON and touched placements, with a temporary set of elected handles. The plan's per-Block map deduplicates grant and publication work. No unrelated traversal, new durable object or separate checkpoint. A correct final view could conceal partial installation. Deny the last Block and inspect history, membership, notifications and dirty state.
+
+## DW-007 · Ghost Text · authorised construction
+
+[Approved effects A–E with R1/R2](../../../verification/ghost-text-recovery-i/recovery.alg.md)
+
+~~~algorithmica
+Unwrite → transfer exact local styles and place one source-owned before point
+Restore → copy retained material with independent receiver-owned ink/restored-from@1 range
+  value = historical fragment ID, survives retirement and wording edits under ordinary range rules
+  unavailable origin → retain attribution through Save and Open without a target requirement
+Remove → retire fragment plus its current point if present, keep independent copies
+  zero points → structure only, never recreate a historical source
+  one eligible point → edit its actual owner, preserve original affinity on inverse
+  unsupported attachments → refuse before installation
+~~~
