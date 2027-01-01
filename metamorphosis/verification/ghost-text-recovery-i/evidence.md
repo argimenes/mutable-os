@@ -61,11 +61,17 @@ The marker led to the exact retained entry. Unwrite returned focus to gap 10. Th
 
 **Limits.** Explicit actions may segment participating Text, examine local intervals, traverse current typed association headers and copy touched child arrays. Opening the chooser reads a short preview per child. No new typing subscription or Cabinet scan. The bounded witness covers one adjacent edit. No benchmark, cross-Document survey, broader annotation transfer, nested/multiple association authoring or portability inference. Prior Vincent, Note, Gloss and graph evidence retains its original scope.
 
+## Unwrite toolbar follow-up
+
+The Human Architect requested a direct link because macOS takes Shift+F10 for mute. Tested revision `7b326c2eac25368dd6dbe6fa49eeb4c9b9c91524` adds a labelled [Flint toolbar button](../../chrysalis-i/mutable/providers/flint.mts#L215-L251) beside formatting. The menu remains available. Both paths use the same Ink capture and writer. Pointer press keeps the directed selection. The click checks the active occurrence and native range through admission, then restores the caret at the lower scalar gap. No new typing listener, scan, grant or persistence effect.
+
+The focused [driver](../../chrysalis-i/qualification/ghost-text/browser.mjs) used the seed and launch steps above with `toolbar` in place of `run`. The control was absent on the earlier production bundle. After a TypeScript guard correction, `npm run check`, `npm run build:mutable` and structural validation passed. [Chrome result](evidence/toolbar.log) covers the changed route through Undo/Redo. The original full journey remains pinned at `e3584bfb`. The temporary Toolbar listener stopped. The existing Play listener now serves the rebuilt app.js, verified SHA-256 `9ac4e59b889850893d5268dd1518b86091a2b5fcf41e402450c615a03ecab815`.
+
 ## Play and retirement
 
 Codex owns `/Users/iianneill/Documents/GitHub/mutable-ghost-i` on `review/ghost-text-recovery-i` for isolated review and one live disposable specimen. The integration checkout remains separate. Root, Chrysalis and atlas-viewer dependency links borrow speedy-ts-reactive. Protect the links’ targets, generated `dist/mutable` and `/tmp/ghost-i.YUebQ2JP` including Play, Play-settings and listener 35353 on loopback 60190. Journey listener 35216 stopped. No launch credential in Git. At authorised consolidation or explicit abandonment apply standing retirement checks. All Mutable data is ephemeral.
 
-Open River.ink. Select “below the bridge” including its trailing space, then Shift+F10 → Unwrite. Invoke the menu at ◇ and inspect. At the end of Field notes choose Restore Ghost Text here… and Restore copy. Inspect origin inside the copy, remove the original at the retained entry, then inspect again and try Undo/Redo. Save manually.
+Open River.ink. Select “below the bridge” including its trailing space, then click **Unwrite** beside the formatting buttons. Invoke the menu at ◇ and inspect. At the end of Field notes choose Restore Ghost Text here… and Restore copy. Inspect origin inside the copy, remove the original at the retained entry, then inspect again and try Undo/Redo. Save manually.
 
 ## Glossary
 

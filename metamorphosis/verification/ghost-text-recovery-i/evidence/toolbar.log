@@ -1,0 +1,4 @@
+(node:35919) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+PASS toolbar Unwrite, empty selection refused, backward selection, caret 10, marker, Undo/Redo, no Save
