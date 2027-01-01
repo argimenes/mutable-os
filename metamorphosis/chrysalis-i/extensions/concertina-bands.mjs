@@ -97,25 +97,34 @@ export function mountConcertinaBands(scroll, signal, publish, edges, preserveTex
       const natural = article.scrollHeight;
       const height = Math.min(natural, Math.ceil(bottom - top + 4 * line));
       const offset = Math.max(0, Math.min(Math.floor(top - 2 * line), natural - height));
-      // A returning Page can finish cropping above the reading edge
-      // after its initial folds settle. Test only a new, usable crop and
-      // share the section measurement above. Directed reveal owns its move.
-      const clipsAbovePane = !movement && pending.has(entry) && valid && natural - height >= line &&
-        rect.bottom <= scroll.getBoundingClientRect().top + scroll.clientTop;
+      const canClip = valid && natural - height >= line;
+      const upper = intent.above ? 0 : offset;
+      const lower = intent.below ? natural : offset + height;
+      // A Page can end with the long Text itself. Its last lines may
+      // already be visible on return when the first crop would move the
+      // entire excerpt above the pane. Keep the following content steady
+      // just as when the whole Text is already above the reading edge.
+      // Project only to choose the landmark. The viewport measures the
+      // actual change, including margins and any browser scroll clamping.
+      let preserveFollowingEdge = false;
+      if (!movement && pending.has(entry) && canClip && lower - upper < natural) {
+        const paneTop = scroll.getBoundingClientRect().top + scroll.clientTop;
+        const croppedBottom = rect.top + (lower - upper) * scale;
+        preserveFollowingEdge = rect.bottom <= paneTop ||
+          (rect.bottom <= paneTop + scroll.clientHeight && croppedBottom <= paneTop);
+      }
       frame.enqueue('paint', paintKey, () => {
         if (!live() || revision !== surface.editor.revision) return;
         if (preserveLine) {
           preserveLine = false;
           preserveTextEdge(surface.element);
-        } else if (clipsAbovePane && !movement) preserveTextEdge(surface.element, node.ref);
+        } else if (preserveFollowingEdge && !movement) preserveTextEdge(surface.element, node.ref);
         pending.delete(entry);
         if (valid) unavailable.delete(entry);
         else unavailable.add(entry);
-        if (valid && natural - height >= line) {
+        if (canClip) {
           edgeButton('above', offset > 0);
           edgeButton('below', offset + height < natural);
-          const upper = intent.above ? 0 : offset;
-          const lower = intent.below ? natural : offset + height;
           if (intent.above && intent.below) {
             // The complete native section has its intrinsic height including
             // ordinary margin collapse. Keep both controls independently live.
