@@ -43,6 +43,10 @@ G1–G3 passed 3/3 without skips. The focused Chrome journey covered the marked 
 
 The independent assessment reviewed source, evidence and screenshot without independently running private Play. Preserve the [baseline, corrections and limits](presentation-evidence.md#focused-checks). Coincident markers and imported preservation-only paths had source review only. General relocation or Adoption, wider provenance/reference interoperability, broader transfers and association shapes remain outside qualification. This acceptance reuses the existing checks. Block Repertoire Recovery III continues before Morphogenesis under separate commissions.
 
+## Consolidation
+
+[Published milestone and local retirement](retirement.md). The annotated tag `ghost-text-recovery-i` identifies the accepted checkpoint `7b865ebc264362f015857bbf0774c0090a11b03e`.
+
 ## Glossary
 
 A [gap](../../ontology/glossary.md#term-text-gap) counts Unicode scalars before a boundary within one Text at the relevant revision. An [occurrence](../../ontology/glossary.md#term-occurrence) is a single mounted presentation. [Qualification](../../ontology/glossary.md#term-qualification) identifies scoped evidence and limits.

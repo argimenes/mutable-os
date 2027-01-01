@@ -1174,6 +1174,7 @@
       <ref role="Human-Approval-III" revision="657ca57d9fa35cda45f6ffa14708bc2dca77ca18" path="metamorphosis/verification/ghost-text-recovery-i/approval-iii-and-consolidation-i.smp" fragment="Approval-III"/>
       <ref role="approved-review" revision="b34a50b7594277d9176f730153b9e09ac373892d" path="metamorphosis/verification/ghost-text-recovery-i/presentation-refinement-return.smp"/>
       <ref role="scoped-acceptance" revision="657ca57d9fa35cda45f6ffa14708bc2dca77ca18" path="metamorphosis/verification/ghost-text-recovery-i/acceptance.md" fragment="accepted-scope"/>
+      <ref role="published-integration" revision="7b865ebc264362f015857bbf0774c0090a11b03e" path="metamorphosis/verification/ghost-text-recovery-i/acceptance.md"/>
     </implementationAcceptance>
   </implementation>
 </implementationRegister>

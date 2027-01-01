@@ -31,6 +31,8 @@ From repository root, `python3 metamorphosis/semantica/validate_pilot.py` identi
 
 ## Play
 
+**Retired after Human Approval III.** [Retirement record](retirement.md). The directions and dependencies below describe the specimen at qualification.
+
 Codex owns one local review specimen. Open River.ink, select “below the bridge ” including its space, click **Unwrite**, then ◇. Click × or ◇ again to dismiss. At the end of Field notes, use **Restore Ghost Text here…** in the context menu. Right-click the strip for provenance and confirmed removal. **Retained passages…** also exposes the detached example.
 
 Keep `/Users/iianneill/Documents/GitHub/mutable-ghost-i` on `review/ghost-text-recovery-i`, its three dependency links into speedy-ts-reactive, `metamorphosis/chrysalis-i/dist/mutable`, `/tmp/ghost-peek.Jv7Dgmf1/Play` and Play-settings, PID 37114 on loopback 60748 until authorial disposition or authorised consolidation. The session link is supplied privately. Fresh Play opened River.ink and showed Unwrite. Served JS and CSS matched the build byte for byte. app.js SHA-256 `3971cb11f756fa1a3d182a33621ad847871bf75204d779562fdf09ba7701d55f`.
