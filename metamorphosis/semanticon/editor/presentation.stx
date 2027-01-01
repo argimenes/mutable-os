@@ -11,7 +11,7 @@
     xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
     id="DocumentEditor" lifetime="EditionOccurrence">
   <stx:declarations>
-    <d:source role="Concertina I proposal for Human Approval II, outside the installed presentation"
+    <d:source role="Concertina I Design Revision II, editable union proposal for Human Approval II, outside the installed presentation"
         href="../../verification/concertina-recovery-i/presentation.stx#ConcertinaI"/>
     <d:source role="Edition composition and native input binding" href="../../chrysalis-i/extensions/edition.mts"/>
     <d:source role="Document and Text provider registration" href="../../chrysalis-i/extensions/foundation-html.ts"/>

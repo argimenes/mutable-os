@@ -7,7 +7,7 @@
  xmlns:d="urn:mutable:semantex:design-candidate:concertina"
  id="ConcertinaI" status="Proposed for Human Approval II" lifetime="invoking Edition, Window borrow and current membership">
  <stx:declarations>
-  <d:source role="M1–M4" href="design-revision-i.smp"/>
+  <d:source role="M1–M5" href="design-revision-ii.smp"/>
   <d:source role="A–E" href="recovery.alg.md"/>
   <d:source role="owning presentation" href="../../semanticon/editor/presentation.stx#DocumentEditor"/>
   <d:source role="instrument authority" href="../../semanticon/instruments/context-and-lifecycle/contract.xml#InstrumentPresentationIndependence"/>
@@ -19,38 +19,44 @@
   <d:source role="layout precedent" href="../../../docs/development/CONCERTINA_PLAN.md"/>
  </stx:declarations>
  <stx:presentation>
-  <d:Instrument key="mutable/entity-list@1" title="Entity List" entry="Flint toolbar with invoking Page Text selected"
+  <d:Instrument key="mutable/entity-list@1" title="Entity List" entry="Flint toolbar for the invoking Document"
     requires="mutable/mention-navigation@1" persistent="false" layout="Window with fixed controls above a scrolling Document list"
-    focus="first row when ready unless focus has moved" scope="pinned Document occurrence">
-   <d:Group label="Read on this Page" layout="compact wrapping row">
-    <stx:when test="session.active">
-     <d:Button label="Previous occurrence" operation="stepBack" disabled="first occurrence or awaiting placement"/>
-     <d:Button label="Next occurrence" operation="stepForward" disabled="last occurrence or awaiting placement"/>
-     <d:Button label="Full view" operation="release" focus="active Entity button" enabled="including pending layout"/>
-     <d:Button label="Return to text" operation="releaseAndRestore" focus="current original directed selection only"/>
+    focus="first row when ready unless focus has moved" scope="pinned Document occurrence" relaunch="raise this occurrence’s existing Window">
+   <d:Group label="Concertina on this Page" layout="compact wrapping row">
+    <d:Select label="Sort Entities" choices="Frequency | Name" initial="Frequency"
+      frequency="descending Document Mentions, then Name" name="display name or identifier, then exact key"
+      change="move affected rows in place, preserve focus and checks"/>
+    <stx:when test="session.hasLocations">
+     <d:Button label="Previous occurrence" operation="stepBack" disabled="first location"/>
+     <d:Button label="Next occurrence" operation="stepForward" disabled="last location"/>
+    </stx:when>
+    <stx:when test="session.hasSelections">
+     <d:Button label="Full view" operation="clearAll" enabled="including empty scope and pending layout"
+       effect="clear all checks and projection, keep Window open"/>
     </stx:when>
     <d:Status live="polite" stx:bind-value="session.message"
-      ready="{entity} · This Page · {ordinal} of {eligible} · {excluded} excluded" folded="announce count of folded branches"
+      ready="{selected} selected · This Page · location {ordinal} of {locations} · {entity}"
+      scope="{outside} outside this Page · {unsupported} unsupported" folded="announce folded branch count"
       pending="Waiting for passage layout…" partial="Showing full passage where clipping is unavailable"
-      empty="No eligible references on this Page" scope="Choose text on a supported Page and reopen Entity List"
-      stale="Source changed. Reopen Entity List to focus." failure="Full view restored. Passage unavailable."
-      restored="Full view restored. Click again to place the caret."/>
+      point="Point at gap {at} in {block}" noBox="Exact line unavailable. Showing full Text."
+      none="No Entities selected" empty="{selected} selected · No locations to show on this Page"
+      unavailable="Ordinary view · Choose text on a supported Page" lost="Document source unavailable"/>
    </d:Group>
-   <d:List label="Entities in this Document" order="stable membership order" empty="No Entity references">
+   <d:List label="Entities in this Document" order="list.sort" empty="No Entity references">
     <stx:each source="list.entities" as="row" key="row.referent">
-     <d:Row inspection="focus or hover emphasises this row’s Properties only, clear on exit without changing Concertina">
-      <d:Label stx:bind-value="row.nameOrIdentifier" detail="scoped identifier and resolution status"/>
-      <d:Count label="Document segments" stx:bind-value="row.segmentCount"/>
-      <d:Button label="Concertina" accessibleName="Focus occurrences of {identifier} on this Page"
-        operation="activateOrReleaseRow" stx:bind-pressed="row.active" initial="off"
-        disabled="without valid reader or qualified offer, explain reason"
-        switch="another Entity replaces the active one immediately"/>
+     <d:Row inspection="hover or focus emphasises this row’s Properties independently, clear own emphasis on exit">
+      <d:Label stx:bind-value="row.nameOrIdentifier" detail="actual identifier and resolution status"/>
+      <d:Count label="Mentions in Document" stx:bind-value="row.propertyCount" unit="distinct live Properties, proposed"/>
+      <d:Button label="Concertina" accessibleName="Toggle occurrences of {identifier} on this Page"
+        operation="toggleRow" stx:bind-pressed="row.selected" initial="off"
+        eligibility="every listed Entity, including unresolved and outside-only rows"
+        effect="add or subtract only this row’s locations from the union"/>
      </d:Row>
     </stx:each>
    </d:List>
   </d:Instrument>
   <d:Edition d:ref="../../semanticon/editor/presentation.stx#DocumentEditor" target="one invoking pane">
-   <stx:when test="session.active">
+   <stx:when test="session.projecting">
     <d:Page source="invocation Page" preserve="Document and selected Tab shells, Page edges and authored sibling positions">
      <stx:each source="session.readingSequence" as="branch" key="branch.occurrence">
       <stx:when test="branch.startsFold">
@@ -58,10 +64,11 @@
           where="between surviving neighbours or at the corresponding Page edge"
           style="quiet single line in the reading margin" operation="informational, Full view reveals all"/>
       </stx:when>
-      <d:Branch projection="existing native host in place" stx:bind-visible="branch.survives">
+      <d:Branch projection="existing native host in place" stx:bind-visible="branch.survivesOrHeldForInput">
        <stx:when test="branch.matchingText">
         <d:Text source="native runs and drawing" short="unchanged presentation" long="one clipped band around its representative"
-          active="existing temporary range preview on the exact current hit"
+          active="existing range preview or exact point status"
+          editing="keep live input Text fully usable, retain native caret, marks and ancestors"
           context="about two line heights above and below, retaining actual marks and wrapping"
           continuation="small top or bottom ellipsis at each clipped edge, outside editable text"
           distantHit="move the opening when this Block's representative changes"/>
@@ -72,15 +79,18 @@
    </stx:when>
   </d:Edition>
  </stx:presentation>
- <d:interaction name="Read" keyboard="Tab and Shift+Tab reach rows and native buttons. Enter or Space activates a button."
-   focus="visible focus stays with controls. If a control becomes unavailable move to the active row button."
-   movement="only the invoking pane scrolls as needed. No wrap, auto-Page or Tab switch."
-   selection="preserve the original directed selection. No caret placement by passage navigation."/>
- <d:interaction name="Restore" escape="outside IME, first Escape releases to the Entity button, next dismisses the Window"
-   keyboard="Return to text releases and restores only the still-current original selection"
-   pointer="consume first primary press and its click on compressed reading Text. Restore Full view and announce readiness."
-   authoring="fresh click places a native caret. Type at that caret and Undo normally."
-   geometry="restore natural row flow and ordinary scroll when eligible. Never carry a compressed estimate into remount."
-   withdrawal="release before focus or navigation outside the mode. Preserve destination focus and scroll."
-   disposal="withdraw on Window close, source, membership, Page, mount or revision loss. No automatic resumption."/>
+ <d:interaction name="Union" keyboard="Tab and Shift+Tab reach controls. Space or Enter toggles one row."
+   focus="preserve visible focus through row moves and keep surviving selections"
+   movement="step through native locations in authored order across all checked rows, no wrap or Page change"
+   changes="preserve current identity when possible, announce current scope and ordinal without moving the caret"/>
+ <d:interaction name="Edit" pointer="first click places the native caret. Type immediately with checks intact."
+   selection="protect caret, directed selection, drag span and composition. Reveal a folded native destination on entry."
+   hold="show the editing Text and its ancestors while needed, even after its last match disappears"
+   settle="recompact only when input leaves safely and the current union still requires it"
+   ordinary="native commands, formatting, Undo, Redo and manual Save remain available"
+   refresh="update only affected references, rows or layout. Keep Window and valid toggles through edits."/>
+ <d:interaction name="Restore" escape="in list outside IME, clear checked rows first, otherwise dismiss Window"
+   geometry="return to current natural layout, preserve edits and current input, never replay stale scroll"
+   departure="honour the real destination. End Page effects without automatically projecting a different Page."
+   disposal="Window close, source withdrawal or Edition loss ends this claim and its pending effects"/>
 </d:composition>
