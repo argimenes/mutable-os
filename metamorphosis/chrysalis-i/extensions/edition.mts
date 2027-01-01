@@ -347,8 +347,14 @@ export function mountEditionOccurrence(
   /* <site id="edition.own-resonance-demand" contributes="assertion:MentionProjectionConsumerIndependence"/> */
   const mentions = createMentionProjection(view);
   view.mentions = mentions;
-  const concertina = createConcertina(view, {
-    selected: () => selected, viewport: () => viewport, geometryBySurface, surfacePeers,
+  const concertina: ReturnType<typeof createConcertina> = createConcertina(view, {
+    viewport: () => viewport, geometryBySurface, surfacePeers,
+    // A local Gloss is another native root of this exact lease. A later
+    // selection in Flint must never redirect its input or its lifetime.
+    mountGloss: (host: HTMLElement, root: Ref) => views.mount(lease, root, host),
+    documentRoot: !context.root && !context.echo,
+    hasGloss: !!context.registry.blockProperty(gloss.type),
+    walk: (root: Ref) => walkOwnedEditionBlocks(lease, context.registry, root),
   });
   view.concertina = concertina;
   view.onPlacementDelta = concertina.placement;
@@ -411,7 +417,7 @@ export function mountEditionOccurrence(
         .some((hit) => isInspectableScholarlyHeader(hit.header))
     );
   }
-  const views = createViews(
+  const views: ReturnType<typeof createViews> = createViews(
     (graph, root) => navigatorFor(context.registry, graph, root),
     concertina.mountedBlock,
     {
@@ -594,10 +600,10 @@ export function mountEditionOccurrence(
   });
   installLegacyMediaViews(views, ink);
   installScholarlyBlockViews(views, context.registry);
-  installInkRepertoireViews(views, context.registry, concertina.reveal);
+  installInkRepertoireViews(views, context.registry, concertina.reveal, concertina.registerSwitch);
   const peeks = context.retainedPeeks && !context.readOnly && !context.nativeReadOnly && !context.echo;
   installInkRichViews(views, context.registry, lease, textOptions,
-    peeks || context.readOnly || context.nativeReadOnly ? undefined : context.bindRetained, peeks);
+    peeks || context.readOnly || context.nativeReadOnly ? undefined : context.bindRetained, peeks, concertina.registerSwitch);
   installEditionInk(views, ink);
   const typography = mountReadingTypography(
     scroll,

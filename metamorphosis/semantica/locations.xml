@@ -165,30 +165,30 @@
     <locator ref="anchor:ink.refresh" annotationLine="91" followingLine="92" />
     <locator ref="anchor:ink.render-authored-reference" annotationLine="103" followingLine="104" />
   </file>
-  <file path="chrysalis-i/extensions/edition-mentions.mjs" baselineBlob="2cc656c2fd12be0ca7db5df65b702347ec852b7d" realisationBlob="21a8a03085b63a2898f0c9f9c04ba39616fb5f77" executableSourceSha256="62f852973955787dbccecce41e0ef22b4991fe3ba027daeb366ee99e535f207c">
-    <locator ref="anchor:mentions.observe-header-membership" annotationLine="66" followingLine="67" />
-    <locator ref="anchor:edition.admit-mention-observer" annotationLine="216" followingLine="217" />
+  <file path="chrysalis-i/extensions/edition-mentions.mjs" baselineBlob="2cc656c2fd12be0ca7db5df65b702347ec852b7d" realisationBlob="7333fa88c76be2457f28b277ea5d2ebdecbbe5fe" executableSourceSha256="d8803013f00cd8b741176c463ec8e20f017dbb06d69e731a96364ba89b64bd22">
+    <locator ref="anchor:mentions.observe-header-membership" annotationLine="69" followingLine="70" />
+    <locator ref="anchor:edition.admit-mention-observer" annotationLine="220" followingLine="221" />
   </file>
   <file path="chrysalis-i/extensions/edition-scholarly-inspection.mjs" realisationBlob="75c84bf05557a03f9f8aafd63a78572c53de740d" executableSourceSha256="70f63952d40d10f5e1d7da71a595a9ab33eeabfc4a9fd1cb8a355d12e0dd06ed">
     <locator ref="anchor:edition.inspect-live-header" annotationLine="50" followingLine="51" />
     <locator ref="anchor:realignment.inspect-relationship-mark" annotationLine="78" followingLine="79" />
     <locator ref="anchor:edition.inspect-canonical-claim" annotationLine="108" followingLine="109" />
   </file>
-  <file path="chrysalis-i/extensions/edition.mts" baselineBlob="f000354c695bdfbbba23d05a3de5f1b5c314bdcd" realisationBlob="3c1e2777430934ec6b9be108d553d57d10434c1c" executableSourceSha256="a2165bebb54422502bb46a58b6e103ca695de597fa85d24882a497b3b696ecfd">
+  <file path="chrysalis-i/extensions/edition.mts" baselineBlob="f000354c695bdfbbba23d05a3de5f1b5c314bdcd" realisationBlob="575d22496c8e97c60f2aa75251466055ddabeb28" executableSourceSha256="11a216189aef21072001e722deb9c39b49d0857d18dc7073b500c56028ed5694">
     <locator ref="anchor:edition.walk-owned-blocks" annotationLine="210" followingLine="211" />
     <locator ref="anchor:edition.ink-lifetime" annotationLine="233" followingLine="234" />
     <locator ref="anchor:edition.own-resonance-demand" annotationLine="347" followingLine="348" />
-    <locator ref="anchor:edition.restore-pane-position" annotationLine="680" followingLine="681" />
+    <locator ref="anchor:edition.restore-pane-position" annotationLine="686" followingLine="687" />
   </file>
   <file path="chrysalis-i/extensions/ink-repertoire-commands.mts" realisationBlob="9e9b04c4419efc10ef95e0bacf63f8db68b841b3" executableSourceSha256="66561939df0a908d50fc593dd9a475bed39bc650e8cc292068aa3e4b4fe811a2">
     <locator ref="anchor:ink.prepare-contextual-composers" annotationLine="111" followingLine="112" />
     <locator ref="anchor:ink.author-owned-composition" annotationLine="154" followingLine="155" />
   </file>
-  <file path="chrysalis-i/extensions/ink-repertoire-html.mts" realisationBlob="fc4bae9c7b4f4d4375e0fcbef7ce9dbe34a4328f" executableSourceSha256="2f5bf30229ca236b9be753d8c68e2f86f3204a488c701d779900f1b5410c4dcd">
+  <file path="chrysalis-i/extensions/ink-repertoire-html.mts" realisationBlob="81a5378706765a6d095d0d04ee75c176ee718d8d" executableSourceSha256="02bb034327efa1d2b746b51b8cca4a80dc6df68d0488ad5fdb99696c0206ef8e">
     <locator ref="anchor:ink.mounted-tab-default" annotationLine="19" followingLine="20" />
-    <locator ref="anchor:ink.load-http-image-on-mount" annotationLine="138" followingLine="139" />
+    <locator ref="anchor:ink.load-http-image-on-mount" annotationLine="143" followingLine="144" />
   </file>
-  <file path="chrysalis-i/extensions/ink-rich-views.mts" realisationBlob="8774e6f7a39c6556b86f47f36751ec928c9ac762" executableSourceSha256="68203217a6df7f7c896bc86d8e619002f6cbe509470ffc15f4c2439bca469bee">
+  <file path="chrysalis-i/extensions/ink-rich-views.mts" realisationBlob="3116d9c133e72f7786de2417633ef7cdd8c9f8b1" executableSourceSha256="dbc18de465662298c1e34aef9ed883aaa023dec0a64977fc14a9020c2ccdb4ef">
     <locator ref="anchor:ink.mount-reversible-surface" annotationLine="16" followingLine="17" />
   </file>
   <file path="chrysalis-i/extensions/occurrence-input.mts" realisationBlob="52628eeaf6a1b857bbac659f87ed7f996f538f78" executableSourceSha256="8d0ad998ffd972ad00579b07121aca4ed066a67785c3f47966c96e1e1401c838">
@@ -256,9 +256,9 @@
     <locator ref="anchor:transclusion-ii.rebuild-saved-bindings" annotationLine="296" followingLine="297" />
     <locator ref="anchor:transclusion-ii.read-unloaded-originator" annotationLine="431" followingLine="432" />
   </file>
-  <file path="chrysalis-i/html/block-viewport.ts" realisationBlob="9612ccc0ce9db2783dda6ce5a8f84c46bd5110c9" executableSourceSha256="0e1cb7af744c4eb7a46edf7a76a0186106065c8486025d05061a9ae855a082b6">
-    <locator ref="anchor:viewport.mount-demanded-role" annotationLine="133" followingLine="134" />
-    <locator ref="anchor:viewport.measure-reading-edge" annotationLine="366" followingLine="367" />
+  <file path="chrysalis-i/html/block-viewport.ts" realisationBlob="97234d9297efafbeb14f2fd0b2a4c15a59d4521f" executableSourceSha256="fd768903462dc90b228e9b2d67b6909d8f529f1d909c34be3bbf8ffe45872bd2">
+    <locator ref="anchor:viewport.mount-demanded-role" annotationLine="155" followingLine="156" />
+    <locator ref="anchor:viewport.measure-reading-edge" annotationLine="414" followingLine="415" />
   </file>
   <file path="chrysalis-i/html/frame-coordinator.ts" baselineBlob="a53f74e979f12578becb7ffb5f441faa2e7c2fe6" realisationBlob="da62185bd3fddb53ca43a8cc57eee1d1f699d5d7" executableSourceSha256="6c4bcd6cfd28552a602c5f215b8c5bc2abcb867eb8ad922837cd7e91907223b6">
     <locator ref="anchor:frame.phase-order" annotationLine="13" followingLine="14" />

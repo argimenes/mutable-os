@@ -14,7 +14,7 @@ import { inkBlocks, inkMarks, inkNoteEdges, inkNoteRoles, inkPaintColour, inkPro
 /** Install only the selected face in this occurrence. Revoking or changing its
  * selection releases the previous face and any media it owns. */
 /* <site id="ink.mount-reversible-surface" contributes="assertion:VincentSurfaceAndMedia"/> */
-function mountReversibleSurface(port: ViewPort, lease: Resource) {
+function mountReversibleSurface(port: ViewPort, lease: Resource, registerSwitch?: (ref: Ref, show: (child: Ref) => void) => () => void) {
   const body = appendElement('section', port.host);
   const back = appendActionButton(port.host, 'Reverse face', () => show(face('back'), true));
   const front = appendActionButton(port.host, 'Front face', () => show(face('front'), true));
@@ -35,6 +35,7 @@ function mountReversibleSurface(port: ViewPort, lease: Resource) {
     if (focus && child) port.navigation?.enter(child);
   }
   show(face('front'));
+  if (registerSwitch) port.onClose(registerSwitch(port.ref, child => show(child)));
   port.navigation?.gate((child, signal) => {
     if (!signal.aborted) show(child);
   });
@@ -131,9 +132,9 @@ function mountPlayerDescription(host: HTMLElement, lease: Resource, reference: u
 export function installInkRichViews(
   views: ReturnType<typeof createViews>, registry: InstalledVocabulary, lease: Resource, textOptions: TextViewOptions,
   bindRetained?: (port: ViewPort) => void,
-  retainedPeeks = false,
+  retainedPeeks = false, registerSwitch?: (ref: Ref, show: (child: Ref) => void) => () => void,
 ) {
-  views.register(inkBlocks.surface, port => mountReversibleSurface(port, lease));
+  views.register(inkBlocks.surface, port => mountReversibleSurface(port, lease, registerSwitch));
   views.register(inkBlocks.retainedFragments, port => {
     // Flint mounts one requested fragment through the same registry. Publishers
     // without secondary access still need their native reading fallback.

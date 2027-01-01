@@ -50,7 +50,14 @@ export function entityListDefinition(graphRead) {
           (full.disabled ? sort : full).focus({ preventScroll: true });
       }
       const controls = el('div', 'entity-controls');
-      controls.append(sort, full, previous, next);
+      const preference = el('label');
+      const hide = el('input');
+      hide.type = 'checkbox';
+      hide.checked = true;
+      hide.onchange = () => reader.setHideUnmatchedPages(hide.checked);
+      preference.append(hide, 'Hide unmatched Pages');
+      const retry = action('Retry', () => reader.retry());
+      controls.append(sort, full, previous, next, retry, preference);
       const heading = el('small', '', 'Mentions in Document');
       heading.title = 'One per live Property. A Mention may have several locations on this Page.';
       panel.append(controls, status, heading, list);
@@ -79,17 +86,16 @@ export function entityListDefinition(graphRead) {
             rows.get(key)?.toggle.setAttribute('aria-pressed', String(selected.has(key)));
         checked = selected;
         const control = document.activeElement;
-        const atFirst = result.ordinal <= 1;
-        const atLast = result.ordinal >= result.locations;
-        if (previous.disabled !== atFirst) previous.disabled = atFirst;
-        if (next.disabled !== atLast) next.disabled = atLast;
+        preference.hidden = !result.hasPages;
+        hide.checked = result.hideUnmatched ?? true;
+        retry.hidden = !result.deferred;
         if (full.disabled !== !selected.size) full.disabled = !selected.size;
         if (full.hidden !== !selected.size) full.hidden = !selected.size;
         if (next.hidden !== !result.locations) previous.hidden = next.hidden = !result.locations;
         focusEnabledControl(control);
         const active = rows.get(result.current?.key);
         const summary = selected.size ? selected.size + ' selected · ' : '';
-        const text = summary + (active ? 'This Page · ' + active.name + ' · ' : '') + result.message;
+        const text = summary + (active ? 'Document · ' + active.name + ' · ' : '') + result.message;
         if (status.textContent !== text) status.textContent = text;
       }
       renderStatus(state);
@@ -175,7 +181,7 @@ export function entityListDefinition(graphRead) {
         const toggle = action('Concertina', () => reader?.toggle(handle));
         toggle.disabled = !handle;
         toggle.setAttribute('aria-pressed', 'false');
-        toggle.setAttribute('aria-label', 'Toggle occurrences of ' + identifier + ' on this Page');
+        toggle.setAttribute('aria-label', 'Toggle occurrences of ' + identifier + ' in this Document');
         group.append(label, count, toggle, detail);
         const row = {
           group,
@@ -242,6 +248,7 @@ export function entityListDefinition(graphRead) {
           groups = source.observe(updateRows, signal);
         }
         updateRows(groups.keys());
+        renderStatus(state);
         if (document.activeElement === sort) list.querySelector('button')?.focus({ preventScroll: true });
         knowledge?.lifetime?.addEventListener(
           'abort',

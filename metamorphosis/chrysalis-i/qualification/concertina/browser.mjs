@@ -17,13 +17,15 @@ import { inkInsert, inkCreateTypes, inkAddNote } from '../../extensions/ink-repe
 const title = 'Artists.ink';
 const scene = 'The stone was brought down from the mountain and laid beside the workshop. ';
 const passage =
-  '🌿 ' + scene.repeat(6) + 'In Florence, Buonarroti carved the marble. ' +
+  '🌿 ' +
+  scene.repeat(6) +
+  'In Florence, Buonarroti carved the marble. ' +
   scene.repeat(15) +
   'Years later he returned. ' +
   scene.repeat(4);
 const short = 'Michelangelo at work.';
 const other = 'Another Michelangelo was present.';
-const leo='cf6bc936-7612-4d57-9240-3ec389dce011';
+const leo = 'cf6bc936-7612-4d57-9240-3ec389dce011';
 const a = 'df6bc936-7612-4d57-9240-3ec389dce010';
 const b = '8a1bf0ed-2b26-4c56-bffd-dbf6ac9de020';
 
@@ -36,12 +38,15 @@ export async function fixture(cabinet, extra = false, flat = false) {
     const store = openCabinetKnowledge(cabinet);
     for (const [id, name] of [
       [a, 'Michelangelo'],
-      [b, 'Andrea'], [leo, 'Leonardo'],
+      [b, 'Andrea'],
+      [leo, 'Leonardo'],
     ])
       store.write({ id, operationId: randomUUID(), expected: null, fields: { name } });
     store.close();
   }
-  const l = await createResolver({ ...services, storage }).create(flat ? 'Sketches.ink' : title, { text: 'Workshop records' });
+  const l = await createResolver({ ...services, storage }).create(flat ? 'Sketches.ink' : title, {
+    text: 'Workshop records',
+  });
   const children = (ref) => l.targets(ref, 'content');
   function append(parent, type) {
     l.dispatch(parent, inkInsert, { type: inkCreateTypes[type] }, { epoch: l.epoch, revision: l.revision });
@@ -52,12 +57,12 @@ export async function fixture(cabinet, extra = false, flat = false) {
     return ref;
   }
   if (flat) {
-    const one=write(append(l.root,'Text'),passage);
-    write(append(l.root,'Text'),scene.repeat(7));
-    const two=write(children(append(l.root,'Container'))[0],passage+' Later.');
-    for (const ref of [one,two]) mark(a,[location(ref,'Buonarroti')]);
+    const one = write(append(l.root, 'Text'), passage);
+    write(append(l.root, 'Text'), scene.repeat(7));
+    const two = write(children(append(l.root, 'Container'))[0], passage + ' Later.');
+    for (const ref of [one, two]) mark(a, [location(ref, 'Buonarroti')]);
     await l.save();
-    return {l,registry:services.registry,one,two,a};
+    return { l, registry: services.registry, one, two, a };
   }
   const page = append(l.root, 'Page');
   const first = write(children(page)[0], short);
@@ -66,7 +71,8 @@ export async function fixture(cabinet, extra = false, flat = false) {
   const second = write(append(page, 'Text'), other);
   const keep = append(page, 'Container');
   const long = write(children(keep)[0], passage);
-  for(const label of ['Ledger','Inventory']) write(children(append(l.root,'Page'))[0],label+' '+scene.repeat(9));
+  for (const label of ['Ledger', 'Inventory'])
+    write(children(append(l.root, 'Page'))[0], label + ' ' + scene.repeat(9));
   const end = append(l.root, 'Page');
   const last = write(children(end)[0], 'Michelangelo in Rome. ' + scene.repeat(45));
   function location(ref, word) {
@@ -81,21 +87,34 @@ export async function fixture(cabinet, extra = false, flat = false) {
     );
   }
   // All specialised passages are created by the stock authoring commands.
-  const grid=append(page,'Grid');
-  const cell=write(children(children(children(grid)[0])[0])[0],'Leonardo, grid');
-  const role='ink/south-notes@1';
-  l.dispatch(page,inkAddNote,{role},{epoch:l.epoch,revision:l.revision});
-  const note=write(children(l.targets(page,role)[0])[0],'Leonardo, note');
-  const tabs=append(l.root,'Tab row');
-  const tabText=write(children(children(children(tabs)[0])[0])[0],'First section');
-  const nextTab=append(tabs,'Tab');
-  const tabHit=write(children(children(nextTab)[0])[0],'Leonardo, second section');
-  const source=children(l.root)[0];
-  const command={epoch:l.epoch,revision:l.revision};
-  l.dispatch(source,'gloss/create@1',{...command,block:source.id,start:0,end:8,wording:'Workshop',raw:'On Leonardo, a resident Gloss.',choice:'plain'},command);
-  const glossText=children(l.targets(l.root,'gloss/items@1')[0])[0];
-  for(const ref of [cell,note,tabHit,glossText]) mark(leo,[location(ref,'Leonardo')]);
-  write(append(l.root,'Text'), 'Afterword. '+scene.repeat(34));
+  const grid = append(page, 'Grid');
+  const cell = write(children(children(children(grid)[0])[0])[0], 'Leonardo, grid');
+  const role = 'ink/south-notes@1';
+  l.dispatch(page, inkAddNote, { role }, { epoch: l.epoch, revision: l.revision });
+  const note = write(children(l.targets(page, role)[0])[0], 'Leonardo, note');
+  const tabs = append(l.root, 'Tab row');
+  const tabText = write(children(children(children(tabs)[0])[0])[0], 'First section');
+  const nextTab = append(tabs, 'Tab');
+  const tabHit = write(children(children(nextTab)[0])[0], 'Leonardo, second section');
+  const source = children(l.root)[0];
+  const command = { epoch: l.epoch, revision: l.revision };
+  l.dispatch(
+    source,
+    'gloss/create@1',
+    {
+      ...command,
+      block: source.id,
+      start: 0,
+      end: 8,
+      wording: 'Workshop',
+      raw: 'On Leonardo, a resident Gloss.',
+      choice: 'plain',
+    },
+    command,
+  );
+  const glossText = children(l.targets(l.root, 'gloss/items@1')[0])[0];
+  for (const ref of [cell, note, tabHit, glossText]) mark(leo, [location(ref, 'Leonardo')]);
+  write(append(l.root, 'Text'), 'Afterword. ' + scene.repeat(34));
   const early = location(long, 'Buonarroti'),
     late = location(long, 'he returned');
   late.anchor.end = late.anchor.start + 2;
@@ -126,7 +145,26 @@ export async function fixture(cabinet, extra = false, flat = false) {
       l.revision,
     );
   await l.save();
-  return { l, registry: services.registry, page, first, second, skip, keep, long, end, last, a, b,leo,cell,note,tabText,tabHit,glossText };
+  return {
+    l,
+    registry: services.registry,
+    page,
+    first,
+    second,
+    skip,
+    keep,
+    long,
+    end,
+    last,
+    a,
+    b,
+    leo,
+    cell,
+    note,
+    tabText,
+    tabHit,
+    glossText,
+  };
 }
 const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.json', import.meta.url))(
   'playwright-core',
@@ -169,6 +207,9 @@ async function examineEdition(page) {
           this.targets(ref, 'content').map(visit),
         ];
         return {
+          owner: this.owner,
+          epoch: this.epoch,
+          glosses: this.targets(this.root, 'gloss/items@1').map(visit),
           graph: visit(this.root),
           marks: this.semantics.properties(),
           dirty: this.dirty,
@@ -240,9 +281,17 @@ async function journey(page, url, cabinet, baseline) {
       await document.fonts.ready;
       for (let n = 0; n < 6; n++) await new Promise(requestAnimationFrame);
     });
-  let focused=0;
-  await page.exposeFunction('recordTextFocus',()=>focused++);
-  await page.addInitScript(()=>document.addEventListener('focusin',e=>{if(e.target.matches('.flow')) window.recordTextFocus()},true));
+  let focused = 0;
+  await page.exposeFunction('recordTextFocus', () => focused++);
+  await page.addInitScript(() =>
+    document.addEventListener(
+      'focusin',
+      (e) => {
+        if (e.target.matches('.flow')) window.recordTextFocus();
+      },
+      true,
+    ),
+  );
   await page.goto(url);
   await page.locator('#notice').filter({ hasText: 'Cabinet open' }).waitFor();
   if (!(await first.isVisible()))
@@ -280,79 +329,155 @@ async function journey(page, url, cabinet, baseline) {
     B = 'Andrea';
   await row(A).waitFor();
   await row(B).waitFor();
-  const C='Leonardo';
+  const C = 'Leonardo';
   await row(C).waitFor();
   await settle();
-  if(baseline){
-    await toggle(A).click();await settle();
-    console.log('Cold Open, prior Text focuses',focused,await status.innerText(),await dimensions(pane));
+  if (baseline) {
+    await toggle(A).click();
+    await settle();
+    console.log('Cold Open, prior Text focuses', focused, await status.innerText(), await dimensions(pane));
     await button('Full view').click();
-    await first.click();await toggle(A).click();await settle();
-    console.log('Diagnostic after focus',await status.innerText(),await dimensions(pane));
-    await pane.evaluate(el=>el.scrollTop=el.scrollHeight);await settle();
-    console.log('After scroll',await toggle(A).getAttribute('aria-pressed'),await status.innerText(),await pane.locator('[data-concertina-band]').count());
+    await first.click();
+    await toggle(A).click();
+    await settle();
+    console.log('Diagnostic after focus', await status.innerText(), await dimensions(pane));
+    await pane.evaluate((el) => (el.scrollTop = el.scrollHeight));
+    await settle();
+    console.log(
+      'After scroll',
+      await toggle(A).getAttribute('aria-pressed'),
+      await status.innerText(),
+      await pane.locator('[data-concertina-band]').count(),
+    );
     return;
   }
-  assert.equal(focused,0);
+  assert.equal(focused, 0);
   const order = async () => panel.locator('.entity-row').allInnerTexts();
-  assert.match((await order())[0], /Michelangelo.*4/s);
+  assert.match((await order())[0], /Leonardo.*4/s);
+  assert.match((await order())[1], /Michelangelo.*4/s);
   await sort.selectOption('Name');
   assert.match((await order())[0], /Andrea.*1/s);
   await toggle(A).hover();
   await settle();
   assert.deepEqual(await dimensions(pane), heights);
   await toggle(A).click();
-  await check(/1 of 4/);assert.equal(focused,0);
+  await check(/1 of 4/);
+  assert.equal(focused, 0);
   const reduced = await dimensions(pane);
   console.log('Compressed', reduced);
   assert.ok(heights[0] - reduced[0] > 24 && reduced[2] < heights[2]);
   near(reduced[1], heights[1]);
-  const expandPages=panel.page().getByRole('button',{name:'Expand Page',exact:true});
-  const pref=panel.getByLabel('Hide unmatched Pages');
+  const expandPages = panel.page().getByRole('button', { name: 'Expand Page', exact: true });
+  const pref = panel.getByLabel('Hide unmatched Pages');
   assert.ok(await pref.isChecked());
-  assert.ok(await expandPages.count()>=2);
-  const cue=expandPages.first();
-  await cue.press('Enter');await settle();
-  assert.ok(await pane.getByText(/^Ledger /).first().isVisible());
+  assert.ok((await expandPages.count()) >= 2);
+  const cue = expandPages.first();
+  await cue.press('Enter');
+  await settle();
+  assert.ok(
+    await pane
+      .getByText(/^Ledger /)
+      .first()
+      .isVisible(),
+  );
   await button('Collapse Page').click();
-  await pref.uncheck();await settle();
-  assert.ok(await pane.getByText(/^Ledger /).first().isVisible());
-  await pref.check();await settle();
-  const edges=long.locator('xpath=ancestor::*[@data-block][1]');
-  const edge=label=>edges.getByRole('button',{name:label,exact:true});
-  await edge('Expand above').click();await settle();
-  assert.ok((await dimensions(pane))[2]>reduced[2]);
-  await edge('Expand below').click();await settle();
-  near((await dimensions(pane))[2],heights[2]);
-  await edge('Collapse below').click();await settle();
+  await pref.uncheck();
+  await settle();
+  assert.ok(
+    await pane
+      .getByText(/^Ledger /)
+      .first()
+      .isVisible(),
+  );
+  await pref.check();
+  await settle();
+  const edges = long.locator('xpath=ancestor::*[@data-block][1]');
+  const edge = (label) => edges.getByRole('button', { name: label, exact: true });
+  await edge('Expand above').click();
+  await settle();
+  assert.ok((await dimensions(pane))[2] > reduced[2]);
+  await edge('Expand below').click();
+  await settle();
+  near((await dimensions(pane))[2], heights[2]);
+  await edge('Collapse below').click();
+  await settle();
   assert.ok(await edge('Collapse above').isVisible());
-  const originalWrapper=await first.evaluateHandle(el=>el.closest('[data-viewport-row]'));
-  const lastText=pane.locator('.flow').filter({hasText:'Michelangelo in Rome.'}).first();
-  const scrollByWheel=async delta=>{
-    const box=await pane.boundingBox();
-    await page.mouse.move(box.x+40,box.y+100);
-    await page.mouse.wheel(0,delta);await page.waitForTimeout(120);await settle();
+  console.log(
+    'Independent edges, restored natural',
+    heights[2],
+    'after closing lower',
+    (await dimensions(pane))[2],
+  );
+  const originalWrapper = await first.evaluateHandle((el) => el.closest('[data-viewport-row]'));
+  const lastText = pane.locator('.flow').filter({ hasText: 'Michelangelo in Rome.' }).first();
+  const scrollByWheel = async (delta) => {
+    const box = await pane.boundingBox();
+    await page.mouse.move(box.x + 40, box.y + 100);
+    await page.mouse.wheel(0, delta);
+    await page.waitForTimeout(120);
+    await settle();
   };
-  await scrollByWheel((await dimensions(pane))[3]+135);
+  const observeRows = async (label) =>
+    console.log(
+      label,
+      await pane.evaluate((el) => [
+        el.scrollTop,
+        el.clientHeight,
+        ...[...el.querySelectorAll('[data-viewport-row]')].map((r) => [
+          Math.round(r.getBoundingClientRect().top - el.getBoundingClientRect().top),
+          Math.round(r.getBoundingClientRect().height),
+          r.querySelector('[data-concertina-band]')?.innerText.slice(0, 9),
+          r.hasAttribute('data-viewport-cue'),
+        ]),
+      ]),
+    );
+  await observeRows('Before transfer');
+  // Playwright may have scrolled to a lower control. Approach the leading
+  // edge by its current viewport distance, never by the old Page height.
+  const nextEdge = () =>
+    lastText.evaluate((el) => {
+      const r = el.closest('[data-viewport-row]'),
+        p = r.closest('article');
+      return r.getBoundingClientRect().top - p.getBoundingClientRect().top;
+    });
+  const delta = Math.ceil(await nextEdge()) + 8;
+  await scrollByWheel(delta);
+  await observeRows('After transfer');
   await check(/1 of 4/);
   await lastText.locator('xpath=ancestor::section[@data-concertina-band]').waitFor();
-  const reading=()=>lastText.evaluate(el=>el.closest('section').getBoundingClientRect().top);
-  const leading=await reading();await settle();near(await reading(),leading);
-  console.log('Second Page stable edge',leading,await status.innerText());
+  const reading = () => lastText.evaluate((el) => el.closest('section').getBoundingClientRect().top);
+  const leading = await reading();
+  await settle();
+  near(await reading(), leading);
+  console.log('Leading edge after actual handoff', await nextEdge());
+  assert.ok(Math.abs((await nextEdge()) + 8) < 2);
+  console.log('Second Page stable edge', leading, await status.innerText());
   await scrollByWheel(8000);
-  assert.ok(!await originalWrapper.evaluate(el=>el.isConnected));
+  assert.ok(!(await originalWrapper.evaluate((el) => el.isConnected)));
   await scrollByWheel(-16000);
   await check(/1 of 4/);
-  await edge('Collapse above').click();await settle();
-  await button('Previous occurrence').click();await check(/4 of 4/);
-  await button('Next occurrence').click();await check(/1 of 4/);
-  await button('Full view').click();await settle();
-  await page.getByText('Split view',{exact:true}).first().click();
+  await edge('Collapse above').click();
+  await settle();
+  await button('Previous occurrence').click();
+  await check(/4 of 4/);
+  await button('Next occurrence').click();
+  await check(/1 of 4/);
+  await button('Full view').click();
+  await settle();
+  await page.getByText('Split view', { exact: true }).first().click();
   await button('Split side by side').click();
-  await field(short,peer).waitFor();await settle();
-  const peerBefore=await dimensions(peer);
-  await toggle(A).click();await check(/1 of 4/);
-  assert.deepEqual(await dimensions(peer),peerBefore);
+  await field(short, peer).waitFor();
+  await settle();
+  // Split republishes the selected occurrence. Reacquire its Window after
+  // the original publication expires, without retargeting its old reader.
+  await first.click();
+  await settle();
+  if (!(await toggle(A).count())) await launch.click();
+  await row(A).waitFor();
+  const peerBefore = await dimensions(peer);
+  await toggle(A).click();
+  await check(/1 of 4/);
+  assert.deepEqual(await dimensions(peer), peerBefore);
   console.log('Omission, edges, retirement, wrap and peer verified');
   assert.ok(await pane.locator('[data-concertina-fold]').count());
   const band = async (word) =>
@@ -466,49 +591,138 @@ async function journey(page, url, cabinet, baseline) {
   assert.equal(await toggle(A).getAttribute('aria-pressed'), 'true');
   assert.equal(await toggle(B).getAttribute('aria-pressed'), 'false');
   assert.equal(nameReads(), readsBeforeTyping);
+  await toggle(B).click();
+  await settle();
+  await second.scrollIntoViewIfNeeded();
+  await settle();
+  await clickGap(second, 10);
+  await button('Annotations…').click();
+  await labels
+    .filter({ hasText: /entity|andrea/i })
+    .first()
+    .click();
+  await button('Annotation actions').click();
+  await button('Remove annotation').click();
+  await settle();
+  assert.equal(await row(B).count(), 0);
+  if (await button('Close annotations').isVisible()) await button('Close annotations').click();
+  await first.scrollIntoViewIfNeeded();
+  await settle();
+  await clickGap(first, 2);
+  await page.keyboard.press('Control+z');
+  await settle();
+  assert.equal(await toggle(B).getAttribute('aria-pressed'), 'false');
+  assert.equal(await toggle(A).getAttribute('aria-pressed'), 'true');
+  const recovered = await state();
+  assert.deepEqual(recovered.marks, restored.marks);
+  assert.equal(recovered.transactions, clean.transactions + 7);
+  console.log('Last reference Undo restores unchecked row', recovered.transactions - clean.transactions);
+  const editEdge = () => first.evaluate((el) => el.getBoundingClientRect().top);
+  const previousEdge = await editEdge();
   await button('Full view').click();
   await settle();
+  console.log('Full view native editing edge', previousEdge, await editEdge());
+  near(previousEdge, await editEdge());
   assert.equal(await toggle(A).getAttribute('aria-pressed'), 'false');
   assert.equal(await pane.locator('[data-concertina-fold],[data-concertina-band]').count(), 0);
-  assert.deepEqual(await state(), restored);
+  assert.deepEqual(await state(), recovered);
   const natural = await dimensions(pane);
   const latest = await dimensions(peer);
   natural.forEach((x, i) => near(x, latest[i]));
   assert.ok(natural[3] > peerBefore[3]);
   console.log('Edited natural', natural, 'peer', latest);
   assert.ok(await pref.isChecked());
-  await toggle(C).click();await check(/1 of 4/);
-  await button('Next occurrence').click();await check(/2 of 4/);
-  await button('Next occurrence').click();await check(/3 of 4/);
+  await toggle(C).click();
+  await check(/1 of 4/);
+  assert.ok(await field('Leonardo, grid').isVisible());
+  await button('Next occurrence').click();
+  await check(/2 of 4/);
+  assert.ok(await field('Leonardo, note').isVisible());
+  await button('Next occurrence').click();
+  await check(/3 of 4/);
   assert.ok(await pane.getByText('Leonardo, second section').first().isVisible());
-  await button('Next occurrence').click();await check(/4 of 4/);
-  const gloss=pane.locator('[data-concertina-gloss] .flow').first();
-  assert.equal(await gloss.textContent(),'On Leonardo, a resident Gloss.');
-  const beforeGloss=await state();
-  await clickGap(gloss,2);await page.keyboard.insertText(' artist');await settle();
-  const afterGloss=await state();
-  assert.equal(await gloss.textContent(),'On artist Leonardo, a resident Gloss.');
-  assert.equal(afterGloss.transactions,beforeGloss.transactions+1);
+  await button('Next occurrence').click();
+  await check(/4 of 4/);
+  const gloss = pane.locator('[data-concertina-gloss] .flow').first();
+  assert.equal(await gloss.textContent(), 'On Leonardo, a resident Gloss.');
+  const beforeGloss = await state();
+  await clickGap(gloss, 2);
+  await page.keyboard.insertText(' artist');
+  await settle();
+  const afterGloss = await state();
+  assert.equal(await gloss.textContent(), 'On artist Leonardo, a resident Gloss.');
+  assert.equal(afterGloss.transactions, beforeGloss.transactions + 1);
   assert.ok(afterGloss.dirty);
-  assert.ok(afterGloss.marks.some(p=>p.segments.some(s=>s.anchor.start===10 && s.anchor.end===18)));
-  await button('Next occurrence').click();await check(/1 of 4/);
+  assert.equal(afterGloss.owner, clean.owner);
+  assert.equal(afterGloss.epoch, clean.epoch);
+  const glossId = id('On Leonardo, a resident Gloss.');
+  assert.equal(afterGloss.glosses[0][4][0][0], glossId);
+  assert.ok(
+    afterGloss.marks.some(
+      (p) =>
+        p.value === leo &&
+        p.segments.some((s) => s.block === glossId && s.anchor.start === 10 && s.anchor.end === 18),
+    ),
+  );
+  await button('Next occurrence').click();
+  await check(/1 of 4/);
   console.log('Native Gloss rebased after one edit, returned to principal grid');
-  await button('Full view').click();await settle();
-  assert.deepEqual(await state(),afterGloss);
-  assert.equal(await readFile(join(cabinet,title),'utf8'),original);
-  await page.locator('.tree button').filter({hasText:'Sketches.ink'}).first().click();await settle();
-  assert.equal(await panel.locator('.entity-row').count(),3);
-  await launch.click();await settle();
-  const flatList=page.locator('.entity-list').last();
-  await flatList.locator('.entity-row button').first().click();await settle();
-  assert.equal(await flatList.getByLabel('Hide unmatched Pages').isVisible(),false);
-  assert.match(await flatList.innerText(),/1 of 2/);
-  assert.equal(await pane.locator('[data-concertina-band]').count(),2);
-  await flatList.getByRole('button',{name:'Previous occurrence'}).click();await settle();
-  assert.match(await flatList.innerText(),/2 of 2/);
-  await flatList.getByRole('button',{name:'Full view'}).click();await settle();
-  assert.equal(await pane.locator('[data-concertina-band]').count(),0);
-  await flatList.focus();await page.keyboard.press('Escape');await settle();
+  await button('Full view').click();
+  await settle();
+  assert.deepEqual(await state(), afterGloss);
+  assert.equal(await readFile(join(cabinet, title), 'utf8'), original);
+  // Leave a live borrowed Gloss on screen as the publication changes.
+  // The incoming lease must never receive the old host or its draft.
+  await toggle(C).click();
+  await check(/1 of 4/);
+  await button('Previous occurrence').click();
+  await check(/4 of 4/);
+  assert.equal(await gloss.textContent(), 'On artist Leonardo, a resident Gloss.');
+  const oldGloss = await gloss.elementHandle();
+  const changingFile = requests.length;
+  await page.locator('.tree button').filter({ hasText: 'Sketches.ink' }).first().click();
+  await settle();
+  const sketch = await state();
+  assert.notEqual(sketch.owner, afterGloss.owner);
+  assert.equal(sketch.glosses.length, 0);
+  assert.equal(await pane.locator('[data-concertina-gloss]').count(), 0);
+  assert.equal(requests.slice(changingFile).filter((op) => op === 'read-document-source').length, 1);
+  console.log(
+    'Distinct Document owners',
+    afterGloss.owner,
+    sketch.owner,
+    'one file read on opening Sketches',
+  );
+  const oldRows = await panel.locator('.entity-row').count();
+  console.log('Original publication rows after file change', oldRows);
+  assert.equal(oldRows, 0);
+  assert.equal(await oldGloss.evaluate((el) => el.isConnected), false);
+  await launch.click();
+  await settle();
+  const flatList = page
+    .locator('.entity-list')
+    .filter({ hasText: 'Michelangelo' })
+    .filter({ hasNotText: 'Leonardo' })
+    .last();
+  await flatList.locator('.entity-row button').first().click();
+  await settle();
+  assert.equal(await flatList.getByLabel('Hide unmatched Pages').isVisible(), false);
+  assert.match(await flatList.innerText(), /1 of 2/);
+  assert.equal(await pane.locator('[data-concertina-band]').count(), 2);
+  await flatList.getByRole('button', { name: 'Previous occurrence' }).click();
+  await settle();
+  assert.match(await flatList.innerText(), /2 of 2/);
+  await flatList.getByRole('button', { name: 'Full view' }).click();
+  await settle();
+  assert.equal(await pane.locator('[data-concertina-band]').count(), 0);
+  await flatList.locator('.entity-row button').first().click();
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await settle();
+  assert.equal(await flatList.count(), 0);
+  assert.equal(await pane.locator('[data-concertina-band]').count(), 0);
+  assert.deepEqual(await state(), sketch);
+  assert.equal(await readFile(join(cabinet, title), 'utf8'), original);
   console.log('Pageless and independent source checked');
   console.log(
     'Remount restored. Host calls',
@@ -516,14 +730,16 @@ async function journey(page, url, cabinet, baseline) {
   );
   assert.deepEqual(
     requests.filter((op) => !['knowledge-acquire', 'knowledge-release', 'knowledge-references'].includes(op)),
-    [],
+    ['read-document-source'],
   );
   assert.deepEqual(errors, []);
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, cabinet, url] = process.argv.slice(2);
-  if (mode === 'seed') { (await fixture(cabinet)).l.close();(await fixture(cabinet,false,true)).l.close(); }
-  else {
+  if (mode === 'seed') {
+    (await fixture(cabinet)).l.close();
+    (await fixture(cabinet, false, true)).l.close();
+  } else {
     const browser = await chromium.launch({ channel: 'chrome' });
     const page = await browser.newPage({ viewport: { width: 1710, height: 1050 } });
     page.setDefaultTimeout(5000);
@@ -532,7 +748,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       await journey(page, url, cabinet, mode === 'baseline');
       console.log('PASS', mode);
     } catch (error) {
-      console.error((await page.locator('body').innerText()).slice(-850));
+      console.error('Last status', await page.locator('.entity-list [role=status]').allTextContents());
       throw error;
     } finally {
       await browser.close();

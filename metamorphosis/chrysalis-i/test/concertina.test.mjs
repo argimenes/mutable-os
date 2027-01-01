@@ -5,6 +5,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import { inkInsert, inkCreateTypes } from '../extensions/ink-repertoire-commands.mts';
+import { commandKey } from '../application/index.mjs';
 import { fixture } from '../qualification/concertina/browser.mjs';
 import { createRenderingEnvironments } from '../html.ts';
 import { mountBlockViewport } from '../html/block-viewport.ts';
@@ -118,24 +120,46 @@ function verifyRowRestoration(refs) {
   assert.equal(flow.firstElementChild.style.height, '622px');
   // Coexisting temporary native demand and a cue must not poison either estimate.
   moveTo(0);
-  let temporary=true;
-  const rows=viewport.beginTransientRows({
-    mode:ref=>!temporary?'ordinary':ref===refs[0]?'temporary':ref===refs[1]?'cue':'ordinary',
-    mountCue(ref,host){host.textContent='Expand';return ()=>host.replaceChildren()},
-    onReading(){},onLoss:assert.fail
+  let temporary = true;
+  const rows = viewport.beginTransientRows({
+    mode: (ref) =>
+      !temporary ? 'ordinary' : ref === refs[0] ? 'temporary' : ref === refs[1] ? 'cue' : 'ordinary',
+    mountCue(ref, host) {
+      host.textContent = 'Expand';
+      return () => host.replaceChildren();
+    },
+    onReading() {},
+    onLoss: assert.fail,
   });
-  rows.change(refs.slice(0,2));settle();
-  assert.equal(viewport.beginTransientExtent(refs[0],assert.fail),undefined);
-  const [native,cue]=flow.children;
-  assert.equal(cue.textContent,'Expand');
-  const staleCue=delivery(cue,28),staleBand=delivery(native,82);
-  staleCue();staleBand();settle();
+  rows.change(refs.slice(0, 2));
+  settle();
+  assert.equal(viewport.beginTransientExtent(refs[0], assert.fail), undefined);
+  const [native, cue] = flow.children;
+  assert.equal(cue.textContent, 'Expand');
+  const staleCue = delivery(cue, 28),
+    staleBand = delivery(native, 82);
+  staleCue();
+  staleBand();
+  settle();
   rows.invalidateOrdinary(refs[1]);
-  moveTo(1100);assert.equal(flow.firstElementChild.style.height,'110px');
-  temporary=false;rows.change(refs.slice(0,2));moveTo(0);
-  delivery(flow.children[0],430)();delivery(flow.children[1],225)();settle();
-  staleCue();staleBand();settle();rows.release();settle();
-  moveTo(1100);assert.equal(flow.firstElementChild.style.height,'655px');
+  moveTo(1100);
+  assert.equal(flow.firstElementChild.style.height, '110px');
+  temporary = false;
+  rows.change(refs.slice(0, 2));
+  moveTo(0);
+  // At the top a 420px restored first row can place its neighbour outside
+  // overscan. Request the actual child before delivering a native size.
+  viewport.reveal(refs[1]);
+  delivery(flow.children[0], 430)();
+  delivery(flow.children[1], 225)();
+  settle();
+  staleCue();
+  staleBand();
+  settle();
+  rows.release();
+  settle();
+  moveTo(1100);
+  assert.equal(flow.firstElementChild.style.height, '655px');
   viewport.close();
   console.log(
     'R1 ordinary 300, transient 67, restored 420, provisional 44, neighbour 202. Stale deliveries rejected.',
@@ -177,7 +201,26 @@ test('live union, editable Page and lossless withdrawal', async (t) => {
     Highlight: Set,
     getComputedStyle: w.getComputedStyle.bind(w),
   });
-  const { l, registry, first, second, skip, keep, long, page, end, a, b, last,leo,cell,note,tabHit,tabText,glossText } = await fixture(null, true);
+  const {
+    l,
+    registry,
+    first,
+    second,
+    skip,
+    keep,
+    long,
+    page,
+    end,
+    a,
+    b,
+    last,
+    leo,
+    cell,
+    note,
+    tabHit,
+    tabText,
+    glossText,
+  } = await fixture(null, true);
   t.after(() => l.close({ discard: true }));
   const signal = new AbortController();
   // Count native root and Page child enumerations, excluding fixture setup.
@@ -231,15 +274,16 @@ test('live union, editable Page and lossless withdrawal', async (t) => {
     Array.from(document.querySelectorAll('main [data-concertina-fold]')).some(
       (host) => host.dataset.block === ref.id,
     );
-  toggle([...groups.keys()].find((key) => key !== a && key !== b && key!==leo));
-  console.log('Cold outside-only',status.message);
+  toggle([...groups.keys()].find((key) => key !== a && key !== b && key !== leo));
+  console.log('Cold outside-only', status.message);
   assert.equal(status.locations, 1);
-  assert.equal(status.current.block,last.id);
-  reader.step(1);assert.equal(status.ordinal,1);
+  assert.equal(status.current.block, last.id);
+  reader.step(1);
+  assert.equal(status.ordinal, 1);
   assert.equal(status.selected.length, 1);
   reader.full();
   toggle(a);
-  assert.equal(status.locations,6);
+  assert.equal(status.locations, 6);
   console.log('A', status.message, 'folds', folded(skip), folded(keep), folded(second));
   assert.ok(folded(skip) && !folded(keep) && folded(second));
   assert.equal(document.querySelectorAll('body > aside [data-concertina-fold]').length, 0);
@@ -248,10 +292,15 @@ test('live union, editable Page and lossless withdrawal', async (t) => {
   const expected = l.semantics
     .properties('legacy/entity-reference@1')
     .flatMap((p) => p.segments)
-    .filter((s) => [first.id, second.id, long.id,last.id].includes(s.block) && [a,b].includes(l.semantics.segment(s.id).header.value))
+    .filter(
+      (s) =>
+        [first.id, second.id, long.id, last.id].includes(s.block) &&
+        [a, b].includes(l.semantics.segment(s.id).header.value),
+    )
     .sort(
       (x, y) =>
-        [first.id, second.id, long.id,last.id].indexOf(x.block) - [first.id, second.id, long.id,last.id].indexOf(y.block) ||
+        [first.id, second.id, long.id, last.id].indexOf(x.block) -
+          [first.id, second.id, long.id, last.id].indexOf(y.block) ||
         (x.anchor.at ?? x.anchor.start) - (y.anchor.at ?? y.anchor.start) ||
         x.id - y.id,
     );
@@ -266,10 +315,15 @@ test('live union, editable Page and lossless withdrawal', async (t) => {
   toggle(a);
   toggle(b);
   assert.deepEqual(state(), clean);
-  reader.step(-1);assert.equal(status.current.block,last.id);
-  reader.step(1);assert.equal(status.current.block,first.id);
-  for (let n=0;n<6&&status.current.block!==long.id;n++) reader.step(1);
-  assert.equal(status.current.block,long.id);
+  assert.equal(status.current.block, long.id); // successor of removed B
+  reader.step(-1);
+  assert.equal(status.current.block, first.id);
+  reader.step(-1);
+  assert.equal(status.current.block, last.id);
+  reader.step(1);
+  assert.equal(status.current.block, first.id);
+  for (let n = 0; n < 6 && status.current.block !== long.id; n++) reader.step(1);
+  assert.equal(status.current.block, long.id);
   reader.step(1);
   const before = status.current.anchor.start;
   const unchanged = peer.surfaceFor(second.id).element;
@@ -301,46 +355,95 @@ test('live union, editable Page and lossless withdrawal', async (t) => {
   );
   // A last-reference removal revokes only that key, including through Undo.
   toggle(b);
-  const link=l.semantics.properties('legacy/entity-reference@1').find(p=>p.value===b);
-  l.semantics.dispatch({kind:'removeProperty',property:link.id},l.revision);
-  assert.deepEqual([...status.selected],[a]);
-  l.dispatch(l.root,commandKey('undo'),{}, {epoch:l.epoch,revision:l.revision});
-  assert.ok(reader.row(b)); assert.deepEqual([...status.selected],[a]);
-  const prior=status.current.segment;
-  l.semantics.dispatch({kind:'createProperty',type:'legacy/entity-reference@1',value:a,owner:{kind:'document'},segments:[{block:first.id,anchor:{kind:'range',start:0,end:3}}]},l.revision);
-  assert.equal(status.locations,6);assert.equal(status.current.segment,prior);
-  reader.full();toggle(leo);
-  assert.equal(status.current.block,cell.id);
-  reader.step(1);assert.equal(status.current.block,note.id);
-  const section=edition.surfaceFor(tabText.id).element;
-  section.dispatchEvent(new w.Event('compositionstart',{bubbles:true}));
-  reader.step(1);assert.equal(status.ordinal,2);assert.ok(status.deferred);
-  section.dispatchEvent(new w.Event('compositionend',{bubbles:true}));
-  reader.retry();assert.equal(status.current.block,tabHit.id);
-  reader.step(1);assert.equal(status.current.block,glossText.id);
-  const glossStart=status.current.anchor.start;
-  l.editor(glossText).dispatch({kind:'replace',start:0,end:0,text:'X'},l.revision);
-  assert.equal(status.current.anchor.start,glossStart+1);
-  assert.equal(document.querySelectorAll('body > aside [data-concertina-gloss]').length,0);
-  reader.step(1);assert.equal(status.current.block,cell.id);
+  const link = l.semantics.properties('legacy/entity-reference@1').find((p) => p.value === b);
+  l.semantics.dispatch({ kind: 'removeProperty', property: link.id }, l.revision);
+  assert.deepEqual([...status.selected], [a]);
+  l.dispatch(l.root, commandKey('undo'), {}, { epoch: l.epoch, revision: l.revision });
+  assert.ok(reader.row(b));
+  assert.deepEqual([...status.selected], [a]);
+  const prior = status.current.segment;
+  l.semantics.dispatch(
+    {
+      kind: 'createProperty',
+      type: 'legacy/entity-reference@1',
+      value: a,
+      owner: { kind: 'document' },
+      segments: [{ block: first.id, anchor: { kind: 'range', start: 0, end: 3 } }],
+    },
+    l.revision,
+  );
+  assert.equal(status.locations, 6);
+  assert.equal(status.current.segment, prior);
+  reader.full();
+  toggle(leo);
+  assert.equal(status.current.block, cell.id);
+  reader.step(1);
+  assert.equal(status.current.block, note.id);
+  const section = edition.surfaceFor(tabText.id).element;
+  section.dispatchEvent(new w.Event('compositionstart', { bubbles: true }));
+  reader.step(1);
+  assert.equal(status.ordinal, 2);
+  assert.ok(status.deferred);
+  section.dispatchEvent(new w.Event('compositionend', { bubbles: true }));
+  reader.retry();
+  assert.equal(status.current.block, tabHit.id);
+  reader.step(1);
+  assert.equal(status.current.block, glossText.id);
+  const glossStart = status.current.anchor.start;
+  l.editor(glossText).dispatch({ kind: 'replace', start: 0, end: 0, text: 'X' }, l.revision);
+  assert.equal(status.current.anchor.start, glossStart + 1);
+  assert.equal(document.querySelectorAll('body > aside [data-concertina-gloss]').length, 0);
+  reader.step(1);
+  assert.equal(status.current.block, cell.id);
   console.log('L1–L3, grid, Note, deferred Tab and resident Gloss passed');
   signal.abort();
   const stopped = reports;
   await new Promise((resolve) => w.requestAnimationFrame(() => w.requestAnimationFrame(resolve)));
   assert.equal(reports, stopped);
   assert.equal(document.querySelectorAll('[data-concertina-fold]').length, 0);
-  verifyRowRestoration([page,end,first]);
-  const flat=await fixture(null,false,true);
-  const host=document.createElement('article');document.body.append(host);
-  const simple=mountEditionOccurrence(flat.l,host,{registry:flat.registry,environment:createRenderingEnvironments()});
-  const life=new AbortController();
-  t.after(()=>{life.abort();simple.close();flat.l.close({discard:true})});
-  const list=borrowContextOffer(simple.capabilities.get(editionPorts.mentions.key),life.signal);
-  list.observe(()=>{},life.signal);
-  const cursor=list.concertina(life.signal,s=>{status=s},assert.fail);
+  verifyRowRestoration([page, end, first]);
+  const flat = await fixture(null, false, true);
+  const host = document.createElement('article');
+  document.body.append(host);
+  const simple = mountEditionOccurrence(flat.l, host, {
+    registry: flat.registry,
+    environment: createRenderingEnvironments(),
+  });
+  const life = new AbortController();
+  t.after(() => {
+    life.abort();
+    simple.close();
+    flat.l.close({ discard: true });
+  });
+  const list = borrowContextOffer(simple.capabilities.get(editionPorts.mentions.key), life.signal);
+  list.observe(() => {}, life.signal);
+  const cursor = list.concertina(
+    life.signal,
+    (s) => {
+      status = s;
+    },
+    assert.fail,
+  );
   cursor.toggle(cursor.row(a));
-  assert.equal(status.hasPages,false);assert.equal(status.locations,2);
-  assert.ok(host.querySelectorAll('[data-concertina-fold]').length>=2);
-  cursor.step(-1);assert.equal(status.current.block,flat.two.id);
-  cursor.full();assert.equal(host.querySelectorAll('[data-concertina-fold]').length,0);
+  assert.equal(status.hasPages, false);
+  assert.equal(status.locations, 2);
+  assert.ok(host.querySelectorAll('[data-concertina-fold]').length >= 2);
+  cursor.step(-1);
+  assert.equal(status.current.block, flat.two.id);
+  // First Page changes the reduction boundary, not the existing reader.
+  const changeScope = (command, args) =>
+    flat.l.dispatch(flat.l.root, command, args, { epoch: flat.l.epoch, revision: flat.l.revision });
+  changeScope(inkInsert, { type: inkCreateTypes.Page });
+  await Promise.resolve();
+  assert.equal(status.hasPages, true);
+  assert.equal(status.current.block, flat.two.id);
+  assert.equal(host.querySelectorAll('[data-concertina-fold]').length, 1);
+  changeScope(commandKey('undo'), {});
+  await Promise.resolve();
+  assert.equal(status.hasPages, false);
+  assert.equal(status.current.block, flat.two.id);
+  assert.ok(host.querySelectorAll('[data-concertina-fold]').length >= 2);
+  console.log('Pageless → mixed → pageless preserved the direct and nested hits');
+  cursor.full();
+  assert.equal(host.querySelectorAll('[data-concertina-fold]').length, 0);
 });

@@ -14,7 +14,29 @@ interface MountedRow {
   /** Resolved child wrapper, in native flow. */ element: HTMLElement;
   /** Retire the child and descendant presentation resources. */ releaseOccurrence(): void;
 }
+type RowMode = 'ordinary' | 'temporary' | 'cue';
+/** The view supplies semantics only. All pixel accounting stays with the viewport. */
+interface RowOwner {
+  /** Current pure projection lookup in this occurrence. */
+  mode(ref: Ref): RowMode;
+  /** Install an accessible substitute only for a demanded omitted row. */
+  mountCue(ref: Ref, host: HTMLElement, lifetime: AbortSignal): void | (() => void);
+  /** Actual visible edges in pane CSS pixels, sampled before Layout. */
+  onReading(sample: { readonly rows: readonly RowGeometry[]; readonly movement: number; readonly height: number }): void;
+  /** The viewport itself has closed. A single retirement does not end demand. */
+  onLoss(): void;
+}
+interface TransientRows {
+  /** Reconcile exact root changes. A landmark reads the same native edge before and after. */
+  change(refs: readonly Ref[], landmark?: () => number | undefined): void;
+  /** Discard a damaged natural estimate even when the row is absent. */
+  invalidateOrdinary(ref: Ref): void;
+  /** Withdraw all contributions and resume ordinary observation. */
+  release(): void;
+}
 export interface BlockViewport {
+  /** Exclusive per occurrence, including the compatible singular entry. */
+  beginTransientRows(owner: RowOwner): TransientRows | undefined;
   /** Borrow the mounted root child's temporary in-flow height. One claimant per
    * viewport. Loss revokes the claim before making an absent spacer. */
   beginTransientExtent(rootChild: Ref, onLoss: () => void): {
@@ -169,9 +191,18 @@ export function mountBlockViewport(options: {
     /** Only temporary observations bypass the ordinary height directory. */
     phase: 'temporary' | 'restoring' | 'ordinary';
   }>();
-  /** Single active row claim. Other rows, including ordinary return measurements,
-   * continue to participate in native demand independently. */
-  let claim: {key: string; loss(): void} | undefined;
+  // Only deviations from natural flow have a projected prefix. Retain the
+  // current estimate across eviction, never write it to ordinary heights.
+  const modes = new Map<string, RowMode>();
+  const temporaryHeights = new Map<string, number>();
+  let claim: { owner: RowOwner; singular?: string; release(): void } | undefined;
+  /** Count differing native scroll observations, excluding our own clamped writes. */
+  let movement = 0;
+  /** Actual scrollTop after the last viewport correction, until delivery or new input. */
+  let ownTop: number | undefined;
+  // One witnessed edge per handoff, invalidated by actual input or movement.
+  let correction: {read: () => number | undefined; edge: number; top: number;
+    movement: number; width: number; height: number} | undefined;
   // Reject a queued Layout based on prefixes from an earlier observation phase.
   let extentGeneration = 0;
   /** Gap elements keyed by the following row's identity, or null at the role end. */
@@ -227,7 +258,7 @@ export function mountBlockViewport(options: {
     }
     // A spacer must start with the ordinary prefix even if eviction precedes
     // the first natural resize notification (for example, after a Tab switch).
-    if (claim && !wanted.has(ordinals.get(claim.key) ?? -1)) claim.loss();
+    if (claim?.singular && !wanted.has(ordinals.get(claim.singular) ?? -1)) loseClaim();
     const ordered = [...wanted].sort((a, b) => a - b);
     let changed = false;
     if (authoredOrderChanged) {
@@ -278,12 +309,29 @@ export function mountBlockViewport(options: {
       const index = ordered[i];
       const ref = children[index], key = keyOf(ref);
       let row = mounted.get(key);
+      // Real edit demand outranks a cue. A dormant bookmark can keep the
+      // native occurrence mounted. Edition then folds it locally in situ.
+      const cue = modes.get(key) === 'cue' && !inputPins.has(key) &&
+        key !== requested && key !== readingPosition;
+      if (row && row.element.hasAttribute('data-viewport-cue') !== cue) {
+        retireRow(key);
+        row = undefined;
+        changed = true;
+      }
       if (!row) {
-        row = mountChild(ref, flow, before);
+        if (cue && claim) {
+          const element = doc.createElement('div');
+          element.dataset.viewportCue = '';
+          flow.insertBefore(element, before);
+          const scope = new AbortController();
+          const release = claim.owner.mountCue(ref, element, scope.signal);
+          row = { element, releaseOccurrence() { scope.abort(); release?.(); } };
+        } else row = mountChild(ref, flow, before);
         row.element.dataset.viewportRow = key;
         row.element.style.display = 'flow-root';
         mounted.set(key, row);
-        resize.observe(row.element);
+        if (modes.has(key)) observeRowPhase(key, row.element, 'temporary');
+        else resize.observe(row.element);
         changed = true;
       }
       before = placeGap(i ? ordered[i - 1] + 1 : 0, index, key, row.element) ?? row.element;
@@ -310,7 +358,7 @@ export function mountBlockViewport(options: {
   function retireRow(key: string) {
     const row = mounted.get(key);
     if (!row) return;
-    if (claim?.key === key) claim.loss();
+    if (claim?.singular === key) loseClaim();
     isolated.get(key)?.registration.disconnect();
     isolated.delete(key);
     mounted.delete(key);
@@ -378,13 +426,17 @@ export function mountBlockViewport(options: {
       const stream = isolated.get(key);
       if (index === undefined || mounted.get(key)?.element !== wrapper ||
           (stream?.registration ?? resize) !== registration) continue;
-      if (stream?.phase !== 'temporary') heights.set(key, height);
+      if (stream?.phase === 'temporary') temporaryHeights.set(key, height);
+      else heights.set(key, height);
       extents.measure(index, height);
       if (stream?.phase === 'restoring') observeRowPhase(key, wrapper, 'ordinary');
     }
     measurements.clear();
     const installedGeneration = extentGeneration;
-    const measuredDisplacement = readingDisplacement(measured);
+    // Never add ordinary reading displacement to a landmark correction.
+    const witness = correction;
+    const after = witness?.read();
+    const measuredDisplacement = witness ? 0 : readingDisplacement(measured);
     frame.enqueue('layout', reconcileKey, () => {
       if (!active) return;
       if (children !== sampledOrder || installedGeneration !== extentGeneration) {
@@ -398,10 +450,25 @@ export function mountBlockViewport(options: {
         reading = undefined;
         return;
       }
-      const displacement = current === measured ? 0 : readingDisplacement(current);
+      let displacement = witness ? 0 : current === measured ? 0 : readingDisplacement(current);
+      if (witness && correction === witness) {
+        // A ResizeObserver can publish between Measure and Layout during
+        // the handoff itself. Keep the original edge, resample the new
+        // one next frame. Input, changed order and real movement revoke it.
+        if (invalidated && current.top === witness.top && current.width === witness.width &&
+            current.height === witness.height && witness.movement === movement) {
+          scheduleDemand();
+          return;
+        }
+        correction = undefined;
+        if (!invalidated && after !== undefined && witness.movement === movement && current.top === witness.top &&
+            current.width === witness.width && current.height === witness.height)
+          displacement = after - witness.edge;
+      }
       if (displacement) {
         scroll.scrollTop = current.top + displacement;
         if (scroll.scrollTop !== current.top) {
+          ownTop = scroll.scrollTop;
           reading = undefined;
           scheduleDemand();
           return;
@@ -414,6 +481,10 @@ export function mountBlockViewport(options: {
       const footprintChanged = reconcileWindow();
       reading = { view: current, footprintChanged };
       if (footprintChanged) scheduleDemand();
+      else if (claim && !claim.singular) {
+        claim.owner.onReading({rows: [...current.rows.values()].filter(row =>
+          intersectsViewport(row, current.height)), movement, height: current.height});
+      }
     });
   }
   function scheduleDemand() {
@@ -459,38 +530,81 @@ export function mountBlockViewport(options: {
     scheduleDemand();
   }
 
-  /** Lend one positive-height row to Edition. Keep its ordinary estimate until
-   * invalidated. On release restore just that prefix, then remeasure in flow.
-   * Example: a 300px Page edited at 67px returns provisionally at 44px until
-   * the new 420px sample arrives. Neither earlier stream can overwrite 420. */
-  function beginTransientExtent(rootChild: Ref, onLoss: () => void) {
-    const key = keyOf(rootChild);
-    const wrapper = mounted.get(key)?.element;
-    if (!active || claim || !wrapper || !ordinals.has(key)) return;
-    const session = { key, loss: () => finish(true) };
+  /** Use one stream owner for both entry points. An isolated wrapper never
+   * rejoins its previous registration, even when its mode returns to ordinary.
+   * A 300px row edited at 67px can provisionally return at 44px, then 420px. */
+  function beginTransientRows(owner: RowOwner): TransientRows | undefined {
+    if (!active || claim) return;
+    const session = { owner, release };
+    correction = undefined; // no displacement from a previous owner
     claim = session;
-    observeRowPhase(key, wrapper, 'temporary');
-    function finish(lost: boolean) {
+    function transition(key: string, mode: RowMode, damaged = false) {
+      const index = ordinals.get(key);
+      if (index === undefined) return;
+      if (damaged) heights.delete(key);
+      if (!damaged && (modes.get(key) ?? 'ordinary') === mode) return;
+      // Editing hidden content invalidates the natural estimate. It cannot
+      // change the measured control footprint while that same cue survives.
+      const retainCue = damaged && mode === 'cue' && modes.get(key) === mode;
+      if (!retainCue) temporaryHeights.delete(key);
+      if (mode === 'ordinary') modes.delete(key);
+      else modes.set(key, mode);
+      const wrapper = mounted.get(key)?.element;
+      if (wrapper) observeRowPhase(key, wrapper, mode === 'ordinary' ? 'restoring' : 'temporary');
+      else { extentGeneration++; geometryRevision++; }
+      if (!retainCue) extents.measure(index, mode === 'ordinary' ? heights.get(key) ?? estimatedHeight : estimatedHeight);
+    }
+    function release() {
       if (claim !== session) return;
       claim = undefined;
-      const index = ordinals.get(key);
-      if (index !== undefined) extents.measure(index, heights.get(key) ?? estimatedHeight);
-      if (active && mounted.get(key)?.element === wrapper)
-        observeRowPhase(key, wrapper!, 'restoring');
-      if (lost) onLoss();
+      for (const key of modes.keys()) transition(key, 'ordinary');
+      if (active) scheduleDemand();
     }
     return {
-      invalidateOrdinary() {
+      change(refs, landmark) {
         if (claim !== session) return;
-        heights.delete(key);
-        observeRowPhase(key, wrapper!, 'temporary');
+        const edge = landmark?.();
+        if (landmark && edge !== undefined && !correction) {
+          correction = {read: landmark, edge, top: scroll.scrollTop, movement,
+            width: scroll.clientWidth, height: scroll.clientHeight};
+          reading = undefined;
+        }
+        for (const ref of refs) transition(keyOf(ref), owner.mode(ref));
+        if (refs.length || landmark) scheduleDemand();
       },
-      release() { finish(false); },
+      invalidateOrdinary(ref) {
+        if (claim !== session) return;
+        const key = keyOf(ref);
+        transition(key, modes.get(key) ?? 'ordinary', true);
+        scheduleDemand();
+      },
+      release,
     };
+  }
+  function loseClaim() {
+    const previous = claim;
+    previous?.release();
+    previous?.owner.onLoss();
+  }
+  function beginTransientExtent(rootChild: Ref, onLoss: () => void) {
+    const key = keyOf(rootChild);
+    if (!mounted.has(key) || !ordinals.has(key)) return;
+    const session = beginTransientRows({mode: () => 'temporary', mountCue() {}, onReading() {}, onLoss});
+    if (!session || !claim) return;
+    claim.singular = key;
+    session.change([rootChild]);
+    return {invalidateOrdinary: () => session.invalidateOrdinary(rootChild), release: session.release};
   }
   resize.observe(scroll);
   const signal = events.signal;
-  scroll.addEventListener('scroll', scheduleDemand, { signal, passive: true });
+  scroll.addEventListener('scroll', () => {
+    if (ownTop !== scroll.scrollTop) { movement++; correction = undefined; }
+    ownTop = undefined;
+    scheduleDemand();
+  }, {signal, passive:true});
+  for (const event of ['wheel','pointerdown','keydown','beforeinput','touchstart'])
+    scroll.addEventListener(event, () => { correction = undefined; ownTop = undefined; },
+      {capture:true, passive:true, signal});
   flow.addEventListener('focusin', refreshInputPins, { signal });
   flow.addEventListener('focusout', () => queueMicrotask(() => {
     if (active) refreshInputPins();
@@ -509,15 +623,22 @@ export function mountBlockViewport(options: {
   doc.defaultView?.addEventListener('blur', releaseDrag, { signal });
 
   return {
-    beginTransientExtent,
+    beginTransientExtent, beginTransientRows,
     setChildren(next, releaseOnly = false) {
-      if (claim && !next.some(ref => keyOf(ref) === claim?.key)) claim.loss();
+      correction = undefined; // the captured order is no longer authoritative
+      if (claim?.singular && !next.some(ref => keyOf(ref) === claim?.singular)) loseClaim();
       reading = undefined;
       geometryRevision++;
       children = next;
       ordinals = new Map(next.map((ref, index) => [keyOf(ref), index]));
       for (const key of heights.keys()) if (!ordinals.has(key)) heights.delete(key);
-      extents = createExtentDirectory(next.map(ref => heights.get(keyOf(ref)) ?? estimatedHeight));
+      for (const key of modes.keys()) if (!ordinals.has(key)) {
+        modes.delete(key); temporaryHeights.delete(key);
+      }
+      extents = createExtentDirectory(next.map(ref => {
+        const key = keyOf(ref);
+        return (modes.has(key) ? temporaryHeights : heights).get(key) ?? estimatedHeight;
+      }));
       for (const key of mounted.keys()) if (!ordinals.has(key)) retireRow(key);
       if (!releaseOnly) {
         if (!windowEnd && next.length) windowEnd = 1;
@@ -529,7 +650,7 @@ export function mountBlockViewport(options: {
       const key = keyOf(ref);
       if (!active || !ordinals.has(key)) return false;
       reading = undefined;
-      if (mounted.has(key)) return true;
+      if (mounted.has(key) && !mounted.get(key)?.element.hasAttribute('data-viewport-cue')) return true;
       requested = key;
       reconcileWindow();
       frame.enqueue('paint', revealKey, () => {
@@ -547,6 +668,7 @@ export function mountBlockViewport(options: {
     close() {
       if (!active) return;
       active = false;
+      loseClaim();
       events.abort();
       resize.disconnect();
       for (const key of mounted.keys()) retireRow(key);

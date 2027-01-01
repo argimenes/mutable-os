@@ -30,7 +30,10 @@ export function observeMentions(view, changed, cabinet, groups = new Map(), clas
   // Whole-edition consumers borrow native Text and topology subscriptions
   // only for the lifetime of their existing mention demand.
   const logicalText = new Map(), logicalParents = new Map();
-  const initialTree = view.readLogicalTextTree?.();
+  // Share the ordered subscription pass. Include independent resident
+  // Gloss roots once, without following their individual uses.
+  const readTree = () => view.concertina?.readTree() ?? view.readLogicalTextTree?.();
+  const initialTree = readTree();
   const hasLogicalText = !!initialTree;
 
   function replaceProperty(id, affected) {
@@ -105,7 +108,7 @@ export function observeMentions(view, changed, cabinet, groups = new Map(), clas
 
   /** Reconcile logical subscriptions on an authored structural change. Plain
    * text delivery continues to use each Block's changed header identifiers. */
-  function updateLogicalSubscriptionDirectory(tree = view.readLogicalTextTree?.()) {
+  function updateLogicalSubscriptionDirectory(tree = readTree()) {
     if (!tree) return;
     reconcileNativeReaders(logicalText, tree.text, ref => lease.editor(ref).subscribe(updateFromTextBlock));
     reconcileNativeReaders(logicalParents, tree.parents, ref =>
@@ -140,6 +143,7 @@ export function observeMentions(view, changed, cabinet, groups = new Map(), clas
     groups,
     observeSurface,
     close() {
+      view.concertina?.forgetTree();
       for (const block of observed.values()) {
         for (const [surface, forget] of block.peers) surface.signal.removeEventListener('abort', forget);
         block.release();

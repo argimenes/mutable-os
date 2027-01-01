@@ -3,7 +3,7 @@
  * Glossary
  * [Fragment](../../ontology/glossary.md#term-fragment) is a native range box.
  * [Gap](../../ontology/glossary.md#term-text-gap) counts Text scalars. */
-export function mountConcertinaBands(scroll, signal, publish) {
+export function mountConcertinaBands(scroll, signal, publish, edges, preserveTextEdge) {
   const visible = new Map(); // Text node → its current fragment demand and cleanup
   const pending = new Set(); // only requests waiting for their first valid image
   const unavailable = new Set();
@@ -36,6 +36,39 @@ export function mountConcertinaBands(scroll, signal, publish) {
     const frame = inspection.frame.reactions();
     const start = hit.anchor.start ?? hit.anchor.at;
     const interval = { start, end: hit.anchor.end ?? start };
+    // Edge choices refer to one placement and representative. Temporary
+    // natural layout during editing or Page transfer keeps the intention,
+    // never its pixel values. A different representative starts closed.
+    if (edges.get(node.identity)?.segment !== hit.segment) edges.delete(node.identity);
+    const intent = edges.get(node.identity) ?? { segment: hit.segment, above: false, below: false };
+    const controls = new Map();
+    let preserveLine = false; // only the next paint requested by an edge gesture
+    function edgeButton(side, eligible) {
+      if (!eligible) {
+        controls.get(side)?.remove();
+        controls.delete(side);
+        intent[side] = false;
+        return;
+      }
+      let button = controls.get(side);
+      if (!button) {
+        button = article.ownerDocument.createElement('button');
+        button.type = 'button';
+        button.className = 'concertina-edge';
+        button.dataset.edge = side;
+        article.parentElement.append(button);
+        controls.set(side, button);
+        button.onclick = () => {
+          if (!live()) return;
+          preserveLine = true;
+          intent[side] = !intent[side];
+          edges.set(node.identity, intent);
+          schedule();
+        };
+      }
+      button.setAttribute('aria-expanded', String(intent[side]));
+      button.textContent = (intent[side] ? 'Collapse ' : 'Expand ') + side;
+    }
     const before = article.scrollTop;
     const paintKey = {};
     const entry = { segment: hit.segment, revision, schedule, dispose, hit, node };
@@ -66,16 +99,39 @@ export function mountConcertinaBands(scroll, signal, publish) {
       const offset = Math.max(0, Math.min(Math.floor(top - 2 * line), natural - height));
       frame.enqueue('paint', paintKey, () => {
         if (!live() || revision !== surface.editor.revision) return;
+        if (preserveLine) {
+          preserveLine = false;
+          preserveTextEdge(surface.element);
+        }
         pending.delete(entry);
         if (valid) unavailable.delete(entry);
         else unavailable.add(entry);
         if (valid && natural - height >= line) {
-          article.style.setProperty('--concertina-height', height + 'px');
+          edgeButton('above', offset > 0);
+          edgeButton('below', offset + height < natural);
+          const upper = intent.above ? 0 : offset;
+          const lower = intent.below ? natural : offset + height;
+          if (intent.above && intent.below) {
+            // The complete native section has its intrinsic height including
+            // ordinary margin collapse. Keep both controls independently live.
+            resetSection();
+            publish();
+            if (movement === node) reveal();
+            return;
+          }
+          article.style.setProperty('--concertina-height', lower - upper + 'px');
           article.dataset.concertinaBand = '';
-          article.scrollTop = offset;
+          article.scrollTop = upper;
           article.toggleAttribute('data-concertina-above', offset > 0);
           article.toggleAttribute('data-concertina-below', offset + height < natural);
-        } else resetSection();
+        } else {
+          if (valid) {
+            edgeButton('above', false);
+            edgeButton('below', false);
+            edges.delete(node.identity);
+          }
+          resetSection();
+        }
         publish();
         if (movement === node) reveal();
       });
@@ -114,6 +170,7 @@ export function mountConcertinaBands(scroll, signal, publish) {
     }
     entry.reveal = reveal;
     function dispose(preserve) {
+      for (const control of controls.values()) control.remove();
       demand.release();
       frame.dispose();
       const shift = article.scrollTop - before;

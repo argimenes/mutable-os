@@ -1,636 +1,617 @@
-/** Maintain the current Page's projection while its Edition owns the claim.
- * Only selected locations are resident here. The shared mention observer owns
- * Document membership. Native edits are never dispatched by this module.
- * Glossary
- * [Segment](../../ontology/glossary.md#term-segment) identifies one placement.
- * [Gap](../../ontology/glossary.md#term-text-gap) counts preceding Unicode scalars.
- */
-import { types } from './foundation.ts';
-import { composite } from './topology.ts';
+/** Project selected paths onto the invoking Edition's native hosts.
+ * The logical union outlives every individual Page, cue and fragment demand.
+ * Glossary. [Occurrence](../../ontology/glossary.md#term-occurrence) is a
+ * mounted presentation. [Viewport](../../ontology/glossary.md#term-viewport)
+ * measures pane-local CSS pixels, independently of authoring gaps. */
+import { inkBlocks as ink } from './ink-repertoire.mts';
+import { gloss } from './gloss.mts';
 import { mountConcertinaBands } from './concertina-bands.mjs';
 
-const start = (hit) => hit.anchor.start ?? hit.anchor.at;
-const end = (hit) => hit.anchor.end ?? hit.anchor.at;
+const shells = new Set([ink.tabRow, ink.tab, ink.cell, ink.tableCell, ink.face]);
+const label = (node) =>
+  node.type === ink.page
+    ? 'Page'
+    : node.type === ink.notes
+      ? 'Notes'
+      : node.type === ink.row || node.type === ink.tableRow
+        ? 'row'
+        : node.text
+          ? 'passage'
+          : 'section';
 
-/** Reduce one supported subtree. Keep opaque branches visible and fold only
- * maximal unmatched roots. A local edit repairs its leaf and affected ancestors.
- * All DOM references expire on Page loss, even if the same Block returns. */
-export function createConcertinaPage(view, ports, scope, owner) {
-  const { lease, scroll } = view;
-  const life = new AbortController();
-  const { signal } = life;
-  const nodes = new Map(); // supported Page paths and opaque boundary hosts
-  const contributions = new Map(); // selected key → current Segment placements
-  const damaged = new Set(); // placement changes awaiting the owner publication
-  const touched = new Set(); // leaves needing a representative or path repair
-  const held = new Set(); // native input paths kept open until transfer settles
-  // Only the union is ordered. Block-local rebases repair a contiguous slice.
-  let ordered = [],
-    position = -1,
-    current,
-    clearPreview,
-    previewKey;
-  let outside = 0,
-    unsupported = 0,
-    folded = 0;
-  let extent,
+/** Keep one logical set of user reveals across evictions. Mounted decorations
+ * and input holds are shorter lived and can never confer writer authority. */
+export function createConcertinaPage(view, ports, owner) {
+  const { scroll, lease } = view,
+    doc = scroll.ownerDocument;
+  const { signal, union, uniqueHost, live, publish } = owner;
+  const expanded = new Set(),
+    edges = new Map(); // qualified region, then edge intentions
+  const controls = new Map(),
+    leaves = new Map(); // only decorated mounted hosts
+  const held = new Set(),
+    arrivals = new Set();
+  // Clip changes can move the visible line while its outer wrapper stays
+  // put. Let the same viewport account for this displacement exactly once.
+  function preserveTextEdge(element) {
+    rows?.change([], () => (element.isConnected ? element.getBoundingClientRect().top : undefined));
+  }
+  const bands = mountConcertinaBands(scroll, signal, publish, edges, preserveTextEdge);
+  const layoutSubscriptions = new Map(); // Block ID → release while projecting an owned tree
+
+  let hide = true,
+    page,
+    rows,
     ordinary,
-    changed = false,
-    suspended = false;
-  let structurePending = false;
-  // An active pointer freezes its own native clip until browser placement.
-  // Work for other branches is postponed when it could displace a drag.
-  let deferredRepair = false;
-  const bands = mountConcertinaBands(scroll, signal, owner.publish);
-  const isCurrent = () => !signal.aborted && scope.host.isConnected;
+    preview,
+    glossMount,
+    queued = false;
+  let drag,
+    composing,
+    editing,
+    move = -1,
+    directed = false;
+  const tree = () => owner.tree;
+  const at = (target) => {
+    const el = target?.nodeType === 1 ? target : target?.parentElement;
+    if (!el || !scroll.contains(el) || el.closest('.concertina-edge,.concertina-region')) return;
+    return tree()?.nodes.get(el.closest('[data-block]')?.dataset.block);
+  };
+  const heldBelow = (node) => {
+    for (const id of held) {
+      for (let n = tree()?.nodes.get(id); n; n = n.parent) if (n === node) return true;
+    }
+    return false;
+  };
+  function protectedBranch(node) {
+    return heldBelow(node) || expanded.has(node.identity);
+  }
+  /** Pure lookup only. Real input pins and reveal demand are also checked by
+   * the viewport before it substitutes a native root with a control. */
+  function mode(ref) {
+    const n = tree()?.nodes.get(ref.id);
+    if (!n || !union.size) return 'ordinary';
+    if (
+      !union.count(n) &&
+      !protectedBranch(n) &&
+      !shells.has(n.type) &&
+      (!tree().pages.length || (n.type === ink.page && hide))
+    )
+      return 'cue';
+    if (n.type === ink.page && n !== page && union.count(n)) return 'ordinary';
+    if (n.type === ink.page && !hide && !union.count(n)) return 'ordinary';
+    if (n.type === ink.tabRow || union.count(n) || protectedBranch(n)) return 'temporary';
+    return 'ordinary';
+  }
 
-  /** Each node points at its owning sibling sequence. Subscribe only to
-   * supported parents. A topology change never needs the Document root. */
-  function mountPath(ref, parent) {
-    const host = owner.uniqueHost(ref.id);
-    const type = lease.type(ref);
-    const container = !parent || type === composite.container;
-    const text = type === types.text;
-    const surface =
-      text && ports.surfacePeers.get(ref.id)?.size === 1 ? view.surfaces.get(ref.id) : undefined;
-    const inspection = surface && ports.geometryBySurface.get(surface.element);
-    const opaque = !host || !scope.host.contains(host) || (!container && !inspection);
-    // One projected branch. The ref and parent encode authoritative order.
-    // host belongs to this mount, opaque branches never lend editing surfaces.
-    // hits contains only selected Segments in this leaf. visible is the
-    // bottom-up summary before folding, independent of ancestor visibility.
-    const node = {
-      ref,
-      parent,
-      host,
-      opaque,
-      surface,
-      inspection,
-      children: [],
-      hits: new Map(),
-      visible: true,
+  /** Store the gesture by placement rather than DOM node. A substituted
+   * root may be remounted after the button which requested it is gone. */
+  let focusRegion;
+  function makeControl(node, host) {
+    const button = doc.createElement('button');
+    button.type = 'button';
+    button.className = 'concertina-region';
+    function update() {
+      const open = expanded.has(node.identity);
+      button.textContent = (open ? 'Collapse ' : 'Expand ') + label(node);
+      button.setAttribute('aria-expanded', String(open));
+    }
+    button.onclick = () => {
+      const n = tree()?.nodes.get(node.ref.id);
+      if (!live() || n?.identity !== node.identity || !union.size) return;
+      if (expanded.has(n.identity)) expanded.delete(n.identity);
+      else expanded.add(n.identity);
+      focusRegion = n.identity;
+      update();
+      refresh([n.root]);
+      if (button.isConnected && button.parentElement === uniqueHost(n.ref.id)) focusRegion = undefined;
     };
-    node.offProperties = lease.subscribeBlockProperties?.(ref, () => {
-      changed = true;
-      extent?.invalidateOrdinary?.();
-      if (node.surface) bands.invalidate(node);
-      else bands.layout();
-    });
-    nodes.set(ref.id, node);
-    if (container && !opaque) {
-      node.stop = lease.subscribeStructure(ref, (event) => {
-        if (event.phase !== 'release') queueStructure(node);
-      });
-      node.children = lease.targets(ref, 'content').map((child) => mountPath(child, node));
+    update();
+    host.prepend(button);
+    if (focusRegion === node.identity) {
+      focusRegion = undefined;
+      button.focus({ preventScroll: true });
     }
-    return node;
+    return { host, button, update };
   }
-  const tree = mountPath(scope.page);
-  let rank = 0;
-  function rankPath(node) {
-    node.order = rank++;
-    node.children.forEach(rankPath);
+  function clearControl(id) {
+    const control = controls.get(id);
+    if (!control) return;
+    control.button.remove();
+    control.host.removeAttribute('data-concertina-fold');
+    controls.delete(id);
   }
-  rankPath(tree);
-  function compare(x, y) {
-    return (
-      nodes.get(x.block).order - nodes.get(y.block).order ||
-      start(x) - start(y) ||
-      end(x) - end(y) ||
-      x.property - y.property ||
-      x.segment - y.segment
-    );
-  }
-
-  /** A selected Segment can move between Texts without changing its header.
-   * Charge exclusions once per identity. Preserve equal-coordinate members. */
-  function place(hit, adding) {
-    const node = nodes.get(hit.block);
-    if (node?.surface && !node.opaque) {
-      if (adding) node.hits.set(hit.segment, hit);
-      else node.hits.delete(hit.segment);
-      touched.add(node);
-    } else {
-      if (adding) {
-        let ref = { owner: lease.owner, id: hit.block };
-        while (ref && ref.id !== scope.page.id) ref = lease.parent(ref)?.parent;
-        hit.excluded = ref ? 'unsupported' : 'outside';
-      }
-      if (hit.excluded === 'unsupported') unsupported += adding ? 1 : -1;
-      else outside += adding ? 1 : -1;
-    }
-  }
-  function collectKey(key) {
-    const old = contributions.get(key) ?? new Map();
-    const next = new Map();
-    if (owner.selected.has(key)) {
-      for (const [property, ids] of owner.groups()?.get(key) ?? []) {
-        for (const id of ids) {
-          const hit = owner.resolve(key, property, id);
-          if (!hit) continue;
-          const prior = old.get(id);
-          if (
-            prior &&
-            prior.block === hit.block &&
-            prior.property === property &&
-            start(prior) === start(hit) &&
-            end(prior) === end(hit)
-          ) {
-            next.set(id, prior);
-            old.delete(id);
-          } else next.set(id, hit);
-        }
-      }
-    }
-    for (const hit of old.values()) place(hit, false);
-    for (const hit of next.values())
-      if (!hit.excluded && nodes.get(hit.block)?.hits.get(hit.segment) !== hit) place(hit, true);
-    if (next.size) contributions.set(key, next);
-    else contributions.delete(key);
-  }
-
-  /** Collapse branches in situ. A surviving ancestor can lose several
-   * consecutive children. Mark only the start of each omitted sibling run. */
-  function fold(node, value) {
-    if (!node.host || node.folded === value) return;
-    if (value) folded++;
-    else if (node.folded) folded--;
-    node.folded = value;
-    node.host.toggleAttribute('data-concertina-fold', value);
-    if (!value) node.host.removeAttribute('data-concertina-cue');
-  }
-  function reconcileChildren(node) {
-    let first,
-      count = 0;
-    for (const child of node.children) {
-      const hide = !!extent && node.visible && !child.visible;
-      fold(child, hide);
-      if (hide) {
-        if (!first) first = child;
-        else child.host.removeAttribute('data-concertina-cue');
-        first.host.dataset.concertinaCue = '… ' + ++count + ' folded …';
-      } else {
-        first = undefined;
-        count = 0;
-      }
-    }
-  }
-  function reduce(node) {
-    node.visible =
-      node === tree ||
-      node.opaque ||
-      held.has(node) ||
-      node.hits.size > 0 ||
-      node.children.some((child) => child.visible);
-  }
-  function initialise(node) {
-    node.children.forEach(initialise);
-    reduce(node);
-    reconcileChildren(node);
-  }
-  function repairPath(node) {
-    for (let item = node; item; item = item.parent) {
-      const old = item.visible;
-      reduce(item);
-      if (old === item.visible) break;
-      reconcileChildren(item);
-      if (item.parent) reconcileChildren(item.parent);
-    }
-  }
-
-  /** Open only a demanded representative. A focused Text stays whole,
-   * including the interval between deleting its last link and moving away. */
-  function present(node) {
-    if (!node.surface) return;
-    if (!extent || !node.hits.size || held.has(node)) return bands.clear(node);
-    const representative = node.hits.get(current?.segment) ?? [...node.hits.values()].sort(compare)[0];
-    bands.show(node, representative);
-  }
-  function preview() {
-    const key = current && [current.block, current.segment, start(current), end(current)].join(':');
-    if (key === previewKey) return;
-    clearPreview?.();
-    previewKey = key;
-    clearPreview = undefined;
-    if (current?.anchor.kind === 'range')
-      clearPreview = nodes.get(current.block).surface.preview([current.anchor]);
-  }
-  /** Keep the same reference through a membership update. If lost, advance
-   * to the next surviving location at that boundary. Empty means natural flow. */
-  function reconcileLocations(navigate = false) {
-    if (!isCurrent()) return;
-    if (drag || composing) {
-      deferredRepair = true;
+  function setFold(n, host, eligible) {
+    if (!eligible) {
+      clearControl(n.ref.id);
       return;
     }
-    deferredRepair = false;
-    const previous = current;
-    // Seek just the changed leaf. An ordinary prefix insertion in A's Text
-    // leaves the other Texts and the active ordinal outside this slice alone.
-    for (const node of touched) {
-      let low = 0,
-        high = ordered.length;
-      while (low < high) {
-        const mid = (low + high) >>> 1;
-        if (nodes.get(ordered[mid].block).order < node.order) low = mid + 1;
-        else high = mid;
+    const id = n.ref.id;
+    if (!controls.has(id)) controls.set(id, makeControl(n, host));
+    controls.get(id).update();
+    host.toggleAttribute('data-concertina-fold', !protectedBranch(n));
+  }
+  /** Materialise a single resident Gloss in a distinct host with the
+   * original Edition's registered provider. No current-file lookup. */
+  function closeGloss() {
+    const previous = glossMount;
+    if (!previous) return;
+    glossMount = undefined;
+    previous.release();
+    previous.host.remove();
+  }
+  /** Admit only an owned resident root. Revocation still releases the
+   * exact captured host, even after the lease can no longer be queried. */
+  function openGloss(root) {
+    const admitted = () =>
+      live() &&
+      root.ref.owner === lease.owner &&
+      tree()?.nodes.get(root.ref.id)?.type === gloss.container &&
+      lease.parent(root.ref)?.parent.id === lease.root.id &&
+      lease.parent(root.ref)?.role === gloss.role;
+    if (!admitted()) return;
+    if (glossMount?.root.id === root.ref.id) return true;
+    closeGloss();
+    const host = doc.createElement('section');
+    host.dataset.concertinaGloss = root.ref.id;
+    host.setAttribute('aria-label', 'Gloss content');
+    host.className = 'concertina-gloss';
+    scroll.append(host);
+    const lifetime = new AbortController();
+    const guard = (event) => {
+      if (!admitted() || glossMount?.host !== host) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
       }
-      let right = low;
-      while (right < ordered.length && ordered[right].block === node.ref.id) right++;
-      const local = [...node.hits.values()].sort(compare);
-      if (position >= right) position += local.length - (right - low);
-      else if (position >= low) {
-        const index = local.findIndex((hit) => hit.segment === previous?.segment && hit.key === previous.key);
-        if (index >= 0) position = low + index;
+    };
+    for (const type of [
+      'beforeinput',
+      'keydown',
+      'pointerdown',
+      'paste',
+      'drop',
+      'compositionstart',
+      'input',
+    ])
+      host.addEventListener(type, guard, { capture: true, signal: lifetime.signal });
+    try {
+      const release = ports.mountGloss(host, root.ref);
+      if (!admitted()) {
+        lifetime.abort();
+        release();
+        host.remove();
+        return false;
       }
-      if (right - low === local.length)
-        local.forEach((hit, i) => {
-          ordered[low + i] = hit;
-        });
-      else ordered = ordered.slice(0, low).concat(local, ordered.slice(right));
+      glossMount = {
+        host,
+        root: root.ref,
+        release() {
+          lifetime.abort();
+          release();
+        },
+      };
+      return true;
+    } catch (error) {
+      lifetime.abort();
+      host.remove();
+      throw error;
     }
-    if (previous && ordered[position]?.segment !== previous.segment) {
-      const moved = ordered.findIndex((hit) => hit.segment === previous.segment && hit.key === previous.key);
-      if (moved >= 0) position = moved;
-    }
-    position = Math.min(Math.max(position, 0), ordered.length - 1);
-    current = ordered[position];
-    if (previous !== current) {
-      if (previous && nodes.has(previous.block)) touched.add(nodes.get(previous.block));
-      if (current) touched.add(nodes.get(current.block));
-    }
-    if (!current) {
-      restoreFlow();
-    } else if (!extent) {
-      ordinary = scroll.scrollTop;
-      const viewport = ports.viewport();
-      extent = viewport ? viewport.beginTransientExtent(scope.root, owner.withdraw) : {};
-      suspended = !extent;
-      if (extent) {
-        initialise(tree);
-        for (const node of nodes.values()) if (node.hits.size) present(node);
-      }
-    } else {
-      for (const node of touched) {
-        repairPath(node);
-        present(node);
-      }
-    }
-    touched.clear();
-    preview();
-    if (navigate && current && extent) bands.navigate(nodes.get(current.block), current);
   }
 
-  /** Real placement deltas include ordinary splices even when no membership
-   * changes. Resolve only selected handles on damaged Text, after publication. */
-  function placement(delta) {
-    if (signal.aborted || !owner.selected.size) return;
-    const node = nodes.get(delta.target.id);
-    if (!node && !scope.host.contains(view.surfaces.get(delta.target.id)?.element ?? null)) {
-      // Hidden Tab children and unmounted secondary roles can affect this root
-      // row. Check the changed path only, never enumerate neighbouring Blocks.
-      let cursor = { owner: lease.owner, id: delta.target.id };
-      try {
-        while (cursor && cursor.id !== scope.root.id) cursor = lease.parent(cursor)?.parent;
-        if (!cursor) return;
-      } catch {
-        /* A retiring path no longer proves its ordinary estimate. */
-      }
-    }
-    changed = true;
-    extent?.invalidateOrdinary?.();
-    if (node?.hits.size) damaged.add(node);
-    // A move from outside the Page can enter a previously empty leaf
-    // without changing group membership. Resolve explicit incoming handles.
-    for (const change of delta.properties) {
-      if (change.kind === 'retired') continue;
-      const id = change.after.segment;
-      const hit = lease.semantics.segment(id);
-      if (!hit || hit.segment.block !== delta.target.id) continue;
-      const key = owner.keyFor(hit.header);
-      const prior = contributions.get(key)?.get(id);
-      if (prior && prior.block !== hit.segment.block) collectKey(key);
+  function clearLeaf(id, preserve = false) {
+    const leaf = leaves.get(id);
+    if (!leaf) return;
+    bands.clear(leaf, preserve);
+    leaves.delete(id);
+    if (preview?.id === id) {
+      preview.release?.();
+      preview = undefined;
     }
   }
-  function installed() {
-    if (!isCurrent()) return;
-    for (const node of damaged) {
-      for (const hit of [...node.hits.values()]) {
-        const after = owner.resolve(hit.key, hit.property, hit.segment);
-        place(hit, false);
-        const group = contributions.get(hit.key);
-        if (after) {
-          group?.set(hit.segment, after);
-          place(after, true);
-        } else group?.delete(hit.segment);
-      }
+  /** One representative per Text. A caret never substitutes for the reader. */
+  function present(n, active) {
+    const id = n.ref.id;
+    const hit = active && union.representative(n);
+    const surface = view.surfaces.get(id);
+    if (!hit || !surface || ports.surfacePeers.get(id)?.size !== 1 || held.has(id)) {
+      if (drag !== n) clearLeaf(id, held.has(id));
+      return;
     }
-    damaged.clear();
-    if (touched.size) {
-      reconcileLocations();
-      owner.publish();
+    const inspection = ports.geometryBySurface.get(surface.element);
+    if (!inspection) return;
+    if (leaves.get(id)?.surface !== surface) clearLeaf(id);
+    const leaf = leaves.get(id) ?? { surface, inspection, ref: n.ref, identity: n.identity };
+    leaves.set(id, leaf);
+    bands.show(leaf, hit);
+    const cursor = union.current === hit;
+    const key = cursor && JSON.stringify([hit.segment, hit.anchor]);
+    if (preview?.id === id && preview.key !== key) {
+      preview.release?.();
+      preview = undefined;
     }
-    bands.resumePending();
+    if (cursor && hit.anchor.kind === 'range' && !preview)
+      preview = { id, key, release: surface.preview([hit.anchor]) };
   }
 
-  // Re-read changed sibling roles only. Reindex Page order once after the
-  // host has finished moving mounts. No structural work runs on a splice.
-  const parents = new Set();
-  function queueStructure(node) {
-    parents.add(node);
-    changed = true;
-    extent?.invalidateOrdinary?.();
-    if (structurePending) return;
-    structurePending = true;
-    queueMicrotask(() => {
-      structurePending = false;
-      if (!isCurrent()) return;
-      const changedParents = new Set();
-      const arrivals = new Set();
-      for (const parent of parents) {
-        if (nodes.get(parent.ref.id) !== parent) continue;
-        changedParents.add(parent);
-        const retained = new Map(parent.children.map((child) => [child.ref.id, child]));
-        const children = lease.targets(parent.ref, 'content');
-        for (const child of children)
-          if (retained.get(child.id)?.host !== owner.uniqueHost(child.id)) {
-            const old = retained.get(child.id);
-            if (old) releasePath(old);
-            retained.delete(child.id);
+  /** Omit only maximal unmatched units. Never destroy a grid cell, Tab
+   * switch, Page edge or independent editing host to hide its contents. */
+  function render(n, reducing = false, opened = false) {
+    const host = uniqueHost(n.ref.id);
+    if (!host?.isConnected || !scroll.contains(host)) return;
+    const match = union.count(n) > 0;
+    if (match) expanded.delete(n.identity);
+    else edges.delete(n.identity);
+    const isPage = n.type === ink.page;
+    const isGloss = n.root.type === gloss.container;
+    if (isPage) reducing = n === page && match;
+    const eligible = !!union.size && !match && !opened && !shells.has(n.type) && (isPage ? hide : reducing);
+    setFold(n, host, eligible);
+    const folded = eligible && !protectedBranch(n);
+    const unroll = opened || folded || (eligible && expanded.has(n.identity));
+    if (n.text) present(n, !unroll && match && (reducing || !n.page || isGloss));
+    for (const child of n.children) render(child, reducing, unroll);
+  }
+  function renderRoot(root) {
+    if (!root || !union.size) return;
+    render(root, !tree().pages.length || root.type === gloss.container);
+  }
+  /** A real scroll elects one leading matching Page. No reference changes
+   * here. An old winner's expansion above the edge is compensated by the
+   * viewport once, never by replaying an activation scroll offset. */
+  function transfer(next, anchor) {
+    if (page === next) return;
+    const old = page;
+    page = next;
+    const roots = new Set([old?.root, next?.root]);
+    roots.delete(undefined);
+    const read = anchor && (() => (anchor.isConnected ? anchor.getBoundingClientRect().top : undefined));
+    rows?.change(
+      [...roots].map((n) => n.ref),
+      read,
+    );
+    if (old) renderRoot(old.root);
+    if (next && next.root !== old?.root) renderRoot(next.root);
+    publish();
+  }
+  /** Elect the first matching visible Page for this actual movement.
+   * A layout callback without a new movement cannot reverse that choice. */
+  function onReading(sample) {
+    if (!live() || !union.size || !tree()?.pages.length) return;
+    if (move === sample.movement) return;
+    move = sample.movement;
+    if (directed) return;
+    const top = scroll.getBoundingClientRect().top + scroll.clientTop;
+    let next,
+      anchor,
+      edge = Infinity;
+    for (const row of sample.rows) {
+      const root = tree().nodes.get(JSON.parse(row.key)[1]);
+      if (!root || !union.count(root)) continue;
+      function visit(n) {
+        if (n.type === ink.page) {
+          const host = uniqueHost(n.ref.id);
+          if (!host || !union.count(n)) return;
+          const rect =
+            n === root ? { top: top + row.edge, height: row.height } : host.getBoundingClientRect();
+          const y = rect.top - top;
+          if (y + rect.height <= 0 || y >= sample.height) return;
+          // Prefer the nearest overlapping leading edge, then the first
+          // visible edge below it. Iteration order breaks exact ties.
+          if (edge === Infinity || (y <= 0 ? edge > 0 || y > edge : edge > 0 && y < edge)) {
+            edge = y;
+            next = n;
+            anchor = host;
           }
-        const keep = new Set(children.map((ref) => ref.id));
-        for (const child of retained.values()) if (!keep.has(child.ref.id)) releasePath(child);
-        parent.children = children.map((child) => {
-          const existing = retained.get(child.id);
-          if (existing) return existing;
-          const added = mountPath(child, parent);
-          arrivals.add(added);
-          return added;
-        });
-      }
-      parents.clear();
-      // Re-rank retained paths without re-reading the Document. Reclassify
-      // selected locations crossing this boundary, including a returning
-      // outside-only Segment. Keep unaffected fragment demands installed.
-      rank = 0;
-      rankPath(tree);
-      touched.clear();
-      ordered = [];
-      position = -1;
-      outside = unsupported = 0;
-      for (const group of contributions.values()) {
-        for (const hit of group.values()) {
-          const leaf = nodes.get(hit.block);
-          if (!leaf?.hits.has(hit.segment)) {
-            delete hit.excluded;
-            place(hit, true);
-          }
-          if (!hit.excluded) ordered.push(hit);
+          return;
         }
+        for (const child of n.children) if (!child.text && union.count(child)) visit(child);
       }
-      ordered.sort(compare);
-      if (current) position = ordered.findIndex((hit) => hit.segment === current.segment);
-      for (const node of arrivals) initialise(node);
-      for (const parent of changedParents) {
-        repairPath(parent);
-        reconcileChildren(parent);
-      }
-      if (current && !nodes.get(current.block)?.hits.has(current.segment)) {
-        clearPreview?.();
-        clearPreview = previewKey = undefined;
-      }
-      reconcileInput();
-      reconcileLocations();
-      owner.publish();
-    });
-  }
-  function releasePath(node) {
-    node.children.forEach(releasePath);
-    fold(node, false);
-    node.stop?.();
-    node.offProperties?.();
-    held.delete(node);
-    damaged.delete(node);
-    touched.delete(node);
-    if (editing === node) editing = undefined;
-    if (drag === node) drag = undefined;
-    if (composing === node) composing = undefined;
-    if (node.hits.has(current?.segment)) {
-      clearPreview?.();
-      clearPreview = previewKey = undefined;
+      visit(root);
     }
-    bands.clear(node);
-    if (nodes.get(node.ref.id) === node) nodes.delete(node.ref.id);
+    transfer(next, anchor);
   }
-  /** Keep browser input on its native path. Pointer down freezes the band
-   * until Chrome places the caret. No event is consumed or dispatched again. */
-  const doc = scroll.ownerDocument;
-  let drag, composing, editing;
-  const at = (target) => {
-    const element = target?.nodeType === 1 ? target : target?.parentElement;
-    if (!scope.host.contains(element ?? null)) return;
-    return nodes.get(element?.closest('[data-block]')?.dataset.block);
+  const viewportOwner = {
+    mode,
+    onReading,
+    onLoss() {
+      rows = undefined;
+    },
+    mountCue(ref, host, lifetime) {
+      const n = tree().nodes.get(ref.id);
+      const control = makeControl(n, host);
+      return () => control.button.remove();
+    },
   };
-  function hold(node) {
-    if (!node || held.has(node)) return;
-    held.add(node);
-    repairPath(node);
-    if (node !== drag) bands.clear(node, true);
+  /** A hidden Block can acquire new natural geometry without producing a
+   * mounted ResizeObserver entry. Follow only authored descriptor changes
+   * while reducing. Bind once on entry and reconcile only on topology. */
+  function observeLayoutChanges() {
+    if (!lease.blockPropertiesEnabled || !lease.subscribeBlockProperties) return;
+    const { nodes } = tree();
+    for (const [id, release] of layoutSubscriptions) {
+      if (!nodes.has(id)) {
+        release();
+        layoutSubscriptions.delete(id);
+      }
+    }
+    for (const [id, node] of nodes) {
+      if (layoutSubscriptions.has(id)) continue;
+      layoutSubscriptions.set(
+        id,
+        lease.subscribeBlockProperties(node.ref, () => {
+          const changed = tree()?.nodes.get(id);
+          if (!live() || !changed || !union.size) return;
+          rows?.invalidateOrdinary(changed.root.ref);
+          // Inherited typography affects only mounted descendants.
+          for (const [key, leaf] of leaves) {
+            for (let n = tree().nodes.get(key); n; n = n.parent) {
+              if (n === changed) {
+                bands.invalidate(leaf);
+                break;
+              }
+            }
+          }
+        }),
+      );
+    }
   }
+  /** Update affected native roots after a changed key or protection path.
+   * Initial demand, topology and a Page preference can affect every root. */
+  function refresh(changes) {
+    if (!live() || !tree() || !union.size) return;
+    if (ordinary === undefined) observeLayoutChanges();
+    ordinary ??= scroll.scrollTop;
+    const vp = ports.viewport();
+    if (vp && !rows) rows = vp.beginTransientRows(viewportOwner);
+    if (vp && !rows) return;
+    if (page && !union.count(page)) page = undefined;
+    // A key can change while its Text is evicted. Consume stale choices
+    // now, even if the same representative is selected again before mount.
+    for (const [identity, choice] of edges) {
+      const hit = union.bySegment.get(choice.segment);
+      if (hit?.node.identity !== identity || union.representative(hit.node) !== hit) edges.delete(identity);
+    }
+    for (const identity of expanded) {
+      const node = tree().nodes.get(JSON.parse(identity)[3]);
+      if (!node || union.count(node)) expanded.delete(identity);
+    }
+    const roots = changes ?? tree().roots;
+    const refs = [];
+    for (const n of roots) {
+      if (n.type !== gloss.container) refs.push(n.ref);
+      renderRoot(n);
+    }
+    if (refs.length) rows?.change(refs);
+    if (glossMount && !union.count(tree().nodes.get(glossMount.root.id)) && !held.has(editing?.ref.id))
+      closeGloss();
+  }
+
+  /** Hold only the real input path until Chrome places the caret. Do not
+   * consume or replay a native gesture. Keep a selected span through reflow. */
+  function hold(n) {
+    if (!n?.text || held.has(n.ref.id)) return;
+    held.add(n.ref.id);
+    if (n !== drag) clearLeaf(n.ref.id, true);
+    if (union.size && uniqueHost(n.ref.id)?.closest('[data-concertina-fold]')) refresh([n.root]);
+  }
+  /** Keep native selections safe through layout, including both endpoints
+   * of a cross-Block range. A collapsed gap never expands unrelated roots. */
   function reconcileInput() {
-    if (!isCurrent()) return;
+    if (!live()) return;
     const selection = doc.getSelection();
     const focus = at(doc.activeElement);
-    const next = new Set([focus, drag, composing]);
-    // A transfer to an annotation control preserves the last editing path.
-    if (focus?.surface) editing = focus;
-    else if (!selection?.isCollapsed || !editing?.surface?.element.contains(selection?.focusNode ?? null))
+    if (focus?.text) editing = focus;
+    else if (!selection?.isCollapsed || !uniqueHost(editing?.ref.id)?.contains(selection?.focusNode ?? null))
       editing = undefined;
-    if (editing) next.add(editing);
-    if (selection && !selection.isCollapsed && selection.rangeCount) {
+    const retain = new Set([editing, drag, composing]);
+    if (selection && !selection.isCollapsed) {
       const from = at(selection.anchorNode),
         to = at(selection.focusNode);
-      // Only crossing an actual boundary calls for protecting intervening leaves.
       if (from && to && from !== to) {
-        const low = Math.min(from.order, to.order),
-          high = Math.max(from.order, to.order);
-        for (const node of nodes.values()) if (node.order >= low && node.order <= high) next.add(node);
+        const lo = Math.min(from.rank, to.rank),
+          hi = Math.max(from.rank, to.rank);
+        for (const node of tree().nodes.values())
+          if (node.rank >= lo && node.rank <= hi && node.text) retain.add(node);
       }
     }
-    if (selection && (!selection.isCollapsed || focus || drag)) {
-      next.add(at(selection.anchorNode));
-      next.add(at(selection.focusNode));
+    if (selection && !selection.isCollapsed) {
+      retain.add(at(selection.anchorNode));
+      retain.add(at(selection.focusNode));
     }
-    for (const node of next) hold(node);
-    for (const node of held)
-      if (!next.has(node)) {
-        held.delete(node);
-        repairPath(node);
-        present(node);
+    const ids = new Set();
+    for (const n of retain)
+      if (n) {
+        hold(n);
+        ids.add(n.ref.id);
       }
+    const released = new Set();
+    for (const id of held)
+      if (!ids.has(id)) {
+        held.delete(id);
+        const node = tree()?.nodes.get(id);
+        if (node) released.add(node.root);
+      }
+    if (released.size) refresh(released);
   }
-  const listen = (target, name, handler) => target.addEventListener(name, handler, { signal, capture: true });
+  const listen = (el, event, fn) => el.addEventListener(event, fn, { capture: true, signal });
+  function manual() {
+    directed = false;
+    bands.cancelMovement();
+    owner.cancel();
+  }
   listen(scroll, 'pointerdown', (event) => {
-    drag = at(event.target);
-    if (drag) {
-      changed = true;
-      bands.cancelMovement();
-      hold(drag);
+    manual();
+    const n = at(event.target);
+    if (n?.text && event.target.closest('.flow')) {
+      drag = n;
+      hold(n);
     }
   });
-  function finishPointer() {
+  function finish() {
     if (!drag) return;
-    const target = drag;
+    const n = drag;
     drag = undefined;
-    bands.clear(target, true);
+    clearLeaf(n.ref.id, true);
     reconcileInput();
-    if (deferredRepair) {
-      reconcileLocations();
-      owner.publish();
-    }
   }
-  listen(doc, 'pointerup', finishPointer);
-  listen(doc, 'pointercancel', finishPointer);
-  listen(doc, 'focusin', (event) => {
-    // Entering a different Page is a deliberate departure even if both Pages
-    // are still on screen. Let normal browser navigation retain its target.
-    if (
-      scroll.contains(event.target) &&
-      !scope.host.contains(event.target) &&
-      event.target.closest('[data-viewport-row]')
-    )
-      owner.withdraw();
-    else reconcileInput();
-  });
+  listen(doc, 'pointerup', finish);
+  listen(doc, 'pointercancel', finish);
   listen(scroll, 'pointermove', (event) => {
-    if (!drag || !event.buttons) return;
-    // Native selection has begun. Let it extend beyond the original excerpt.
-    bands.clear(drag, true);
-    hold(at(event.target));
+    if (drag && event.buttons) {
+      clearLeaf(drag.ref.id, true);
+      hold(at(event.target));
+    }
   });
-  listen(doc, 'selectionchange', reconcileInput);
   listen(scroll, 'compositionstart', (event) => {
     composing = at(event.target);
     hold(composing);
   });
   listen(scroll, 'compositionend', () => {
     composing = undefined;
-    queueMicrotask(() => {
-      if (!isCurrent()) return;
-      reconcileInput();
-      if (deferredRepair) {
-        reconcileLocations();
-        owner.publish();
-      }
-    });
+    queueMicrotask(reconcileInput);
   });
-  for (const event of ['beforeinput', 'keydown'])
-    listen(scroll, event, (e) => {
-      changed = true;
-      bands.cancelMovement();
-      hold(at(e.target));
+  listen(doc, 'focusin', reconcileInput);
+  listen(doc, 'selectionchange', reconcileInput);
+  for (const type of ['keydown', 'beforeinput'])
+    listen(scroll, type, (event) => {
+      manual();
+      hold(at(event.target));
     });
-  listen(scroll, 'wheel', () => {
-    changed = true;
-    bands.cancelMovement();
-  });
-  // An input pin can keep a Page mounted far outside the viewport.
-  const visibility =
-    globalThis.IntersectionObserver &&
-    new IntersectionObserver(
-      (entries) => {
-        if (!isCurrent() || !extent) return;
-        if (!entries.at(-1).isIntersecting) owner.withdraw();
-      },
-      { root: scroll },
-    );
-  visibility?.observe(scope.host);
+  for (const type of ['wheel', 'touchstart']) listen(scroll, type, manual);
   function layout() {
-    changed = true;
-    extent?.invalidateOrdinary?.();
+    if (!union.size) return;
+    for (const root of tree().roots) rows?.invalidateOrdinary(root.ref);
     bands.layout();
   }
+  let width = scroll.clientWidth;
   const resize = new ResizeObserver(() => {
     if (width !== scroll.clientWidth) {
       width = scroll.clientWidth;
       layout();
     }
   });
-  let width = scroll.clientWidth;
   resize.observe(scroll);
   if (doc.fonts) listen(doc.fonts, 'loadingdone', layout);
-  const off = lease.subscribeOwner('revision', installed);
-  function restoreFlow() {
-    clearPreview?.();
-    clearPreview = previewKey = undefined;
+  /** Withdraw around the current native line, even when the reader has
+   * moved far from the activation site. A flow's top includes its live
+   * clipping displacement. Reject a vanished host instead of restoring a
+   * guessed offset. Sample at most the edit host and one visible path. */
+  function keepReadingPosition() {
+    if (!rows || !scroll.isConnected || !scroll.clientHeight) return;
+    const pane = scroll.getBoundingClientRect();
+    const edit = editing && view.surfaces.get(editing.ref.id)?.element;
+    const box = edit?.getBoundingClientRect();
+    const visible = box && box.bottom > pane.top && box.top < pane.bottom;
+    const target = visible ? edit : doc.elementFromPoint?.(pane.left + pane.width / 2, pane.top + 4);
+    const edge = target?.closest('.flow,[data-block],[data-viewport-row]');
+    if (!edge || !scroll.contains(edge) || edge.closest('[data-concertina-gloss]')) return;
+    rows.change([], () =>
+      edge.isConnected && scroll.contains(edge) ? edge.getBoundingClientRect().top : undefined,
+    );
+  }
+  function reset() {
+    keepReadingPosition();
+    for (const release of layoutSubscriptions.values()) release();
+    layoutSubscriptions.clear();
+    directed = false;
+    page = undefined;
     bands.reset();
-    if (extent) {
-      for (const node of nodes.values()) fold(node, false);
-      extent.release?.();
-      extent = undefined;
-    }
+    leaves.clear();
+    preview?.release?.();
+    preview = undefined;
+    expanded.clear();
+    edges.clear();
+    focusRegion = undefined;
+    for (const id of controls.keys()) clearControl(id);
+    rows?.release();
+    rows = undefined;
+    ordinary = undefined;
+    move = -1;
+    closeGloss();
   }
   return {
-    start() {
-      reconcileInput();
-      owner.selected.forEach(collectKey);
-      reconcileLocations(true);
+    reset,
+    refresh,
+    layout,
+    openGloss,
+    close() {
+      resize.disconnect();
+      reset();
     },
-    updateKey(key) {
-      if (!owner.selected.has(key) && !contributions.has(key)) return;
-      collectKey(key);
-      reconcileLocations(!current);
+    get hide() {
+      return hide;
     },
-    status() {
-      const ordinal = position + 1;
-      const point =
-        current?.anchor.kind === 'point' ? ' · point at gap ' + start(current) + ' in ' + current.block : '';
-      const location = current ? ordinal + ' of ' + ordered.length + point : 'No locations on this Page';
-      const note = suspended ? ' · ordinary view' : bands.status();
-      return {
-        locations: ordered.length,
-        ordinal,
-        outside,
-        current: current && structuredClone(current),
-        message:
-          location +
-          ' · ' +
-          outside +
-          ' outside · ' +
-          unsupported +
-          ' unsupported · ' +
-          folded +
-          ' folded' +
-          note,
-      };
+    preference(value) {
+      hide = value;
+      refresh();
     },
-    step(direction) {
-      const next = ordered[position + direction];
-      if (!next || !isCurrent()) return;
-      const old = current;
-      position += direction;
-      current = next;
-      if (old.block !== current.block) present(nodes.get(old.block));
-      present(nodes.get(current.block));
-      preview();
-      bands.navigate(nodes.get(current.block), current);
-      owner.publish();
+    status: () => bands.status() + (page ? ' · Page compressed' : union.size ? ' · Document' : ''),
+    offset: () => ordinary,
+    invalidate(root) {
+      rows?.invalidateOrdinary(root.ref);
+    },
+    rebase(id) {
+      const node = tree()?.nodes.get(id);
+      if (node && leaves.has(id)) present(node, true);
+    },
+    resume() {
+      bands.resumePending();
     },
     reveal(id) {
-      hold(nodes.get(id));
+      hold(tree()?.nodes.get(id));
     },
-    layout,
-    placement,
-    offset: () => (extent ? ordinary : undefined),
-    close(voluntary = false) {
-      const restore = voluntary && extent && !changed;
-      life.abort();
-      off();
-      visibility?.disconnect();
-      resize.disconnect();
-      restoreFlow();
-      releasePath(tree);
-      if (restore && scroll.isConnected) scroll.scrollTop = ordinary;
+    conflict(parent) {
+      for (let node of [drag, composing]) for (; node; node = node.parent) if (node === parent) return true;
+      return false;
+    },
+    direct(hit, old) {
+      directed = true;
+      const n = hit.node;
+      transfer(n.page);
+      if (old && old.block !== hit.block && leaves.has(old.block)) present(old.node, true);
+      renderRoot(n.root);
+      const host = uniqueHost(n.ref.id);
+      if (host && scroll.clientHeight) {
+        const pane = scroll.getBoundingClientRect(),
+          box = host.getBoundingClientRect();
+        if (box.bottom <= pane.top || box.top >= pane.bottom) scroll.scrollTop += box.top - pane.top;
+      }
+      const leaf = leaves.get(hit.block);
+      if (leaf) bands.navigate(leaf, hit);
+    },
+    recheckStructure() {
+      if (ordinary !== undefined) observeLayoutChanges();
+      if (page) page = tree().nodes.get(page.ref.id);
+      const valid = new Set([...tree().nodes.values()].map((n) => n.identity));
+      for (const key of expanded) if (!valid.has(key)) expanded.delete(key);
+      for (const key of edges.keys()) if (!valid.has(key)) edges.delete(key);
+      if (glossMount && !tree().nodes.has(glossMount.root.id)) closeGloss();
+    },
+    arrival(id) {
+      if (!union.size) return;
+      arrivals.add(id);
+      if (queued) return;
+      queued = true;
+      queueMicrotask(() => {
+        queued = false;
+        if (!live()) return;
+        const roots = new Set();
+        for (const key of arrivals) {
+          const n = tree()?.nodes.get(key);
+          if (n) roots.add(n.root);
+        }
+        arrivals.clear();
+        for (const n of roots) renderRoot(n);
+      });
+    },
+    depart(id, host) {
+      if (controls.get(id)?.host === host) clearControl(id);
+      clearLeaf(id);
+      if (page?.ref.id === id) {
+        page = undefined;
+        move = -1;
+        directed = false;
+      }
     },
   };
 }

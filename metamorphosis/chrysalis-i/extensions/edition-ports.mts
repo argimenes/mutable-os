@@ -65,17 +65,24 @@ export interface ConcertinaReader {
   toggle(row: object): boolean;
   /** Move through the union without moving a native selection. */
   step(direction: 1 | -1): void;
+  /** Change only the transient omission preference of this Window. */
+  setHideUnmatchedPages?(hide: boolean): void;
+  /** Revalidate the destination held during a native interaction. */
+  retry?(): void;
   /** Forget checked rows and return to ordinary flow. */
   full(): void;
 }
 export interface ConcertinaStatus {
   /** Exact projection keys currently checked. */ selected: string[];
-  /** One based Page position, zero when no placement survives. */ ordinal: number;
+  /** Whether the invoking Document contains any Pages. */ hasPages?: boolean;
+  /** Current Window preference, retained through Full view. */ hideUnmatched?: boolean;
+  /** An ongoing input interaction prevented a provider switch. */ deferred?: boolean;
+  /** One based Document position, zero until successfully reached. */ ordinal: number;
   /** Number of distinct admitted Segment identities. */ locations: number;
   /** Truthful Page, exclusion and placement summary for the Window. */ message: string;
 }
 export interface MentionSource {
-  /** Optional editable Page presentation. A repeated launch raises the original
+  /** Optional editable Document presentation. A repeated launch raises the original
    * borrow and returns no new claim. Closing this borrower drops its effects. */
   concertina?(signal: AbortSignal, report: (state: ConcertinaStatus) => void,
     raiseWindow: () => void): ConcertinaReader | undefined;

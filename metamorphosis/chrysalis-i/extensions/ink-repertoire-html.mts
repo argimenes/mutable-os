@@ -17,7 +17,7 @@ const headings = { h1: '3rem', h2: '2.5rem', h3: '2rem', h4: '1.5rem' } as const
 /** Render one selectable child occurrence. Reordering or renaming a tab leaves the
  * existing child and caret mounted. Other views keep an independent active child. */
 /* <site id="ink.mounted-tab-default" contributes="assertion:MasqueStockLifecycle"/> */
-function presentTabs(port: ViewPort, setPolicy: (callback: (value: unknown) => void) => void) {
+function presentTabs(port: ViewPort, setPolicy: (callback: (value: unknown) => void) => void, registerSwitch?: (ref: Ref, show: (child: Ref) => void) => () => void) {
   const section = appendElement('section', port.host);
   const bar = appendElement('div', section);
   bar.setAttribute('role', 'tablist');
@@ -66,6 +66,11 @@ function presentTabs(port: ViewPort, setPolicy: (callback: (value: unknown) => v
   });
   reconcile();
   port.onStructure(() => reconcile());
+  // Concertina switches the native provider without entering its editor.
+  if (registerSwitch) port.onClose(registerSwitch(port.ref, child => {
+    hasChosenTab = true;
+    show(child, false);
+  }));
   port.navigation?.gate((child, signal) => {
     if (!signal.aborted) {
       hasChosenTab = true;
@@ -76,12 +81,12 @@ function presentTabs(port: ViewPort, setPolicy: (callback: (value: unknown) => v
 
 /** Install only paint, layout and mounting effects. Authored commands reach these
  * bindings through the owner revision, and each closure expires with its port. */
-export function installInkRepertoireViews(views: Views, registry: InstalledVocabulary, reveal?: (id: string) => void) {
+export function installInkRepertoireViews(views: Views, registry: InstalledVocabulary, reveal?: (id: string) => void, registerSwitch?: (ref: Ref, show: (child: Ref) => void) => () => void) {
   const tabPolicies = new WeakMap<HTMLElement, { apply(value: unknown): void; generation: number }>();
   const imageLocators = new WeakMap<HTMLElement, (value: unknown) => void>();
 
   views.register(inkBlocks.tabRow, port => {
-    presentTabs(port, apply => tabPolicies.set(port.host, { apply, generation: 0 }));
+    presentTabs(port, apply => tabPolicies.set(port.host, { apply, generation: 0 }), registerSwitch);
     port.onClose(() => tabPolicies.delete(port.host));
   });
   for (const [type, tag] of [
