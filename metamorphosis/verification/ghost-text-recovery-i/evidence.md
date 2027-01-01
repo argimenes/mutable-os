@@ -69,6 +69,8 @@ The focused [driver](../../chrysalis-i/qualification/ghost-text/browser.mjs) use
 
 ## Play and retirement
 
+**Superseded.** The [refined specimen and retirement record](presentation-evidence.md#play) replace the following historical instructions.
+
 Codex owns `/Users/iianneill/Documents/GitHub/mutable-ghost-i` on `review/ghost-text-recovery-i` for isolated review and one live disposable specimen. The integration checkout remains separate. Root, Chrysalis and atlas-viewer dependency links borrow speedy-ts-reactive. Protect the links’ targets, generated `dist/mutable` and `/tmp/ghost-i.YUebQ2JP` including Play, Play-settings and listener 35353 on loopback 60190. Journey listener 35216 stopped. No launch credential in Git. At authorised consolidation or explicit abandonment apply standing retirement checks. All Mutable data is ephemeral.
 
 Open River.ink. Select “below the bridge” including its trailing space, then click **Unwrite** beside the formatting buttons. Invoke the menu at ◇ and inspect. At the end of Field notes choose Restore Ghost Text here… and Restore copy. Inspect origin inside the copy, remove the original at the retained entry, then inspect again and try Undo/Redo. Save manually.

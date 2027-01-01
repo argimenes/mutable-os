@@ -114,6 +114,8 @@
         </stx:when>
         <d:Button label="Unwrite" operation="ink/unwrite@1" d:preservePointerSelection="true"
           d:source="visible selected passage in the active Flint Text" d:returns="caret at the cut"/>
+        <d:Button label="Retained passages…" operation="inspectGhostText"
+          d:source="active pane, exact retained children including detached passages" d:returns="live toolbar opener"/>
         <d:Segment label="Formatting" role="group">
           <d:Button label="Bold" glyph="bold" iconOnly="true"/><d:Button label="Italic" glyph="italic" iconOnly="true"/>
           <d:Button label="Underline" glyph="underline" iconOnly="true"/>

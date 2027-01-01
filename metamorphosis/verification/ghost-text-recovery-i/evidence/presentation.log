@@ -1,0 +1,51 @@
+(node:37007) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:37008) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# adjacent insertion, whole text reads, mark inventories and segment visits zero, unrelated deliveries 0
+# crossing Point or crossing mark in selection
+# deny Semantic editing authority required on 5074ce73-3661-41b9-aa3b-570cc5ffe7ce
+# issuer Wrong retained issuer
+# Subtest: G1 interior cut transfers stock marks and leaves a before point
+ok 1 - G1 interior cut transfers stock marks and leaves a before point
+  ---
+  duration_ms: 86.394209
+  ...
+# Subtest: G2 surviving attribution, optional association and independent Open
+ok 2 - G2 surviving attribution, optional association and independent Open
+  ---
+  duration_ms: 30.523417
+  ...
+# Subtest: G3 crossing style, final source denial and wrong issuing lease preserve Redo
+ok 3 - G3 crossing style, final source denial and wrong issuing lease preserve Redo
+  ---
+  duration_ms: 20.197167
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 574.035625
+
+(node:37084) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Native marked strip, marker, unchanged sentence bounds, reveal ms { x: 417.09375, y: 420.96875, width: 208.4375, height: 42.296875 } { x: 417.09375, y: 378.171875, width: 11.6875, height: 21 } [ 180 ]
+Close, toggle, keyboard return, wrapped detached identity, reduced motion, cancelled removal d870f727-d746-46dd-8950-0f54430f314d ee353312-a073-4374-b36b-370b1d12f5b7
+Restored, inspected, removed, historical origin, inverse and replay
+PASS edited historical copy, Bold/Italic, manual Save, reload, detached inspection left clean
+
+> check
+> tsc -p tsconfig.json
+
+> build:mutable
+> node mutable/build.mjs
+
+148 concepts, 215 assertions, 357 anchors, 246 scenarios, 246 canonical edges, 256 evidence records; 3264 references checked.
+PASS: XML inventory, typed references, canonical edge uniqueness, site locators and source fingerprints.
+This check does not validate architectural behaviour, complete coverage or evidence truth.

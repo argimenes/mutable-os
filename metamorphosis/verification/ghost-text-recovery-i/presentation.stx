@@ -6,6 +6,7 @@
  id="GhostTextI" status="Semantic R1 historical derivation and R2 optional association preserved. Presentation R1–R4 authorised" lifetime="active Flint occurrence and menu invocation">
  <stx:declarations>
   <d:source role="presentation authority R1–R4" href="presentation-refinement.smp"/>
+  <d:source role="Flint marker, placement and lifetime" href="../../chrysalis-i/mutable/providers/flint-ghost-peek.mts"/>
   <d:source role="native retained projection" href="../../chrysalis-i/extensions/ink-rich-views.mts"/>
   <d:source role="stock invocation and receiving caret" href="../../chrysalis-i/mutable/providers/flint-ghost.mts"/>
   <d:source role="effects and authority A–E" href="recovery.alg.md"/>
