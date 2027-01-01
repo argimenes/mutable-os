@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Ghost-Text-Recovery-I-Approval-III-and-Consolidation-I-Return"
+ inResponseTo="Ghost-Text-Recovery-I-Approval-III-and-Consolidation-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant" date="2027-01-01"
+ phase="dw-007-accepted-consolidated-and-retired">
+ <!-- Glossary. ../../ontology/glossary.md#term-revision identifies a Git snapshot here.
+      ../../ontology/glossary.md#term-qualification denotes the scoped prior checks. -->
+ <semanticate:baseline role="previous-integration" revision="fe7693e4ea615c9640668785de6693a0e2a6bdf8"/>
+ <semanticate:baseline role="accepted-review" branch="review/ghost-text-recovery-i" revision="b34a50b7594277d9176f730153b9e09ac373892d"/>
+ <semanticate:baseline role="construction-executable" revision="e3584bfba49038aab6a6ad4e402af91d4a2af85c"/>
+ <semanticate:baseline role="construction-evidence" revision="e49ec9937842928a79300ec614072272a26e3195"/>
+ <semanticate:baseline role="final-tested-executable" revision="bd2a705708f8f7538a2765b93ba408b61653e3d7"/>
+ <semanticate:baseline role="refinement-evidence" revision="231cb53da0220a65389484e84bf028c8ae3a981b"/>
+ <semanticate:baseline role="published-milestone" branch="semantica-chrysalis" revision="7b865ebc264362f015857bbf0774c0090a11b03e"/>
+ <semanticate:baseline role="final-integration-before-return" branch="semantica-chrysalis" revision="4303885f2a4b465bcb321193d3d3564d4868f31e"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:artifact role="authority" revision="657ca57d9fa35cda45f6ffa14708bc2dca77ca18" path="metamorphosis/verification/ghost-text-recovery-i/approval-iii-and-consolidation-i.smp"/>
+ <semanticate:artifact role="acceptance" revision="4303885f2a4b465bcb321193d3d3564d4868f31e" path="metamorphosis/verification/ghost-text-recovery-i/acceptance.md" fragment="accepted-scope"/>
+ <semanticate:artifact role="implementation" revision="4303885f2a4b465bcb321193d3d3564d4868f31e" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-037"/>
+ <semanticate:artifact role="deferred" revision="4303885f2a4b465bcb321193d3d3564d4868f31e" path="metamorphosis/semantica/deferred.md" fragment="dw-080-gloss-interface"/>
+ <semanticate:artifact role="retirement" revision="4303885f2a4b465bcb321193d3d3564d4868f31e" path="metamorphosis/verification/ghost-text-recovery-i/retirement.md"/>
+ <semanticate:record id="Approval-III-Return">DW-007 satisfied in scope by IMP-I-037 under Human Approval III. Accept A–E, the bounded writer, semantic R1–R2, toolbar and presentation R1–R4. Reuse G1–G3, Chrome and original controls with their recorded limits. Coincident and preservation-only paths retain source review only.</semanticate:record>
+ <semanticate:record id="DW-080-History-Selection-Return">Preserved earlier dispositions. The missing invocation origin and replay bookmarks remain deferred separately from immediate focus return, native history effects and transient inspection. No new correction authorised.</semanticate:record>
+ <semanticate:record id="Consolidation-Return">Published annotated ghost-text-recovery-i, object e2d802b3617cc5e2fdb18a88ce628a01ee4195b8, and verified its accepted target and ancestry. Complete Chrysalis tree 8f9fc0b49fa6af4e8c476d35b5b248b2e21b567b unchanged from the final tested executable. Structural validation passed 3,264 references. Protected main unchanged. The sole subsequent change to the final integration snapshot is this return.</semanticate:record>
+ <semanticate:record id="Routine-Retirement-Return">After verified publication, retired the released listener, temporary material, generated build, checkout and redundant local branch. Shared installations and remote review remain. Free space on the same volume rose from 11,806,972 to 12,309,452 KiB. No exception.</semanticate:record>
+ <semanticate:record id="Return-Handback">Block Repertoire Recovery III continues before Morphogenesis. Other dispositions stand. Await a separate requirements commission for the next selected recovery.</semanticate:record>
+</semanticate:response>
