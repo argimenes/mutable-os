@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Page-Tabs-Default-I-Design-Return" inResponseTo="Page-Tabs-Default-I-Requirements"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="awaiting-human-approval-ii-and-qualification-authority">
+ <!-- Glossary. A Page Tab selects a Page within the open Document.
+      ../../ontology/glossary.md#term-occurrence denotes one mounted Edition.
+      ../../ontology/glossary.md#term-viewport denotes the visible pane. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="842e69a0336e371a95e02b67ced0df6b494ee11d"/>
+ <semanticate:baseline role="prior-construction-return" branch="review/concertina-recovery-i" revision="3b45c4faa6aca33428df033c3295f83e903ab369"/>
+ <semanticate:baseline role="design" branch="review/concertina-recovery-i" revision="6339301e0dca5400002fd4f69fcfd959ecfd59b5"/>
+ <semanticate:artifact role="human-approval-i" revision="6339301e0dca5400002fd4f69fcfd959ecfd59b5" path="metamorphosis/verification/concertina-recovery-i/page-tabs-default.smp" fragment="Confirmed"/>
+ <semanticate:artifact role="algorithmica-and-qualification-proposal" revision="6339301e0dca5400002fd4f69fcfd959ecfd59b5" path="metamorphosis/verification/concertina-recovery-i/page-tabs.alg.md"/>
+ <semanticate:artifact role="semantex" revision="6339301e0dca5400002fd4f69fcfd959ecfd59b5" path="metamorphosis/verification/concertina-recovery-i/page-tabs.stx" fragment="PageTabsDefault"/>
+ <semanticate:artifact role="editor-correspondence" revision="6339301e0dca5400002fd4f69fcfd959ecfd59b5" path="metamorphosis/semanticon/editor/presentation.stx" fragment="DocumentEditor"/>
+ <semanticate:assessment id="DefaultPageTabs" inResponseTo="Confirmed" disposition="change-needed">
+  <semanticate:obligation>Render consecutive standalone Pages as Page Tabs by default. Preserve explicit Tab Rows and intervening content. A manual Page choice transfers compression independently of the reader. Directed navigation opens the destination.</semanticate:obligation>
+  <semanticate:basis>The four direct Pages in Artists currently have independent scroll footprints. The other two already have authored selectors. Earlier scroll evidence cannot prove manual transfer between mutually exclusive panels. Keep every Page in logical order and only the displayed one in each group's layout.</semanticate:basis>
+  <semanticate:bind ref="assertion:ViewportWholeBlockPresentation"/>
+  <semanticate:bind ref="assertion:SplitViewSharedAuthorship"/>
+ </semanticate:assessment>
+ <semanticate:proposal id="Presentation">Use a local, numbered strip even for a standalone singleton. Keep authored choices intact. A hidden unmatched body remains reachable through its marked tab. Preserve current Page on Full view. Opening alone has no authored effect.</semanticate:proposal>
+ <semanticate:proposal id="H1">Request the optional live role policy in HTML views and a single displayed-child replacement in BlockViewport. Reuse the existing prefix directory, input ownership, observer generations and V1 claim. No public SDK, Core, storage or schema addition.</semanticate:proposal>
+ <semanticate:proposal id="Qualification">Separately authorise the proposed Q1–Q3 scope in the pinned algorithms, including baseline discriminators, one amended native case and Chrome journey, ephemeral manual Save and reopen, navigation work, TypeScript, Mutable build and pilot checks.</semanticate:proposal>
+ <semanticate:record id="Balance">A–D express order, decisions, failure and handoff. E identifies timelines, costs and lifetime. Semantex articulates controls and input. Prose retains historical evidence and rationale. Recommend focused review of H1, singleton labels, omission access and selection after structural change. Independent assessment remains open.</semanticate:record>
+ <semanticate:record id="Boundary">Documentation only. No executable changes or qualification. Previous evidence and specimens retain their actual scope. No acceptance or consolidation.</semanticate:record>
+ <semanticate:review-request id="Page-Tabs-Default-I-Approval-II" status="pending">
+  <semanticate:scope>Review design 6339301e0dca5400002fd4f69fcfd959ecfd59b5 including H1 and presentation defaults. Decide construction and focused qualification authority explicitly.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
