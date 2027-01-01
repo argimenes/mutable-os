@@ -1,0 +1,14 @@
+(node:61499) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 366.3125, 32.296875, 710.53125, 1312.328125 ] native marks 12
+Cold Open, Text focuses 0 generated labels [ 'Page 1', 'Page 2', 'Page 3', 'Page 4' ]
+Compressed [ 174.59375, 32.296875, 151, 520.234375 ]
+Independent edges, restored natural 710.53125 after closing lower 252
+Manual Rome 1/4, Next 2/4 on first Page, no native focus
+Footnotes wheel, start, end, min, max in CSS px 32 15.65625 -16.25 -16.34375 15.65625
+Footnotes wheel, start, end, min, max in CSS px 24 -16.25 -40.25 -40.25 -16.25
+Footnotes wheel, start, end, min, max in CSS px -24 -40.25 -16.25 -40.25 -16.25
+Footnotes wheel, start, end, min, max in CSS px -32 -16.25 15.65625 -16.25 15.75
+Omission, edges, retirement, wrap and peer verified
+PASS selection
