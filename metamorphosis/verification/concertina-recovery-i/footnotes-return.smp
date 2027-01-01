@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Page-Tabs-Default-I-Footnotes-Correction-Return"
+ inResponseTo="Page-Tabs-Default-I-Construction-I-Return"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="awaiting-independent-review-and-human-approval-iii">
+ <!-- Glossary. ../../ontology/glossary.md#term-viewport is the visible pane.
+      A landmark is a surviving native edge measured in pane CSS pixels. -->
+ <semanticate:baseline role="previous-return" branch="review/concertina-recovery-i" revision="cbccd2a826d6c2d1d2ed38dda523719b6152980d"/>
+ <semanticate:baseline role="failing-discriminator" branch="review/concertina-recovery-i" revision="2857f607df143f2ab8895c52bd74e0259a2b2ab4"/>
+ <semanticate:baseline role="tested-executable" branch="review/concertina-recovery-i" revision="bf19ec7515888574d5c67a1c5b0099af2e79fa2d"/>
+ <semanticate:baseline role="evidence" branch="review/concertina-recovery-i" revision="b8f5875e934987680308aea2279019f4aea39ac7"/>
+ <semanticate:artifact role="authority" revision="aea48ee5aa4752150c395e694962d714161fb262" path="metamorphosis/verification/concertina-recovery-i/page-tabs-construction.smp"/>
+ <semanticate:artifact role="review-and-evidence" revision="b8f5875e934987680308aea2279019f4aea39ac7" path="metamorphosis/verification/concertina-recovery-i/footnotes-review.md"/>
+ <semanticate:artifact role="chrome" revision="bf19ec7515888574d5c67a1c5b0099af2e79fa2d" path="metamorphosis/chrysalis-i/qualification/concertina/browser.mjs"/>
+ <semanticate:artifact role="native" revision="bf19ec7515888574d5c67a1c5b0099af2e79fa2d" path="metamorphosis/chrysalis-i/test/concertina.test.mjs"/>
+ <semanticate:record id="AuthorialPlay"><![CDATA[Bug: when scrolling around the Footnotes section of Artists.ink on Page 1 the voewport shudders.]]></semanticate:record>
+ <semanticate:record id="View">Concertina with Michelangelo selected</semanticate:record>
+ <semanticate:assessment id="Footnotes-P3" inResponseTo="Page-Tabs-Default-I-Construction-I-Return" disposition="constructed-for-review">
+  <semanticate:obligation>Keep the visible reading edge stable during scroll withdrawal and return under P3, V1 and T5.</semanticate:obligation>
+  <semanticate:basis>The previous handoff lacked a landmark when no matching Page remained visible. Preserve the adjacent surviving edge through the current resize. A delayed crop above the pane measures its own new displacement. Native and Chrome selection checks passed including bidirectional wheel movement and cancellation by newer input.</semanticate:basis>
+  <semanticate:bind ref="assertion:ViewportWholeBlockPresentation"/>
+ </semanticate:assessment>
+ <semanticate:record id="Scope">Existing approved interaction and viewport contract. Earlier evidence retains its limits. No new Save, acceptance, integration or retirement. Physical trackpad behaviour awaits authorial observation.</semanticate:record>
+ <semanticate:review-request id="Page-Tabs-Default-I-Footnotes-Human-Approval-III" status="pending">
+  <semanticate:scope>Review bf19ec7515888574d5c67a1c5b0099af2e79fa2d with the focused correction evidence b8f5875e934987680308aea2279019f4aea39ac7 and prior Page Tabs evidence at its actual scope.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
