@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { inkInsert, inkCreateTypes } from '../extensions/ink-repertoire-commands.mts';
+import { inkInsert, inkCreateTypes, inkDelete } from '../extensions/ink-repertoire-commands.mts';
 import { commandKey } from '../application/index.mjs';
 import { fixture } from '../qualification/concertina/browser.mjs';
 import { createRenderingEnvironments } from '../html.ts';
@@ -160,6 +160,39 @@ function verifyRowRestoration(refs) {
   settle();
   moveTo(1100);
   assert.equal(flow.firstElementChild.style.height, '655px');
+  // H1 changes one presented slot without changing the caller's logical order.
+  moveTo(0);
+  const alt={owner:refs[0].owner,id:'alternate'};
+  const previous=flow.firstElementChild;
+  const staleA=delivery(previous,999);
+  const sibling=flow.children[1];
+  const swap=(a,b)=>viewport.replacePresentedChild(a,b);
+  assert.equal(swap(refs[0],refs[1]),'stale');
+  assert.equal(swap(refs[0],{...alt,owner:'foreign'}),'stale');
+  assert.equal(swap(refs[0],alt),'applied');
+  assert.equal(swap(refs[0],alt),'stale');
+  assert.ok(!previous.isConnected);
+  assert.equal(flow.children[1],sibling);
+  const staleB=delivery(flow.firstElementChild,850);
+  assert.equal(swap(alt,refs[0]),'applied');
+  assert.notEqual(flow.firstElementChild,previous);
+  delivery(flow.firstElementChild,310)(); staleB();staleA();settle();
+  moveTo(1100);
+  assert.equal(flow.firstElementChild.style.height,'535px');
+  moveTo(0);
+  const transient=viewport.beginTransientRows({
+    mode:r=>r.id===alt.id?'cue':'temporary',mountCue(r,el){el.textContent='Hidden'},onReading(){},onLoss:assert.fail});
+  transient.change([refs[0]]);
+  const obsolete=delivery(flow.firstElementChild,700);
+  assert.equal(swap(refs[0],alt),'applied');settle();
+  assert.equal(flow.firstElementChild.textContent,'Hidden');
+  const delayed=delivery(flow.firstElementChild,900);
+  assert.equal(swap(alt,refs[0]),'applied');
+  delivery(flow.firstElementChild,64)();obsolete();delayed();settle();
+  moveTo(1100);
+  assert.equal(flow.firstElementChild.style.height,'289px');
+  transient.release();
+  console.log('H1 A → B → A prefixes 535 and 289, unrelated neighbour retained');
   viewport.close();
   console.log(
     'R1 ordinary 300, transient 67, restored 420, provisional 44, neighbour 202. Stale deliveries rejected.',
@@ -242,6 +275,12 @@ test('live union, editable Page and lossless withdrawal', async (t) => {
     peer.close();
     edition.close();
   });
+  const generatedTabs=(parent)=>[...parent.querySelectorAll('[role=tablist][aria-label="Pages"] [role=tab]')];
+  const labels=host=>generatedTabs(host).map(tab=>tab.textContent);
+  const main=document.querySelector('main');
+  console.log('Standalone selectors at cold Open',labels(main));
+  assert.deepEqual(labels(main),['Page 1','Page 2','Page 3','Page 4']);
+  assert.deepEqual([...main.querySelectorAll('[role=tablist][aria-label="Document sections"] button')].map(el=>el.textContent),['Workshop','Studies']);
   const borrow = (view) =>
     borrowContextOffer(view.capabilities.get(editionPorts.mentions.key), signal.signal);
   const source = borrow(edition);
@@ -278,12 +317,23 @@ test('live union, editable Page and lossless withdrawal', async (t) => {
   console.log('Cold outside-only', status.message);
   assert.equal(status.locations, 1);
   assert.equal(status.current.block, last.id);
+  assert.equal(edition.surfaceFor(first.id),undefined);
+  assert.ok(peer.surfaceFor(first.id));
   reader.step(1);
   assert.equal(status.ordinal, 1);
   assert.equal(status.selected.length, 1);
   reader.full();
   toggle(a);
   assert.equal(status.locations, 6);
+  const initialButtons=generatedTabs(main);
+  calls.clear();
+  initialButtons[3].click();
+  assert.equal(status.ordinal,1);
+  assert.ok(edition.surfaceFor(last.id));
+  assert.ok(peer.surfaceFor(first.id));
+  generatedTabs(main)[0].click();
+  assert.equal(calls.get(l.root.id)??0,0);
+  assert.deepEqual(labels(main),['Page 1','Page 2','Page 3','Page 4']);
   console.log('A', status.message, 'folds', folded(skip), folded(keep), folded(second));
   assert.ok(folded(skip) && !folded(keep) && folded(second));
   assert.equal(document.querySelectorAll('body > aside [data-concertina-fold]').length, 0);
@@ -402,6 +452,27 @@ test('live union, editable Page and lossless withdrawal', async (t) => {
   assert.equal(reports, stopped);
   assert.equal(document.querySelectorAll('[data-concertina-fold]').length, 0);
   verifyRowRestoration([page, end, first]);
+  // Split the native run at a real intervening Text and retain the active
+  // panel by ID on reorder. The two named Tabs occupy ordinals 5 and 6.
+  const rootChildren=()=>l.targets(l.root,'content');
+  const text=rootChildren().at(-1);
+  l.moveChild(l.root,'content',text,3);
+  assert.equal(main.querySelectorAll('[aria-label="Pages"]').length,2);
+  assert.deepEqual(labels(main),['Page 1','Page 2','Page 3','Page 4']);
+  generatedTabs(main)[3].click();
+  l.moveChild(l.root,'content',end,4);
+  assert.ok(edition.surfaceFor(last.id));
+  assert.equal(generatedTabs(main)[2].getAttribute('aria-selected'),'true');
+  l.dispatch(end,inkDelete,{}, {epoch:l.epoch,revision:l.revision});
+  assert.deepEqual(labels(main),['Page 1','Page 2']);
+  l.dispatch(l.root,commandKey('undo'),{}, {epoch:l.epoch,revision:l.revision});
+  assert.equal(generatedTabs(main).length,4);
+  l.moveChild(l.root,'content',text,rootChildren().length-1);
+  assert.equal(main.querySelectorAll('[aria-label="Pages"]').length,1);
+  const add=()=>l.dispatch(l.root,inkInsert,{type:inkCreateTypes.Page},{epoch:l.epoch,revision:l.revision});
+  add();assert.equal(generatedTabs(main).length,4);
+  add();assert.deepEqual(labels(main).slice(-2),['Page 7','Page 8']);
+  console.log('Split, reorder, delete, Undo, merge, singleton and numbering through authored Tabs passed');
   const flat = await fixture(null, false, true);
   const host = document.createElement('article');
   document.body.append(host);
@@ -438,6 +509,11 @@ test('live union, editable Page and lossless withdrawal', async (t) => {
   assert.equal(status.hasPages, true);
   assert.equal(status.current.block, flat.two.id);
   assert.equal(host.querySelectorAll('[data-concertina-fold]').length, 1);
+  assert.equal(generatedTabs(host).length,0);
+  changeScope(inkInsert,{type:inkCreateTypes.Page});
+  assert.deepEqual(labels(host),['Page 1','Page 2']);
+  changeScope(commandKey('undo'),{});
+  assert.equal(generatedTabs(host).length,0);
   changeScope(commandKey('undo'), {});
   await Promise.resolve();
   assert.equal(status.hasPages, false);

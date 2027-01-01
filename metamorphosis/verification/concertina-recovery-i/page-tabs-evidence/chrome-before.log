@@ -1,0 +1,34 @@
+(node:57635) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 366.3125, 32.296875, 710.53125, 1263.984375 ] native marks 12
+Cold Open, Text focuses 0 generated labels []
+Last status [ 'No Entities selected' ]
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   'Page 1',
+-   'Page 2',
+-   'Page 3',
+-   'Page 4'
+- ]
+
+    at journey (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:341:10)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:459:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17)
+    at async file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:736:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [],
+  expected: [ 'Page 1', 'Page 2', 'Page 3', 'Page 4' ],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.12.0

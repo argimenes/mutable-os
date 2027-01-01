@@ -2,7 +2,7 @@
 
 [Human Approval I](page-tabs-default.smp#Confirmed) · [Semantex](page-tabs.stx#PageTabsDefault) · [Document scope](document-scope.alg.md) · [Prior evidence](document-review.md)
 
-**For Human Approval II.** This revision changes ordinary Edition presentation as well as Concertina. Existing and newly inserted Pages get tabs without converting the authored structure. The executable under review remains `a63be6b85a61f6d671dfb467beab01dfbe5c5e07`.
+**[Human Approval II and C1](page-tabs-construction.smp)** authorise T1a–T1b, T2–T5, H1 and focused Q1–Q3. Human Approval III remains open. This revision changes ordinary Edition presentation as well as Concertina. Existing and newly inserted Pages get tabs without converting the authored structure. The executable under review remains `a63be6b85a61f6d671dfb467beab01dfbe5c5e07`.
 
 ## Decision and evidence
 
@@ -18,14 +18,18 @@ In [Artists.ink](https://github.com/argimenes/mutable-os/blob/a63be6b85a61f6d671
 
 ## A · Present native siblings
 
-Proposed defaults for review include a visible singleton tab, local labels `Page 1` through `Page n`, initial first Page and occurrence-local selection retained through remount. Existing authored tab labels and initial choices keep their own rules. A lone Page directly presented by an explicit Tab uses that Tab as its selector. Several Pages inside the same Tab still need a local group.
+**T1a and T1b** supersede the visible singleton and local numbering proposal. Only two or more adjacent standalone Pages generate a strip. A singleton uses its native Page and ordinary Concertina controls. Count all owned Pages in the logical Document walk, including nested Pages, singletons, authored Tabs and nonresident Pages. Only generated controls display `Page n`. Thus two pairs separated by Text give 1, 2 and 3, 4. After the named Tabs in Artists another pair begins at 7. T2 retains the initial first Page and independent choices through remount. Existing authored tab labels and initial choices keep their own rules. A lone Page directly presented by an explicit Tab uses that Tab as its selector. Several Pages inside the same Tab still need a local group.
 
 ~~~algorithmica
 on binding or structural publication of an owned content role
   read the complete ordered children through the existing parent subscription
   publish the complete order to logical navigation before projecting any subset
   partition consecutive Page siblings, never across owner, parent or role
-  for each eligible run
+  one Page → direct native child, no generated selector
+  order by the existing native walk, including owned Note and Gloss paths
+  cache owned child dependencies, re-read only affected topology
+  assign one-based Page ordinals, update changed labels on structural publication only
+  for each run with two or more Pages
     use exact lease epoch, occurrence, parent, role and member IDs
     prefer the surviving protected input Page
     else retain a surviving selection, first in new order if two runs merged
@@ -90,13 +94,13 @@ on Full view or Window close
   close additionally drops the preference, ordinary Page Tabs remain available
 ~~~
 
-**Proposed omission detail.** Keep tab labels reachable when “Hide unmatched Pages” is checked. Mark unmatched tabs as omitted. Collapse of the selected unmatched Page leaves its tab selected with an Expand Page control in the panel. Never remove the only route to an omitted Page. A choice in another group can take compression without resetting this group's selected Page. For nested Pages count a hit at its nearest Page, keep containing panels exposed and avoid compressing both levels. Preserve existing [input and reveal rules](document-scope.stx#ConcertinaDocumentScope), independent edge intentions, native Note edges, Gloss borrowing and pageless reduction.
+**T4 omission.** Keep tab labels reachable when “Hide unmatched Pages” is checked. Mark unmatched tabs as omitted. Collapse of the selected unmatched Page leaves its tab selected with an Expand Page control in the panel. Never remove the only route to an omitted Page. A choice in another group can take compression without resetting this group's selected Page. For nested Pages count a hit at its nearest Page, keep containing panels exposed and avoid compressing both levels. Preserve existing [input and reveal rules](document-scope.stx#ConcertinaDocumentScope), independent edge intentions, native Note edges, Gloss borrowing and pageless reduction.
 
 ## D · Shared HTML boundary requested
 
 The registered provider can mount one exact child. [Role reconciliation](https://github.com/argimenes/mutable-os/blob/a63be6b85a61f6d671dfb467beab01dfbe5c5e07/metamorphosis/chrysalis-i/html/views.ts#L893-L938) currently gives the same sequence to navigation and layout. [Viewport setChildren](https://github.com/argimenes/mutable-os/blob/a63be6b85a61f6d671dfb467beab01dfbe5c5e07/metamorphosis/chrysalis-i/html/block-viewport.ts#L624-L659) rebuilds all ordinal and extent entries and reveal requires a current row. CSS hiding would retain fictitious scroll extents. Rebuilding every root on each selection would charge unrelated content.
 
-**H1 · Proposed private HTML change, requiring explicit approval.** Supply one optional Edition policy to the live owned-content path in `createViews`. Edition owns partitioning, tab controls and selection. HTML supplies the actual child mount and disposal boundary. Preserve the full ordered role for navigation. Use the displayed sequence for ordered wrappers and virtual root rows. Keep existing static and nonparticipating providers unchanged. No general filtering API, SDK, Core, writer or persisted state change.
+**H1 · Approved private HTML boundary.** Supply one optional Edition policy to the live owned-content path in `createViews`. Edition owns partitioning, tab controls and selection. HTML supplies the actual child mount and disposal boundary. Preserve the full ordered role for navigation. Use the displayed sequence for ordered wrappers and virtual root rows. Keep existing static and nonparticipating providers unchanged. No general filtering API, SDK, Core, writer or persisted state change.
 
 ~~~algorithmica
 role sync → establish full order, displayed refs and member → displayed slot map
@@ -112,7 +116,7 @@ switch at unchanged topology → validate slot, old ref, target membership and a
   on topology mismatch → discard the switch and re-resolve from the live publication
 ~~~
 
-Proposed call contract for the same live role owner as `setChildren`, outside the public SDK.
+Approved call contract for the same live role owner as `setChildren`, outside the public SDK.
 
 ~~~algorithmica
 replacePresentedChild(oldRef, newRef) → applied | stale | busy
@@ -136,17 +140,17 @@ The viewport owns a mutable copy of its displayed order. Keep the full native or
 | Typing or edit | Existing local writer → affected placements → geometry | No regrouping on text revision, anchor rebase or scrolling. Structural changes alone repartition roles. No extra name requests, snapshots, transport, history or persistence. |
 | Close or retirement | Revoke callbacks → release mounted controls and observers | Release only local presentation. Pane closure drops choices. No persistent cache. A future authored conversion remains lossless because this operation never changes the graph. |
 
-## Focused qualification proposed separately
+## Approved focused qualification
 
-**Q1** · Amend the native Concertina case. Preserve earlier evidence. Before construction on the tested baseline, show absent standalone tabs and record the failing discriminator. Cover singleton, four siblings, split and merge around intervening Text, authored Tabs, nested content, pageless, deletion, reordering, Undo, peer independence and conflicting input. Check one active wrapper, full logical order, stale sample rejection, inverse lookup, remount and no hidden height. Compare root reads, unrelated mounts and writes with additional unrelated siblings. Verify no reclassification on typing.
+**Q1** · Amend the native Concertina case. Preserve earlier evidence. Before construction on the tested baseline, show absent standalone tabs and record the failing discriminator. Cover singleton → group → singleton, numbering across groups including named and singleton gaps, stale A → B → A deliveries, four siblings, split and merge around intervening Text, authored Tabs, nested content, pageless, deletion, reordering, Undo, peer independence and conflicting input. Check one active wrapper, full logical order, stale sample rejection, inverse lookup, remount and no hidden height. Compare root reads, unrelated mounts and writes with additional unrelated siblings. Verify no reclassification on typing.
 
-**Q2** · Amend the same Flint Chrome journey. Open Artists without Text focus. Verify the four local controls, existing two authored Tabs and no duplicate strip. Use keyboard and pointer. Select Michelangelo, switch manually to Rome at 1 of 4, then Next to 2 of 4 back on the first Page. Check both wraps, omitted Page reveal, preference, compression, independent edges, input, peer, remount, authored Tab, Gloss, Full view and Sketches. With Leonardo selected and the second authored Tab displayed, scroll between the first Page and that Tab’s Page. Check the real leading edge, unchanged cursor and absence of unintended tab switches. Compare graph, dirty state, transactions and actual file transport before and after presentation. In the same ephemeral fixture create, edit, remove and Undo a Page, manually save and reopen. Verify exact native ownership and absence of synthetic authored tabs.
+**Q2** · Amend the same Flint Chrome journey. Open Artists without Text focus. Verify generated Page 1–4, a later singleton with no strip, its conversion to Page 7–8,, existing two authored Tabs and no duplicate strip. Use keyboard and pointer. Select Michelangelo, switch manually to Rome at 1 of 4, then Next to 2 of 4 back on the first Page. Check both wraps, omitted Page reveal, preference, compression, independent edges, input, peer, remount, authored Tab, Gloss, Full view and Sketches. With Leonardo selected and the second authored Tab displayed, scroll between the first Page and that Tab’s Page. Check the real leading edge, unchanged cursor and absence of unintended tab switches. Compare graph, dirty state, transactions and actual file transport before and after presentation. In the same ephemeral fixture create, edit, remove and Undo a Page, manually save and reopen. Verify exact native ownership and absence of synthetic authored tabs.
 
-**Q3** · Propose the amended native case, the [existing navigation work case](https://github.com/argimenes/mutable-os/blob/a63be6b85a61f6d671dfb467beab01dfbe5c5e07/metamorphosis/chrysalis-i/test/flint-navigation-work.test.mjs#L14-L40), TypeScript check, Mutable build, one amended Chrome journey and pilot validation. Retain failed observations and rerun affected checks only. No qualification or construction authorised by this proposal.
+**Q3** · Run the amended native case, the [existing navigation work case](https://github.com/argimenes/mutable-os/blob/a63be6b85a61f6d671dfb467beab01dfbe5c5e07/metamorphosis/chrysalis-i/test/flint-navigation-work.test.mjs#L14-L40), TypeScript check, Mutable build, one amended Chrome journey and pilot validation. Retain failed observations and rerun affected checks only. Authority covers these checks only.
 
 ## Algorithmica balance
 
-A–D specify partition, switch, transfer and refusal decisions. E states lifetime and work. Prose explains the historical counterexample and why the shared boundary is needed. Semantex carries the control states, focus and keyboard interactions. The label policy, singleton, omitted-tab interaction, fallback after removal and H1 are proposals. Review those choices before adoption. The remaining implementation risk is preservation of protected input and geometry during replacement. Q1 and Q2 target that risk.
+A–D specify partition, switch, transfer and refusal decisions. E states lifetime and work. Prose explains the historical counterexample and why the shared boundary is needed. Semantex carries the control states, focus and keyboard interactions. T1a and T1b amend A. T2–T5 and H1 govern B–E. Human Approval II covers these decisions. The remaining implementation risk is preservation of protected input and geometry during replacement. Q1 and Q2 target that risk.
 
 ## Glossary
 

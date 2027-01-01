@@ -11,7 +11,7 @@
     xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
     id="DocumentEditor" lifetime="EditionOccurrence">
   <stx:declarations>
-    <d:source role="Default Page Tabs · confirmed requirements, proposed presentation for design review"
+    <d:source role="Default Page Tabs · approved T1a–T5 and H1, no singleton strip, Document-wide numbering"
         href="../../verification/concertina-recovery-i/page-tabs.stx#PageTabsDefault"/>
     <d:source role="Concertina Document scope Revision I · approved construction contract with independent reading cursor, scroll handoff and reversible folds"
         href="../../verification/concertina-recovery-i/document-scope.stx#ConcertinaDocumentScope"/>
