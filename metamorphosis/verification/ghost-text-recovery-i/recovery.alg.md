@@ -1,6 +1,6 @@
 # Ghost Text Recovery I · DW-007 · Design I
 
-[Human Approval I](../satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp#Ghost-Text-Recovery-I) authorises design. [Programme](../../specifications/chrysalis-i/roadmap.md#dw-018-accepted) · [Open DW-007 and separate DW-008](../../semantica/deferred.md#L13-L14) · [Semantex](presentation.stx) · [Proposed witnesses](qualification.md). Source baseline is published integration `fe7693e4ea615c9640668785de6693a0e2a6bdf8`. A–E approved for construction with [R1](construction.smp#R1) and [R2](construction.smp#R2).
+[Human Approval I](../satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp#Ghost-Text-Recovery-I) authorises design. [Programme](../../specifications/chrysalis-i/roadmap.md#dw-018-accepted) · [DW-007 accepted in scope](acceptance.md) · [Separate DW-008](../../semantica/deferred.md#L14) · [Semantex](presentation.stx) · [Proposed witnesses](qualification.md). Source baseline is published integration `fe7693e4ea615c9640668785de6693a0e2a6bdf8`. A–E approved for construction with [R1](construction.smp#R1) and [R2](construction.smp#R2).
 
 ## Evidence and semantic delta
 

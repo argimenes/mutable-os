@@ -1133,4 +1133,47 @@
       <ref role="published-integration" revision="2df4c3febd7a0228176f92a2bd08a86a3bd37066" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/acceptance.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-037" readiness="ready-for-construction" acceptedRevision="231cb53da0220a65389484e84bf028c8ae3a981b">
+    <governing home="metamorphosis/semanticon/editor">
+      <ref path="metamorphosis/semantica/revisions/repertoire-recovery-ii-vincent-price.xml" fragment="VincentGhostRetention"/>
+      <ref path="metamorphosis/semanticon/editor/authoring-and-history/behaviour.alg.md"/>
+      <ref path="metamorphosis/semanticon/editor/standoff/behaviour.alg.md"/>
+      <ref path="metamorphosis/semanticon/applications/flint/presentation.stx"/>
+      <ref revision="613f8fd2673d883ba307fb8838e96d0aa2e7a2a7" path="metamorphosis/verification/ghost-text-recovery-i/recovery.alg.md"/>
+      <ref path="metamorphosis/verification/ghost-text-recovery-i/presentation.stx" fragment="GhostTextI"/>
+    </governing>
+    <origin revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa" path="metamorphosis/verification/ghost-text-recovery-i/construction.smp" fragment="Approved-Design-I" decision="Approval-II"/>
+    <related kind="deferred" id="DW-007" path="metamorphosis/semantica/deferred.md" fragment="dw-007-ghost-text"/>
+    <related kind="deferred" id="DW-080" path="metamorphosis/semantica/deferred.md" fragment="dw-080-gloss-interface"/>
+    <delta classification="refined">
+      <before>Vincent import preserved retained Text, provenance and source points. Coherent authoring remained held.</before>
+      <after>Unwrite, read-only inspection, Restore copy and confirmed Remove in Flint. Historical attribution survives removal. A live point is optional.</after>
+      <disposition>Accept the bounded native effects and refined presentation. Preserve unsupported inventory. Defer replay selection under DW-080.</disposition>
+    </delta>
+    <materialisation status="accepted" revision="bd2a705708f8f7538a2765b93ba408b61653e3d7">
+      <scope>Single principal Text, supported marks, guarded lease and native writer, toolbar Unwrite, exact diamond and secondary inspection, native history effects and manual persistence.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="scheduled" decision="Approval-II" commission="Ghost-Text-Recovery-I-Construction-I"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-I" revision="1a6c47bcb1bd592b02533d69dab7f740d33e498e" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp" fragment="Ghost-Text-Recovery-I"/>
+      <ref role="approved-design" revision="e780d2f1499c9abc4286a80d2ad231c0009605ac" path="metamorphosis/verification/ghost-text-recovery-i/return.smp"/>
+      <ref role="Human-Approval-II" revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa" path="metamorphosis/verification/ghost-text-recovery-i/construction.smp" fragment="Approved-Design-I"/>
+      <ref role="Core-delta" revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa" path="metamorphosis/verification/ghost-text-recovery-i/construction.smp" fragment="Explicit-Core-Approval"/>
+      <ref role="semantic-R1" revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa" path="metamorphosis/verification/ghost-text-recovery-i/construction.smp" fragment="R1"/>
+      <ref role="semantic-R2" revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa" path="metamorphosis/verification/ghost-text-recovery-i/construction.smp" fragment="R2"/>
+      <ref role="qualification-authority" revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa" path="metamorphosis/verification/ghost-text-recovery-i/construction.smp" fragment="Focused-Qualification"/>
+      <ref role="toolbar-follow-up" revision="35bfb19d537cf13c920e77e51b5a762552098066" path="metamorphosis/verification/ghost-text-recovery-i/construction-return.smp" fragment="Toolbar-Unwrite-Return"/>
+      <ref role="presentation-R1-R4" revision="613f8fd2673d883ba307fb8838e96d0aa2e7a2a7" path="metamorphosis/verification/ghost-text-recovery-i/presentation-refinement.smp"/>
+    </authority>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="e49ec9937842928a79300ec614072272a26e3195" witnessRevision="e3584bfba49038aab6a6ad4e402af91d4a2af85c" path="metamorphosis/verification/ghost-text-recovery-i/evidence.md">Construction G1–G3, Chrome and named owner and Standoff controls.</evidence>
+      <evidence kind="empirical" revision="35bfb19d537cf13c920e77e51b5a762552098066" witnessRevision="7b326c2eac25368dd6dbe6fa49eeb4c9b9c91524" path="metamorphosis/verification/ghost-text-recovery-i/evidence/toolbar.log">Pointer activation and selection return.</evidence>
+      <evidence kind="empirical" revision="231cb53da0220a65389484e84bf028c8ae3a981b" witnessRevision="bd2a705708f8f7538a2765b93ba408b61653e3d7" path="metamorphosis/verification/ghost-text-recovery-i/presentation-evidence.md">Final G1–G3 and focused Chrome journey, including detached access and surviving attribution. Replay selection remains open.</evidence>
+    </qualification>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="657ca57d9fa35cda45f6ffa14708bc2dca77ca18" path="metamorphosis/verification/ghost-text-recovery-i/approval-iii-and-consolidation-i.smp" fragment="Approval-III"/>
+      <ref role="approved-review" revision="b34a50b7594277d9176f730153b9e09ac373892d" path="metamorphosis/verification/ghost-text-recovery-i/presentation-refinement-return.smp"/>
+      <ref role="scoped-acceptance" revision="657ca57d9fa35cda45f6ffa14708bc2dca77ca18" path="metamorphosis/verification/ghost-text-recovery-i/acceptance.md" fragment="accepted-scope"/>
+    </implementationAcceptance>
+  </implementation>
 </implementationRegister>

@@ -201,4 +201,9 @@ Next is separately commissioned SatelliteBlock recovery. Start with the [NoteBlo
 
 [Human Approval III · IMP-I-036](../../verification/satellite-block-contextual-note-creation-i/acceptance.md) satisfies [DW-018](../../semantica/deferred.md#dw-018-contextual-note) in scope. DW-008 stays held.
 
-[Ghost Text Recovery I](../../verification/satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp#Ghost-Text-Recovery-I) opens Block Repertoire Recovery III before Morphogenesis. Human Approval I covers DW-007 only. Return Unwrite, Inspect, Restore copy and explicit Remove with the focused qualification proposal for Human Approval II. Construction and qualification await authority.
+[Ghost Text Recovery I](../../verification/satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp#Ghost-Text-Recovery-I) opens Block Repertoire Recovery III before Morphogenesis. Human Approval I covered DW-007 only.
+
+<a id="dw-007-accepted"></a>
+## 1 January 2027 · Ghost Text Recovery I
+
+[Human Approval III · IMP-I-037](../../verification/ghost-text-recovery-i/acceptance.md) satisfies [DW-007](../../semantica/deferred.md#dw-007-ghost-text) within the qualified native and presentation scope. [DW-080](../../semantica/deferred.md#dw-080-gloss-interface) retains history selection alongside the existing Gloss and nested-passage work. Block Repertoire Recovery III continues before Morphogenesis. The next recovery awaits a separate requirements commission.

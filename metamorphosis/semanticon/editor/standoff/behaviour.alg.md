@@ -321,6 +321,8 @@ on restricted native annotation
 
 ## DW-007 · Ghost Text · authorised construction
 
+[Accepted scope · IMP-I-037](../../../verification/ghost-text-recovery-i/acceptance.md#accepted-scope) · [Replay selection deferred](../../../semantica/deferred.md#dw-080-gloss-interface)
+
 [Approved effects A–E with R1/R2](../../../verification/ghost-text-recovery-i/recovery.alg.md)
 
 ~~~algorithmica
