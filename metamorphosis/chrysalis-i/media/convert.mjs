@@ -15,6 +15,7 @@ import { createRegistry } from '../index.ts';
 import { installBlockBinding } from '../extensions/block-binding.mts';
 import { composite, installTopology } from '../extensions/topology.ts';
 import { inkBlocks, inkMarks, inkNoteRole, inkNoteRoles, inkProperties, inkVideoId, installInkRepertoire, isInkImageLocator } from '../extensions/ink-repertoire.mts';
+import { installGhostCommands } from '../extensions/ink-ghost.mts';
 import { installLinkedNoteCommand } from '../extensions/ink-note-composition.mts';
 import { installInkRepertoireCommands } from '../extensions/ink-repertoire-commands.mts';
 import { types } from '../extensions/foundation.ts';
@@ -540,6 +541,7 @@ export function mediaServices(contributions = [glossMember(), conceptualRelation
   installLegacyMediaProviders(registry);
   installCommands(commands);
   installLinkedNoteCommand(commands, registry);
+  installGhostCommands(commands);
   installInkRepertoireCommands(commands, hasGloss ? [gloss.container] : []);
   installTopology(registry, ['container']);
   installBlockBinding(registry, commands);

@@ -17,6 +17,7 @@ import type { LeaseCommandServices, LeaseResidency } from './resolver.mts';
 import type { SavedReceipt } from './command-contracts.mts';
 import type { LeasedStandoff, Resource } from './resource-contracts.mts';
 import type { ResolvedCommandTarget } from './commands.mts';
+import { bindPassage } from '../core/retained-passage.ts';
 import { commandKey, refusal } from './commands.mts';
 import type { EchoEditOrigin, EchoIntent } from './transclusion.mts';
 
@@ -361,11 +362,14 @@ export function createResidentLease(
       assemble: (plan, revision, origin, revalidate) => {
         /** An assembly with a text truncation consumes edit authority as well as the structural
          * grant. Recheck both immediately before installation. */
+        // Detached retirement changes structure alone. Never charge the historical source.
+        const passageTarget = bindPassage(plan, resource, resolvedRef, resident.epoch, revision);
         bindDependentEffect(plan, resource, resident.epoch, revision);
         const changedSources = bindReferenceStage(plan, resident.epoch, resource, revision);
         function requireCurrentAssemblyGrants() {
           // The owner stages exact binding changes. A plain retirement
           // consumes only structure and never requests speculative grants.
+          if (passageTarget) admitSemanticParticipants()([passageTarget]);
           if (changedSources?.size) admitSemanticParticipants()([...changedSources]);
           if (
             plan.truncate &&

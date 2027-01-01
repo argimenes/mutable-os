@@ -3,6 +3,7 @@
  * Glossary. [Captured invocation](../../../ontology/glossary.md#term-captured-invocation) — one target and owner version.
  * [Text gap](../../../ontology/glossary.md#term-text-gap) — Unicode scalar boundary from the start of a Block here.
  */
+import { ghostControls } from './flint-ghost.mts';
 import { captureInvocation, type Resource } from '@metamorphosis/chrysalis-i1/application';
 import type { ApplicationContext } from '@metamorphosis/chrysalis-i1/desktop';
 import type { FormattingPreview, PresentationInspection, TextSurface } from '@metamorphosis/chrysalis-i1/html';
@@ -153,6 +154,8 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
     notes: ReturnType<typeof import('./flint-notes.mts').createFlintNotes>;
     /** Only the current tab can nominate a new source point. */
     activeNoteSource(): boolean;
+    /** Raise a virtualized group for explicit inspection only. */
+    revealGhost(id: string): void;
     /** Edition's logical scope and already mounted preview surface. */
     walk(root: Ref): ReturnType<typeof import('../../extensions/edition.mts').walkOwnedEditionBlocks>;
     surfaceFor(block: string): TextSurface | undefined;
@@ -304,6 +307,21 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
           initialInstrument: link.id, restoreFocus, reportFailure: report }, signal);
       }
       const items: ContextControl[] = presentation.pivotControls?.(hit, pointer ? { x: event.clientX, y: event.clientY } : undefined) ?? [];
+      if (presentation.activeNoteSource()) items.push(...ghostControls(lease, source, input, {
+        pane, reveal: presentation.revealGhost,
+        current() {
+          signal.throwIfAborted();
+          if (!presentation.activeNoteSource() || pane.hidden || surface.composing() ||
+              !isFlintTextVisible(element) || surface.editor.target.id !== source.id ||
+              lease.epoch !== capture.expected.epoch || lease.revision !== revision)
+            throw Error('Reopen the interaction at a current passage.');
+        },
+        installed(gap) {
+          report(inSelection ? 'Passage retained as Ghost Text.' : 'Restored a copy of Ghost Text.');
+          restorableRevision = revision + 1;
+          restorableSelection = {anchor:gap,head:gap,hit:gap};
+        },
+      }));
       if (inSelection) {
         items.push({ id: 'ink/text-palette', label: 'Palette', kind: 'children',
           items: bindFlintTextPalette(lease, surface, input) });

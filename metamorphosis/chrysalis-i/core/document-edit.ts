@@ -73,7 +73,7 @@ export interface OwnerComponentEdit {
   /** UTF-16 serialized payload units retained by this entry across both directions. */
   readonly retainedUnits: number;
 }
-/** Pure relationship edits have no arbitrary Block context. A mixed edit names the actual truncated Block. */
+/** Pure relationship edits have no arbitrary Block context. A mixed edit names the actual spliced or annotated Block. */
 export type Edit = {
   /** Additional semantic targets installed before any publication. Only the primary target may splice text. */
   readonly participants?: readonly BlockEdit[];
@@ -85,7 +85,7 @@ export type Edit = {
       readonly text: BlockEdit;
       /** Text components can combine with topology and Standoff changes. */
       readonly component?: undefined;
-      /** Present when structural assembly truncates this Block in the same revision. */
+      /** Present when assembly changes ownership alongside the active Text. */
       readonly relationship?: RelationshipEdit;
     }
   | {

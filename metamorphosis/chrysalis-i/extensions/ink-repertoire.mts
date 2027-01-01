@@ -50,6 +50,8 @@ export const inkMarks = Object.freeze({
   url: 'ink/url-reference@1',
   note: 'ink/note-anchor@1',
   retainedPoint: 'ink/retained-point@1',
+  /** Historical derivation persists when the original is retired. */
+  restoredFrom: 'ink/restored-from@1',
 });
 
 /** Distinct Page-owned roles. The keys are also the historical wire spellings. */
@@ -209,6 +211,7 @@ export function installInkRepertoire(registry: Registry) {
       [inkMarks.background, 'Background colour', isInkColour],
       [inkMarks.url, 'URL reference', isInkWebLocator],
       [inkMarks.note, 'Note anchor', (value: unknown) => typeof value === 'string' && !!value],
+      [inkMarks.restoredFrom, 'Restored from Ghost Text', (value: unknown) => typeof value === 'string' && !!value],
       [inkMarks.retainedPoint, 'Retained fragment point', (value: unknown) => typeof value === 'string' && !!value],
     ] as const).map(([key, label, validateValue]): AnnotationType => ({
       key, label, validateValue, anchorKinds: [key === inkMarks.note || key === inkMarks.retainedPoint ? 'point' : 'range'],

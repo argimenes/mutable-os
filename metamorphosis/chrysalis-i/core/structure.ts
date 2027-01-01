@@ -86,7 +86,9 @@ interface MembershipLifetime<A extends BlockAddress = Ref> {
 export function prepareOwnershipAssembly<A extends BlockAddress = Ref>(
   plan: Assembly,
   store: AssemblyMembershipStore<A>,
-  { truncated, adopted }: {
+  { truncated, adopted, fixedChild }: {
+    /** Private passage proof limits the exception to one specific edge. */
+    fixedChild?: {group:string; role:string; fragment:string};
     /** Existing Text Block shortened by a split. */
     truncated?: GraphNode<A>;
     /** Existing independent node entering this Document's membership for the first time. */
@@ -140,8 +142,10 @@ export function prepareOwnershipAssembly<A extends BlockAddress = Ref>(
   for (const block of plan.create ?? []) stageEnteringMembership(store.createDetachedBlock(block));
   // Clone each touched role array once. Undo retains the original array and
   // untouched roles can share it safely throughout staging.
-  function stageWritableChildSequence(parent: GraphNode<A>, role: string) {
-    if (!created.has(parent.ref.id) && !parent.def.movableRoles?.includes(role)) {
+  function stageWritableChildSequence(parent: GraphNode<A>, role: string, child: GraphNode<A>) {
+    const permitted = fixedChild?.group === parent.ref.id && fixedChild.role === role &&
+      fixedChild.fragment === child.ref.id;
+    if (!permitted && !created.has(parent.ref.id) && !parent.def.movableRoles?.includes(role)) {
       throw Error('fixed structural boundary');
     }
     const links = stageWritableLinks(parent);
@@ -158,7 +162,7 @@ export function prepareOwnershipAssembly<A extends BlockAddress = Ref>(
       return;
     }
     const { parent, role } = membership;
-    const list = stageWritableChildSequence(parent, role);
+    const list = stageWritableChildSequence(parent, role, node);
     const index = list.indexOf(node.ref);
     if (index < 0) {
       throw Error('inconsistent ownership');
@@ -178,7 +182,7 @@ export function prepareOwnershipAssembly<A extends BlockAddress = Ref>(
     }
     const from = detachFromParent(child);
     const { role, index } = placement;
-    const list = stageWritableChildSequence(parent, role);
+    const list = stageWritableChildSequence(parent, role, child);
     if (!Number.isSafeInteger(index) || index < 0 || index > list.length) {
       throw Error('invalid placement index');
     }

@@ -130,16 +130,19 @@ function mountPlayerDescription(host: HTMLElement, lease: Resource, reference: u
 /** Register layout and media against this Edition's normal text and resource ports. */
 export function installInkRichViews(
   views: ReturnType<typeof createViews>, registry: InstalledVocabulary, lease: Resource, textOptions: TextViewOptions,
+  bindRetained?: (port: ViewPort) => void,
 ) {
   views.register(inkBlocks.surface, port => mountReversibleSurface(port, lease));
   views.register(inkBlocks.retainedFragments, port => {
     const disclosure = appendElement('details', port.host);
-    appendElement('summary', disclosure, 'Ghost Text retained. Authoring and restoration are deferred.');
+    appendElement('summary', disclosure, 'Ghost Text');
     port.children('content', appendElement('div', disclosure));
   });
-  views.register(inkBlocks.retainedText, port => mountText(port, port.markStyles(), {
-    ...textOptions, readOnly: true, surface: undefined,
-  }));
+  views.register(inkBlocks.retainedText, port => {
+    // Borrow the established projection. Only an authoring host supplies controls.
+    if (!port.retrieved) bindRetained?.(port);
+    mountText(port, port.markStyles(), { ...textOptions, readOnly: true, surface: undefined });
+  });
   views.register(inkBlocks.listItem, port => {
     port.host.setAttribute('role', 'listitem');
     const marker = appendElement('input', port.host);

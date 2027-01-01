@@ -34,6 +34,7 @@ import { readFlintState, readResourceOffer } from './flint-state.mts';
 import { createFlintPivot } from './pivot-context.mts';
 import { describeFlintScry } from './scry-publication.mts';
 import { createContextMenu } from './context-menu.mts';
+import { bindGhostEntry } from './flint-ghost.mts';
 import { bindFlintContextMenu } from './flint-context-menu.mts';
 import { bindInlineEntityLinking } from './inline-scry.mts';
 import { createFlintPaneLayout, type FlintSplitDirection } from './flint-panes.mts';
@@ -181,10 +182,15 @@ export function createFlintTabs(
             virtualizeDocument: true,
             retainPanePosition: true,
             annotationDrawer,
+            bindRetained: port => bindGhostEntry(port, lease, {
+              active: () => active?.view === mounted,
+              surface: block => mounted.surfaceFor(block),
+            }),
             bindTextSurface: (surface, inspection) => {
               if (inspection) pivot.remount(element, surface, inspection);
               const invoke = bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
                 inspection, notes,
+                revealGhost: id => mounted.focusBlock({owner:lease.owner,id}),
                 activeNoteSource: () => active?.view === mounted,
                 holdContextSpace: pivot.hold,
                 pivotControls: (hit, pointer) => inspection && ctx.discover().some(item => item.key === 'mutable/pivot@1')

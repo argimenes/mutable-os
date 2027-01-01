@@ -15,6 +15,7 @@ import { detachLocalIntent } from '../core/local-references.ts';
 import { vocabulary as createCommandVocabulary } from './vocabulary.mts';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { AnySchema } from 'ajv';
+import { detachPassage } from '../core/retained-passage.ts';
 import type { Assembly, Command, EditOrigin, Editor, Move, Receipt } from '../sdk.ts';
 import type {
   ApplicationOperation,
@@ -31,9 +32,8 @@ import type {
   Version,
 } from './command-contracts.mts';
 
-type AssemblyPlan = Assembly & {
-  /** Request one owner-level structural assembly. */
-  kind: 'assemble';
+// A retained copy uses the owner guard without asking for structure authority.
+type AssemblyPlan = Assembly & ({ kind: 'assemble' } | { kind: 'restoreCopy' }) & {
   /** Optional scalar caret destination for the initiating occurrence after assembly. */
   focus?: {
     /** Owner-local Text Block to focus after installation. */
@@ -156,6 +156,7 @@ const primitiveActions: Record<PreparedPlan['kind'], Grant> = {
   save: 'save',
   move: 'structure',
   assemble: 'structure',
+  restoreCopy: 'edit',
   annotateMany: 'edit',
   standoff: 'edit',
   blockProperty: 'edit',
@@ -383,11 +384,12 @@ function createCommandCatalogue() {
       const prepared = command.prepare(args, context, input);
       const plan =
         prepared.kind === 'blockProperty' ||
-        prepared.kind === 'assemble' ||
+        prepared.kind === 'assemble' || prepared.kind === 'restoreCopy' ||
         prepared.kind === 'annotateMany' ||
         prepared.kind === 'standoff'
           ? structuredClone(prepared)
           : { ...prepared };
+      if (plan.kind==='assemble' || plan.kind==='restoreCopy') detachPassage(prepared,plan);
       if (plan.kind==='assemble') detachLocalIntent(prepared,plan);
       // The writer receives only the inner property command. Transfer private
       // intent to that detached object, never to reusable caller arguments.
@@ -453,7 +455,7 @@ function createCommandCatalogue() {
             requireCurrentCommandAdmission,
           );
         }
-        if (plan.kind === 'assemble') {
+        if (plan.kind === 'assemble' || plan.kind === 'restoreCopy') {
           return context.assemble(plan, expectedRevision, origin, requireCurrentCommandAdmission);
         }
         if (plan.kind === 'move') {

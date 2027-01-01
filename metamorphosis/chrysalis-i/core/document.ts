@@ -967,6 +967,71 @@ export class DocumentWriter<Scope extends string | null = string> {
       };
     }
   }
+  /** Retire or copy an exact passage for the registered command. Preparation is
+   * private until the last participant grants succeed. A detached retirement
+   * changes only topology. An attached one also retires its actual point.
+   * For an interior cut, prove the removed wording and lost mark identities,
+   * combine their inverse with the new arrivals and publish the owner once. */
+  commitRetainedPassage(
+    revision: number,
+    prepare: () => {
+      passage: import('./retained-passage.ts').PassageImage;
+      relationship?: RelationshipEdit;
+      staged?: Editor;
+    },
+    origin?: EditOrigin,
+    admit?: () => void,
+  ) {
+    return this.#atRevision(revision, () => {
+      const captured = this.#captureOrigin(origin);
+      const {passage, relationship, staged} = prepare();
+      const {effect, plan} = passage;
+      if (!!relationship !== (effect.kind !== 'copy')) throw Error('Missing passage effect');
+      if (!this.#semanticAuthoring && (effect.kind !== 'remove' || effect.point))
+        throw Error('Semantic authoring disabled');
+      let edit: Edit;
+      let prepared: PlannedTextEdit['prepared'] | undefined;
+      if (effect.kind === 'remove') {
+        edit = {relationship: relationship!};
+        if (effect.point) {
+          const removal = this.#catalogue.prepareSemanticCommand({
+            kind:'removeProperty',property:effect.point.property,
+          }).edit;
+          if (!removal.text || removal.text.state.ref.id !== effect.point.block || removal.participants?.length)
+            throw Error('Changed passage association');
+          edit = {...removal, relationship};
+        }
+      } else {
+        const state = this.#statesById.get(effect.block);
+        if (!state) throw Error('Missing passage Text');
+        requireActiveTextState(state);
+        const {start, end, text, losses} = effect;
+        this.#requireOrderedScalarRange(state,start,end);
+        const cut = effect.kind === 'cut';
+        const splice = this.#planTextReplacement(state, {
+          kind:'replace',start,end,text:cut?'':text,
+        });
+        if (!splice || splice.edit.splice.removed !== (cut?text:''))
+          throw Error('Changed passage wording');
+        const expected = new Set(losses);
+        for (const change of splice.edit.properties) {
+          if (change.kind !== 'retired' || !expected.delete(change.before.id))
+            throw Error('Unexpected passage mark change');
+        }
+        if (expected.size) throw Error('Missing passage mark retirement');
+        prepared = splice.prepared;
+        const retained = staged && this.#byEditor.get(staged);
+        if (retained && retained.lifetime !== 'retained') throw Error('Expected detached Text');
+        const marks = this.#catalogue.preparePassageMarks(splice.edit,
+          state.buffer.scalarLength - (end-start) + splice.edit.splice.insertedScalars,
+          effect.arrivals, retained, plan.standoff ?? []);
+        edit = {...marks, relationship};
+      }
+      admit?.();
+      this.#installAndPublishEdit(edit, relationship?'move':'semantic', prepared, captured);
+      return {changed:true,revision:this.#revision};
+    });
+  }
   /** Prepare one actor-admitted splice and its typed inserted extent as one Edit.
    * Validate the source and both new seams using the one affected Block's text,
    * then stage the ordinary splice, reject destructive effects, and add the

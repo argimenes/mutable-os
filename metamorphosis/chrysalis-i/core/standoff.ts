@@ -623,6 +623,43 @@ export class StandoffCatalogue {
     if (first) this.#stageFirstUse(plan, first, rank);
     return plan.prepareOwnerEdit();
   }
+  /** Combine outgoing memberships with newly typed ranges in one reversible patch.
+   * Start with the actual splice participant even when it loses no styles. Append
+   * the retained Text second. Its ranges use its own buffer, while the point or
+   * copy uses the active Text's prospective length. For example, a copy at EOF
+   * legitimately ends beyond the old buffer. Never run the implicit fallback
+   * on the combined patch, which would turn the attribution into boolean true. */
+  preparePassageMarks(
+    edit: BlockEdit,
+    scalarLength: number,
+    arrivals: readonly AssemblyPropertySeed[],
+    retained: TextState | undefined,
+    styles: readonly AssemblyPropertySeed[],
+  ) {
+    const plan = new SemanticPlan();
+    plan.getOrAddBlockParticipant(edit.state).properties.push(...edit.properties);
+    const losses = this.prepareLocalMembershipChanges(edit);
+    if (losses) {
+      plan.patch.headers.push(...losses.headers);
+      plan.patch.bindings.push(...losses.bindings);
+    }
+    let order = this.#nextOrder;
+    function participant(block: string) {
+      if (block === edit.state.ref.id) return edit.state;
+      if (retained && block === retained.ref.id) return retained;
+      throw Error('Unexpected passage participant');
+    }
+    for (const seed of [...arrivals, ...styles]) {
+      const id = this.#host.allocateSemanticId();
+      if (seed.segments.length !== 1) throw Error('Expected one local extent');
+      this.#stagePropertyCreation(plan, {
+        ...seed, id, document: this.document, order: order++,
+        segments: [{...seed.segments[0], id}],
+      }, 'authoring', participant, {block:edit.state.ref.id, scalarLength});
+    }
+    const result = plan.prepareOwnerEdit();
+    return {...result, text: {...edit, properties: result.text.properties}};
+  }
   /** Resolve only the proved use on active Text. Its receiver is staged. */
   #stageFirstUse(plan: SemanticPlan, first: AssemblyPropertySeed, order: number) {
     const id = this.#host.allocateSemanticId();

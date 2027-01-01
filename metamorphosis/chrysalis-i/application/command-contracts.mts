@@ -154,6 +154,7 @@ export type CommandDefinition<A extends object> = CommandMetadata &
         action: 'edit';
       } & Preparation<
         A,
+        | (Assembly & { /** One private caret insertion with approved native attribution. */ kind: 'restoreCopy' })
         | BlockPropertyPlan
         | StandoffPlan
         | Exclude<

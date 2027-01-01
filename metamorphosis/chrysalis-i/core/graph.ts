@@ -12,6 +12,7 @@
  * [Structural assembly](../../ontology/glossary.md#term-assembly) — A plan that may create, place or retire Blocks together.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
  */
+import { takePassage, type PassageImage } from './retained-passage.ts';
 import { proveDependentImage, proveDependentSet, minimumAtRoot, captureAssemblyForProof, proveAssemblyReferences, proveLocalRecord, proveMemberEnds, memberRule,
  takeInstallation, losePart, requireNoRemainingReferences, type ReferenceStage } from './local-references.ts';
 import type {
@@ -481,12 +482,13 @@ export function createRuntime(
     writer: DocumentWriter,
     plan: import('../sdk.ts').Assembly,
     createDetachedBlock: AssemblyMembershipStore['createDetachedBlock'],
-    options: { truncated?: GraphNode; adopted?: GraphNode; references?: ReferenceStage } = {},
+    options: { truncated?: GraphNode; adopted?: GraphNode; references?: ReferenceStage; fixedChild?: PassageImage } = {},
   ) {
     return prepareOwnershipAssembly(plan, {
       getLiveBlock: id => requireActiveNode({ owner, id }),
       createDetachedBlock,
       requireRetirableBlock(node) {
+        if (options.fixedChild) requireNoRemainingReferences(node, requireActiveNode, plan);
         const rule=memberRule(node.def);
         if (rule && options.references?.intent.kind !== 'remove') {
           proveDependentImage(node, options.references?.guarded, 'retire');
@@ -616,6 +618,7 @@ export function createRuntime(
       let destination: GraphNode | undefined;
       // Detached text editors participate only after the complete assembly is admitted.
       const authoredEditors = new Map<string, import('../sdk.ts').Editor>();
+      let passage: PassageImage | undefined;
       let plan: Assembly;
       function prepareTruncation() {
         // This is the writer's first guarded plan read. In particular a
@@ -664,9 +667,21 @@ export function createRuntime(
             authoredEditors.set(node.ref.id, editor);
           }
           return node;
-        }, { truncated: truncatedBlock, references });
+        }, { truncated: truncatedBlock, references, fixedChild: passage });
       }
       try {
+        // The private provider image names exactly one fixed edge. Rebuild it
+        // under the owner guard before giving that edge to the structural planner.
+        const readPassage = takePassage(request);
+        if (readPassage) {
+          return writer.commitRetainedPassage(revision, () => {
+            passage = readPassage();
+            plan = passage.plan;
+            const relationship = passage.effect.kind === 'copy' ? undefined : prepareMemberships();
+            if (references) throw Error('Mixed passage intent');
+            return { passage, relationship, staged: authoredEditors.get(passage.fragment) };
+          }, origin, admit);
+        }
         return writer.commitStructuralEdit(
           revision,
           prepareMemberships,

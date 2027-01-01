@@ -103,6 +103,8 @@ export interface EditionOptions extends EditionPresentationServices {
   /** Optional publisher-supplied Drawer. Registration adds no closed-drawer observations. */
   /** Bind optional publisher gestures as each eligible native Text occurrence mounts. */
   bindTextSurface?: (surface: TextSurface, inspection?: PresentationInspection) => void;
+  /** Optional stock controls on a native retained entry, scoped to this occurrence. */
+  bindRetained?: (port: import('../html.ts').ViewPort) => void;
   annotationDrawer?: (source: DrawerEditionSource) => { toggle(): boolean; close(): void };
   /** Optional subtree root for a separately mounted source occurrence. */
   root?: Ref;
@@ -536,7 +538,7 @@ export function mountEditionOccurrence(
     port.onClose(context.blockBinding.observe(port.ref, address, ({ lease: source, target: root, readOnly, echo, savedSource }) => {
       body.classList.toggle('resident-text-echo', !!echo);
       const borrowing = mountEditionOccurrence(source, body, {
-        ...context, root, echo, blockBinding: undefined, bindTextSurface: undefined, savedReferenceSource: savedSource,
+        ...context, root, echo, blockBinding: undefined, bindRetained: undefined, bindTextSurface: undefined, savedReferenceSource: savedSource,
         virtualizeDocument: false,
         readOnly: readOnly || !!echo, nativeReadOnly: readOnly,
       });
@@ -578,7 +580,8 @@ export function mountEditionOccurrence(
   installLegacyMediaViews(views, ink);
   installScholarlyBlockViews(views, context.registry);
   installInkRepertoireViews(views, context.registry);
-  installInkRichViews(views, context.registry, lease, textOptions);
+  installInkRichViews(views, context.registry, lease, textOptions,
+    context.readOnly || context.nativeReadOnly ? undefined : context.bindRetained);
   installEditionInk(views, ink);
   const typography = mountReadingTypography(
     scroll,
