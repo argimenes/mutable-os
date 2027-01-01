@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. ../../ontology/glossary.md#term-occurrence identifies a single mounted view.
+     ../../ontology/glossary.md#term-text-gap counts scalars from one Text start at capture.
+     ../../ontology/glossary.md#term-revision fixes the owner image for one interaction. -->
+<d:composition xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:ghost-text"
+ id="GhostTextI" status="proposed for Human Approval II" lifetime="active Flint occurrence and menu invocation">
+ <stx:declarations>
+  <d:source role="effects and authority A–E" href="recovery.alg.md"/>
+  <d:source role="selection and caret" href="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L166-L191"/>
+  <d:source role="child panel and return" href="../../chrysalis-i/mutable/providers/context-menu.mts#L413-L469"/>
+  <d:source role="retained presentation" href="../../chrysalis-i/extensions/ink-rich-views.mts#L135-L142"/>
+  <d:source role="point paint" href="../../chrysalis-i/extensions/ink-rich-views.mts#L227-L232"/>
+ </stx:declarations>
+ <d:action label="Unwrite" where="selection menu" when="A range by secondary click within selection or keyboard menu"
+  success="close menu, return to S at cut, announce retained passage, show ◇"/>
+ <d:action label="Inspect Ghost Text" where="point menu at exact ◇ gap by pointer hit or keyboard caret"
+  match="resolve segment and target, list coincident identities separately, no nearest match"
+  success="expand Ghost Text disclosure and bring the exact retained entry into view, focus entry heading"/>
+ <d:disclosure label="Ghost Text" where="existing retained group" order="content slots"
+  entry="focusable heading, fragment ID, source Block and Page if known, retirement time and current point status"
+  body="existing native read-only marked Text, ordinary scrolling and selection"
+  unavailable="state which association cannot be resolved, preserve readable content"/>
+ <d:panel label="Restore Ghost Text here…" where="explicit collapsed caret menu" focus="fragment chooser">
+  <d:select label="Retained passage" initial="Choose a passage…" identity="exact D and F"
+   options="group children in slot order, short preview, source and ID, check eligibility and resolve full entry on selection"/>
+  <d:button label="Restore copy" invoke="explicit activation with pinned receiver and F"
+   success="focus T after insertion, retain original marker and passage"/>
+ </d:panel>
+ <d:action label="Inspect origin" where="context menu within restored range"
+  success="identify the current range and open its exact retained entry"/>
+ <d:panel label="Remove Ghost Text…" where="entry action" focus="Cancel">
+  <d:summary value="Exact passage and source point will be removed. References in other Documents may become unavailable."/>
+  <d:status live="polite" blocked="explain surviving restored passage, extra association or unsupported record and disable Remove"/>
+  <d:button label="Remove" invoke="explicit confirmation after D preview, once" success="focus S at former point"/>
+  <d:button label="Cancel" invoke="dismiss with no change and return to live opener"/>
+ </d:panel>
+ <d:withdraw escape="outside composition, cancel child then menu, return to live opener"
+  outside="preserve new focus" stale="release capture on occurrence, revision, lease or command withdrawal"
+  refusal="announce reason, preserve authored state, restore original selection only if current"
+  cleanup="release listeners and preview, never restore stale focus"/>
+ <d:projection marker="reuse native SVG ◇ and layout invalidation, no second overlay"
+  focus="ordinary history bookmarks on replay, keep manual Save available, no edit on Inspect"/>
+</d:composition>
