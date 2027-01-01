@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="DW-018-Approval-III-Consolidation-Return" inResponseTo="DW-018-Approval-III-and-Ghost-Text-Recovery-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant" date="2027-01-01"
+ phase="dw-018-accepted-and-published">
+ <!-- Glossary. ../../ontology/glossary.md#term-qualification is scoped evidence.
+      ../../ontology/glossary.md#term-revision identifies one state of a writer. -->
+ <semanticate:baseline role="accepted-review" revision="c0cbc2a0ba6caafd5c1ab03b0f66ecdc6beba668"/>
+ <semanticate:baseline role="tested-executable" revision="45b9039fdb055a95c894f59e0591791d482f5e31"/>
+ <semanticate:baseline role="evidence" revision="06f08fe579a3524ef9e8a75311e16172f0c3dd96"/>
+ <semanticate:baseline role="published-milestone" branch="semantica-chrysalis" revision="2df4c3febd7a0228176f92a2bd08a86a3bd37066"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:artifact role="authority" revision="1a6c47bcb1bd592b02533d69dab7f740d33e498e" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp"/>
+ <semanticate:artifact role="retirement" revision="2aaea75fc25c275093edd96d5fb1c655a60bbcc5" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/retirement.md"/>
+ <semanticate:record id="Approval-III-Return">Accepted IMP-I-036 in scope, including R1. Chrome checkpoints accepted with the recorded Bold wait and Drawer activation limits. No combined driver rerun. Independent assessment reviewed evidence without a separate play claim.</semanticate:record>
+ <semanticate:record id="Consolidation-Return">Published the annotated milestone and verified ancestry. Exact runtime equality to the tested executable. The sole Chrysalis delta is qualification/contextual-note/browser.mjs. Algorithmica B–D and R1 remain governing. Documentary changes record acceptance, programme order and evidence, with no new behavioural decision. Structural validation only.</semanticate:record>
+ <semanticate:record id="Routine-Retirement-Return">Released the owned listener, checkout, generated output, session and local branch after publication. Free space rose by 506,188 KiB on the same volume. Remote review and recovery pins survive. No hold.</semanticate:record>
+ <semanticate:record id="Handback-DW-018">Proceed to the separately authorised DW-007 design on the verified integration containing this return. Ghost Text construction and qualification await Human Approval II and explicit authority.</semanticate:record>
+</semanticate:response>
