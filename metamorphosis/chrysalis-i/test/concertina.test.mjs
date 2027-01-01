@@ -237,6 +237,32 @@ function verifyRowRestoration(refs) {
   assert.equal(scroll.scrollTop, 40);
   assert.equal(reads, 3);
   console.log('Footnotes handoff, two reads, one correction, newer wheel wins');
+  // A physical end clamp before resize delivery may differ from the
+  // integer scrollHeight minus clientHeight. The live Box moved 18
+  // screen pixels at 90% zoom, equivalent to 20 local scroll pixels.
+  Object.defineProperties(scroll, {
+    scrollHeight: { value: 160 },
+    currentCSSZoom: { value: 0.9, configurable: true },
+  });
+  transient.change([refs[0]], readEdge);
+  edge -= 18;
+  scroll.scrollTop = 30.75;
+  resizeActive();
+  assert.ok(Math.abs(scroll.scrollTop - 10.75) < 0.001);
+  settle();
+  assert.equal(reads, 5);
+  // A different position without a clamp is newer input even before
+  // the native scroll event is delivered. No additional read is needed.
+  scroll.scrollTop = 40;
+  transient.change([refs[0]], readEdge);
+  edge -= 9;
+  scroll.scrollTop = 24;
+  resizeActive();
+  assert.equal(scroll.scrollTop, 24);
+  assert.equal(reads, 6);
+  scroll.dispatchEvent(new window.Event('scroll'));
+  settle();
+  console.log('Fractional clamp corrected once, non-clamped position preserved');
   transient.release();
   console.log('H1 A → B → A prefixes 535 and 289, unrelated neighbour retained');
   viewport.close();

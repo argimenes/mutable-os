@@ -536,6 +536,65 @@ async function journey(page, url, cabinet, mode) {
     }
     await scrollByWheel(-16000);
   }
+  // From the end of the Document, scrolling back through Rome must
+  // make progress even when the following Tab Row starts off screen.
+  // A single large step lands inside the natural paragraph. A stream
+  // of smaller steps crosses the boundary under fractional clamping.
+  async function checkRomeScrollProgress() {
+    await scrollByWheel(8000);
+    await scrollByWheel(-1150);
+    const afterLargeStep = await lastText.evaluate((el) => {
+      const pane = el.closest('article');
+      const box = el.closest('section').getBoundingClientRect();
+      const top = pane.getBoundingClientRect().top;
+      return box.bottom > top && box.top < top + pane.clientHeight;
+    });
+    console.log('Rome remains in view after the large return step', afterLargeStep);
+    await scrollByWheel(-8000);
+    // 90% makes the native end offset fractional while clientHeight and
+    // scrollHeight remain integers. Restore the exact inline setting.
+    const prior = await pane.evaluate((el) => {
+      const zoom = el.style.zoom;
+      el.style.zoom = '0.9';
+      return zoom;
+    });
+    try {
+      await settle();
+      await scrollByWheel(8000);
+      const trace = await pane.evaluateHandle((el) => {
+        const tops = [el.scrollTop];
+        let frame;
+        function observe() {
+          if (el.scrollTop !== tops.at(-1)) tops.push(el.scrollTop);
+          frame = requestAnimationFrame(observe);
+        }
+        frame = requestAnimationFrame(observe);
+        return () => {
+          cancelAnimationFrame(frame);
+          return tops;
+        };
+      });
+      // Enough wheel travel to cover the fixture even without compression.
+      for (let i = 0; i < 42; i++) {
+        await page.mouse.wheel(0, -42);
+        await page.waitForTimeout(45);
+      }
+      await settle();
+      const tops = await trace.evaluate((stop) => stop());
+      await trace.dispose();
+      const reversals = tops.filter((top, i) => i && top > tops[i - 1] + 1);
+      console.log('Rome upward wheel, start, end, reversals in CSS px', tops[0], tops.at(-1), reversals);
+      assert.ok(tops[0] > 0);
+      assert.deepEqual(reversals, []);
+      near(tops.at(-1), 0);
+      assert.ok(afterLargeStep);
+      await check(/1 of 4/);
+      assert.equal(await pageTab(4).getAttribute('aria-selected'), 'true');
+    } finally {
+      await pane.evaluate((el, zoom) => { el.style.zoom = zoom; }, prior);
+      await settle();
+    }
+  }
   await pageTab(4).click();
   await check(/1 of 4/);
   assert.equal(await pageTab(4).getAttribute('aria-selected'), 'true');
@@ -544,6 +603,7 @@ async function journey(page, url, cabinet, mode) {
   assert.equal(await first.count(), 0);
   assert.ok(!(await originalWrapper.evaluate((el) => el.isConnected)));
   await checkPageBoundary(4);
+  await checkRomeScrollProgress();
   await button('Next occurrence').click();
   await check(/2 of 4/);
   assert.equal(await pageTab(1).getAttribute('aria-selected'), 'true');
