@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Ghost-Text-Recovery-I-Construction-I-Return" inResponseTo="Ghost-Text-Recovery-I-Construction-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="awaiting-independent-assessment-and-human-approval-iii">
+ <!-- Glossary. ../../ontology/glossary.md#term-qualification denotes the authorised checks.
+      ../../ontology/glossary.md#term-text-gap counts scalars from one Text start at the captured revision.
+      ../../ontology/glossary.md#term-lease denotes one actor's current authority. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="fe7693e4ea615c9640668785de6693a0e2a6bdf8"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="approved-review" branch="review/ghost-text-recovery-i" revision="e780d2f1499c9abc4286a80d2ad231c0009605ac"/>
+ <semanticate:baseline role="approved-amendments" revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa"/>
+ <semanticate:baseline role="tested-executable" revision="e3584bfba49038aab6a6ad4e402af91d4a2af85c"/>
+ <semanticate:baseline role="evidence" revision="e49ec9937842928a79300ec614072272a26e3195"/>
+ <semanticate:artifact role="authority" revision="9f04d3ea14b6f5e32cafa4988daaca17a86259aa" path="metamorphosis/verification/ghost-text-recovery-i/construction.smp"/>
+ <semanticate:artifact role="algorithmica" revision="e49ec9937842928a79300ec614072272a26e3195" path="metamorphosis/verification/ghost-text-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="e49ec9937842928a79300ec614072272a26e3195" path="metamorphosis/verification/ghost-text-recovery-i/presentation.stx"/>
+ <semanticate:artifact role="qualification" revision="e49ec9937842928a79300ec614072272a26e3195" path="metamorphosis/verification/ghost-text-recovery-i/qualification.md"/>
+ <semanticate:artifact role="results" revision="e49ec9937842928a79300ec614072272a26e3195" path="metamorphosis/verification/ghost-text-recovery-i/evidence.md"/>
+ <semanticate:artifact role="native" revision="e3584bfba49038aab6a6ad4e402af91d4a2af85c" path="metamorphosis/chrysalis-i/test/ghost-text.test.mjs"/>
+ <semanticate:artifact role="chrome" revision="e3584bfba49038aab6a6ad4e402af91d4a2af85c" path="metamorphosis/chrysalis-i/qualification/ghost-text/browser.mjs"/>
+ <semanticate:record id="Approved-Design-I-Return">Stock Flint now offers Unwrite, exact marker and entry inspection, Restore copy and confirmed Remove. A–E locate native admission, economics, refusal and replay. GhostTextI identifies the gestures and focus returns. Human Approval II with R1 and R2 preceded implementation. No broader transfer or lifetime law is inferred.</semanticate:record>
+ <semanticate:record id="R1-Return">Independent copies retain an editable origin range whose exact ID may be unavailable. G2 and Chrome witnessed retirement, unavailable attribution, inverse, replay and persistence. No tombstone, archive or live-target requirement.</semanticate:record>
+ <semanticate:record id="R2-Return">G2 detached the second fragment through native removeProperty, restored from it and retired it with historical source edit denied. No new point. A present point uses its actual owner and affinity. Multiple and nested associations remain outside the write profile.</semanticate:record>
+ <semanticate:record id="Explicit-Core-Approval-Return">Private submissions bind the issuing lease and compare the whole detached image with guarded rereads. The fixed-role exception applies only to the identified edge. Splice losses and post-splice arrivals share one native edit. The copy primitive requires receiving edit authority. The existing first-placement witness and ordinary split paths remain separate.</semanticate:record>
+ <semanticate:record id="Focused-Qualification-Return">The baseline lacked Unwrite, rejected mixed truncation with authored seeds and produced A instead of AC on suffix removal. G1–G3 passed. Both named controls passed once without skips. One Chrome journey, TypeScript, production build and refreshed structural validation passed. Evidence records the exact commands, corrections, bounded work and scope limits. No asset relocation or wider provider claim.</semanticate:record>
+ <semanticate:record id="Boundaries-And-Return-Handback">DW-007 remains open. Review only on review/ghost-text-recovery-i. See evidence.md for the fresh disposable River.ink Play specimen, listener, checkout, dependencies, directions and retirement trigger. Preserve the live specimen pending disposition. No change to DW-008 or other deferred work. Integration and main unchanged.</semanticate:record>
+ <semanticate:review-request id="DW-007-Human-Approval-III" status="pending">
+  <semanticate:scope>Independently assess the tested implementation and evidence against approved A–E, GhostTextI, R1 and R2. Does the Human Architect accept this bounded result and separately authorise consolidation and routine retirement?</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
