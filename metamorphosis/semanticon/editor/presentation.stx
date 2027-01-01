@@ -11,7 +11,9 @@
     xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
     id="DocumentEditor" lifetime="EditionOccurrence">
   <stx:declarations>
-    <d:source role="Concertina I Construction I, approved editable union and Document Mention count by nominated Property, awaiting acceptance"
+    <d:source role="Concertina Document scope and independent caret, proposed interaction amendment"
+        href="../../verification/concertina-recovery-i/document-scope.stx#ConcertinaDocumentScope"/>
+    <d:source role="Construction I editable Page, retained presentation and historical Page scope"
         href="../../verification/concertina-recovery-i/presentation.stx#ConcertinaI"/>
     <d:source role="Edition composition and native input binding" href="../../chrysalis-i/extensions/edition.mts"/>
     <d:source role="Document and Text provider registration" href="../../chrysalis-i/extensions/foundation-html.ts"/>

@@ -140,4 +140,15 @@
     <correction authority="../verification/gloss-mode-local-references-i/authorial-agency.smp#Agency"
                 decision="../verification/gloss-mode-local-references-i/authorial-agency.smp#SourceMutation">Preserve the same Gloss use and Segment over nonempty replacement. Detachment requires a distinct act. Pure loss can retire an extent without retiring the independent thought. Preserve actual structural and grant checks.</correction>
   </entry>
+  <entry xml:id="MI-011" recorded="2027-01-01" tags="semantic-narrowing contextual-transference"
+         concept="../ontology/glossary.md#concept-document">
+    <belief>Concertina needs a previously focused Text on a supported Page before it can show a selected Entity’s references.</belief>
+    <commentary>Construction I located its one Page through the last focused editing surface. When no such Page was available, the Window could show live Document rows but reported no navigable locations. The browser journey supplied focus before launch. A reference on a different Page has an exact native location regardless of the editing position.
+      <source locator="../verification/concertina-recovery-i/document-scope.smp#AuthorialPlay"/>
+      <source locator="../verification/concertina-recovery-i/document-scope.alg.md"/>
+      <source locator="https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/extensions/edition-concertina.mjs#L37-L56"/>
+    </commentary>
+    <correction authority="../verification/concertina-recovery-i/document-scope.smp#ApprovalI"
+                decision="../verification/concertina-recovery-i/document-scope.smp#Behaviour">Use the invoking Document for reference scope. Present selected references immediately and traverse matching Pages in Document order independently of the caret.</correction>
+  </entry>
 </misunderstandings>

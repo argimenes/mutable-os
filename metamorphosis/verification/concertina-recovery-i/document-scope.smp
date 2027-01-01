@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Concertina-Recovery-I-Document-Scope" inResponseTo="Concertina-Recovery-I-Construction-I-Return"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="human-approval-i-amendment">
+ <!-- Glossary. ../../ontology/glossary.md#concept-document identifies the logical owner.
+      ../../ontology/glossary.md#term-occurrence denotes one mounted Edition. -->
+ <semanticate:baseline role="tested-executable" branch="review/concertina-recovery-i" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22"/>
+ <semanticate:baseline role="prior-return" branch="review/concertina-recovery-i" revision="eff62c573ee4428cecde69aacd60a9a12fb323ed"/>
+ <semanticate:record id="AuthorialPlay"><![CDATA[Human Architect
+I followed your instructions for the authorial play and encountered the following:
+
+- toggling Concertina had no visible effect on the Document, whether Michelangelo or Andrea
+- I did not see a Next Occurrence link or button appear.
+
+Reported status
+“Ordinary view · Choose text on a supported Page”
+
+Human Architect
+When I followed your latest instructions exactly I was able to confirm that the features added do work. However, don't you think it's a bug that the user has to click in a particular spot inside a Document before the Concertina function works in the Entity List. The fact is that the Entities are shown in the Entity List which suggests there is obviously no issue retrieving the Entities themselves.]]></semanticate:record>
+ <semanticate:interpretation id="Behaviour"><![CDATA[I recommend the following behaviour:
+
+- Opening Entity List establishes the Document as the reference scope.
+- Toggling Concertina immediately presents the selected references.
+- If multiple Pages contain matches, navigation traverses them in Document order.
+- The caret remains independent of Concertina throughout.]]></semanticate:interpretation>
+ <semanticate:authority id="ApprovalI"><![CDATA[Human Architect
+["I recommend the following behaviour"]\: Approved.]]></semanticate:authority>
+ <semanticate:record id="Investigation"><![CDATA[Human Architect
+In your investigation explain why a caret is required for accessing parts of the Document.]]></semanticate:record>
+ <semanticate:acknowledgement id="Scope">Confirmed for the Document Entity List. The prior Page prerequisite and same-Page navigation limit are superseded. This decision leaves implementation design, qualification authorisation and acceptance open.</semanticate:acknowledgement>
+ <semanticate:assessment id="Access" inResponseTo="Behaviour" disposition="change-needed">
+  <semanticate:obligation>Identify and present a live reference without consulting a prior editing position.</semanticate:obligation>
+  <semanticate:basis>Native ownership and Segment reads work before Text focus. Construction I derives its presentation root from the last focused surface. A Document can have live, presentable references even when that surface is absent or outside a Page. The approved correction separates those decisions.</semanticate:basis>
+  <semanticate:bind ref="assertion:MentionProjectionConsumerIndependence"/>
+ </semanticate:assessment>
+</semanticate:response>

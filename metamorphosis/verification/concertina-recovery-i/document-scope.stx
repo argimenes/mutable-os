@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. ../../ontology/glossary.md#concept-document supplies logical scope.
+     ../../ontology/glossary.md#term-occurrence denotes one mounted Edition.
+     ../../ontology/glossary.md#term-segment identifies one annotation extent. -->
+<d:composition xmlns:stx="urn:mutable:semantex:1"
+ xmlns:d="urn:mutable:semantex:design-candidate:concertina"
+ id="ConcertinaDocumentScope" status="Document scope approved, proposed interaction revision"
+ lifetime="one Window borrow from the invoking Edition">
+ <stx:declarations>
+  <d:source role="Human Approval I" href="document-scope.smp#Behaviour"/>
+  <d:source role="Proposed A–E changes" href="document-scope.alg.md"/>
+  <d:source role="Retain row sorting, inspection, count, bands, editing and Full view"
+     href="presentation.stx#ConcertinaI"/>
+  <d:source role="Editor" href="../../semanticon/editor/presentation.stx#DocumentEditor"/>
+ </stx:declarations>
+ <stx:presentation>
+  <d:Instrument key="mutable/entity-list@1" title="Entity List" entry="Flint toolbar"
+    scope="the invoking Document, before any Text focus" persistent="false">
+   <d:Group label="Concertina in this Document" layout="wrap above the scrolling Entity rows">
+    <stx:when test="session.hasSelections">
+     <d:Button label="Full view" operation="clearAll" enabled="even during transfer or without locations"/>
+    </stx:when>
+    <stx:when test="session.hasDocumentLocations">
+     <d:Button label="Previous occurrence" operation="stepBack" disabled="first Document location"/>
+     <d:Button label="Next occurrence" operation="stepForward" disabled="last Document location"/>
+    </stx:when>
+    <d:Status live="polite" stx:bind-value="session.message"
+      ready="{entity} · {ordinal} of {total} in Document · {destination}"
+      destination="current Page or ordinary passage" folded="{foldCount} folded on this Page"
+      pending="Showing occurrence {ordinal} of {total}…" unsupported="{count} outside supported content"
+      empty="No supported locations in this Document" none="No Entities selected"
+      unavailable="This passage could not be shown" inputConflict="Finish editing this Tab before switching"
+      away="Full passage view · navigation continues from {ordinal} of {total}"
+      lost="Document source unavailable"/>
+   </d:Group>
+   <d:List label="Entities in this Document" order="list.sort">
+    <stx:each source="list.entities" as="row" key="row.referent">
+     <d:Row>
+      <d:Label stx:bind-value="row.nameOrIdentifier"/>
+      <d:Count label="Mentions in Document" stx:bind-value="row.propertyCount" unit="live nominated Properties"/>
+      <d:Button label="Concertina" operation="toggleRow" stx:bind-pressed="row.selected"
+        accessibleName="Toggle occurrences of {identifier} in this Document"
+        eligibility="every listed row" effect="present the selected union immediately in Document order"/>
+     </d:Row>
+    </stx:each>
+   </d:List>
+  </d:Instrument>
+  <d:Edition target="invoking pane only">
+   <stx:when test="session.hasTargetPage">
+    <d:Page source="current reference's Page" projection="reuse ConcertinaI branches, cues and native bands for this Page"/>
+   </stx:when>
+   <stx:when test="session.hasOrdinaryTarget">
+    <d:Text source="original Text outside a Page" presentation="ordinary flow with native range preview or point report"/>
+   </stx:when>
+  </d:Edition>
+ </stx:presentation>
+ <d:interaction name="Union" first="first supported Document location in authored order"
+    changes="preserve surviving identity, else successor or final predecessor"
+    movement="step across Page boundaries both ways without wrapping or focusing Text"
+    departure="ordinary author movement releases local projection, retaining checks and reader position"
+    transfer="replace the one Page projection, keep Window and controls, preserve the editor selection"/>
+ <d:interaction name="Edit" preserve="ConcertinaI first-click editing, native caret, input protection and history"/>
+ <d:interaction name="Restore" preserve="ConcertinaI R1 natural geometry and Escape behaviour"
+    clear="Full view cancels movement and clears choices, leaving the Window open"/>
+</d:composition>
