@@ -1,0 +1,20 @@
+(node:65873) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 366.3125, 32.296875, 710.53125, 1312.328125 ] native marks 12
+Cold Open, Text focuses 0 generated labels [ 'Page 1', 'Page 2', 'Page 3', 'Page 4' ]
+Compressed [ 174.59375, 32.296875, 151, 520.234375 ]
+Independent edges, restored natural 710.53125 after closing lower 252
+Page 4 wheel, start, end, min, max in CSS px 32 16.453125 -15.125 -15.546875 16.453125
+Page 4 wheel, start, end, min, max in CSS px 24 -15.125 -39.125 -39.125 -15.125
+Page 4 wheel, start, end, min, max in CSS px -24 -39.125 -15.125 -39.125 -15.125
+Page 4 wheel, start, end, min, max in CSS px -32 -15.125 16.453125 -15.125 16.875
+Rome remains in view after the large return step true
+Rome upward wheel, start, end, reversals in CSS px 1628.888916015625 0 []
+Manual Rome 1/4, Next 2/4 on first Page, no native focus
+Page 1 wheel, start, end, min, max in CSS px 32 15.65625 -16.25 -16.34375 15.65625
+Page 1 wheel, start, end, min, max in CSS px 24 -16.25 -40.25 -40.25 -16.25
+Page 1 wheel, start, end, min, max in CSS px -24 -40.25 -16.25 -40.25 -16.25
+Page 1 wheel, start, end, min, max in CSS px -32 -16.25 15.65625 -16.25 15.75
+Omission, edges, retirement, wrap and peer verified
+PASS selection
