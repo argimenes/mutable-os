@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Ghost-Text-Recovery-I-Design-I-Return"
+ inResponseTo="DW-018-Approval-III-and-Ghost-Text-Recovery-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="awaiting-human-approval-ii-and-qualification-authorisation" date="2027-01-01">
+ <!-- Glossary. ../../ontology/glossary.md#term-text-gap counts scalars from one Text start at capture.
+      ../../ontology/glossary.md#term-grant identifies an authorised action family.
+      ../../ontology/glossary.md#term-qualification denotes scoped checks and their evidence. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="fe7693e4ea615c9640668785de6693a0e2a6bdf8"/>
+ <semanticate:baseline role="proposed-design" branch="review/ghost-text-recovery-i" revision="bd9927961d6156bf72de87397b99ccfd66cdb324"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:artifact role="authority" revision="1a6c47bcb1bd592b02533d69dab7f740d33e498e" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp"/>
+ <semanticate:artifact role="dw-018-consolidation-return" revision="fe7693e4ea615c9640668785de6693a0e2a6bdf8" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/consolidation-return.smp"/>
+ <semanticate:artifact role="algorithmica" revision="bd9927961d6156bf72de87397b99ccfd66cdb324" path="metamorphosis/verification/ghost-text-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="bd9927961d6156bf72de87397b99ccfd66cdb324" path="metamorphosis/verification/ghost-text-recovery-i/presentation.stx"/>
+ <semanticate:artifact role="qualification-proposal" revision="bd9927961d6156bf72de87397b99ccfd66cdb324" path="metamorphosis/verification/ghost-text-recovery-i/qualification.md"/>
+ <semanticate:assessment id="Ghost-Text-Recovery-I-Return" inResponseTo="Ghost-Text-Recovery-I" disposition="change-needed">
+  <semanticate:obligation>Retain an exact selected passage, inspect it, restore an attributed copy and remove one eligible fragment, with one reversible owner edit per mutation.</semanticate:obligation>
+  <semanticate:basis>Vincent preserves the point, fragment and origin. Current joint placement does not stage the interior cut. Truncating A🌱BC at 1 loses C and excludes authored seeds. Existing fixed group membership prevents append or detach. A–E identify the added effects and refusal boundaries on the published integration. This is source evidence only.</semanticate:basis>
+  <semanticate:bind ref="assertion:VincentGhostRetention"/>
+ </semanticate:assessment>
+ <semanticate:record id="Ghost-Design-I-Return"><![CDATA[
+Human Approval I received. Proposed choices are a single principal Text and complete local Bold and Italic, no clipping, a before point, a new or sole existing root group, current source association, same-Document copy and one passage-level ink/restored-from@1 range. Decline Remove while a restored range or other dependency survives. Otherwise remove precisely the original point and fragment, retaining the group. Preserve incompatible historical records for inspection. No tombstones, migration or cross-Document survey.
+ ]]></semanticate:record>
+ <semanticate:record id="Core-Authority-Request"><![CDATA[
+Request E explicitly. Limit fixed-role admission to the verified child and issuer. Combine splice, membership and semantic changes under the existing writer. Add one protected copy edit preparation and Ink range type. Unwrite requires root structure and seed edit plus source edit, Restore requires receiving Text edit, Remove requires root structure and point-source edit. Preserve semantic provider and final participant checks. No general-purpose SDK transaction or extra persistence.
+ ]]></semanticate:record>
+ <semanticate:record id="Ghost-Focused-Qualification-Proposal-Return">Request exactly qualification.md A–C. One baseline and candidate native group including real final denial and issuer refusal, one disposable stock Chrome journey, two existing controls with one declaration each, TypeScript, production build and structural validation. No construction, specimen or qualification yet.</semanticate:record>
+ <semanticate:record id="Handback-Return">The prior reciprocal return records DW-018 acceptance, publication, runtime comparison, driver limitations and retirement. This lineage adds design only. DW-007 remains open through its own Human Approval III. DW-008 and all other dispositions stand. After authority, return pinned executable, evidence, one fresh play specimen and reciprocal assessment request.</semanticate:record>
+ <semanticate:review-request id="DW-007-Human-Approval-II" status="pending">
+  <semanticate:scope>Does the Human Architect grant Human Approval II to Design I A–E and GhostTextI at bd9927961d6156bf72de87397b99ccfd66cdb324, explicitly approve the proposed policy choices, Core, command, authority and Ink type changes, and authorise construction and exactly qualification.md A–C?</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
