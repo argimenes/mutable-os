@@ -2,48 +2,70 @@
 
 [Design decisions D1–D4](design.md) · [Non-mutation and ownership](commission.smp#M3) · [ConcertinaI](presentation.stx#ConcertinaI) · [Witnesses](qualification.md)
 
-The [Document Editor](../../semanticon/editor/presentation.stx#DocumentEditor) owns one temporary presentation per Edition occurrence. Scry owns its query. M1–M3 govern the outcome. Names below describe proposed extension operations unless linked to existing code.
+The [Document Editor](../../semanticon/editor/presentation.stx#DocumentEditor) owns one temporary presentation per Edition occurrence. The [amendment](design-revision-i.smp#M1) replaces Design I’s Scry producer. Operations below are proposed unless linked to existing code.
 
-## A · Borrow one exact result
+## A · Borrow one live Entity focus
 
-[Capture](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-context.mts#L284-L305) retains the invoking Text surface, revision and directed selection even when the query receives focus. [Lookup](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/application/input.ts#L267-L313) publishes a structured clone and the provider's cancellation signal. Object identity across that clone would fail. [Source evidence](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-context.mts#L319-L331) may be absent at a caret.
+[Installed port](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-ports.mts#L26-L33) · [scoped borrow](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-context.mts#L577-L628) · [projection](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-mentions.mjs#L155-L224) · [identity](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/media/knowledge-reference.mjs#L30-L58) · [owner subscription](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/sdk/editing.ts#L239-L248)
 
 ~~~algorithmica
-Edition → publish existing passage-selection@1 through editionCapabilities
-  propose optional PassageCapture.concertina = { captureKey, open(batch, report) }
-  attach only when the private Edition presenter can own the invoking pane
-  participating Edition with an unsupported layout → explain scope on invocation
-  captureKey = fresh opaque identity local to this capture, including a caret
-  open → refusal or { step(−1 | +1), close(), signal }
-  report → phase, current ordinal, eligible total, excluded count, reason
-  private closure holds Edition occurrence O, source Text S, Document owner and epoch,
-    revision r, surface lifetime and capture lifetime. Never export a lease, DOM or writer.
-  absent on non-participating publishers → retain existing instrument unchanged
+Flint → discover Entity List, launch a nonpersistent Window for this publication
+  require editionPorts.mentions, read it once. Tie work to Window and sourceSignal.
+  immediately borrow optional MentionSource.concertina(signal, report) → reader or refusal
+    Edition binds private occurrence O, owner, epoch, publishing generation, borrower
+    pin the actual last focused native Text S and its directed scalar gaps before async work
+    reject fallback first surface, borrowed placement, ambiguity, composition, drag,
+      missing or cross-Block selection. Verify selected pane and mounted Page path in B.
+    retain invocation revision r and surface lifetime. No lease, DOM or writer crosses.
+    reader = { offer(key), activate(offer), step(−1 | +1), full(), returnToText(), signal }
+    report = phase, active row token, ordinal, eligible and excluded counts, reason
+    absent or refused → list remains usable. Explain why focus is unavailable.
 
-Scry → on each new search first clear the prior Concertina offer and release its session
-  keep existing lookup, choices, selected passages and linking independent
-  on successful current literal publication only, outside candidate mode
-    bind delivered tuples to this captureKey and this live result signal Q
-    keep one reference to the published data in this mount, no second search
-    batch = (captureKey, Q, read-only Block-local intervals from that publication)
-    pair the key before lookup and Q on delivery. Never retag an old result.
-    the ordinal is display only. Keep no result or callback across capture renewal.
-  pending, empty, failed, replaced, @, / or candidate lookup → no usable offer
-  explicit Concertina press → call open once for that exact offer
-  never derive a batch from selected wording, result labels, saved rows or ordinal
+Window → acquire existing graphRead when available, never request reconciliation
+  ask the Knowledge reader for referenceCabinet. Use one MentionSource.observe demand
+    pass its Cabinet on success. On conflict or unavailability observe in established
+    publisher scope without the conflicting reader. Never reinterpret a lexical key.
+  initialise from groups. Subsequently reconcile only changed keys, including rekey.
+  for key → Map<Property ID, Segment IDs> in current groups
+    show decoded identifier and Document Segment count = sum of array lengths
+    batch name reads as in LER. Accept only exact target, current reader, row and request.
+    refresh affected names on observed Entity changes. Late responses cannot change focus.
+    unresolved, missing, retired or foreign record → identifier and status
+    existing qualified Entity key → eligible even without a name
+    unqualified, unknown or invalid target → inspection only. Never merge by label.
+    hover or keyboard inspection → emphasise with this borrower's symbol, clear on exit
+    bind each explicit button to activate(offer) with this row’s reader.offer(key)
+  removal → revoke offer, clear own emphasis and discard pending label
+  Window close or source withdrawal → abort reader, list demand and owned effects
 
-open → check captureKey by identity, Q, borrower, installation, current source publication,
-       live lease, epoch, r, O, connected invoking S and continued pane selection
-  require supported principal source, no composition or ongoing native drag,
-    no cross-Block selection or competing reading session
-  input focus may be in Scry. Never require a still-focused editable DOM selection.
-  attach lifetime and revision guards before deferred work. Repeat on each continuation.
-  stale or unavailable → withdraw, report and leave full reading intact
-  ready → claim only O's slot. On refusal or failure release only this attempt.
-    A late close checks session identity before clearing that slot.
+Edition → mint opaque offer for present qualified group only, under this reader
+  bind privately to O, borrower, key, current group and generation. In this borrow's
+    observe wrapper revoke affected offers BEFORE forwarding changed keys to the list.
+    End active focus if affected, even on in-place change or same-key replacement.
+    No eager projection before Cabinet resolution, second index or per-row observer.
+  observation loss → revoke its offers and release. Guard late claims and labels.
+  subscribeOwner('revision') and lifetime guards → invalidate reader and release
+    even if an offset rebase leaves membership identical. Keep ordinary live list demand
+    while source survives. Require fresh invocation after revision or Page departure.
+  activate(offer) → reject foreign, revoked or expired offer before touching O's active slot
+    require live borrower, publisher, epoch and r, original S and bookmark,
+      selected pane and current Page, no drag or composition. Permit Window focus.
+    same active offer → Full view. Competing borrower on O → refuse.
+    different valid offer of this reader → end old generation before new effects,
+      carry forward original ordinary offset and invocation. Cancel old return work.
+    read only this exact group from current projection
+    for each (property P, segment H) in group
+      hit = lease.semantics.segment(H)
+      require hit.header.id = P, hit.segment.id = H, ordinary nominated Entity type,
+        entityReferenceKey(current property value, projection.cabinet) = selected key
+      missing, changed or inconsistent → reject activation and restore ordinary view
+      point → count excluded. For range supply Block, start, end and identity (P,H)
+    call private Editor B with identified intervals and fresh generation G
+    recheck before claim, each deferred effect, step, report and partial cleanup
+    only current G may clear its slot. Empty or failed replacement leaves Full view.
 ~~~
 
-The producer establishes literal truth. The Editor admits bounded presentation of current ranges only. This carries no power to prove a quotation or perform an edit. The optional method extends [the existing Edition port](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-ports.mts#L134-L160) under [its scoped borrow](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-context.mts#L578-L630). Its state must live outside the per-borrow copy. No new global service.
+[Rows](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-context.mts#L145-L173) read excerpts and can walk the logical Document for ordering. They omit anchors. Use [native handles](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-mentions.mjs#L30-L82) directly. Never call rows, navigate, literal lookup or saved-source discovery to derive or step. [LER’s reader fallback](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/mutable/ler.mjs#L380-L399) and [independent emphasis](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/mutable/ler.mjs#L238-L248) remain separate. A owns referent policy. B–E require only current identified ranges and cancellation.
 
 ## B · Derive the surviving Page
 
@@ -54,9 +76,9 @@ scope(O,S) → ascend lease.parent on content edges from core/text through simpl
   require nearest ink/page, itself a Document content child or under the selected
     Tab of a root Tab row. Verify every live owner and actual mounted path.
   direct Document Text, no Page, hidden Tab, secondary role, peer ambiguity → unavailable
-  never select the first search hit as scope or infer a Page from screen coordinates
+  never select the first reference as scope or infer a Page from screen coordinates
 
-derive(Page,batch) → one ordered walk from Page.content, never from Document root
+derive(Page,identified intervals) → one ordered walk from Page.content, never from Document root
   retain Page shell, ancestors and other Page roles unchanged
   enter only simple Container.content in authored order and ordinary core/text leaves
   other shapes → opaque visible boundary, keep enclosing path, do not descend
@@ -65,9 +87,11 @@ derive(Page,batch) → one ordered walk from Page.content, never from Document r
   group candidate intervals by Block, discard and count outside or opaque results
   for each participating leaf in authored order
     require current owner, exact Text and path, integer 0 ≤ start < end ≤ editor.length
-    malformed in-scope interval or stale batch → reject whole request
-    key = (O, epoch, r, Q, Block, start, end)
-    coalesce identical keys only, sort by start then end, preserve distinct equal wording
+    malformed in-scope interval or stale generation → reject whole request
+    key = (O, epoch, r, G, P, H). Retain (Block, start, end) as that key's anchor.
+    collapse only a repeated identical identity with identical anchor, reject conflicts
+    sort by start, end, then P and H as stable local ties at r
+    distinct keys sharing one band, wording or exact range each get an ordinal
     keep the leaf and its ancestors when any key survives
   no eligible keys → report empty scope, install nothing
   reduce bottom up, mark a subtree foldable only if all its contents are eligible
@@ -116,10 +140,55 @@ paint → recheck live generation, commit only changed folds, clips, cues and ac
   invalidate on native font, wrap, resize, scale or projection changes
     release stale crop, coalesce changed demands in the shared frame, compare geometry
     ignore self-produced height-only notifications that leave inner layout unchanged
-  allow ordinary viewport row measurement. Never change virtual children or gap spacers.
+  let the viewport measure under R1 below. Never edit virtual children or gap spacers.
 ~~~
 
-Two lines adapt the historical visual target to the reader's typography. This is a provisional choice. The [native section](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/text-view.ts#L272-L287) and [annotation container](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/text-view.ts#L403-L424) are different elements. A fold cue must occupy its own non-editable presentation space without impersonating a registered child or changing reconciliation order. Prefer a generated label on the surviving presentation boundary with the count also announced in Scry. Hidden wrappers leave focus and accessibility traversal together.
+Two lines adapt the historical visual target to the reader's typography. This is a provisional choice. The [native section](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/text-view.ts#L272-L287) and [annotation container](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/text-view.ts#L403-L424) are different elements. A fold cue must occupy its own non-editable presentation space without impersonating a registered child or changing reconciliation order. Prefer a generated label on the surviving presentation boundary with the count also announced in the Entity List. Hidden wrappers leave focus and accessibility traversal together.
+
+### R1 · Preserve one root row’s ordinary extent
+
+[Current cache and measurements](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/block-viewport.ts#L137-L165) · [gaps](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/block-viewport.ts#L213-L272) · [retirement](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/block-viewport.ts#L280-L291) · [Measure and Layout](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/block-viewport.ts#L336-L400) · [topology and pin](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/block-viewport.ts#L419-L451)
+
+**Proposed shared HTML change, separate approval required.** Add one scoped operation `BlockViewport.beginTransientExtent(rootChild, onLoss)` returning refusal or an idempotent release. The viewport owns the single temporary record. No API to supply heights, change children or claim input pins.
+
+~~~algorithmica
+before first fold → resolve exact mounted root child K of O (Page or containing Tab row)
+  require active viewport, current wrapper W and free slot. Otherwise leave Full view.
+  first obtain a positive ordinary measurement for W in current flow. If pending,
+    keep Full view until normal Measure accepts it, rechecking the request before paint.
+  retain (K,W,token,onLoss). Keep heights[K] as last ordinary estimate.
+  invalidate prior reading, obsolete Layout offers and pending sample for K
+  bump geometryRevision and schedule demand. Preserve unrelated samples and pins.
+  on every transition invalidate queued Layout by token as well as geometryRevision
+    so an earlier Layout cannot reinstate a superseded reading anchor.
+
+during projection → normal ResizeObserver and Measure, same positive border-box units
+  bind pending sample to W and token. Only current token and wrapper may apply.
+  use temporary height for extents.measure(index(K), height) and current demand
+  never publish it to heights. Keep row in normal flow, normal visibility and demand.
+  switch Entity in place → retain this row claim across replacement, change G,
+    discard superseded pending sample and remeasure. Failure releases the claim.
+
+release → revoke token once, remove projection before next ordinary observation
+  discard K's pending sample and temporary height. Invalidate old reading and Layout.
+  if K still belongs to this role → restore just its prefix contribution from
+    heights[K] or existing estimatedHeight. This is provisional, never proof of fit.
+  W still mounted → restart observation of W after clearing styles, schedule demand
+    accept only fresh positive in-flow border-box sample for this ordinary mount
+    through normal Measure → heights and prefix correction, even if size repeats
+    hidden or zero-sized → wait for ordinary observation. Never install zero.
+  W gone → ordinary estimate until normal remount and fresh measurement
+
+loss → before excluding K from wanted, revoke and notify Edition synchronously
+  restore contribution before placeGap computes an absent run. Reconcile demand again.
+  before setChildren rebuild, retirement or close → same invalidation, no re-entry
+    drop removed keys normally. Closed viewport schedules nothing.
+  reject late deliveries by wrapper and token. End observation at each boundary
+    with unobserve, then observe surviving W afresh. Do not reuse queued samples.
+  no callback may reapply a crop, overwrite a new mount or restore departed input
+~~~
+
+Ordinary scroll return uses current in-flow limits after cleanup in E. A cached height cannot certify those limits. The input bookmark may keep a departed Page resident, so visibility loss also ends the session independently of retirement. A nonvirtual host needs only ordinary reflow.
 
 ## D · Navigate without changing the selection
 
@@ -139,54 +208,72 @@ step(direction) → require current session, choose predecessor or successor in 
 reveal → Full view releases all folds and crops in one action
 ~~~
 
-Use [TextSurface.preview](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/text-view.ts#L502-L527) with its own cleanup, the native facility used by [Scry](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-context.mts#L421-L445). No parallel highlight renderer. Retain Scry's ordinary selected set, suppress only its own competing preview while active, then resume it only if still valid. Navigation does not issue a saved-source request, select passages for Link or change the caret.
+Use [TextSurface.preview](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/text-view.ts#L502-L527) with independent cleanup. Preserve ordinary hover emphasis. Movement changes only the active preview and reading position. Coincident anchors advance the ordinal even if the geometry stays unchanged.
 
 ## E · Restore and withdraw
 
 ~~~algorithmica
-explicit Full view or toggle off → release, preserve Scry focus and unchanged query
-  restore the ordinary reading offset, subject to live layout bounds
-first Escape in Concertina outside IME → same release. Subsequent Escape → stock Scry
-  restore directed selection only through the surviving original capture at r
-press on a compressed passage → consume this reading gesture, restore Full view
-  before any caret placement, announce readiness. Next gesture uses native hit testing.
-keyboard return to source, edit command, selection action or external navigation
-  release before native targeting. Never deliver an edit to a hidden old selection.
-  guard entry at the owning pane and ordinary Flint invocation routes. A change
-    of Scry control focus alone is not departure. Preserve normal composition starts.
-  if a target cannot be proved after release, require fresh targeting
-  leave ordinary Save, Undo/Redo, unrelated commands and peer authority intact
-new query or Scry action, source or instrument withdrawal, Tab switch, Page departure,
-  occurrence loss, owner revision, mount loss or lost visibility → release immediately
-  preserve incoming focus and navigation. No stale selection or scroll replay.
-  ordinary independent edit → no recomputation. New results require fresh capture.
-release once → mark ended before callbacks, cancel queued work and listeners, remove
-  owned preview, demands and cue contributions, restore owned style and scroll changes
-  only on surviving original hosts, leave other owners untouched. Clear pane slot.
-  same path on partial failure, no delayed reopening after Undo or remount
-  cancel any queued offset or focus return on intervening input, withdrawal or revision
+Full view, same-row toggle or first Escape outside IME → release to that row's button
+  preserve Window inspection. Next Escape dismisses the Window.
+fresh activation during pending return → cancel old return, inherit ordinary offset
+Return to text → release, then restore original S via S.restore(anchor,head,true)
+  only at unchanged owner, epoch, r, invocation, pane, mount and directed bookmark
+  missing eligibility → remain in Full view and request a fresh target
+Window close → release, honour host dismissal. Never force focus on withdrawal.
+
+first primary press within compressed reading Text → intercept locally before selection
+  cancel native targeting and consume that pointer sequence including its click
+  clear the guard on completion, cancellation or a new independent press
+  release to Full view and announce “Click again to place the caret”
+  never replay coordinates, move a caret or send writer input from that gesture
+  fresh click → normal hit testing against restored Text. Cancel deferred returns first.
+  next keystroke and Undo → ordinary input and history for that exact Text
+
+keyboard entry into source, edit command, external selection or navigation
+  release before native targeting. Never deliver an edit to a hidden selection.
+  preserve composition, Save, Undo/Redo, ordinary peer input and incoming focus
+  invalidate original bookmark on new targeting. Require fresh invocation for focus.
+  if the target cannot be proved require fresh targeting. No change to permissions.
+Page leaves pane completely, Tab or pane change, loss of mount, owner revision,
+  affected membership change, borrower or installation loss → immediate withdrawal
+  partial scroll overlap retains scope. Never follow a new Page or rerun derivation.
+  preserve destination scroll and focus on departure. Never revive via Undo or remount.
+
+release once → mark G ended first, cancel its frames, demands, preview and listeners
+  remove only owned cues and styles, restore clip offsets on original surviving hosts
+  release R1 unless transferring same-row ownership. Clear only this session's slot.
+  on voluntary return within surviving scope → after natural reflow measure live pane
+    bounds in Measure, restore original ordinary scrollTop clamped in Layout
+    require same release token, scope, r, live visible row and no intervening input
+    cancel pending scroll and focus on replacement, withdrawal, navigation or new input
+  use identical cleanup on partial installation failure. No automatic resumption.
 ~~~
 
-Flint must withdraw before ordinary selection/input routing, including programmatic reveal and [pane selection](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/mutable/providers/flint-panes.mts#L44-L55). Offer a keyboard **Return to text** that releases then uses [capture.restore](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-context.mts#L446-L456) only while eligible. Keep composition undisturbed. Avoid global input interception or changing Document edit permissions. Use the existing pane scroller and visibility of the mounted Page. Partial scroll overlap keeps the session. Complete departure or explicit navigation out of scope ends it without choosing a successor. [Workspace capture](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts#L468-L475) must use the ordinary pre-compression offset during the session, including deferred restoration. No Concertina field, automatic Save, index request, dirty transition or history unit.
+Flint withdraws before [pane selection](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/mutable/providers/flint-panes.mts#L44-L55) or programmatic reveal. Use [the actual focused surface](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition.mts#L454-L460) and [directed selection](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/text-view.ts#L131-L144). [Workspace capture](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts#L468-L475) reads the ordinary pre-compression offset during projection and pending restoration. Respect subsequent deliberate navigation. No Concertina field, automatic Save, index request, dirty transition or history unit.
 
 ## Work and residency
 
 ~~~algorithmica
-existing literal lookup → one logical Document traversal per normal Scry literal request
-  including full participating Text reads. Do not invoke find again on toggle or step.
-activation → O(results + eligible Page branches + Σ local hit sorts), one Page walk
-  one demand per matched Text, one current preview. Store paths by parent, not copies.
-  use a weak host association at eligible mount or release only. No resident match index.
+Window → share existing demand. First observer may enumerate logical Text, parents and
+  reference headers. Last demand releases observers. Native topology changes retain
+  their existing reconciliation. No additional index or Document copy.
+  initialise rows from groups once, update counts for affected groups only
+  existing Cabinet scope and batched name reads on demand. No per-step transport.
+activation or switch → O(chosen Segments + eligible Page branches + Σ local hit sorts)
+  one Page walk, one demand per matched Text, one active preview, paths by parent
+  weak host association at mount and release. No resident match index.
 step → constant neighbour lookup, one destination demand and affected layout only
-scroll → native movement, no match derivation. Layout → invalidated measurements only
-idle → no Concertina query, geometry, revision subscription or typing work
+scroll → native demand, no match derivation. Layout → invalidated measurements only
+R1 → one extra temporary row record, logarithmic extent updates in existing directory
+idle without reader → no Concertina geometry, revision subscription or typing work
 live edit → one invalidation, release proportional to installed effects once
   no repeated Page derivation, whole-Document snapshot or Cabinet walk
-transport, durable projection, writer effects → zero additional
+  no name lookup or inventory refresh from offset rebasing or unrelated typing
+transport for folding, durable projection, writer effects → zero additional
 ~~~
 
-The [existing literal search](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-context.mts#L391-L409) can already be expensive. This proposal adds no search pass and makes no performance claim about that existing work. Full comparisons belong to qualification boundaries only.
+[Existing demand costs](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/edition-mentions.mjs#L98-L183) include first observation and structural change. Full comparisons belong to qualification boundaries only.
 
 ## Glossary
 
-[Occurrence](../../ontology/glossary.md#term-occurrence) means a single mounted Edition or Text. [Revision](../../ontology/glossary.md#term-revision) is the captured owner's version. [Gaps](../../ontology/glossary.md#term-text-gap) are Unicode scalar boundaries from that Block's start, end exclusive. A [fragment](../../ontology/glossary.md#term-fragment) is one measured physical range box. [IME](../../ontology/glossary.md#term-ime) owns provisional composition until commitment or cancellation.
+[Property](../../ontology/glossary.md#term-property) is the native annotation. A [Segment](../../ontology/glossary.md#term-segment) is one identified extent. [Occurrence](../../ontology/glossary.md#term-occurrence) means a single mounted Edition or Text. [Revision](../../ontology/glossary.md#term-revision) is the captured owner's version. [Gaps](../../ontology/glossary.md#term-text-gap) are Unicode scalar boundaries from that Block's start, end exclusive. A [fragment](../../ontology/glossary.md#term-fragment) is one measured physical range box. [IME](../../ontology/glossary.md#term-ime) owns provisional composition until commitment or cancellation.
