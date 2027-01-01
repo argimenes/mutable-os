@@ -1,0 +1,50 @@
+(node:57916) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:57917) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Standalone selectors at cold Open [ 'Page 1', 'Page 2', 'Page 3', 'Page 4' ]
+# Native membership [ [ 4, 4 ], [ 5, 6 ], [ 1, 1 ], [ 1, 1 ] ]
+# Cold outside-only 1 of 1 · positioning… · Page compressed
+# A 1 of 6 · positioning… · Page compressed folds true false true
+# Rebase and removal: zero extra root/Page walks or unrelated synchronous peer reads, changed rows 1
+# L1–L3, grid, Note, deferred Tab and resident Gloss passed
+# H1 A → B → A prefixes 535 and 289, unrelated neighbour retained
+# R1 ordinary 300, transient 67, restored 420, provisional 44, neighbour 202. Stale deliveries rejected.
+# Subtest: live union, editable Page and lossless withdrawal
+not ok 1 - live union, editable Page and lossless withdrawal
+  ---
+  duration_ms: 827.058334
+  location: '/Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/test/concertina.test.mjs:202:1'
+  failureType: 'testCodeFailure'
+  error: 'Unknown command: core/move@1'
+  code: 'unsupported'
+  stack: |-
+    refusal (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/application/commands.mts:187:24)
+    Object.dispatch (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/application/commands.mts:355:15)
+    Object.moveChild (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/application/lease.mts:659:18)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/test/concertina.test.mjs:459:5)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# Subtest: test/concertina.test.mjs
+not ok 1 - test/concertina.test.mjs
+  ---
+  duration_ms: 2798.164125
+  location: '/Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/test/concertina.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2810.634167

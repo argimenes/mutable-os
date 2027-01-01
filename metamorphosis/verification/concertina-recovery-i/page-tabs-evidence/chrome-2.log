@@ -1,0 +1,30 @@
+(node:58134) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 366.3125, 32.296875, 710.53125, 1312.328125 ] native marks 12
+Cold Open, Text focuses 0 generated labels [ 'Page 1', 'Page 2', 'Page 3', 'Page 4' ]
+Compressed [ 174.59375, 32.296875, 151, 520.234375 ]
+Independent edges, restored natural 710.53125 after closing lower 252
+Manual Rome 1/4, Next 2/4 on first Page, no native focus
+Omission, edges, retirement, wrap and peer verified
+First native click, insertion, Undo/Redo, anchor 465 591
+Drawer marks [ 'Entity reference · NOMINATED · unassessed', 'Bold' ]
+Last reference Undo restores unchecked row 7
+Full view native editing edge 492.3125 492.3125
+Edited natural [ 495.5, 32.296875, 1776.328125, 2507.3125 ] peer [ 495.5, 32.296875, 1776.328125, 2507.3125 ]
+Last status [ '1 selected · Document · Leonardo · 3 of 4 · Page compressed' ]
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: false == true
+    at journey (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:625:10)
+    at async file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:778:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v22.12.0

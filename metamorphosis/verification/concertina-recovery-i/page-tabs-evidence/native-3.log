@@ -1,0 +1,29 @@
+(node:58708) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:58709) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Standalone selectors at cold Open [ 'Page 1', 'Page 2', 'Page 3', 'Page 4' ]
+# Native membership [ [ 4, 4 ], [ 5, 6 ], [ 1, 1 ], [ 1, 1 ] ]
+# Cold outside-only 1 of 1 · positioning… · Page compressed
+# A 1 of 6 · positioning… · Page compressed folds true false true
+# Rebase and removal: zero extra root/Page walks or unrelated synchronous peer reads, changed rows 1
+# L1–L3, grid, Note, deferred Tab and resident Gloss passed
+# H1 A → B → A prefixes 535 and 289, unrelated neighbour retained
+# R1 ordinary 300, transient 67, restored 420, provisional 44, neighbour 202. Stale deliveries rejected.
+# Split, reorder, successor and predecessor, delete, Undo, merge, singleton and numbering through authored Tabs passed
+# Pageless → mixed → pageless preserved the direct and nested hits
+# Subtest: live union, editable Page and lossless withdrawal
+ok 1 - live union, editable Page and lossless withdrawal
+  ---
+  duration_ms: 1800.617
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4009.43475
