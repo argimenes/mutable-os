@@ -1,0 +1,22 @@
+(node:53002) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 366.3125, 32.296875, 710.53125, 1263.984375 ] native marks 12
+Compressed [ 174.59375, 32.296875, 151, 471.890625 ]
+[Incidental fixture DOM text omitted]
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"x":727,"y":710.53125}
+    at near (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:265:33)
+    at journey (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:327:3)
+    at async file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:533:7 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v22.12.0

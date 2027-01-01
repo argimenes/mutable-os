@@ -1,0 +1,50 @@
+(node:53232) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 366.3125, 32.296875, 710.53125, 1263.984375 ] native marks 12
+Compressed [ 174.59375, 32.296875, 151, 471.890625 ]
+Independent edges, restored natural 710.53125 after closing lower 252
+Before transfer [
+  608,
+  690,
+  [ -536, 573, '🌿 The st', false ],
+  [ 37, 32, undefined, true ],
+  [ 69, 32, undefined, true ],
+  [ 101, 1211, undefined, false ]
+]
+After transfer [
+  1409,
+  690,
+  [ -1337, 1264, undefined, false ],
+  [ -73, 32, undefined, true ],
+  [ -41, 32, undefined, true ],
+  [ -9, 151, 'Michelang', false ],
+  [ 142, 74, undefined, false ],
+  [ 217, 920, undefined, false ]
+]
+Leading edge after actual handoff -8.59375
+Second Page stable edge 297.09375 1 selected · Document · Michelangelo · 1 of 4 · Page compressed
+Omission, edges, retirement, wrap and peer verified
+First native click, insertion, Undo/Redo, anchor 465 591
+Drawer marks [ 'Entity reference · NOMINATED · unassessed', 'Bold' ]
+[Incidental fixture DOM text omitted]
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+-1 !== 10
+
+    at checkCaret (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:214:10)
+    at async clickGap (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:203:3)
+    at async journey (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:490:3)
+    at async file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:569:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: -1,
+  expected: 10,
+  operator: 'strictEqual'
+}
+
+Node.js v22.12.0

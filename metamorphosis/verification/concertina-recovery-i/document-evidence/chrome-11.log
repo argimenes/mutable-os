@@ -1,0 +1,43 @@
+(node:53863) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 366.3125, 32.296875, 710.53125, 1263.984375 ] native marks 12
+Compressed [ 174.59375, 32.296875, 151, 471.890625 ]
+Independent edges, restored natural 710.53125 after closing lower 252
+Before transfer [
+  616,
+  690,
+  [ -544, 573, '🌿 The st', false ],
+  [ 29, 32, undefined, true ],
+  [ 61, 32, undefined, true ],
+  [ 93, 1211, undefined, false ]
+]
+After transfer [
+  1409,
+  690,
+  [ -1337, 1264, undefined, false ],
+  [ -73, 32, undefined, true ],
+  [ -41, 32, undefined, true ],
+  [ -9, 151, 'Michelang', false ],
+  [ 142, 74, undefined, false ],
+  [ 217, 920, undefined, false ]
+]
+Leading edge after actual handoff -8.59375
+Second Page stable edge 297.09375 1 selected · Document · Michelangelo · 1 of 4 · Page compressed
+Omission, edges, retirement, wrap and peer verified
+First native click, insertion, Undo/Redo, anchor 465 591
+Drawer marks [ 'Entity reference · NOMINATED · unassessed', 'Bold' ]
+Last reference Undo restores unchecked row 7
+Full view native editing edge 443.96875 443.96875
+Edited natural [ 495.5, 32.296875, 1776.328125, 2458.96875 ] peer [ 495.5, 32.296875, 1776.328125, 2458.96875 ]
+Native Gloss rebased after one edit, returned to principal grid
+Distinct Document owners d3ce2fd7-afeb-488e-bc71-4751a57f7ac9 14578286-c534-45d7-97e1-b95910e4648b one file read on opening Sketches
+Original publication rows after file change 0
+Pageless and independent source checked
+Remount restored. Host calls {
+  'knowledge-acquire': 6,
+  'knowledge-references': 1,
+  'knowledge-release': 6,
+  'read-document-source': 1
+}
+PASS run

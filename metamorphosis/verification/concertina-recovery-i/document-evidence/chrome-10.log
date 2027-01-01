@@ -1,0 +1,40 @@
+(node:53738) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 366.3125, 32.296875, 710.53125, 1263.984375 ] native marks 12
+Compressed [ 174.59375, 32.296875, 151, 471.890625 ]
+Independent edges, restored natural 710.53125 after closing lower 252
+Before transfer [
+  608,
+  690,
+  [ -536, 573, '🌿 The st', false ],
+  [ 37, 32, undefined, true ],
+  [ 69, 32, undefined, true ],
+  [ 101, 1211, undefined, false ]
+]
+After transfer [
+  718,
+  690,
+  [ -646, 1264, undefined, false ],
+  [ 618, 32, undefined, true ],
+  [ 650, 32, undefined, true ],
+  [ 682, 151, 'Michelang', false ],
+  [ 833, 74, undefined, false ]
+]
+Leading edge after actual handoff 682.40625
+Last status [ '1 selected · Document · Michelangelo · 1 of 4 · Page compressed' ]
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: false == true
+    at journey (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:453:10)
+    at async file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:748:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v22.12.0

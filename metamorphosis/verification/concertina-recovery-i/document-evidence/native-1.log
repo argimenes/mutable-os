@@ -1,0 +1,40 @@
+(node:52688) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:52689) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Native membership [ [ 4, 4 ], [ 5, 6 ], [ 1, 1 ], [ 1, 1 ] ]
+# Cold outside-only 1 of 1 · positioning… · Page compressed
+# A 1 of 6 · positioning… · Page compressed folds true false true
+# Subtest: live union, editable Page and lossless withdrawal
+not ok 1 - live union, editable Page and lossless withdrawal
+  ---
+  duration_ms: 617.833375
+  location: '/Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/test/concertina.test.mjs:145:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '700b09aa-95ab-4f5c-90d7-ea9dbc560aa3'
+    - '8ab94ad3-7f18-4b84-9fa8-ea00a45756f1'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '8ab94ad3-7f18-4b84-9fa8-ea00a45756f1'
+  actual: '700b09aa-95ab-4f5c-90d7-ea9dbc560aa3'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/test/concertina.test.mjs:269:26)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6323.105833
