@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Concertina-Recovery-I-Design-Revision-II-Return" inResponseTo="Concertina-Recovery-I-Design-Revision-II"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="awaiting-human-approval-ii-and-explicit-construction-and-qualification-authority">
+ <!-- Glossary. ../../ontology/glossary.md#concept-entity denotes a scoped referent.
+      ../../ontology/glossary.md#term-segment denotes one identified annotation extent.
+      ../../ontology/glossary.md#term-viewport denotes one mount’s visible region. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="842e69a0336e371a95e02b67ced0df6b494ee11d"/>
+ <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="superseded-design" branch="review/concertina-recovery-i" revision="614abe53e539b6a35e2abac7a96cecaa5e681176"/>
+ <semanticate:baseline role="prior-return" branch="review/concertina-recovery-i" revision="f8e011dd21d82eec45e5cc9671550d8bf0d3ed98"/>
+ <semanticate:baseline role="design-revision-ii" branch="review/concertina-recovery-i" revision="13c48d228aa66c8bcb3f6386e2b1435032adf0f1"/>
+ <semanticate:artifact role="authority" revision="13c48d228aa66c8bcb3f6386e2b1435032adf0f1" path="metamorphosis/verification/concertina-recovery-i/design-revision-ii.smp"/>
+ <semanticate:artifact role="design" revision="13c48d228aa66c8bcb3f6386e2b1435032adf0f1" path="metamorphosis/verification/concertina-recovery-i/design.md"/>
+ <semanticate:artifact role="algorithmica" revision="13c48d228aa66c8bcb3f6386e2b1435032adf0f1" path="metamorphosis/verification/concertina-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="13c48d228aa66c8bcb3f6386e2b1435032adf0f1" path="metamorphosis/verification/concertina-recovery-i/presentation.stx" fragment="ConcertinaI"/>
+ <semanticate:artifact role="qualification-proposal" revision="13c48d228aa66c8bcb3f6386e2b1435032adf0f1" path="metamorphosis/verification/concertina-recovery-i/qualification.md"/>
+ <semanticate:artifact role="roadmap" revision="13c48d228aa66c8bcb3f6386e2b1435032adf0f1" path="metamorphosis/specifications/chrysalis-i/roadmap.md" fragment="selective-recovery"/>
+ <semanticate:artifact role="editor-home" revision="13c48d228aa66c8bcb3f6386e2b1435032adf0f1" path="metamorphosis/semanticon/editor/presentation.stx" fragment="DocumentEditor"/>
+ <semanticate:assessment id="M1-M2" inResponseTo="Concertina-Recovery-I-Design-Revision-II" disposition="change-needed">
+  <semanticate:obligation>Every listed Entity can join the editable union. Remove one contribution independently. A normal edit preserves live choices and the open Window.</semanticate:obligation>
+  <semanticate:basis>Flint → Entity List reuses Edition membership. A–B retain native Property and Segment identities with distinct navigation ordinals. D–E supersede first-press release and blanket revision withdrawal. Native input, history and manual Save continue. Only affected membership updates rows. Rebases and layout changes update affected placements independently.</semanticate:basis>
+  <semanticate:bind ref="assertion:MentionProjectionConsumerIndependence"/>
+ </semanticate:assessment>
+ <semanticate:record id="Choices">Review Mentions in Document as distinct nominated Properties for Frequency. LER retains its own Segment count. A point uses its native gap, with full Text and a location report if no exact box exists. Protect the active editing Text and path through selection, drag or composition, then recompact safely. Pageless and cross-Page work remain outside this slice.</semanticate:record>
+ <semanticate:record id="R1">Seek separate shared HTML approval for BlockViewport.beginTransientExtent with scoped invalidation and release. C binds observers at registration, isolates compressed samples, discards obsolete estimates and remeasures current ordinary flow. No stale caret replay. No further shared boundary proposed.</semanticate:record>
+ <semanticate:record id="Balance">A–B express live union and order. C–E translate restoration, first-click protection and installed delta order into guarded operations. Semantex exposes toggles, counts, editing and empty scopes. Prose retains evidence and decisions. Recommend independent review of input protection and R1 before construction. Browser behaviour remains unproved.</semanticate:record>
+ <semanticate:record id="Validation">Published design verified. Commission bytes, XML, 156 link and source checks, diff checks and pilot validation of 3264 references passed. Integration and main unchanged. Documentary work only. No implementation, qualification, specimen, consolidation or retirement.</semanticate:record>
+ <semanticate:review-request id="Concertina-Revision-II-Human-Approval-II" status="pending">
+  <semanticate:scope>Does the Human Architect approve 13c48d228aa66c8bcb3f6386e2b1435032adf0f1, including the Edition borrow, count, point fallback and temporary input protection? Separately, is the R1 viewport boundary approved? Is construction authorised? Is qualification expressly authorised for one native Q1, one integrated Flint Chrome Q2 and the Q3 checks?</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
