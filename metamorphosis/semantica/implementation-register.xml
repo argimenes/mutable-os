@@ -1130,6 +1130,7 @@
       <ref role="Human-Approval-III" revision="1a6c47bcb1bd592b02533d69dab7f740d33e498e" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/approval-iii-and-ghost-text-recovery-i.smp" fragment="Approval-III"/>
       <ref role="approved-review" revision="c0cbc2a0ba6caafd5c1ab03b0f66ecdc6beba668" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/construction-return.smp"/>
       <ref role="scoped-acceptance" revision="1a6c47bcb1bd592b02533d69dab7f740d33e498e" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/acceptance.md" fragment="accepted-scope"/>
+      <ref role="published-integration" revision="2df4c3febd7a0228176f92a2bd08a86a3bd37066" path="metamorphosis/verification/satellite-block-contextual-note-creation-i/acceptance.md"/>
     </implementationAcceptance>
   </implementation>
 </implementationRegister>
