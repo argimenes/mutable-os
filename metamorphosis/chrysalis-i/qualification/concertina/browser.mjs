@@ -1,0 +1,316 @@
+/** One Flint journey. Use the public writer for setup and Chrome's debugger for
+ * read-only observations of the exact served executable.
+ * Glossary. [Gap](../../../ontology/glossary.md#term-text-gap) counts Text scalars.
+ * [Segment](../../../ontology/glossary.md#term-segment) identifies one placement. */
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { createResolver, memoryStorage } from '../../application/index.mjs';
+import { mediaServices } from '../../media/convert.mjs';
+import { localFolder } from '../../host/folder.mjs';
+import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
+import { inkInsert, inkCreateTypes } from '../../extensions/ink-repertoire-commands.mts';
+
+const title = 'Artists.ink';
+const scene = 'The stone was brought down from the mountain and laid beside the workshop. ';
+const passage = '🌿 In Florence, Buonarroti carved the marble. ' + scene.repeat(15) +
+  'Years later he returned. ' + scene.repeat(4);
+const short = 'Michelangelo at work.';
+const other = 'Another Michelangelo was present.';
+const a = 'df6bc936-7612-4d57-9240-3ec389dce010';
+const b = '8a1bf0ed-2b26-4c56-bffd-dbf6ac9de020';
+
+/** Build the same two Pages through installed Ink commands. Extra native identities
+ * distinguish discontinuous, coincident, point and outside-only cases in Q1. */
+export async function fixture(cabinet, extra = false) {
+  const services = mediaServices();
+  const storage = cabinet ? await localFolder(cabinet) : memoryStorage();
+  if (cabinet) {
+    const store = openCabinetKnowledge(cabinet);
+    for (const [id, name] of [[a, 'Michelangelo'], [b, 'Andrea']])
+      store.write({ id, operationId: randomUUID(), expected: null, fields: { name } });
+    store.close();
+  }
+  const l = await createResolver({ ...services, storage }).create(title, {text:'Workshop records'});
+  const children = ref => l.targets(ref,'content');
+  function append(parent, type) {
+    l.dispatch(parent, inkInsert, {type:inkCreateTypes[type]}, {epoch:l.epoch, revision:l.revision});
+    return children(parent).at(-1);
+  }
+  function write(ref, text) {
+    l.editor(ref).dispatch({kind:'replace',start:0,end:0,text}, l.revision);
+    return ref;
+  }
+  const page = append(l.root,'Page');
+  const first = write(children(page)[0],short);
+  const skip = append(page,'Container');
+  write(children(skip)[0],scene.repeat(4));
+  const second = write(append(page,'Text'),other);
+  const keep = append(page,'Container');
+  const long = write(children(keep)[0],passage);
+  const end = append(l.root,'Page');
+  const last = write(children(end)[0], 'Michelangelo in Rome. ' + scene.repeat(45));
+  function location(ref, word) {
+    const text = l.editor(ref).read();
+    const start = [...text.substring(0,text.indexOf(word))].length;
+    return {block:ref.id,anchor:{kind:'range',start,end:start+[...word].length}};
+  }
+  function mark(value, segments, type='legacy/entity-reference@1') {
+    l.semantics.dispatch({kind:'createProperty',type,value,owner:{kind:'document'},segments},l.revision);
+  }
+  const early = location(long,'Buonarroti'), late = location(long,'he returned');
+  late.anchor.end = late.anchor.start+2;
+  mark(a,[location(last,'Michelangelo')]);
+  if (extra) {
+    mark(a,[early,late]);
+    mark(a,[early]);
+    mark(a,[{block:long.id,anchor:{kind:'point',at:1,affinity:'before'}}]);
+    mark(randomUUID(),[location(last,'Rome')]);
+  } else {
+    mark(a,[late]);
+    mark(a,[early]);
+  }
+  mark(b,[location(second,'Michelangelo')]);
+  mark(a,[location(first,'Michelangelo')]);
+  for (const [type,segment] of [['mutable/bold@1',location(first,'Michelangelo')],['mutable/italics@1',location(long,'carved')]])
+    l.semantics.dispatch({kind:'createProperty',type,value:true,owner:{kind:'block',block:segment.block},segments:[segment]},l.revision);
+  await l.save();
+  return {l,registry:services.registry,page,first,second,skip,keep,long,end,last,a,b};
+}
+const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.json',import.meta.url))('playwright-core');
+
+/** Pause only on Edition creation. Retain the debugger object, never publish a
+ * probe in the page. Read native authoring state only at named checkpoints. */
+async function examineEdition(page) {
+  const client=await page.context().newCDPSession(page);
+  const bundle=await readFile(new URL('../../dist/mutable/app.js',import.meta.url),'utf8');
+  const lines=bundle.split('\n');
+  const lineNumber=lines.findIndex(line=>line.startsWith('function mountEditionOccurrence('))+1;
+  assert.ok(lineNumber>0);
+  let owner;
+  await client.send('Debugger.enable');
+  client.on('Debugger.paused',async ({callFrames})=>{
+    try {
+      const {result}=await client.send('Debugger.evaluateOnCallFrame',{
+        callFrameId:callFrames[0].callFrameId, expression:'lease',objectGroup:'qualification'
+      });
+      owner=result.objectId;
+    } finally { await client.send('Debugger.resume'); }
+  });
+  await client.send('Debugger.setBreakpointByUrl',{urlRegex:'/app[.]js$',lineNumber});
+  return async ()=>{
+    assert.ok(owner,'Live Edition lease');
+    const observation=await client.send('Runtime.callFunctionOn',{
+      objectId:owner,returnByValue:true,functionDeclaration:String(function(){
+        const visit=ref=>[ref.id,this.type(ref),this.settings(ref),this.type(ref)==='core/text@1'?this.editor(ref).read():null,
+          this.targets(ref,'content').map(visit)];
+        return {graph:visit(this.root),marks:this.semantics.properties(),dirty:this.dirty,
+          revision:this.revision,transactions:this.work().transactions};
+      })
+    });
+    if(observation.exceptionDetails) throw Error(observation.result.description);
+    return observation.result.value;
+  };
+}
+
+/** Observe the actual Text at a UTF-16 DOM offset, then let Chrome perform one
+ * native pointer gesture. No programmatic caret placement in the typing proof. */
+async function clickGap(flow,offset) {
+  const point=await flow.evaluate((el,n)=>{
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      if(n<walker.currentNode.length){
+        const range=new Range();
+        range.setStart(walker.currentNode,n);
+        range.setEnd(walker.currentNode,n+1);
+        const rect=range.getBoundingClientRect();
+        return [rect.left+1,rect.top+rect.height/2];
+      }
+      n-=walker.currentNode.length;
+    }
+    throw Error('Missing Text gap');
+  },offset);
+  await flow.page().mouse.click(...point);
+  await checkCaret(flow,offset);
+}
+async function checkCaret(flow,offset) {
+  const actual=await flow.evaluate(el=>{
+    const s=getSelection();
+    if(!s.isCollapsed||!el.contains(s.focusNode)||document.activeElement!==el)return -1;
+    const r=new Range();
+    r.selectNodeContents(el);r.setEnd(s.focusNode,s.focusOffset);
+    return r.toString().length;
+  });
+  assert.equal(actual,offset);
+}
+
+/** Compare physical flow and owner history across the same two occurrences.
+ * All network observations retain operation names only. */
+async function journey(page,url,cabinet,baseline) {
+  const original=await readFile(join(cabinet,title),'utf8');
+  const file=JSON.parse(original);
+  const id=text=>file.blocks.find(item=>item.data?.text===text).id;
+  const panes=page.locator('article.folio:visible');
+  const pane=panes.first(),peer=panes.nth(1);
+  const field=(text,scope=pane)=>scope.locator('[data-block="'+id(text)+'"] .flow').first();
+  const first=field(short),long=field(passage),second=field(other);
+  const button=label=>page.getByRole('button',{name:label,exact:true}).first();
+  const state=await examineEdition(page);
+  const errors=[],requests=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('request',r=>{if(r.url().endsWith('/file'))requests.push(r.postDataJSON().op);});
+  const settle=()=>page.evaluate(async()=>{
+    await document.fonts.ready;
+    for(let n=0;n<6;n++)await new Promise(requestAnimationFrame);
+  });
+  await page.goto(url);
+  await page.locator('#notice').filter({hasText:'Cabinet open'}).waitFor();
+  if(!await first.isVisible())await page.locator('.tree button').filter({hasText:title}).first().click();
+  await first.waitFor();
+  await page.getByText('Split view',{exact:true}).first().click();
+  await button('Split side by side').click();
+  await field(short,peer).waitFor();
+  await first.click();await settle();
+  async function dimensions(scope){
+    return scope.evaluate((el,[f,l])=>{
+      const host=id=>el.querySelector('[data-block="'+id+'"]');
+      const box=id=>host(id).getBoundingClientRect();
+      const row=host(f).closest('[data-viewport-row]');
+      return [box(l).top-box(f).top,box(f).height,box(l).height,row.getBoundingClientRect().height];
+    },[id(short),id(passage)]);
+  }
+  const heights=await dimensions(pane),clean=await state();
+  const near=(x,y)=>assert.ok(Math.abs(x-y)<=1,JSON.stringify({x,y}));
+  console.log('Ordinary separation, short, long, Page CSS px',heights,'native marks',clean.marks.length);
+  const launch=button('Entity List');
+  if(baseline){
+    await settle();
+    assert.deepEqual(await dimensions(pane),heights);
+    assert.equal(await launch.count(),0);
+    console.log('Baseline ordinary flow retained. Entity List absent.');
+    return;
+  }
+  requests.length=0;
+  await launch.click();
+  const panel=page.locator('.entity-list');
+  const sort=panel.getByLabel('Sort Entities');
+  const row=name=>panel.locator('.entity-row').filter({hasText:name});
+  const toggle=name=>row(name).getByRole('button');
+  const status=panel.locator('[role=status]');
+  const check=async text=>{await settle();assert.match(await status.innerText(),text);};
+  const A='Michelangelo', B='Andrea';
+  await row(A).waitFor();await row(B).waitFor();
+  const order=async()=>panel.locator('.entity-row').allInnerTexts();
+  assert.match((await order())[0],/Michelangelo.*4/s);
+  await sort.selectOption('Name');
+  assert.match((await order())[0],/Andrea.*1/s);
+  await toggle(A).hover();await settle();
+  assert.deepEqual(await dimensions(pane),heights);
+  await toggle(A).click();await check(/1 of 3.*1 outside/s);
+  const reduced=await dimensions(pane);
+  console.log('Compressed',reduced);
+  assert.ok(heights[0]-reduced[0]>24&&reduced[2]<heights[2]);
+  near(reduced[1],heights[1]);
+  assert.deepEqual(await dimensions(peer),heights);
+  assert.ok(await pane.locator('[data-concertina-fold]').count());
+  const band=async word=>long.evaluate((el,word)=>{
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    const host=el.closest('[data-block]').getBoundingClientRect();
+    while(walker.nextNode()){
+      const n=walker.currentNode.data.indexOf(word);
+      if(n<0)continue;
+      const r=new Range();
+      r.setStart(walker.currentNode,n);r.setEnd(walker.currentNode,n+word.length);
+      const rect=r.getBoundingClientRect();
+      return rect.top>=host.top-1&&rect.bottom<=host.bottom+1;
+    }
+    return false;
+  },word);
+  assert.ok(await band('Buonarroti')&&!(await band('he returned')));
+  await toggle(B).click();await check(/1 of 4/);
+  assert.ok(await second.isVisible());
+  for(const n of [2,3,4]){
+    await button('Next occurrence').click();await check(new RegExp(n+' of 4'));
+    if(n===3)assert.ok(await band('Buonarroti'));
+    if(n===4)assert.ok(await band('he returned')&&!(await band('Buonarroti')));
+  }
+  await button('Previous occurrence').click();await check(/3 of 4/);
+  await toggle(B).click();await check(/2 of 3/);
+  assert.ok(await band('Buonarroti'));
+  assert.deepEqual(await state(),clean);
+  const untouched=await row(B).elementHandle();
+  const offset=passage.indexOf('Buonarroti')-1;
+  const sentinel='freshly quarried marble from the workshop '.repeat(3);
+  await clickGap(long,offset);
+  await page.keyboard.insertText(sentinel);await settle();
+  await checkCaret(long,offset+sentinel.length);
+  assert.equal(await long.textContent(),passage.slice(0,offset)+sentinel+passage.slice(offset));
+  const edited=await state();
+  assert.ok(edited.dirty);
+  assert.equal(edited.transactions,clean.transactions+1);
+  const start=state=>Math.min(...state.marks.flatMap(p=>p.value===a?p.segments.filter(s=>s.block===id(passage)).map(s=>s.anchor.start):[]));
+  assert.equal(start(edited),start(clean)+sentinel.length);
+  assert.equal(await toggle(A).getAttribute('aria-pressed'),'true');
+  await page.keyboard.press('Control+z');await settle();
+  assert.equal((await state()).dirty,false);
+  assert.equal(await long.textContent(),passage);
+  await page.keyboard.press('Control+Shift+z');await settle();
+  assert.deepEqual((await state()).graph,edited.graph);
+  console.log('First native click, insertion, Undo/Redo, anchor',start(clean),start(edited));
+  await first.scrollIntoViewIfNeeded();await clickGap(first,3);
+  await button('Annotations…').click();
+  await button('Remove annotation').click();
+  await settle();
+  assert.match(await row(A).innerText(),/3/);
+  await check(/of 2/);
+  assert.equal((await state()).marks.length,clean.marks.length-1);
+  assert.ok(await untouched.evaluate(el=>el.isConnected));
+  assert.ok(!await first.evaluate(el=>el.closest('[data-concertina-fold]')));
+  await page.keyboard.press('Escape');
+  await long.click();await settle();
+  assert.ok(await first.evaluate(el=>!!el.closest('[data-concertina-fold]')));
+  await page.keyboard.press('Control+z');await settle();
+  const restored=await state();
+  assert.deepEqual(restored.marks,edited.marks);
+  assert.deepEqual(restored.graph,edited.graph);
+  assert.match(await row(A).innerText(),/4/);
+  assert.equal(restored.transactions,clean.transactions+5);
+  await button('Full view').click();await settle();
+  assert.deepEqual(await state(),restored);
+  const natural=await dimensions(pane);
+  const latest=await dimensions(peer);
+  natural.forEach((x,i)=>near(x,latest[i]));
+  assert.ok(natural[3]>heights[3]);
+  console.log('Edited natural',natural,'peer',latest);
+  const wrapper=await first.evaluateHandle(el=>el.closest('[data-viewport-row]'));
+  await toggle(A).click();await settle();
+  await pane.evaluate(el=>el.scrollTop=el.scrollHeight);await settle();
+  await pane.locator('[data-viewport-row]').last().locator('.flow').click();
+  await pane.evaluate(el=>el.scrollTop=el.scrollHeight);await settle();
+  assert.ok(!await wrapper.evaluate(el=>el.isConnected));
+  await pane.evaluate(el=>el.scrollTop=0);await settle();
+  near((await dimensions(pane))[3],latest[3]);
+  assert.equal(await pane.locator('[data-concertina-fold]').count(),0);
+  await panel.focus();await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');await settle();
+  assert.deepEqual(await state(),restored);
+  assert.equal(await readFile(join(cabinet,title),'utf8'),original);
+  console.log('Remount restored. Host calls',Object.fromEntries([...new Set(requests)].map(op=>[op,requests.filter(x=>x===op).length])));
+  assert.deepEqual(errors,[]);
+}
+if(import.meta.url===pathToFileURL(process.argv[1]).href){
+  const [mode,cabinet,url]=process.argv.slice(2);
+  if(mode==='seed') (await fixture(cabinet)).l.close();
+  else {
+    const browser=await chromium.launch({channel:'chrome'});
+    const page=await browser.newPage({viewport:{width:1710,height:1050}});
+    page.setDefaultTimeout(5000);
+    console.log('Chrome',browser.version());
+    try{await journey(page,url,cabinet,mode==='baseline');console.log('PASS',mode);}
+    catch(error){console.error((await page.locator('body').innerText()).slice(-850));throw error;}
+    finally{await browser.close();}
+  }
+}

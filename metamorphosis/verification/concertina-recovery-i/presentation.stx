@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Proposed structural Semantex. The d namespace describes this composition.
+<!-- Approved structural Semantex. The d namespace describes this composition.
      Glossary. ../../ontology/glossary.md#term-occurrence means one mounted Edition.
      ../../ontology/glossary.md#term-text-gap counts scalars within one Text.
      ../../ontology/glossary.md#term-ime covers provisional keyboard composition. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1"
  xmlns:d="urn:mutable:semantex:design-candidate:concertina"
- id="ConcertinaI" status="Proposed for Human Approval II" lifetime="invoking Edition, Window borrow and current membership">
+ id="ConcertinaI" status="Human Approval II · Construction I" lifetime="invoking Edition, Window borrow and current membership">
  <stx:declarations>
+  <d:source role="Approved D5–D7" href="construction.smp#M1"/>
   <d:source role="M1–M5" href="design-revision-ii.smp"/>
   <d:source role="A–E" href="recovery.alg.md"/>
   <d:source role="owning presentation" href="../../semanticon/editor/presentation.stx#DocumentEditor"/>
@@ -46,7 +47,7 @@
     <stx:each source="list.entities" as="row" key="row.referent">
      <d:Row inspection="hover or focus emphasises this row’s Properties independently, clear own emphasis on exit">
       <d:Label stx:bind-value="row.nameOrIdentifier" detail="actual identifier and resolution status"/>
-      <d:Count label="Mentions in Document" stx:bind-value="row.propertyCount" unit="distinct live Properties, proposed"/>
+      <d:Count label="Mentions in Document" stx:bind-value="row.propertyCount" unit="distinct live nominated Property IDs per row, independent of Page Segment ordinal"/>
       <d:Button label="Concertina" accessibleName="Toggle occurrences of {identifier} on this Page"
         operation="toggleRow" stx:bind-pressed="row.selected" initial="off"
         eligibility="every listed Entity, including unresolved and outside-only rows"
@@ -90,7 +91,7 @@
    ordinary="native commands, formatting, Undo, Redo and manual Save remain available"
    refresh="update only affected references, rows or layout. Keep Window and valid toggles through edits."/>
  <d:interaction name="Restore" escape="in list outside IME, clear checked rows first, otherwise dismiss Window"
-   geometry="return to current natural layout, preserve edits and current input, never replay stale scroll"
+   geometry="reject older ordinary and transient samples across restoration, return to current natural layout, preserve edits and current input, never replay stale scroll"
    departure="honour the real destination. End Page effects without automatically projecting a different Page."
    disposal="Window close, source withdrawal or Edition loss ends this claim and its pending effects"/>
 </d:composition>

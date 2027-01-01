@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Concertina-Recovery-I-Construction-I"
+ inResponseTo="Concertina-Recovery-I-Design-Revision-II-Return"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ date="2027-01-01"
+ phase="human-approval-ii-granted-construction-and-focused-qualification">
+  <semanticate:authority><![CDATA[
+Human Architect, after review of Design Revision II and its proposed dispositions:
+"Agreed on all of your recommendations! Let's capture these refinements in Algorithmica and Semantex and prepare the Concertina Recovery I — Construction I Semantication for Astra. Keep the qualification focused. LFG!"
+
+Human Approval II is GRANTED for the pinned Design Revision II, including the optional Edition MentionSource borrow, all-row eligibility, simultaneous Entity selection, editable native presentation, affected-only updates, and R1 restoration, as refined below.
+
+Specifically approved: Property-based ELW Mention counting (D5); temporary native input protection (D6); the singular scoped shared HTML viewport extension (D7/R1), including the additional measurement-generation invariant. The point fallback, contextual band, navigation endpoints and Page-departure behavior are approved as provisional authorial-play defaults for Construction I, not universal presentation laws.
+
+Executable Construction I and execution of the expressly bounded Q1–Q3 qualification are authorised. Human Approval III, acceptance, integration, consolidation, review-branch retirement, further shared boundary expansion, Core/SDK modification, and subsequent roadmap commissions are NOT granted.
+  ]]></semanticate:authority>
+
+  <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="842e69a0336e371a95e02b67ced0df6b494ee11d"/>
+  <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="approved-design-revision-ii" branch="review/concertina-recovery-i" revision="13c48d228aa66c8bcb3f6386e2b1435032adf0f1"/>
+  <semanticate:baseline role="design-revision-ii-return" branch="review/concertina-recovery-i" revision="15427a9448c560776f82c7b9f9ae8889b82d134e"/>
+
+  <semanticate:reference role="original-commission" href="https://github.com/argimenes/mutable-os/blob/13c48d228aa66c8bcb3f6386e2b1435032adf0f1/metamorphosis/verification/concertina-recovery-i/commission.smp"/>
+  <semanticate:reference role="revision-ii-authority" href="https://github.com/argimenes/mutable-os/blob/13c48d228aa66c8bcb3f6386e2b1435032adf0f1/metamorphosis/verification/concertina-recovery-i/design-revision-ii.smp"/>
+  <semanticate:reference role="approved-design" href="https://github.com/argimenes/mutable-os/blob/13c48d228aa66c8bcb3f6386e2b1435032adf0f1/metamorphosis/verification/concertina-recovery-i/design.md"/>
+  <semanticate:reference role="approved-algorithmica" href="https://github.com/argimenes/mutable-os/blob/13c48d228aa66c8bcb3f6386e2b1435032adf0f1/metamorphosis/verification/concertina-recovery-i/recovery.alg.md"/>
+  <semanticate:reference role="approved-semantex" href="https://github.com/argimenes/mutable-os/blob/13c48d228aa66c8bcb3f6386e2b1435032adf0f1/metamorphosis/verification/concertina-recovery-i/presentation.stx#ConcertinaI"/>
+  <semanticate:reference role="approved-qualification" href="https://github.com/argimenes/mutable-os/blob/13c48d228aa66c8bcb3f6386e2b1435032adf0f1/metamorphosis/verification/concertina-recovery-i/qualification.md"/>
+  <semanticate:reference role="review-return" href="https://github.com/argimenes/mutable-os/blob/15427a9448c560776f82c7b9f9ae8889b82d134e/metamorphosis/verification/concertina-recovery-i/design-revision-ii-return.smp"/>
+  <semanticate:reference role="owning-presentation" href="https://github.com/argimenes/mutable-os/blob/13c48d228aa66c8bcb3f6386e2b1435032adf0f1/metamorphosis/semanticon/editor/presentation.stx#DocumentEditor"/>
+  <semanticate:reference role="viewport" href="https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/block-viewport.ts"/>
+  <semanticate:reference role="roadmap" href="https://github.com/argimenes/mutable-os/blob/13c48d228aa66c8bcb3f6386e2b1435032adf0f1/metamorphosis/specifications/chrysalis-i/roadmap.md#selective-recovery"/>
+
+  <semanticate:mandate id="M1" title="Record approved refinements in the existing semantic sources"><![CDATA[
+On the existing review/concertina-recovery-i branch, verify the pinned heads and standing AGENTS.md instructions. If materially different, report before proceeding. Record this commission and reconcile design.md, recovery.alg.md, presentation.stx and qualification.md in place, retaining their historical Git revisions. Reconcile only the affected owning Semanticon correspondence and status/register entries appropriate to this phase. Retain the Algorithmica balance gate; clear superseded proposal and pending-approval language for these actual approved choices, without treating design or test authority as executable acceptance.
+
+Capture the following explicit dispositions.
+
+D5 — A / B / Semantex Entity List:
+  Mentions in Document = cardinality of distinct live nominated Property IDs in the displayed row.
+  Navigable locations = distinct admitted native (Property, Segment) identities in current Page scope.
+  A discontinuous Property with two eligible Segments contributes one Mention and two navigable locations. Distinct identities at coincident coordinates remain distinct.
+  Frequency uses the approved Mention count; Name and exact-key tie-breaks are retained.
+  Explain the count unit in the owning presentation/specification; distinguish it from the current Page location ordinal and outside/unsupported status. Do not change LER's Segment-count convention or impose a global counting law.
+
+D6 — D / E / Semantex Edit:
+  Keep native input immediately available. A first click is the ordinary native caret-placement action, not a command to release Concertina or a prerequisite for editing. Freeze/hold only the affected passage and required native path(s) as specified in D; allow legitimate native focus, selection, drag, keyboard movement, composition, formatting, history, and Save. Open the natural editing extent when needed; preserve the live caret and actual target through reflow. Preserve a Text whose last selected reference is removed until native input has left safely. Reconcile released paths against the current union. Never replay input, revive a stale caret, consume the click or impose a second editing mode. The reader's active Concertina location and author's caret are independent.
+  The input hold is approved, not a separate product mode, persisted property, or new authority to edit.
+
+D7 — C/R1 / E / Semantex Restore:
+  Approve the existing proposed BlockViewport.beginTransientExtent(rootChild, onLoss) with scoped invalidateOrdinary() and release(), subject to M2 below. Keep ownership of heights in the native viewport. Restore current authored layout and native input, not historical snapshots. Record the generation invariant in Algorithmica C/R1, E's withdrawal correspondence and Semantex Restore semantics. Keep Semantex structural, not a duplicate of observer implementation.
+
+Approved defaults for this first witness: about two computed line heights of context each side; one representative contextual band per long matching Text; natural short passages; Previous/Next stop at endpoints; native point gap with whole Text and truthful status when exact placement is unavailable; Page departure withdraws effects without transferring compression automatically. Preserve live checks when the source remains and require deliberate valid Page rebinding as specified. These are explicitly provisional authorial-play defaults, not a platform-wide rule or geometric law.
+
+Do not recommission another general design iteration. Document any actual additional normative choice, tradeoff, or architectural restriction separately and obtain authority before implementing consequential departures; never silently narrow ordinary authoring or expand the shared boundary.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M2" title="R1 — Approved scoped extension and measurement-generation invariant"><![CDATA[
+Implement the approved singular shared HTML viewport boundary, no further public entry point. Preserve the ordinary cached estimate separately from transient measured row extent; invalidate obsolete estimates on actual or possible natural layout damage, including hidden descendants, edits and width/font/scale changes per the pinned R1 design. Do not treat the compressed extent as durable or ordinary. Preserve unrelated rows and normal native input demand.
+
+Additional approved invariant, applying to both the transient/restoring observation and the ordinary observation stream:
+  No measurement originating before or during a transient presentation may overwrite a subsequently established ordinary measurement after restoration.
+
+Algorithmica refinement of C/R1:
+  At phase entry/exit, invalidate or isolate incompatible outstanding samples from ALL relevant observation streams for K/W, including the normal observer's pending delivery and queued Measure work.
+  Retain authentic registration/origin identity; validate live viewport, root key, wrapper, registered phase and measurement generation at admission and installation. Never stamp a formerly queued sample with today's generation.
+  Handback to normal observation only after the restoring ordinary phase's fresh, positive, current natural sample has been installed, or retire the original wrapper and admit fresh normal observations on its replacement as specified.
+  A delayed observation originating before isolation or during compression is not made current merely because the same wrapper is now accepted by the normal stream. Reject it rather than overwrite a newer ordinary result.
+  Include this guard in transition, invalidation, retirement, restoration and normal observation handback; use the existing frame scheduling and viewport owner. Retain uncompromised ordinary estimates only as estimates; do not conflate estimates and measurements.
+  On inability to establish trustworthy current geometry, retain the natural presentation and existing provisional sizing behavior rather than infer a measurement.
+
+Implement the minimum internal mechanics necessary to satisfy this requirement within the one scoped extension. The invariant is not authority for additional SDK or Core changes, a global observer framework, caller-supplied extents, permanent geometry, extra pinning, or a viewport redesign. If a materially broader shared change proves necessary, stop and report its precise justification and contract for independent approval.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M3" title="Construct the bounded editable native Concertina witness"><![CDATA[
+Construct the approved Design Revision II (D1–D4, A–E), incorporating M1–M2. Use the current accepted architecture and exact native source membership. Follow extension-first construction, Application Sovereignty, Document Editor ownership, occurrence locality, and established capability boundaries. Flint supplies the first authorial witness; it does not become the global owner of Concertina.
+
+Deliver the transient Document Entity List Window (ELW here means Entity List Window, NOT Entity Linking Window), explicit Flint toolbar entry, one borrowed Window for its invoking Edition occurrence, name/frequency sorting and independent toggles for every displayed row, including unresolved or outside-only references. Reuse the shared MentionSource projection and existing Knowledge reads. Edition resolves exact live identities and anchors; no parallel index, literal matching, copied Text, transferred writer authority, or reliance on name resolution to admit a row.
+
+The selected set produces the union of live native reference locations. In the supported invoking mounted Page, preserve the Page and Tab shells, authored reading order, ancestors, exact ranges/point anchors, native Text and formatting. Compress unmatched branches and long Text bands as specified; provide truthful scope, fold, geometry and navigation status. Enable Full view even in empty/pending selected scope, clearing choices and projection while ELW remains open. Close or actual source/lifetime loss revokes only this owned claim. Independent occurrences preserve their own presentation; legitimate authoring follows the existing owner/occurrence semantics.
+
+Preserve ordinary authorial interaction during compression. Differentiate membership/topology, anchor-only rebase and layout damage. Keep valid choices and current reference; incrementally update only affected membership, rows, counts/order and affected native geometry. Unrelated typing must not rebuild ELW or Page derivation, rescan the Document or query names. Native authored edits alone may mutate, dirty, enter history, persist and index normally. Projection alone causes none of these effects or a new persisted Workspace setting. Preserve ordinary input, scoped projections and legitimate current scroll; no stale restoration or deferred refold.
+
+Scope: mounted Page principal content with simple ordered Containers and ordinary native Text. Pageless Documents, cross-Page compression, specialised role adapters, other producers (Find, Pivot, Scry), additional Cabinet or persistence work, and general performance qualification are not authorised. Do not make the Page-only limit a permanent architectural exclusion. Retain any existing deferred references and their actual disposition. No product work on later roadmap items.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M4" title="Focused qualification — Q1, Q2 and Q3 ONLY"><![CDATA[
+Execute the approved qualification.md with the precise added R1 discriminator below. Write discriminators first. Record the accepted executable baseline observations specified there; absent API alone is not evidence of actual geometric compression or failure. Keep one native case and ONE integrated Chrome journey, not a campaign. Use the actual Edition/owner and native authored objects; do not invent a substitute source or production probe. Separate normal reads and fixture setup from deliberate edits and zero additional presentation-caused writes.
+
+Q1 — One native case, test/concertina.test.mjs, live union, editable Page and lossless withdrawal:
+  Use the approved case: live Property and Segment identities, multi-Segment and coincident identities, points, outside-only rows, native authored order, A, A+B, B union contributions, correct Property count vs navigation locations, affected ancestry; native rebase and reference-removal edits; bounded affected-only row/geometry work; no additional writer/history/dirty effects, foreign handle refusal and stale callback suppression.
+  Within the EXISTING controlled R1 observer/frame/remount discriminator, include one delayed normal-stream observation originating before isolation or during the transient phase. After installing a fresh natural H' for the current restored layout, deliver that older normal-stream sample (and the already specified stale transient deliveries) and verify that neither ordinary cache nor installed extent changes. Keep the existing H, C, H' and retirement/remount discrimination, where H' differs after a legitimate edit. The neighbour's extent remains unchanged. Use the real proposed owner boundary, not a separate test suite.
+  No other independent native case, synthetic large Document, or standalone viewport campaign.
+
+Q2 — One integrated Chrome journey in Flint, qualification/concertina/browser.mjs:
+  Use the approved fixture and checkpoints in qualification.md. Observe natural baseline, ELW ordering and live rows, short natural text, long band and its native formatting, real flow compression and ordinary peer, A+B union and independent deselection, exact navigation. While still active: one ordinary click followed by sentinel text input at the intended gap, verify rebased live anchor, active checks, no unrelated row rebuild, normal Undo/Redo. Remove one actual Entity reference by ordinary authorial command, observe affected row and fold, preserve live editing target until input leaves, undo removal. Full view restores current authored natural geometry; use the existing edited-peer/remount discriminator, including verified real wrapper retirement, natural reflow and stale callback/scroll/caret checks. Observe actual owner state and write boundaries at fixed checkpoints as proposed.
+  No additional Chrome journey, browser matrix, IME campaign, alternate producer, or artificial performance workload. Record intentional input-protection behavior and any unproved path candidly rather than claiming unsupported coverage. Preserve one live authorial-play specimen for subsequent Human Approval III.
+
+Q3 — Run only the approved construction checks, from metamorphosis/chrysalis-i unless specified:
+  node --experimental-strip-types --test test/concertina.test.mjs
+  npm run check
+  npm run build:mutable
+  Execute the single Q2 driver, qualification/concertina/browser.mjs (do not count it again as a separate journey).
+  From repository root: python3 metamorphosis/semantica/validate_pilot.py
+
+Make scoped corrections and re-run only the affected discriminator/check where actually needed to verify a correction; retain initial failures and report reruns, rather than automatically repeating the entire programme. If genuinely stronger evidence or an additional suite is required, explain the specific gap and seek approval first. Do not turn the construction into a wide regression, benchmarking, persistence or qualification programme.
+
+A successful qualification result must discriminate authored state and actual native geometry against the approved requirements. Record exact observed results, limitations, inaccessible evidence, actual test scope, failures and fixes; do not count unobserved requirements as passed. No implied claim of general correctness or performance beyond the exercised scope.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M5" title="Publication and handback for Human Approval III"><![CDATA[
+Publish Construction I on the existing review branch, preserving the accepted integration and protected main heads. Keep the exact approved and tested executable identified, including semantic correspondence, updated Algorithmica/Semantex and the qualification result/evidence. Do not consolidate, merge, retire the review branch, close the implementation or declare acceptance. Return an explicit reciprocal Semanticate (.smp), concise implementation review and links pinned to the published artifacts, with:
+  - D5–D7 and the additional R1 invariant as recorded in the owning sources; correspondence with the constructed executable, including disclosed deviations or provisional decisions.
+  - The tested revision, Q1 native result, Q2 Chrome result, Q3 checks, actual limitations and corrections. Separate verified executable behavior from design intent.
+  - A running authorial-play Flint specimen, using the one qualified executable, with a short explanation of how to open Entity List, select A+B, navigate, make a real edit and restore Full view. Keep the last qualified specimen available pending separate acceptance/disposition.
+  - Confirmation that integration and main remain unchanged and that no further shared boundary or roadmap item was commissioned. Await Human Approval III.
+
+Apply standing local retirement policy only within authorised scope. All Mutable OS product data, Documents, Cabinets, temporary fixtures and authorial-play data are ephemeral; do not introduce data preservation, backups, exports, archival, appraisal or data-based retirement holds. Preserve semantic sources and required qualification records, not product-data collections. No unrelated housekeeping commission.
+
+Roadmap remains Concertina Recovery I → Desktop Background Recovery I → Context Menu Refinement II. Later commissions remain prospective. Pageless and other unsupported Concertina scopes remain unfinished; no new deferred ID or closure by implication. LFG!
+  ]]></semanticate:mandate>
+</semanticate:commission>

@@ -1,8 +1,8 @@
-# Concertina I · Proposed Editor algorithms
+# Concertina I · Construction I algorithms
 
 [Design decisions D1–D4](design.md) · [Non-mutation and ownership](commission.smp#M3) · [ConcertinaI](presentation.stx#ConcertinaI) · [Witnesses](qualification.md)
 
-The [Document Editor](../../semanticon/editor/presentation.stx#DocumentEditor) owns one editable projection per Edition occurrence. [Revision II](design-revision-ii.smp#M1) governs input, selection and lifetime. Operations below are proposed unless linked to existing code.
+The [Document Editor](../../semanticon/editor/presentation.stx#DocumentEditor) owns one editable projection per Edition occurrence. [Revision II](design-revision-ii.smp#M1) governs input, selection and lifetime. [Construction I](construction.smp) approves D5–D7 and the provisional presentation defaults here.
 
 ## A · Select live rows
 
@@ -11,7 +11,7 @@ The [Document Editor](../../semanticon/editor/presentation.stx#DocumentEditor) o
 ~~~algorithmica
 Flint → launch transient Entity List for this publication. Require editionPorts.mentions.
   bind Window and sourceSignal. Read MentionSource once.
-  propose optional MentionSource.concertina(signal, report, raiseWindow)
+  use optional MentionSource.concertina(signal, report, raiseWindow)
     if a live Window already owns O, ask it to raise its own surface via context.window()
       and dismiss the redundant launch before starting another observation
     otherwise keep the callback only for this borrow. No global registry.
@@ -31,7 +31,7 @@ Window → acquire graphRead when available. Ask for referenceCabinet.
     display name when resolved, otherwise native identifier or lexical value and status
     batch new name reads, observe affected names only. Reject late reader, target,
       row or request. Label changes never rekey, join, deselect or query the Page.
-    proposed Mentions in Document = group.size. Frequency descending, then displayed
+    D5 · Mentions in Document = group.size. Frequency descending, then displayed
       name or identifier by locale, then exact key. Name omits the frequency comparison.
     use neighbour check and binary insertion only for a changed order key
     explicit sort choice → reorder existing rows, preserve focus and checked state
@@ -113,7 +113,7 @@ measure → union all physical fragments of this exact interval, including bidi 
   express top and bottom in the full passage's local scroll coordinates, accounting
     for the clip host's content origin, current scroll and scale. Never mix units.
   H = natural laid-out content extent at unchanged inline width
-  c = proposed two computed line heights on each side, local CSS pixels
+  c = about two computed line heights on each side, local CSS pixels
   h = min(H, bottom − top + 2c)
   y = clamp(top − c, 0, H − h)
   H ≤ h or no meaningful saving of at least one line → natural Block, no crop
@@ -141,7 +141,7 @@ Two lines adapt the historical visual target to the reader's typography. This is
 
 [Current cache and measurements](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/block-viewport.ts#L137-L165) · [gaps](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/block-viewport.ts#L213-L272) · [retirement](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/block-viewport.ts#L280-L291) · [Measure and Layout](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/block-viewport.ts#L336-L400) · [topology and pin](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/block-viewport.ts#L419-L451)
 
-**Shared HTML proposal requiring separate approval.** `BlockViewport.beginTransientExtent(rootChild, onLoss)` returns refusal or one scoped handle with `invalidateOrdinary()` and `release()`. The viewport owns heights. No caller-supplied size, extra pin, durable state or second public entry point.
+**D7 · Approved shared HTML boundary.** `BlockViewport.beginTransientExtent(rootChild, onLoss)` returns refusal or one scoped handle with `invalidateOrdinary()` and `release()`. The viewport owns heights. No caller-supplied size, extra pin, durable state or second public entry point.
 
 ~~~algorithmica
 begin before first fold → require current viewport, exact mounted root child K of O
@@ -159,6 +159,10 @@ observe phase (transient or restoring ordinary) → create a fresh ResizeObserve
     sample with that identity. Use existing demand, prefix sums and frame phases.
   transition → revoke first, disconnect, clear K's queued value and stale reading,
     advance geometryRevision, reject previous Layout offers and schedule demand
+  D7 invariant → even after fresh natural installation, no delayed normal or
+    temporary observation from an earlier registration may replace it. Permanently
+    exclude this wrapper from its old observer. Hand back to a fresh normal
+    registration only after restoration. Retire all registrations with the wrapper.
   transient sample → update only extents.measure(index(K), height). Never heights[K].
   switches and edits → retain isolation. Superseded measurement work cannot paint.
 
@@ -242,7 +246,7 @@ entry into a fold → use existing Page and Container navigation gates to expose
     supported new Page can bind there. Lost publication ends the old claim.
 ~~~
 
-Propose the hold above for approval. Wire the existing gate in [Page](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/ink-repertoire-html.mts#L87-L98) and [Container](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/container-html.ts#L36-L56) view composition locally to O. Keep [native caret restoration](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/text-view.ts#L131-L144), formatting, clipboard, manual Save and all authoring permissions. A reader’s active location and the author’s caret are independent.
+D6 approves this input hold. Wire the existing gate in [Page](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/ink-repertoire-html.mts#L87-L98) and [Container](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/extensions/container-html.ts#L36-L56) view composition locally to O. Keep [native caret restoration](https://github.com/argimenes/mutable-os/blob/842e69a0336e371a95e02b67ced0df6b494ee11d/metamorphosis/chrysalis-i/html/text-view.ts#L131-L144), formatting, clipboard, manual Save and all authoring permissions. A reader’s active location and the author’s caret are independent.
 
 ## E · Reconcile installed changes and release
 
@@ -293,7 +297,7 @@ Full view, final deselection or Escape in list outside IME → clear selected se
   and owned projection. Keep list demand. Escape with no checks dismisses Window.
 loss of Window, borrower, owner, epoch, publication or O → abort claim and its work
   close owned list demand on withdrawal. Never attach old effects to a new source.
-clear projection once → revoke generation before callbacks. Cancel demands, frames,
+clear projection once → apply D7 to queued ordinary and transient work, then revoke generation before callbacks. Cancel demands, frames,
   preview and cues. Restore surviving hosts under R1. Leave independent owners alone.
   use same cleanup on partial failure. No deferred refold after release.
   voluntary release without edits, layout changes or intervening user navigation
