@@ -204,6 +204,39 @@ function verifyRowRestoration(refs) {
   settle();
   moveTo(1100);
   assert.equal(flow.firstElementChild.style.height, '289px');
+  // One surviving edge is measured before and after the current row's
+  // resize. Stale observations, neighbours and repeat deliveries do no
+  // extra landmark reads. A fresh wheel gesture cancels pending work.
+  moveTo(0);
+  const activeRow = flow.firstElementChild;
+  const resizeActive = delivery(activeRow, 64);
+  let edge = 15; // sibling top in pane CSS pixels
+  let reads = 0; // cumulative calls of the landmark reader in this handoff
+  const readEdge = () => {
+    reads++;
+    return edge;
+  };
+  transient.change([refs[0]], readEdge);
+  edge += 40;
+  obsolete();
+  delayed();
+  delivery(flow.children[1], 225)();
+  assert.equal(reads, 1);
+  assert.equal(scroll.scrollTop, 0);
+  resizeActive();
+  resizeActive();
+  assert.equal(scroll.scrollTop, 40);
+  assert.equal(reads, 2);
+  settle();
+  assert.equal(scroll.scrollTop, 40);
+  transient.change([refs[0]], readEdge);
+  edge += 20;
+  scroll.dispatchEvent(new window.Event('wheel'));
+  resizeActive();
+  settle();
+  assert.equal(scroll.scrollTop, 40);
+  assert.equal(reads, 3);
+  console.log('Footnotes handoff, two reads, one correction, newer wheel wins');
   transient.release();
   console.log('H1 A → B → A prefixes 535 and 289, unrelated neighbour retained');
   viewport.close();

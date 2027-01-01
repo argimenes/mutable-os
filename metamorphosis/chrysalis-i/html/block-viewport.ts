@@ -206,7 +206,9 @@ export function mountBlockViewport(options: {
   let ownTop: number | undefined;
   // One witnessed edge per handoff, invalidated by actual input or movement.
   let correction: {read: () => number | undefined; edge: number; top: number;
-    movement: number; width: number; height: number} | undefined;
+    movement: number; width: number; height: number;
+    /** Changed roots whose current resize can settle this landmark before display. */
+    handoff?: readonly Ref[]} | undefined;
   // Reject a queued Layout based on prefixes from an earlier observation phase.
   let extentGeneration = 0;
   /** Gap elements keyed by the following row's identity, or null at the role end. */
@@ -495,11 +497,34 @@ export function mountBlockViewport(options: {
     frame.enqueue('measure', demandKey, measureDemand);
   }
 
+  /** Keep the surviving edge in place before the browser displays a changed
+   * Page. A wheel event can arrive before the next Layout. Waiting until then
+   * would expose the jump and revoke its correction. Use only a fresh resize
+   * from a participating row. All other measurements stay in the frame queue.
+   * Native shrinking can already have clamped scrollTop at the new end. In
+   * that case apply only the remaining measured delta to this position. */
+  function settleResizedLandmark() {
+    const witness = correction;
+    if (!witness || movement !== witness.movement || scroll.clientWidth !== witness.width ||
+        scroll.clientHeight !== witness.height) return;
+    const top = scroll.scrollTop;
+    if (top !== witness.top && !(top < witness.top && top === scroll.scrollHeight - witness.height)) return;
+    const after = witness.read();
+    if (after === undefined) return;
+    const displacement = after - witness.edge;
+    if (Math.abs(displacement) <= edgeTolerance) return;
+    correction = undefined;
+    reading = undefined;
+    scroll.scrollTop = top + displacement;
+    if (scroll.scrollTop !== top) ownTop = scroll.scrollTop;
+  }
+
   /** Queue only positive sizes from the currently registered row. Check again at
    * Measure because a release may intervene before the next frame. */
   function receiveSizes(entries: ResizeObserverEntry[], origin: ResizeObserver) {
     if (!active) return;
     let changed = false;
+    let handoffResized = false;
     for (const entry of entries) {
       if (entry.target === scroll) { changed = true; continue; }
       const wrapper = entry.target as HTMLElement;
@@ -509,11 +534,13 @@ export function mountBlockViewport(options: {
       const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
       if (height > 0) {
         measurements.set(key, { height, wrapper, registration: origin });
+        if (correction?.handoff?.some(ref => keyOf(ref) === key)) handoffResized = true;
         changed = true;
       }
     }
     if (changed) {
       geometryRevision++;
+      if (handoffResized) settleResizedLandmark();
       scheduleDemand();
     }
   }
@@ -561,6 +588,9 @@ export function mountBlockViewport(options: {
     function release() {
       if (claim !== session) return;
       claim = undefined;
+      // An outgoing handoff cannot move the pane after its claim ends.
+      // Full view's separate, empty-root reading landmark still applies.
+      if (correction?.handoff?.length) correction = undefined;
       for (const key of modes.keys()) transition(key, 'ordinary');
       if (active) scheduleDemand();
     }
@@ -569,7 +599,7 @@ export function mountBlockViewport(options: {
         if (claim !== session) return;
         const edge = landmark?.();
         if (landmark && edge !== undefined && !correction) {
-          correction = {read: landmark, edge, top: scroll.scrollTop, movement,
+          correction = {read: landmark, edge, top: scroll.scrollTop, movement, handoff: refs,
             width: scroll.clientWidth, height: scroll.clientHeight};
           reading = undefined;
         }

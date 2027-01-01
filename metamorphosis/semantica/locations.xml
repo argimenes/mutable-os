@@ -256,9 +256,9 @@
     <locator ref="anchor:transclusion-ii.rebuild-saved-bindings" annotationLine="296" followingLine="297" />
     <locator ref="anchor:transclusion-ii.read-unloaded-originator" annotationLine="431" followingLine="432" />
   </file>
-  <file path="chrysalis-i/html/block-viewport.ts" realisationBlob="e8fe205984ac78c1cbce79ff0bc5960d1847cd58" executableSourceSha256="2e477c04a02c6b9d570310aff2a4186bdac2ee7936a4e429a1b5815f49099472">
+  <file path="chrysalis-i/html/block-viewport.ts" realisationBlob="4573c9871b568c5099af2cfe3428dbfa05f4b58b" executableSourceSha256="aac651acc0f54398be4e2fdc51f634f4670c0af45014e1306631d45b2ad3f797">
     <locator ref="anchor:viewport.mount-demanded-role" annotationLine="158" followingLine="159" />
-    <locator ref="anchor:viewport.measure-reading-edge" annotationLine="418" followingLine="419" />
+    <locator ref="anchor:viewport.measure-reading-edge" annotationLine="420" followingLine="421" />
   </file>
   <file path="chrysalis-i/html/frame-coordinator.ts" baselineBlob="a53f74e979f12578becb7ffb5f441faa2e7c2fe6" realisationBlob="da62185bd3fddb53ca43a8cc57eee1d1f699d5d7" executableSourceSha256="6c4bcd6cfd28552a602c5f215b8c5bc2abcb867eb8ad922837cd7e91907223b6">
     <locator ref="anchor:frame.phase-order" annotationLine="13" followingLine="14" />

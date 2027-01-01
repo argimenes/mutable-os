@@ -33,7 +33,16 @@ export function createConcertinaPage(view, ports, owner) {
     arrivals = new Set();
   // Clip changes can move the visible line while its outer wrapper stays
   // put. Let the same viewport account for this displacement exactly once.
-  function preserveTextEdge(element) {
+  function preserveTextEdge(element, clippedAbove) {
+    if (clippedAbove) {
+      // The first fragment can arrive after the Page's folds settled. Keep
+      // the following content still through this separate native resize.
+      const root = tree()?.nodes.get(clippedAbove.id)?.root;
+      const row = element.closest('[data-viewport-row]');
+      if (root && row && scroll.contains(row))
+        rows?.change([root.ref], () => (scroll.contains(row) ? row.getBoundingClientRect().bottom : undefined));
+      return;
+    }
     rows?.change([], () => (element.isConnected ? element.getBoundingClientRect().top : undefined));
   }
   const bands = mountConcertinaBands(scroll, signal, publish, edges, preserveTextEdge);
@@ -283,6 +292,7 @@ export function createConcertinaPage(view, ports, owner) {
     const top = scroll.getBoundingClientRect().top + scroll.clientTop;
     let next,
       anchor,
+      selectedRow,
       edge = Infinity;
     for (const row of sample.rows) {
       const root = tree().nodes.get(JSON.parse(row.key)[1]);
@@ -300,6 +310,7 @@ export function createConcertinaPage(view, ports, owner) {
           if (edge === Infinity || (y <= 0 ? edge > 0 || y > edge : edge > 0 && y < edge)) {
             edge = y;
             next = n;
+            selectedRow = row;
             anchor = host;
           }
           return;
@@ -307,6 +318,21 @@ export function createConcertinaPage(view, ports, owner) {
         for (const child of n.children) if (!child.text && union.count(child)) visit(child);
       }
       visit(root);
+    }
+    if (next === page) return;
+    // At the end of a compressed Page the next visible row can be an
+    // unmatched Tab Row or prose. Its leading edge survives expansion
+    // above the pane even though there is no new matching Page to elect.
+    // On the return crossing preserve that same visible boundary. The
+    // returning Page's own top can be hundreds of pixels above the pane.
+    if (!next) {
+      for (const row of sample.rows)
+        if (row.edge < edge) {
+          edge = row.edge;
+          anchor = row.element;
+        }
+    } else if (!page && edge < 0 && next === next.root) {
+      anchor = sample.rows.find((row) => row.index === selectedRow.index + 1)?.element ?? anchor;
     }
     transfer(next, anchor);
   }

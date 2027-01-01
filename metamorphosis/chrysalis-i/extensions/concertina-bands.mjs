@@ -97,12 +97,17 @@ export function mountConcertinaBands(scroll, signal, publish, edges, preserveTex
       const natural = article.scrollHeight;
       const height = Math.min(natural, Math.ceil(bottom - top + 4 * line));
       const offset = Math.max(0, Math.min(Math.floor(top - 2 * line), natural - height));
+      // A returning Page can finish cropping above the reading edge
+      // after its initial folds settle. Test only a new, usable crop and
+      // share the section measurement above. Directed reveal owns its move.
+      const clipsAbovePane = !movement && pending.has(entry) && valid && natural - height >= line &&
+        rect.bottom <= scroll.getBoundingClientRect().top + scroll.clientTop;
       frame.enqueue('paint', paintKey, () => {
         if (!live() || revision !== surface.editor.revision) return;
         if (preserveLine) {
           preserveLine = false;
           preserveTextEdge(surface.element);
-        }
+        } else if (clipsAbovePane && !movement) preserveTextEdge(surface.element, node.ref);
         pending.delete(entry);
         if (valid) unavailable.delete(entry);
         else unavailable.add(entry);
