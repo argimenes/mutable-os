@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Ghost-Text-Recovery-I-Presentation-Refinement-I-Return" inResponseTo="Ghost-Text-Recovery-I-Presentation-Refinement-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="awaiting-independent-assessment-and-human-approval-iii">
+ <!-- Glossary. ../../ontology/glossary.md#term-occurrence denotes one mounted presentation.
+      ../../ontology/glossary.md#term-qualification denotes the authorised checks. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="fe7693e4ea615c9640668785de6693a0e2a6bdf8"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="construction-return" revision="77c9d3df5800b2775ef8744f79e24f305f288121"/>
+ <semanticate:baseline role="published-toolbar-follow-up" branch="review/ghost-text-recovery-i" revision="35bfb19d537cf13c920e77e51b5a762552098066"/>
+ <semanticate:baseline role="presentation-authority-and-semantex" revision="613f8fd2673d883ba307fb8838e96d0aa2e7a2a7"/>
+ <semanticate:baseline role="tested-executable" revision="bd2a705708f8f7538a2765b93ba408b61653e3d7"/>
+ <semanticate:baseline role="evidence" revision="231cb53da0220a65389484e84bf028c8ae3a981b"/>
+ <semanticate:artifact role="authority" revision="613f8fd2673d883ba307fb8838e96d0aa2e7a2a7" path="metamorphosis/verification/ghost-text-recovery-i/presentation-refinement.smp"/>
+ <semanticate:artifact role="algorithmica" revision="613f8fd2673d883ba307fb8838e96d0aa2e7a2a7" path="metamorphosis/verification/ghost-text-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="231cb53da0220a65389484e84bf028c8ae3a981b" path="metamorphosis/verification/ghost-text-recovery-i/presentation.stx"/>
+ <semanticate:artifact role="flint" revision="231cb53da0220a65389484e84bf028c8ae3a981b" path="metamorphosis/semanticon/applications/flint/presentation.stx"/>
+ <semanticate:artifact role="journey" revision="bd2a705708f8f7538a2765b93ba408b61653e3d7" path="metamorphosis/chrysalis-i/qualification/ghost-text/browser.mjs"/>
+ <semanticate:artifact role="results" revision="231cb53da0220a65389484e84bf028c8ae3a981b" path="metamorphosis/verification/ghost-text-recovery-i/presentation-evidence.md"/>
+ <semanticate:artifact role="screenshot" revision="231cb53da0220a65389484e84bf028c8ae3a981b" path="metamorphosis/verification/ghost-text-recovery-i/evidence/peek.png"/>
+ <semanticate:record id="Presentation-Principle-Return">DW-007. A–E retain authority. Presentation R1–R4 preceded runtime changes. The former ordinary disclosure mounted every child. The active Flint occurrence now borrows one native read-only projection on demand. No Core, command, lease, provider writer or persistence change from e3584bfb.</semanticate:record>
+ <semanticate:record id="R1-Return">Exact SVG point and keyboard inspection, toggle, close, Escape and outside focus. Coincident identities have a chooser. Toolbar Unwrite remains available on macOS.</semanticate:record>
+ <semanticate:record id="R2-Return">The short marked passage and × share a floating paper strip below the sentence. Longer text wraps. Its close control stays outside the scrolling body.</semanticate:record>
+ <semanticate:record id="R3-Return">A 180 ms clip reveal leaves native run geometry intact. Reduced motion bypasses it. Dismissal and effects are independent of animation completion.</semanticate:record>
+ <semanticate:record id="R4-Return">Contextual details and confirmed Remove, receiving-caret Restore, historical origin inspection and secondary Retained passages… inventory. Semantic R1 historical derivation and R2 optional association remain intact.</semanticate:record>
+ <semanticate:record id="Semantex-Correspondence-Return">GhostTextI, Flint and Inspect correspond to the refined interaction. Tested materialisation and evidence limits are recorded separately. DW-080 retains selection replay and history origin considerations for disposition at acceptance.</semanticate:record>
+ <semanticate:record id="Focused-Qualification-Return">Chrome journey passed through Save and reopen. G1–G3 passed without skips. TypeScript, production build, Semantex references and pilot validation passed. See presentation-evidence.md for baseline, corrections, bounded work, control reuse and limits.</semanticate:record>
+ <semanticate:record id="Boundaries-And-Return-Handback">One fresh Codex-owned River.ink specimen on loopback 60748, link supplied privately. Earlier preview and temporary fixtures retired. Preserve this specimen through authorial disposition. DW-007 remains open. No other register disposition, acceptance or consolidation.</semanticate:record>
+ <semanticate:review-request id="DW-007-Refinement-Human-Approval-III" status="pending">
+  <semanticate:scope>Independently assess the refined executable and evidence. After authorial play, does the Human Architect accept this result and separately authorise consolidation?</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
