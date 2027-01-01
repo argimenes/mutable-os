@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Concertina-Recovery-I-Design-I-Return" inResponseTo="Concertina-Recovery-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="awaiting-human-approval-ii-and-explicit-construction-and-qualification-authority">
+ <!-- Glossary. ../../ontology/glossary.md#term-occurrence denotes one mounted Edition.
+      ../../ontology/glossary.md#term-text-gap counts scalars from a Text start.
+      ../../ontology/glossary.md#term-qualification denotes the proposed scoped checks. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="842e69a0336e371a95e02b67ced0df6b494ee11d"/>
+ <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="historical-service" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba"/>
+ <semanticate:baseline role="design-submission" branch="review/concertina-recovery-i" revision="1e36ca5f9d10e8dea4f8cdfe58efa748c522afe6"/>
+ <semanticate:artifact role="authority" revision="1e36ca5f9d10e8dea4f8cdfe58efa748c522afe6" path="metamorphosis/verification/concertina-recovery-i/commission.smp"/>
+ <semanticate:artifact role="design" revision="1e36ca5f9d10e8dea4f8cdfe58efa748c522afe6" path="metamorphosis/verification/concertina-recovery-i/design.md"/>
+ <semanticate:artifact role="algorithmica" revision="1e36ca5f9d10e8dea4f8cdfe58efa748c522afe6" path="metamorphosis/verification/concertina-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="1e36ca5f9d10e8dea4f8cdfe58efa748c522afe6" path="metamorphosis/verification/concertina-recovery-i/presentation.stx" fragment="ConcertinaI"/>
+ <semanticate:artifact role="editor-home" revision="1e36ca5f9d10e8dea4f8cdfe58efa748c522afe6" path="metamorphosis/semanticon/editor/presentation.stx" fragment="DocumentEditor"/>
+ <semanticate:artifact role="qualification-proposal" revision="1e36ca5f9d10e8dea4f8cdfe58efa748c522afe6" path="metamorphosis/verification/concertina-recovery-i/qualification.md"/>
+ <semanticate:artifact role="roadmap" revision="1e36ca5f9d10e8dea4f8cdfe58efa748c522afe6" path="metamorphosis/specifications/chrysalis-i/roadmap.md" fragment="selective-recovery"/>
+ <semanticate:assessment id="M1-Return" inResponseTo="Concertina-Recovery-I" disposition="change-needed">
+  <semanticate:obligation>Bring dispersed passages together in their original reading context under one temporary instrument claim. Preserve source, independent views, history and persistence.</semanticate:obligation>
+  <semanticate:basis>SEI.Concertina describes the V1 experience. Current PassageCapture supplies literal ranges and temporary preview. Native compression and contextual clipping remain to be constructed.</semanticate:basis>
+  <semanticate:bind ref="assertion:InstrumentPresentationIndependence"/>
+ </semanticate:assessment>
+ <semanticate:record id="M2-Return">D1–D2. Choose Flint toolbar Scry, its existing *literal results and the captured Page. Pivot has one live Here plus saved sources. LER groups live handles but is unnecessary for this witness. Propose Page content and simple Containers only. Direct pageless Text exists but virtual root rows need a separate extent policy. Cross-Page and specialised adapters remain outside I.</semanticate:record>
+ <semanticate:record id="M3-Return">D3–D4. Request one optional PassageCapture.concertina operation in the Edition extension. No shared SDK primitive, Core addition or writer. Review two-line context, one moving band per long Text, non-wrapping steps, Full view, explicit return and first reading press restoring before fresh caret placement. Withdraw on owner revision, departure or borrower loss. Preserve ordinary Workspace scroll.</semanticate:record>
+ <semanticate:record id="M4-Return">Algorithmica balance assessment. A–B bind lookup lifetime to capture and derive ordered Page folds. C–E describe demand, clipping, navigation, focus, failure, restoration and work. Semantex binds the visible interaction. Prose retains genealogy, counterexamples and approval choices. The consequential translation is replacing historical direct Cell reads with current occurrence fragments and retaining virtual root ownership. No further operational prose gap identified within D1–D4. Recommend independent assessment and human disposition. Request Q1, one Q2 journey and Q3 only.</semanticate:record>
+ <semanticate:record id="M5-Return">Roadmap records Concertina, prospective Desktop Backgrounds, then Context Menu refinement. No later work commissioned. Preserve DW-054 including its Pivot-specific question, DW-052, DW-057 and all earlier deferred and accepted scopes.</semanticate:record>
+ <semanticate:record id="M6-Return">Documentary checks only. Commission, XML, source pins, links and pilot validation passed. No executable delta, rebuild, product qualification or retirement. Ghost Text Play had already been retired under the accepted predecessor. No new specimen or change to existing sessions. Integration and main remain at the cited pins.</semanticate:record>
+ <semanticate:review-request id="Concertina-Recovery-I-Human-Approval-II" status="pending">
+  <semanticate:scope>Does the Human Architect approve Design I D1–D4, A–E and ConcertinaI at 1e36ca5f9d10e8dea4f8cdfe58efa748c522afe6, including the optional Edition operation and Page-only limit? Separately, is construction authorised, and is the proposed qualification Q1–Q3 expressly authorised?</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
