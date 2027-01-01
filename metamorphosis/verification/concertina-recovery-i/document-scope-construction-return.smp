@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Concertina-Recovery-I-Document-Scope-Construction-I-Return"
+ inResponseTo="Concertina-Recovery-I-Document-Scope-Construction-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="awaiting-independent-review-and-human-approval-iii">
+ <!-- Glossary. ../../ontology/glossary.md#term-occurrence is one mounted presentation.
+      ../../ontology/glossary.md#term-segment is one native annotation placement.
+      ../../ontology/glossary.md#term-viewport is the visible pane. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="842e69a0336e371a95e02b67ced0df6b494ee11d"/>
+ <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="previous-tested-executable" branch="review/concertina-recovery-i" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22"/>
+ <semanticate:baseline role="approved-document-scope-design-revision-i" branch="review/concertina-recovery-i" revision="7d452a34ddb50a70764ee976db0fe030e4059baf"/>
+ <semanticate:baseline role="approved-design-return" branch="review/concertina-recovery-i" revision="8b5690d7cd0acfe062a3dfddcc8d1a0912f9809a"/>
+ <semanticate:baseline role="tested-executable" branch="review/concertina-recovery-i" revision="a63be6b85a61f6d671dfb467beab01dfbe5c5e07"/>
+ <semanticate:baseline role="evidence" branch="review/concertina-recovery-i" revision="17e0e0af9b6c5eaeceaf365d076fba406af22d9a"/>
+ <semanticate:artifact role="authority" revision="a1c27a91ab037c783075e63285280692c4ebe076" path="metamorphosis/verification/concertina-recovery-i/document-scope-construction.smp"/>
+ <semanticate:artifact role="algorithmica" revision="a1c27a91ab037c783075e63285280692c4ebe076" path="metamorphosis/verification/concertina-recovery-i/document-scope.alg.md"/>
+ <semanticate:artifact role="semantex" revision="a1c27a91ab037c783075e63285280692c4ebe076" path="metamorphosis/verification/concertina-recovery-i/document-scope.stx" fragment="ConcertinaDocumentScope"/>
+ <semanticate:artifact role="qualification" revision="a1c27a91ab037c783075e63285280692c4ebe076" path="metamorphosis/verification/concertina-recovery-i/qualification.md"/>
+ <semanticate:artifact role="native" revision="a63be6b85a61f6d671dfb467beab01dfbe5c5e07" path="metamorphosis/chrysalis-i/test/concertina.test.mjs"/>
+ <semanticate:artifact role="chrome" revision="a63be6b85a61f6d671dfb467beab01dfbe5c5e07" path="metamorphosis/chrysalis-i/qualification/concertina/browser.mjs"/>
+ <semanticate:artifact role="shared-viewport" revision="a63be6b85a61f6d671dfb467beab01dfbe5c5e07" path="metamorphosis/chrysalis-i/html/block-viewport.ts"/>
+ <semanticate:artifact role="review-and-evidence" revision="17e0e0af9b6c5eaeceaf365d076fba406af22d9a" path="metamorphosis/verification/concertina-recovery-i/document-review.md"/>
+ <semanticate:artifact role="native-result" revision="17e0e0af9b6c5eaeceaf365d076fba406af22d9a" path="metamorphosis/verification/concertina-recovery-i/document-evidence/native-9.log"/>
+ <semanticate:artifact role="chrome-result" revision="17e0e0af9b6c5eaeceaf365d076fba406af22d9a" path="metamorphosis/verification/concertina-recovery-i/document-evidence/chrome-11.log"/>
+ <semanticate:artifact role="roadmap" revision="17e0e0af9b6c5eaeceaf365d076fba406af22d9a" path="metamorphosis/specifications/chrysalis-i/roadmap.md" fragment="selective-recovery"/>
+ <semanticate:acknowledgement id="M1">Recorded Human Approval II including P1–P6, V1, Q1–Q3 and C1 with P2 and P5 refinements. Preserved MI-011, prior evidence and both pre-change failures. Concertina Document scope supersedes Page-only admission and withdrawal on scroll.</semanticate:acknowledgement>
+ <semanticate:assessment id="M2-M4" inResponseTo="Concertina-Recovery-I-Document-Scope-Construction-I" disposition="constructed-for-review">
+  <semanticate:obligation>Keep Document demand independent of editing focus. Preserve native identities, input and natural geometry through scrolling and live changes.</semanticate:obligation>
+  <semanticate:basis>Algorithmica A–E and Semantex govern S1–S6, N1–N6, I1–I5, L1–L3 and D5–D7. The review maps each group to the tested callers. A selected editing surface had previously supplied Page identity. The invoking Edition now supplies the Document.</semanticate:basis>
+  <semanticate:bind ref="assertion:MentionProjectionConsumerIndependence"/>
+  <semanticate:bind ref="assertion:ViewportWholeBlockPresentation"/>
+ </semanticate:assessment>
+ <semanticate:record id="P1-P6">Mixed and pageless reduction use provider order. The scoped native Gloss retains the invoking lease and publication. One Page transfers independently of the cursor. Navigation wraps. Input conflicts can defer a switch. Region and edge choices survive applicable remounts. Full view retains only the Window preference.</semanticate:record>
+ <semanticate:record id="V1">The shared viewport owns one revocable claim, cue and temporary measurements, ordinary restoration and one correction for a surviving edge. Resize between Measure and Layout requires another destination measurement. No Core or public SDK change.</semanticate:record>
+ <semanticate:record id="Q1">One amended native case passed including controlled stale deliveries, dedicated owner and handle checks, live membership, deferred Tab, Gloss and first Page insertion with Undo. Rebase and removal caused zero additional counted root or Page walks.</semanticate:record>
+ <semanticate:record id="Q2">One integrated Chrome journey passed after corrections. Cold Open reduced the long Text to 151 CSS pixels. The measured Page edge reached −8.59 for −8 requested with cursor 1 of 4. The edited Full view landmark stayed at 443.97. One Gloss edit rebased the exact Leonardo range. File change disconnected that host. Sketches used a different owner. No file-transport write was observed.</semanticate:record>
+ <semanticate:record id="Q3">Native case, TypeScript, Mutable build, integrated Chrome and pilot validation passed. Numbered logs retain the correction history and previous failures.</semanticate:record>
+ <semanticate:record id="Limits">Cursor admission verifies a mounted native destination before fine positioning. Exact arrival with unavailable fragments, lost landmarks and deep overshoot remain unproved. Synthetic composition does not qualify platform IME. Coverage excludes exhaustive specialised input, competing Gloss drafts, separate internal index and Workspace instrumentation, Save round trips and performance guarantees.</semanticate:record>
+ <semanticate:record id="M6">Local Flint on 56196 serves the tested executable. Open Artists.ink and Entity List before touching Text. Select Michelangelo, scroll, reveal, navigate and edit. Use Full view then Leonardo and Previous for the Gloss. Sketches.ink is pageless. The earlier specimen remains on 63102. The private link is delivered directly.</semanticate:record>
+ <semanticate:record id="Boundary">Review publication only. Integration and main unchanged. No acceptance, consolidation, register closure, retirement or subsequent commission.</semanticate:record>
+ <semanticate:review-request id="Concertina-Document-Scope-Construction-I-Human-Approval-III" status="pending">
+  <semanticate:scope>Independently review a63be6b85a61f6d671dfb467beab01dfbe5c5e07 against the governing decisions and evidence 17e0e0af9b6c5eaeceaf365d076fba406af22d9a. Reserve Human Approval III for the reviewed result and authorial play.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
