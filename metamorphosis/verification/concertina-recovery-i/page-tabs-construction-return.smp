@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Page-Tabs-Default-I-Construction-I-Return"
+ inResponseTo="Page-Tabs-Default-I-Construction-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="awaiting-independent-review-and-human-approval-iii">
+ <!-- Glossary. ../../ontology/glossary.md#concept-document is the authored scope.
+      ../../ontology/glossary.md#term-occurrence is one independent pane.
+      ../../ontology/glossary.md#term-viewport is the visible area of that pane. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="842e69a0336e371a95e02b67ced0df6b494ee11d"/>
+ <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="previous-tested-executable" branch="review/concertina-recovery-i" revision="a63be6b85a61f6d671dfb467beab01dfbe5c5e07"/>
+ <semanticate:baseline role="approved-design-as-amended" branch="review/concertina-recovery-i" revision="6339301e0dca5400002fd4f69fcfd959ecfd59b5"/>
+ <semanticate:baseline role="design-return" branch="review/concertina-recovery-i" revision="a433334e10a8ffd52d3a86d47dc6812088b431f4"/>
+ <semanticate:baseline role="preconstruction-discriminators" branch="review/concertina-recovery-i" revision="aea48ee5aa4752150c395e694962d714161fb262"/>
+ <semanticate:baseline role="integrated-chrome-through-save" branch="review/concertina-recovery-i" revision="0d247f896fd20e743d180957c3d9f1220df648b5"/>
+ <semanticate:baseline role="tested-executable" branch="review/concertina-recovery-i" revision="6eeeb756eb37fabdb4326a5b217f1b9d81260ddd"/>
+ <semanticate:baseline role="evidence" branch="review/concertina-recovery-i" revision="ccaabb5da7fc991023753f24def416585f4b6518"/>
+ <semanticate:artifact role="authority" revision="aea48ee5aa4752150c395e694962d714161fb262" path="metamorphosis/verification/concertina-recovery-i/page-tabs-construction.smp"/>
+ <semanticate:artifact role="algorithmica" revision="ccaabb5da7fc991023753f24def416585f4b6518" path="metamorphosis/verification/concertina-recovery-i/page-tabs.alg.md"/>
+ <semanticate:artifact role="semantex" revision="aea48ee5aa4752150c395e694962d714161fb262" path="metamorphosis/verification/concertina-recovery-i/page-tabs.stx" fragment="PageTabsDefault"/>
+ <semanticate:artifact role="editor-home" revision="aea48ee5aa4752150c395e694962d714161fb262" path="metamorphosis/semanticon/editor/presentation.stx" fragment="DocumentEditor"/>
+ <semanticate:artifact role="roadmap" revision="ccaabb5da7fc991023753f24def416585f4b6518" path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+ <semanticate:artifact role="selection" revision="6eeeb756eb37fabdb4326a5b217f1b9d81260ddd" path="metamorphosis/chrysalis-i/extensions/edition-page-tabs.mjs"/>
+ <semanticate:artifact role="views" revision="6eeeb756eb37fabdb4326a5b217f1b9d81260ddd" path="metamorphosis/chrysalis-i/html/views.ts"/>
+ <semanticate:artifact role="viewport" revision="6eeeb756eb37fabdb4326a5b217f1b9d81260ddd" path="metamorphosis/chrysalis-i/html/block-viewport.ts"/>
+ <semanticate:artifact role="native" revision="6eeeb756eb37fabdb4326a5b217f1b9d81260ddd" path="metamorphosis/chrysalis-i/test/concertina.test.mjs"/>
+ <semanticate:artifact role="chrome" revision="6eeeb756eb37fabdb4326a5b217f1b9d81260ddd" path="metamorphosis/chrysalis-i/qualification/concertina/browser.mjs"/>
+ <semanticate:artifact role="review-and-evidence" revision="ccaabb5da7fc991023753f24def416585f4b6518" path="metamorphosis/verification/concertina-recovery-i/page-tabs-review.md"/>
+ <semanticate:artifact role="native-3" revision="ccaabb5da7fc991023753f24def416585f4b6518" path="metamorphosis/verification/concertina-recovery-i/page-tabs-evidence/native-3.log"/>
+ <semanticate:artifact role="chrome-4" revision="ccaabb5da7fc991023753f24def416585f4b6518" path="metamorphosis/verification/concertina-recovery-i/page-tabs-evidence/chrome-4.log"/>
+ <semanticate:artifact role="chrome-selection" revision="ccaabb5da7fc991023753f24def416585f4b6518" path="metamorphosis/verification/concertina-recovery-i/page-tabs-evidence/chrome-selection.log"/>
+ <semanticate:artifact role="chrome-reopen-3" revision="ccaabb5da7fc991023753f24def416585f4b6518" path="metamorphosis/verification/concertina-recovery-i/page-tabs-evidence/chrome-reopen-3.log"/>
+ <semanticate:artifact role="nav-1" revision="ccaabb5da7fc991023753f24def416585f4b6518" path="metamorphosis/verification/concertina-recovery-i/page-tabs-evidence/nav-1.log"/>
+ <semanticate:artifact role="pilot" revision="ccaabb5da7fc991023753f24def416585f4b6518" path="metamorphosis/verification/concertina-recovery-i/page-tabs-evidence/pilot.log"/>
+ <semanticate:assessment id="M1-M5" inResponseTo="Page-Tabs-Default-I-Construction-I" disposition="constructed-for-review">
+  <semanticate:obligation>Present adjacent standalone Pages by default while preserving complete native Document order, writer authority, pane independence and Document-wide Concertina.</semanticate:obligation>
+  <semanticate:basis>Human Approval II as amended by T1a and T1b governs the referenced Algorithmica and Semantex. The evidence distinguishes the earlier stacked presentation, integrated observations and final affected checks.</semanticate:basis>
+  <semanticate:bind ref="assertion:ViewportWholeBlockPresentation"/>
+  <semanticate:bind ref="assertion:SplitViewSharedAuthorship"/>
+  <semanticate:bind ref="assertion:MentionProjectionConsumerIndependence"/>
+ </semanticate:assessment>
+ <semanticate:record id="M1">No generated singleton strip. One-based Document ordinals count every native Page including those with no generated label. Workshop and Studies keep their names. The next generated group starts at 7.</semanticate:record>
+ <semanticate:record id="M2">T2–T5 use pane-local native choices, protected input precedence, successor then predecessor on removal, independently actionable omitted labels and directed entry. Manual Rome keeps 1 of 4. Next selects Page 1 at 2 of 4. Actual scroll transfers among displayed matches. Full view retains the Page.</semanticate:record>
+ <semanticate:record id="M3">H1 preserves the logical sequence before projection. HTML retains native mount and disposal. The viewport replaces one slot and rejects obsolete A → B → A samples. No wider SDK, Core, authored representation or writer change.</semanticate:record>
+ <semanticate:record id="M4">The native case, narrow navigation work check, TypeScript, Mutable build and pilot passed. The integrated Chrome run stalled after one Save without a conclusive final error. Selection and reopening passed separately on the final executable. The same saved owner reopened clean with the native Page 7 edit and original named Tabs. No repeat Save. The complete final transport trace, platform composition conflicts and broader specialist and scaling coverage remain unverified. Reorder used the existing optional move command in the memory fixture.</semanticate:record>
+ <semanticate:record id="M5">New live specimen on loopback port 62981 with authorial steps in the review. Both earlier specimens retained. Review publication only. Main and accepted integration unchanged. No acceptance, closure, consolidation, retirement or later work.</semanticate:record>
+ <semanticate:review-request id="Page-Tabs-Default-I-Human-Approval-III" status="pending">
+  <semanticate:scope>Independently review 6eeeb756eb37fabdb4326a5b217f1b9d81260ddd with evidence ccaabb5da7fc991023753f24def416585f4b6518 and the stated limitations. Reserve Human Approval III for the reviewed result and authorial play.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
