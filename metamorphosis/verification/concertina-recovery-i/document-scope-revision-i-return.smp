@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Concertina-Recovery-I-Document-Scope-Design-Revision-I-Return"
+ inResponseTo="Concertina-Recovery-I-Document-Scope-Design-Revision-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-01" phase="awaiting-human-approval-ii-shared-boundary-and-explicit-construction-and-qualification-authority">
+ <!-- Glossary. ../../ontology/glossary.md#term-occurrence denotes one mounted presentation.
+      ../../ontology/glossary.md#term-segment identifies a native annotation extent.
+      ../../ontology/glossary.md#term-viewport is the pane’s visible region. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="842e69a0336e371a95e02b67ced0df6b494ee11d"/>
+ <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="previous-tested-executable" branch="review/concertina-recovery-i" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22"/>
+ <semanticate:baseline role="prior-handback" branch="review/concertina-recovery-i" revision="9af14ea1d28d98bbeb688a61920dfd33c791eb11"/>
+ <semanticate:baseline role="revision-i-design" branch="review/concertina-recovery-i" revision="7d452a34ddb50a70764ee976db0fe030e4059baf"/>
+ <semanticate:artifact role="authority" revision="7d452a34ddb50a70764ee976db0fe030e4059baf" path="metamorphosis/verification/concertina-recovery-i/document-scope-revision-i.smp"/>
+ <semanticate:artifact role="investigation-and-algorithmica" revision="7d452a34ddb50a70764ee976db0fe030e4059baf" path="metamorphosis/verification/concertina-recovery-i/document-scope.alg.md"/>
+ <semanticate:artifact role="semantex" revision="7d452a34ddb50a70764ee976db0fe030e4059baf" path="metamorphosis/verification/concertina-recovery-i/document-scope.stx" fragment="ConcertinaDocumentScope"/>
+ <semanticate:artifact role="qualification-proposal" revision="7d452a34ddb50a70764ee976db0fe030e4059baf" path="metamorphosis/verification/concertina-recovery-i/qualification.md"/>
+ <semanticate:artifact role="editor-home" revision="7d452a34ddb50a70764ee976db0fe030e4059baf" path="metamorphosis/semanticon/editor/presentation.stx" fragment="DocumentEditor"/>
+ <semanticate:artifact role="misunderstanding" revision="7d452a34ddb50a70764ee976db0fe030e4059baf" path="metamorphosis/semantica/misunderstandings.xml" fragment="MI-011"/>
+ <semanticate:artifact role="sequence" revision="7d452a34ddb50a70764ee976db0fe030e4059baf" path="metamorphosis/specifications/chrysalis-i/roadmap.md" fragment="selective-recovery"/>
+ <semanticate:artifact role="prior-evidence" revision="9fcb81607ee2164f8d4721ff2837531aea390bf8" path="metamorphosis/verification/concertina-recovery-i/evidence.md"/>
+ <semanticate:artifact role="tested-release-path" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/chrysalis-i/extensions/edition-concertina.mjs"/>
+ <semanticate:artifact role="tested-observer" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/chrysalis-i/extensions/concertina-page.mjs"/>
+ <semanticate:artifact role="shared-owner" revision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/chrysalis-i/html/block-viewport.ts"/>
+ <semanticate:acknowledgement id="Scope">All twenty S1–S6, N1–N6, I1–I5 and L1–L3 decisions are requirements. The mechanisms and P1–P6 remain proposals.</semanticate:acknowledgement>
+ <semanticate:assessment id="M1-M5" inResponseTo="Concertina-Recovery-I-Document-Scope-Design-Revision-I" disposition="change-needed">
+  <semanticate:obligation>Retain Document demand, choices and reading identity through real scroll. Transfer one matching Page, independently omit unmatched Pages and support whole pageless Documents and native specialised content.</semanticate:obligation>
+  <semanticate:basis>The tested Page observer calls withdrawal on intersection loss. The borrow clears presentation while retaining checked keys. Host departure and row loss also withdraw. The old remount check expected ordinary flow. This source correspondence explains the authorial report without identifying the precise callback in that session. MI-011 remains intact.</semanticate:basis>
+  <semanticate:bind ref="assertion:MentionProjectionConsumerIndependence"/>
+  <semanticate:bind ref="assertion:ViewportWholeBlockPresentation"/>
+ </semanticate:assessment>
+ <semanticate:proposal id="Choices">P1 retain mixed direct content with native bands on matches. P2 use provider order, Page notes after body and resident Glosses after principal content in their own host. P3 choose by the pane’s leading edge and stabilise through each layout handoff. P4 preserve cursor identity, replace loss by successor then predecessor, distinguish deferred input and unavailable destinations. P5 track voluntary reveal by exact foldable placement through remount. P6 keep the preference in this Window only and restore the actual reading position conditionally.</semanticate:proposal>
+ <semanticate:proposal id="SharedHTML">Request separate approval for BlockViewport.beginTransientRows. One revocable borrower supplies ordinary, temporary or cue modes. The owner retains measurements, prefixes, input demand, registration generations and one measured scroll adjustment. Preserve the singular entry. CSS alone leaves offscreen spacers. The Edition reader also needs Document ordinals, preference and retry, plus private role and mount cooperation. No SDK or Core change proposed.</semanticate:proposal>
+ <semanticate:record id="Balance">A and B separate membership from provider order. C translates automatic transfer, landmark correction and transient row modes. D separates wrap and retry from voluntary reveal and input. E reconciles installed changes. Semantex owns the affordances. Prose preserves the evidence, authorial choices and tradeoffs. Independent review should challenge motion stability, provider admission and the proposed viewport contract.</semanticate:record>
+ <semanticate:record id="M6">Propose one amended native case and one integrated Flint Chrome journey with compact variants, plus Q3 checks. Capture cold Open, real transitions, omission, independent cues, pageless and specialised paths, exact cursor and input states, live updates and measured write boundaries. No product qualification executed. Documentary identity, XML, trace, source links and diff checked. Existing specimen and previous evidence retained. Integration, main, implementation and deferred dispositions unchanged. No acceptance, consolidation, retirement or later roadmap work.</semanticate:record>
+ <semanticate:review-request id="Concertina-Document-Scope-Revision-I-Approval-II" status="pending">
+  <semanticate:scope>Review 7d452a34ddb50a70764ee976db0fe030e4059baf and P1–P6 for Human Approval II. Decide the expanded shared HTML boundary separately. Give explicit construction and focused qualification authority if approved. Human Approval III remains reserved.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
