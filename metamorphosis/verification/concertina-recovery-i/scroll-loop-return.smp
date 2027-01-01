@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Page-Tabs-Default-I-Scroll-Loop-Correction-Return"
+ inResponseTo="Page-Tabs-Default-I-Rome-Correction-Return"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-02" phase="awaiting-independent-review-and-human-approval-iii">
+ <!-- Glossary. ../../ontology/glossary.md#term-viewport is the visible pane.
+      The local scroll position counts CSS pixels from the content top. -->
+ <semanticate:baseline role="previous-return" branch="review/concertina-recovery-i" revision="5a4ef116ebf4be4a5457ac676545f3adc5e5c322"/>
+ <semanticate:baseline role="failing-discriminator" branch="review/concertina-recovery-i" revision="4751c5f105cc83f284df5eeee5a031d4cfd9245c"/>
+ <semanticate:baseline role="tested-executable" branch="review/concertina-recovery-i" revision="f6b590a4423c9463ccf118f233a0d571d09e038b"/>
+ <semanticate:baseline role="evidence" branch="review/concertina-recovery-i" revision="729c2a61f8d925cab6d23a56b605ae37b3886b6e"/>
+ <semanticate:artifact role="review-and-evidence" revision="729c2a61f8d925cab6d23a56b605ae37b3886b6e" path="metamorphosis/verification/concertina-recovery-i/scroll-loop-review.md"/>
+ <semanticate:artifact role="chrome" revision="f6b590a4423c9463ccf118f233a0d571d09e038b" path="metamorphosis/chrysalis-i/qualification/concertina/browser.mjs"/>
+ <semanticate:artifact role="native" revision="f6b590a4423c9463ccf118f233a0d571d09e038b" path="metamorphosis/chrysalis-i/test/concertina.test.mjs"/>
+ <semanticate:artifact role="clipping" revision="f6b590a4423c9463ccf118f233a0d571d09e038b" path="metamorphosis/chrysalis-i/extensions/concertina-bands.mjs"/>
+ <semanticate:artifact role="viewport" revision="f6b590a4423c9463ccf118f233a0d571d09e038b" path="metamorphosis/chrysalis-i/html/block-viewport.ts"/>
+ <semanticate:record id="AuthorialPlay">Get stuck in a scroll loop when scrolling from the bottom of Page 4 with Michelangelo selected</semanticate:record>
+ <semanticate:assessment id="Scroll-Loop-P3" inResponseTo="Page-Tabs-Default-I-Rome-Correction-Return" disposition="constructed-for-review">
+  <semanticate:obligation>Respect continuous user movement while reapplying the Page crop under P3 and T5.</semanticate:obligation>
+  <semanticate:basis>A large return step retained Rome in view. At 90% pane zoom the same 42 upward wheel steps went from eight reversals to none and reached the top. The viewport handles rounding at a shrinking limit and converts the displacement to local units. This diagnostic scale does not establish the author's settings. Physical momentum remains unverified.</semanticate:basis>
+  <semanticate:bind ref="assertion:ViewportWholeBlockPresentation"/>
+ </semanticate:assessment>
+ <semanticate:review-request id="Page-Tabs-Default-I-Scroll-Loop-Human-Approval-III" status="pending">
+  <semanticate:scope>Review f6b590a4423c9463ccf118f233a0d571d09e038b with evidence 729c2a61f8d925cab6d23a56b605ae37b3886b6e and prior work at its actual scope. No acceptance, consolidation or retirement.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
