@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proposed structural Semantex. The d namespace describes this composition.
+     Glossary. ../../ontology/glossary.md#term-occurrence means one mounted Edition.
+     ../../ontology/glossary.md#term-text-gap counts scalars within one Text.
+     ../../ontology/glossary.md#term-ime covers provisional keyboard composition. -->
+<d:composition xmlns:stx="urn:mutable:semantex:1"
+ xmlns:d="urn:mutable:semantex:design-candidate:concertina"
+ id="ConcertinaI" status="Proposed for Human Approval II" lifetime="invoking Edition and live instrument result">
+ <stx:declarations>
+  <d:source role="M1–M4" href="commission.smp"/>
+  <d:source role="A–E" href="recovery.alg.md"/>
+  <d:source role="owning presentation" href="../../semanticon/editor/presentation.stx#DocumentEditor"/>
+  <d:source role="instrument authority" href="../../semanticon/instruments/context-and-lifecycle/contract.xml#InstrumentPresentationIndependence"/>
+  <d:source role="source operations" href="../../chrysalis-i/extensions/edition-ports.mts"/>
+  <d:source role="literal result owner" href="../../chrysalis-i/mutable/instruments.mjs"/>
+  <d:source role="native run and preview owner" href="../../chrysalis-i/html/text-view.ts"/>
+  <d:source role="layout precedent" href="../../../docs/development/CONCERTINA_PLAN.md"/>
+ </stx:declarations>
+ <stx:presentation>
+  <d:Instrument key="mutable/scry@1" title="Scry" entry="Flint toolbar or Mod+K from eligible Page Text"
+    focus="retain existing Scry command input on launch" query="* followed by literal wording">
+   <d:Input label="Scry command" preserve="query, existing results and selected set"/>
+   <stx:when test="capture.offersConcertina">
+    <d:Group label="Read on this Page" where="below query, before results" layout="compact wrapping row in existing Window">
+     <d:Button label="Concertina" operation="openOrRelease" stx:bind-pressed="session.active"
+       initial="off" disabled="while off only, require a current nonempty literal result outside candidate mode"
+       source="all current literal hits, filtered by invocation Page independently of Select all matches"/>
+     <stx:when test="session.active">
+      <d:Button label="Previous" operation="stepBack" disabled="first hit or awaiting placement"/>
+      <d:Button label="Next" operation="stepForward" disabled="last hit or awaiting placement"/>
+      <d:Button label="Full view" operation="release" focus="Concertina toggle" enabled="including pending layout"/>
+      <d:Button label="Return to text" operation="releaseAndRestore" focus="eligible original directed selection"/>
+     </stx:when>
+     <d:Status live="polite" stx:bind-value="session.message"
+       ready="This Page · {ordinal} of {eligible} · {excluded} outside scope" folded="announce count of folded branches"
+       pending="Waiting for passage layout…" partial="Showing full passage where clipping is unavailable"
+       empty="No matches on this Page" scope="Choose text on a supported Page"
+       stale="Source changed. Reopen Scry." failure="Full view restored. Passage unavailable."/>
+    </d:Group>
+   </stx:when>
+   <d:ExistingControls results="preserve ordinary choices and query keys"
+     actions="Select all matches, Find entity and eligible Link passages retain their scope"
+     before="end Concertina before changing lookup, selecting a result, linking or accepting a candidate request"/>
+  </d:Instrument>
+  <d:Edition d:ref="../../semanticon/editor/presentation.stx#DocumentEditor" target="one invoking pane">
+   <stx:when test="session.active">
+    <d:Page source="invocation Page" preserve="Document and selected Tab shells, Page edges and authored sibling positions">
+     <stx:each source="session.readingSequence" as="branch" key="branch.occurrence">
+      <stx:when test="branch.startsFold">
+       <d:Cue label="… {foldCount} folded …" stx:bind-count="branch.foldCount"
+          where="between surviving neighbours or at the corresponding Page edge"
+          style="quiet single line in the reading margin" operation="informational, Full view reveals all"/>
+      </stx:when>
+      <d:Branch projection="existing native host in place" stx:bind-visible="branch.survives">
+       <stx:when test="branch.matchingText">
+        <d:Text source="native runs and drawing" short="unchanged presentation" long="one clipped band around its representative"
+          active="existing temporary range preview on the exact current hit"
+          context="about two line heights above and below, retaining actual marks and wrapping"
+          continuation="small top or bottom ellipsis at each clipped edge, outside editable text"
+          distantHit="move the opening when this Block's representative changes"/>
+       </stx:when>
+      </d:Branch>
+     </stx:each>
+    </d:Page>
+   </stx:when>
+  </d:Edition>
+ </stx:presentation>
+ <d:interaction name="Read" keyboard="Tab and Shift+Tab reach native buttons. Enter or Space activates. Query arrows keep stock behaviour."
+   focus="keep focus on invoking control, retain a visible focus indicator, announce current ordinal and scope"
+   movement="only the owner's pane scrolls as needed. No wrap, auto-Page or Tab switch."
+   selection="do not set a native caret in folded content or alter the Link selection"/>
+ <d:interaction name="Restore" escape="outside IME, first Escape releases to Scry, next uses ordinary Scry dismissal"
+   pointer="first primary press on compressed reading text releases before editing. Announce Full view restored. Click again to place the caret."
+   withdrawal="release before focus or navigation outside the mode. Do not steal destination focus or replay a stale selection."
+   disposal="withdraw on source, result, Page, instrument, mount or revision loss. No automatic resumption."/>
+</d:composition>

@@ -207,3 +207,14 @@ Next is separately commissioned SatelliteBlock recovery. Start with the [NoteBlo
 ## 1 January 2027 · Ghost Text Recovery I
 
 [Human Approval III · IMP-I-037](../../verification/ghost-text-recovery-i/acceptance.md) satisfies [DW-007](../../semantica/deferred.md#dw-007-ghost-text) within the qualified native and presentation scope. [DW-080](../../semantica/deferred.md#dw-080-gloss-interface) retains history selection alongside the existing Gloss and nested-passage work. Block Repertoire Recovery III continues before Morphogenesis. The next recovery awaits a separate requirements commission.
+
+<a id="selective-recovery"></a>
+## Selective feature recovery before Morphogenesis
+
+[Human Architect’s revised sequence](../../verification/concertina-recovery-i/commission.smp#M5) takes precedence over resuming generic Block Repertoire Recovery III. The existing [contextual Note](#dw-018-accepted) and [Ghost Text](#dw-007-accepted) acceptances stand. [DW-080](../../semantica/deferred.md#dw-080-gloss-interface) retains all interface refinements.
+
+1. **Concertina Recovery I** has Human Approval I for [Design I](../../verification/concertina-recovery-i/design.md) and a focused qualification proposal. Compress reading around live exact passages in the invoking Document Editor, with one native instrument witness in Flint. Construction and qualification await explicit authority. [DW-054](../../semantica/deferred.md#dw-054-pivot-historical-authoring) includes historical Pivot Concertina and retains its existing status.
+2. **Desktop Background Recovery I** is the next prospective commission after Concertina. Recover Background Images, Background Videos and Background YouTube videos for an inviting Desktop. Follow historical presentation and configuration precedents for Desktop contextual controls, presets, custom sources and applicable pause, mute and remove actions. Preserve Window and Document independence and Application ownership. WebGL and shader backgrounds have lower priority.
+3. **Context Menu Refinement II** follows Backgrounds. Audit practical discoverability at Block, Document, Window and Workspace levels. Distinguish actual gaps from existing controls. Reuse [Context Menu I](../../verification/context-menu-i-construction/acceptance.md), scoped commands, invocation identity and existing lifetimes. This authorises no generic framework or wholesale redesign.
+
+Backgrounds and Context Menu refinement each need a separate commission and approvals, including design and qualification. Initialis (DW-005) remains deferred. Portals, Text Superposition, Waypoints/Trails, Scholarly Resource Blocks, Thesis and Dossier remain available for later authorial reconsideration. Earlier experiments proved less compelling than hoped and may benefit from refinement.
