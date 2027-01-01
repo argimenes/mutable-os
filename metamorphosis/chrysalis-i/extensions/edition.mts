@@ -255,12 +255,12 @@ export function mountEditionOccurrence(
   function revealTextBlock(id: string) {
     view.concertina?.reveal(id);
     const existing = surfaces.get(id);
-    if (existing) return existing;
+    if (existing || (!viewport && !pageTabs)) return existing;
     const path: Ref[] = [];
     for (let ref: Ref | undefined = { owner: lease.owner, id }; ref && ref.id !== lease.root.id;
          ref = lease.parent(ref)?.parent) path.unshift(ref);
     for (const ref of path) {
-      if (pageTabs?.enter(ref) === 'busy') return;
+      if (pageTabs && pageTabs.enter(ref) !== 'applied') return;
       if (ref === path[0]) viewport?.reveal(ref);
     }
     return surfaces.get(id);
@@ -298,7 +298,7 @@ export function mountEditionOccurrence(
     revealTextBlock,
     readTextEditor(block) {
       const current = surfaces.get(block);
-      if (current || !viewport) return current?.editor;
+      if (current || (!viewport && !pageTabs)) return current?.editor;
       const ref = { owner: lease.owner, id: block };
       try {
         if (context.registry.block(lease.type(ref)).capabilities.includes('standoff.text')) return lease.editor(ref);
@@ -355,12 +355,13 @@ export function mountEditionOccurrence(
   view.mentions = mentions;
   // Use the exact native traversal roles, including the independent
   // resident Gloss sequence after principal content, even before ELW opens.
+  const rootType = lease.type(lease.root);
   const pageTabs: ReturnType<typeof createPageTabs> | undefined = context.root || context.echo ? undefined :
     createPageTabs(lease, scroll, lifetime.signal, (key: string) => {
       const roles = context.registry.block(key).roles
         .filter(role => role.kind === 'owned' && role.end === 'subject' && !subjectRule(role))
         .map(role => role.name);
-      if (key === lease.type(lease.root) && context.registry.blockProperty(gloss.type) && !roles.includes(gloss.role))
+      if (key === rootType && context.registry.blockProperty(gloss.type) && !roles.includes(gloss.role))
         roles.push(gloss.role);
       return roles;
     }, {

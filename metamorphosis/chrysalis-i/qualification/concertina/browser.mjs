@@ -12,7 +12,12 @@ import { createResolver, memoryStorage, installMoveCommand } from '../../applica
 import { mediaServices } from '../../media/convert.mjs';
 import { localFolder } from '../../host/folder.mjs';
 import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
-import { inkInsert, inkCreateTypes, inkAddNote, inkComposeTabs } from '../../extensions/ink-repertoire-commands.mts';
+import {
+  inkInsert,
+  inkCreateTypes,
+  inkAddNote,
+  inkComposeTabs,
+} from '../../extensions/ink-repertoire-commands.mts';
 
 const title = 'Artists.ink';
 const scene = 'The stone was brought down from the mountain and laid beside the workshop. ';
@@ -35,7 +40,7 @@ export async function fixture(cabinet, extra = false, flat = false) {
   const services = mediaServices();
   // The stock media catalogue omits the optional structural move command.
   // Exercise the public placement operation only in Q1's memory owner.
-  if(extra&&!cabinet)installMoveCommand(services.commands);
+  if (extra && !cabinet) installMoveCommand(services.commands);
   const storage = cabinet ? await localFolder(cabinet) : memoryStorage();
   if (cabinet && !flat) {
     const store = openCabinetKnowledge(cabinet);
@@ -95,10 +100,15 @@ export async function fixture(cabinet, extra = false, flat = false) {
   const role = 'ink/south-notes@1';
   l.dispatch(page, inkAddNote, { role }, { epoch: l.epoch, revision: l.revision });
   const note = write(children(l.targets(page, role)[0])[0], 'Leonardo, note');
-  l.dispatch(l.root,inkComposeTabs,{labels:['Workshop','Studies']},{epoch:l.epoch,revision:l.revision});
-  const tabs=children(l.root).at(-1);
+  l.dispatch(
+    l.root,
+    inkComposeTabs,
+    { labels: ['Workshop', 'Studies'] },
+    { epoch: l.epoch, revision: l.revision },
+  );
+  const tabs = children(l.root).at(-1);
   const tabText = write(children(children(children(tabs)[0])[0])[0], 'First section');
-  const nextTab=children(tabs)[1];
+  const nextTab = children(tabs)[1];
   const tabHit = write(children(children(nextTab)[0])[0], 'Leonardo, second section');
   const source = children(l.root)[0];
   const command = { epoch: l.epoch, revision: l.revision };
@@ -261,7 +271,7 @@ async function checkCaret(flow, offset) {
 
 /** Compare physical flow and owner history across the same two occurrences.
  * All network observations retain operation names only. */
-async function journey(page, url, cabinet, baseline) {
+async function journey(page, url, cabinet, mode) {
   const original = await readFile(join(cabinet, title), 'utf8');
   const file = JSON.parse(original);
   const id = (text) => file.blocks.find((item) => item.data?.text === text).id;
@@ -302,6 +312,54 @@ async function journey(page, url, cabinet, baseline) {
     await page.locator('.tree button').filter({ hasText: title }).first().click();
   await first.waitFor();
   await settle();
+  // A failed final observation can resume on the same saved Cabinet.
+  // This entry cannot edit or save. Read the live graph after reacquisition.
+  async function verifyReopenedPage(saved) {
+    const reopened = await state();
+    assert.equal(reopened.owner, saved.owner);
+    assert.equal(reopened.dirty, false);
+    const direct = reopened.graph[4].filter((n) => n[1] === 'ink/page@1');
+    assert.equal(direct.length, 6);
+    const seventh = direct.at(-2);
+    assert.ok(seventh[4].some((n) => n[3] === 'A new studio.'));
+    assert.ok(saved.relations.some((r) => r.subject === saved.root && r.object.id === seventh[0]));
+    const authored = saved.blocks.filter((x) => x.type === 'ink/tab-row@1');
+    assert.equal(authored.length, 1);
+    assert.deepEqual(Object.values(authored[0].properties[0].value.names).sort(), ['Studies', 'Workshop']);
+    assert.equal(saved.blocks.filter((x) => x.type === 'ink/tab@1').length, 2);
+    assert.equal(saved.blocks.filter((x) => x.type === 'ink/page@1').length, 8);
+    for (let attempt = 0; attempt < 5; attempt++) {
+      await pane.evaluate((el) => (el.scrollTop = el.scrollHeight));
+      await settle();
+      if (await pane.getByRole('tab', { name: 'Page 7', exact: true }).count()) break;
+    }
+    const visible = pane.getByRole('tablist', { name: 'Pages', exact: true }).last();
+    console.log(
+      'Reopened owner',
+      reopened.owner,
+      'dirty',
+      reopened.dirty,
+      'last strip',
+      await visible.allTextContents(),
+    );
+    assert.deepEqual(await visible.getByRole('tab').allTextContents(), ['Page 7', 'Page 8']);
+    assert.equal(await visible.getByRole('tab', { name: 'Page 7' }).getAttribute('aria-selected'), 'true');
+    assert.equal(
+      await pane
+        .locator('[data-block="' + seventh[0] + '"] .flow')
+        .first()
+        .textContent(),
+      'A new studio.',
+    );
+    assert.deepEqual(JSON.parse(await readFile(join(cabinet, title), 'utf8')), saved);
+    console.log('Native graph, Workshop and Studies, Page 7 edit and ordinary selection verified');
+  }
+  if (mode === 'reopen') {
+    await verifyReopenedPage(file);
+    assert.ok(!requests.includes('replace'));
+    assert.deepEqual(errors, []);
+    return;
+  }
   async function dimensions(scope) {
     return scope.evaluate(
       (el, [f, l]) => {
@@ -336,13 +394,13 @@ async function journey(page, url, cabinet, baseline) {
   const C = 'Leonardo';
   await row(C).waitFor();
   await settle();
-  const strip=pane.getByRole('tablist',{name:'Pages',exact:true});
-  const pageTab=n=>strip.getByRole('tab',{name:'Page '+n,exact:true});
-  const names=()=>strip.getByRole('tab').allTextContents();
-  console.log('Cold Open, Text focuses',focused,'generated labels',await names());
-  assert.equal(focused,0);
-  assert.deepEqual(await names(),['Page 1','Page 2','Page 3','Page 4']);
-  if(baseline)return;
+  const strip = pane.getByRole('tablist', { name: 'Pages', exact: true });
+  const pageTab = (n) => strip.getByRole('tab', { name: 'Page ' + n, exact: true });
+  const names = () => strip.getByRole('tab').allTextContents();
+  console.log('Cold Open, Text focuses', focused, 'generated labels', await names());
+  assert.equal(focused, 0);
+  assert.deepEqual(await names(), ['Page 1', 'Page 2', 'Page 3', 'Page 4']);
+  if (mode === 'baseline') return;
   const order = async () => panel.locator('.entity-row').allInnerTexts();
   assert.match((await order())[0], /Leonardo.*4/s);
   assert.match((await order())[1], /Michelangelo.*4/s);
@@ -358,21 +416,38 @@ async function journey(page, url, cabinet, baseline) {
   console.log('Compressed', reduced);
   assert.ok(heights[0] - reduced[0] > 24 && reduced[2] < heights[2]);
   near(reduced[1], heights[1]);
-  const pref=panel.getByLabel('Hide unmatched Pages');
+  const pref = panel.getByLabel('Hide unmatched Pages');
   assert.ok(await pref.isChecked());
-  assert.equal(await pageTab(2).getAttribute('data-omitted'),'');
+  assert.equal(await pageTab(2).getAttribute('data-omitted'), '');
   await pageTab(1).press('ArrowRight');
-  assert.ok(await pageTab(2).evaluate(el=>document.activeElement===el));
-  await page.keyboard.press('Enter');await settle();
-  assert.ok(await pane.getByText(/^Ledger /).first().isVisible());
-  await button('Collapse Page').click();await settle();
-  assert.equal(await pageTab(2).getAttribute('aria-selected'),'true');
-  await button('Expand Page').click();await settle();
-  await button('Collapse Page').click();await settle();
-  await pref.uncheck();await settle();
-  assert.ok(await pane.getByText(/^Ledger /).first().isVisible());
-  await pref.check();await settle();
-  await pageTab(1).click();await check(/1 of 4/);
+  assert.ok(await pageTab(2).evaluate((el) => document.activeElement === el));
+  await page.keyboard.press('Enter');
+  await settle();
+  assert.ok(
+    await pane
+      .getByText(/^Ledger /)
+      .first()
+      .isVisible(),
+  );
+  await button('Collapse Page').click();
+  await settle();
+  assert.equal(await pageTab(2).getAttribute('aria-selected'), 'true');
+  await button('Expand Page').click();
+  await settle();
+  await button('Collapse Page').click();
+  await settle();
+  await pref.uncheck();
+  await settle();
+  assert.ok(
+    await pane
+      .getByText(/^Ledger /)
+      .first()
+      .isVisible(),
+  );
+  await pref.check();
+  await settle();
+  await pageTab(1).click();
+  await check(/1 of 4/);
   const edges = long.locator('xpath=ancestor::*[@data-block][1]');
   const edge = (label) => edges.getByRole('button', { name: label, exact: true });
   await edge('Expand above').click();
@@ -413,18 +488,21 @@ async function journey(page, url, cabinet, baseline) {
         ]),
       ]),
     );
-  await pageTab(4).click();await check(/1 of 4/);
-  assert.equal(await pageTab(4).getAttribute('aria-selected'),'true');
-  assert.ok(await pageTab(4).evaluate(el=>el===document.activeElement));
+  await pageTab(4).click();
+  await check(/1 of 4/);
+  assert.equal(await pageTab(4).getAttribute('aria-selected'), 'true');
+  assert.ok(await pageTab(4).evaluate((el) => el === document.activeElement));
   await lastText.locator('xpath=ancestor::section[@data-concertina-band]').waitFor();
-  assert.equal(await first.count(),0);
-  assert.ok(!await originalWrapper.evaluate(el=>el.isConnected));
-  await button('Next occurrence').click();await check(/2 of 4/);
-  assert.equal(await pageTab(1).getAttribute('aria-selected'),'true');
-  await button('Previous occurrence').click();await check(/1 of 4/);
-  assert.equal(focused,0);
+  assert.equal(await first.count(), 0);
+  assert.ok(!(await originalWrapper.evaluate((el) => el.isConnected)));
+  await button('Next occurrence').click();
+  await check(/2 of 4/);
+  assert.equal(await pageTab(1).getAttribute('aria-selected'), 'true');
+  await button('Previous occurrence').click();
+  await check(/1 of 4/);
+  assert.equal(focused, 0);
   console.log('Manual Rome 1/4, Next 2/4 on first Page, no native focus');
-  const currentWrapper=await first.evaluateHandle(el=>el.closest('[data-viewport-row]'));
+  const currentWrapper = await first.evaluateHandle((el) => el.closest('[data-viewport-row]'));
   await scrollByWheel(8000);
   assert.ok(!(await currentWrapper.evaluate((el) => el.isConnected)));
   await scrollByWheel(-16000);
@@ -435,11 +513,14 @@ async function journey(page, url, cabinet, baseline) {
   await check(/4 of 4/);
   await button('Next occurrence').click();
   await check(/1 of 4/);
-  await pageTab(4).click();await settle();
-  await button('Full view').click();await settle();
-  assert.equal(await pageTab(4).getAttribute('aria-selected'),'true');
-  await pageTab(1).click();await settle();
-  assert.deepEqual(await state(),clean);
+  await pageTab(4).click();
+  await settle();
+  await button('Full view').click();
+  await settle();
+  assert.equal(await pageTab(4).getAttribute('aria-selected'), 'true');
+  await pageTab(1).click();
+  await settle();
+  assert.deepEqual(await state(), clean);
   await page.getByText('Split view', { exact: true }).first().click();
   await button('Split side by side').click();
   await field(short, peer).waitFor();
@@ -456,6 +537,19 @@ async function journey(page, url, cabinet, baseline) {
   assert.deepEqual(await dimensions(peer), peerBefore);
   console.log('Omission, edges, retirement, wrap and peer verified');
   assert.ok(await pane.locator('[data-concertina-fold]').count());
+  // Recheck only the affected selection and peer paths after a correction.
+  // This path has no structural or persistence effects.
+  if (mode === 'selection') {
+    await pageTab(4).click();
+    await check(/1 of 4/);
+    assert.ok(await field(short, peer).isVisible());
+    await button('Next occurrence').click();
+    await check(/2 of 4/);
+    assert.deepEqual(await state(), clean);
+    assert.deepEqual(errors, []);
+    assert.ok(!requests.includes('replace'));
+    return;
+  }
   const band = async (word) =>
     long.evaluate((el, word) => {
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -616,24 +710,33 @@ async function journey(page, url, cabinet, baseline) {
   assert.ok(await field('Leonardo, note').isVisible());
   await button('Next occurrence').click();
   await check(/3 of 4/);
-  const studies=field('Leonardo, second section');
+  const studies = field('Leonardo, second section');
   assert.ok(await studies.isVisible());
-  const authored=pane.getByRole('tablist',{name:'Document sections'});
-  assert.deepEqual(await authored.getByRole('tab').allTextContents(),['Workshop','Studies']);
-  assert.equal(await strip.count(),1);
-  await scrollByWheel(-16000);await check(/3 of 4/);
+  const authored = pane.getByRole('tablist', { name: 'Document sections' });
+  assert.deepEqual(await authored.getByRole('tab').allTextContents(), ['Workshop', 'Studies']);
+  assert.equal(await strip.count(), 1);
+  await scrollByWheel(-16000);
+  await check(/3 of 4/);
   // The first Text can still hold the editing selection. Inspect the
   // untouched unmatched second Text as the Page reduction discriminator.
   await observeRows('Leading direct Page');
-  assert.ok(await second.evaluate(el=>!!el.closest('[data-concertina-fold]')));
-  const edgeDistance=()=>studies.evaluate(el=>el.closest('[data-viewport-row]').getBoundingClientRect().top-el.closest('article').getBoundingClientRect().top);
-  await scrollByWheel(Math.ceil(await edgeDistance())+6);await check(/3 of 4/);
+  assert.ok(await second.evaluate((el) => !!el.closest('[data-concertina-fold]')));
+  const edgeDistance = () =>
+    studies.evaluate(
+      (el) =>
+        el.closest('[data-viewport-row]').getBoundingClientRect().top -
+        el.closest('article').getBoundingClientRect().top,
+    );
+  await scrollByWheel(Math.ceil(await edgeDistance()) + 6);
+  await check(/3 of 4/);
   await observeRows('Visible authored Tab transfer');
-  assert.equal(await authored.getByRole('tab',{name:'Studies'}).getAttribute('aria-selected'),'true');
-  assert.equal(await pageTab(1).getAttribute('aria-selected'),'true');
-  assert.ok(await second.evaluate(el=>!el.closest('[data-concertina-fold]')));
-  const landed=await edgeDistance();await settle();near(landed,await edgeDistance());
-  console.log('Authored strip edge',landed,'cursor',await status.innerText());
+  assert.equal(await authored.getByRole('tab', { name: 'Studies' }).getAttribute('aria-selected'), 'true');
+  assert.equal(await pageTab(1).getAttribute('aria-selected'), 'true');
+  assert.ok(await second.evaluate((el) => !el.closest('[data-concertina-fold]')));
+  const landed = await edgeDistance();
+  await settle();
+  near(landed, await edgeDistance());
+  console.log('Authored strip edge', landed, 'cursor', await status.innerText());
   await button('Next occurrence').click();
   await check(/4 of 4/);
   const gloss = pane.locator('[data-concertina-gloss] .flow').first();
@@ -727,48 +830,69 @@ async function journey(page, url, cabinet, baseline) {
   );
   // Exercise the ordinary Ink panel and a single deliberate Save after
   // projection-only transport has been distinguished above.
-  await page.locator('.tree button').filter({hasText:title}).first().click();await settle();
-  const ink=page.locator('summary').filter({hasText:'Ink authoring'}).first();
-  const choose=page.getByLabel('Ink Block',{exact:true});
-  const appendPage=async()=>{
+  await page.locator('.tree button').filter({ hasText: title }).first().click();
+  await settle();
+  const ink = page.locator('summary').filter({ hasText: 'Ink authoring' }).first();
+  const choose = page.getByLabel('Ink Block', { exact: true });
+  const appendPage = async () => {
     await ink.click();
-    await choose.selectOption({index:0});
-    await page.getByLabel('New Block type',{exact:true}).selectOption({label:'Page'});
-    await button('Insert Block').click();await settle();
-    const created=await choose.locator('option').evaluateAll(options=>options.filter(o=>o.textContent.trim()==='Page').at(-1).value);
-    await ink.click();await scrollByWheel(24000);return created;
+    await choose.selectOption({ index: 0 });
+    await page.getByLabel('New Block type', { exact: true }).selectOption({ label: 'Page' });
+    await button('Insert Block').click();
+    await settle();
+    const created = await choose
+      .locator('option')
+      .evaluateAll((options) => options.filter((o) => o.textContent.trim() === 'Page').at(-1).value);
+    await ink.click();
+    await scrollByWheel(24000);
+    return created;
   };
-  const added=await appendPage();
-  const fresh=pane.locator('[data-block="'+added+'"] .flow').first();
+  const added = await appendPage();
+  const fresh = pane.locator('[data-block="' + added + '"] .flow').first();
   await fresh.waitFor();
-  assert.equal(await pageTab(7).count(),0);
-  await fresh.click();await page.keyboard.insertText('A new studio.');await settle();
-  const extra=await appendPage();
-  assert.notEqual(extra,added);
-  assert.ok(await pageTab(7).isVisible()&&await pageTab(8).isVisible());
+  assert.equal(await pageTab(7).count(), 0);
+  await fresh.click();
+  await page.keyboard.insertText('A new studio.');
+  await settle();
+  const extra = await appendPage();
+  assert.notEqual(extra, added);
+  assert.ok((await pageTab(7).isVisible()) && (await pageTab(8).isVisible()));
   await pageTab(8).click();
-  await ink.click();await choose.selectOption(extra);
-  await button('Delete Block and owned content').click();await ink.click();await settle();
-  assert.equal(await pageTab(7).count(),0);
-  await button('Undo').click();await settle();
-  assert.equal(await pageTab(8).count(),1);
-  const checkpoint=requests.length;
-  const written=page.waitForResponse(res=>res.url().endsWith('/file')&&res.request().postDataJSON()?.op==='replace');
+  await ink.click();
+  await choose.selectOption(extra);
+  await button('Delete Block and owned content').click();
+  await ink.click();
+  await settle();
+  assert.equal(await pageTab(7).count(), 0);
+  await button('Undo').click();
+  await settle();
+  assert.equal(await pageTab(8).count(), 1);
+  const checkpoint = requests.length;
+  const written = page.waitForResponse(
+    (res) => res.url().endsWith('/file') && res.request().postDataJSON()?.op === 'replace',
+  );
   await button('Save').click();
-  assert.equal((await written).status(),200);
-  await page.locator('#notice').filter({hasText:/saved/i}).waitFor();await settle();
-  const persisted=JSON.parse(await readFile(join(cabinet,title),'utf8'));
-  const tabsOf=f=>f.blocks.filter(x=>['ink/tab@1','ink/tab-row@1'].includes(x.type)).map(({id,type,properties})=>({id,type,properties}));
-  assert.deepEqual(tabsOf(persisted),tabsOf(file));
-  assert.equal(persisted.blocks.filter(x=>x.type==='ink/page@1').length,8);
-  for(const target of [added,extra])assert.ok(persisted.relations.some(r=>r.subject===persisted.root&&r.object.id===target));
-  await button('Close tab').click();await settle();
-  await page.locator('.tree button').filter({hasText:title}).first().click();await settle();
-  await scrollByWheel(24000);await fresh.waitFor();
-  assert.equal(await fresh.textContent(),'A new studio.');
-  assert.equal(await pageTab(7).getAttribute('aria-selected'),'true');
-  assert.equal((await state()).dirty,false);
-  console.log('Singleton → 7/8 → singleton → Undo. Native edit, single Save and reopening',requests.slice(checkpoint));
+  assert.equal((await written).status(), 200);
+  await page.locator('#notice').filter({ hasText: /saved/i }).waitFor();
+  await settle();
+  const persisted = JSON.parse(await readFile(join(cabinet, title), 'utf8'));
+  const tabsOf = (f) =>
+    f.blocks
+      .filter((x) => ['ink/tab@1', 'ink/tab-row@1'].includes(x.type))
+      .map(({ id, type, properties }) => ({ id, type, properties }));
+  assert.deepEqual(tabsOf(persisted), tabsOf(file));
+  assert.equal(persisted.blocks.filter((x) => x.type === 'ink/page@1').length, 8);
+  for (const target of [added, extra])
+    assert.ok(persisted.relations.some((r) => r.subject === persisted.root && r.object.id === target));
+  await button('Close tab').click();
+  await settle();
+  await page.locator('.tree button').filter({ hasText: title }).first().click();
+  await settle();
+  await verifyReopenedPage(persisted);
+  console.log(
+    'Singleton → 7/8 → singleton → Undo. Native edit, single Save and reopening',
+    requests.slice(checkpoint),
+  );
   assert.deepEqual(errors, []);
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -782,9 +906,10 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     page.setDefaultTimeout(5000);
     console.log('Chrome', browser.version());
     try {
-      await journey(page, url, cabinet, mode === 'baseline');
+      await journey(page, url, cabinet, mode);
       console.log('PASS', mode);
     } catch (error) {
+      console.error(error.message);
       console.error('Last status', await page.locator('.entity-list [role=status]').allTextContents());
       throw error;
     } finally {

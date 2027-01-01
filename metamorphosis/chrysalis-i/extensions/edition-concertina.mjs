@@ -74,8 +74,8 @@ export function createConcertina(view, ports) {
       structure,
       placement,
       membership,
-      manualPage: id => projection.manualPage(id),
-      omitted: id => projection.omitted(id),
+      manualPage: (id) => projection.manualPage(id),
+      omitted: (id) => projection.omitted(id),
       arrival: (id) => projection.arrival(id),
       depart: (id, host) => projection.depart(id, host),
       reveal: (id) => projection.reveal(id),
@@ -160,7 +160,8 @@ export function createConcertina(view, ports) {
       const path = [];
       for (let child = node; child?.parent; child = child.parent) path.unshift(child);
       if (
-        [node.root,...path].some(n=>ports.pageTabs?.busy(n.ref.id)) || path.some(
+        [node.root, ...path].some((n) => ports.pageTabs?.busy(n.ref.id)) ||
+        path.some(
           (child) =>
             switches.has(child.parent.ref.id) &&
             !uniqueHost(child.ref.id) &&
@@ -172,6 +173,18 @@ export function createConcertina(view, ports) {
         publish();
         return;
       }
+      // A role may have been republished by an outer provider. Recheck
+      // the precise route before entering each generated group.
+      function selectPage(ref) {
+        if (!live() || pending !== hit) return false;
+        const result = ports.pageTabs?.enter(ref) ?? 'applied';
+        if (result === 'applied') return true;
+        pending = undefined;
+        if (result === 'busy') deferred = hit;
+        else failed = hit;
+        publish();
+        return false;
+      }
       if (node.root.type === gloss.container) {
         if (!projection.openGloss(node.root)) {
           failed = hit;
@@ -180,11 +193,11 @@ export function createConcertina(view, ports) {
           return;
         }
       } else {
-        if (ports.pageTabs?.enter(node.root.ref)==='busy'){pending=undefined;deferred=hit;publish();return;}
+        if (!selectPage(node.root.ref)) return;
         ports.viewport()?.reveal(node.root.ref);
       }
       for (const child of path) {
-        if(ports.pageTabs?.enter(child.ref)==='busy'){pending=undefined;deferred=hit;publish();return;}
+        if (!selectPage(child.ref)) return;
         const show = switches.get(child.parent.ref.id);
         if (show && !uniqueHost(child.ref.id)) {
           if (projection.conflict(child.parent)) {
@@ -348,8 +361,8 @@ export function createConcertina(view, ports) {
     reveal(id) {
       claim?.reveal(id);
     },
-    omitted:id=>claim?.omitted(id),
-    manualPage:id=>claim?.manualPage(id),
+    omitted: (id) => claim?.omitted(id),
+    manualPage: (id) => claim?.manualPage(id),
     ordinaryScroll: () => claim?.offset() ?? scroll.scrollTop,
   };
 }

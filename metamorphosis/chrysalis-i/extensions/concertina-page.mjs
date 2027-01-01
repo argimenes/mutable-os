@@ -318,10 +318,15 @@ export function createConcertinaPage(view, ports, owner) {
     },
     mountCue(ref, host, lifetime) {
       const n = tree().nodes.get(ref.id);
-      const body=host.ownerDocument.createElement('div');host.append(body);
-      const release=ports.pageTabs?.decorate(ref,body);
+      const body = host.ownerDocument.createElement('div');
+      host.append(body);
+      const release = ports.pageTabs?.decorate(ref, body);
       const control = makeControl(n, body);
-      return () => {release?.();control.button.remove();body.remove();};
+      return () => {
+        release?.();
+        control.button.remove();
+        body.remove();
+      };
     },
   };
   /** A hidden Block can acquire new natural geometry without producing a
@@ -359,7 +364,7 @@ export function createConcertinaPage(view, ports, owner) {
   }
   /** Update affected native roots after a changed key or protection path.
    * Initial demand, topology and a Page preference can affect every root. */
-  function refresh(changes) {
+  function refresh(changes, changedPage) {
     if (!live() || !tree() || !union.size) return;
     if (ordinary === undefined) observeLayoutChanges();
     ordinary ??= scroll.scrollTop;
@@ -384,7 +389,7 @@ export function createConcertinaPage(view, ports, owner) {
       renderRoot(n);
     }
     if (refs.length) rows?.change(refs);
-    ports.pageTabs?.refresh();
+    ports.pageTabs?.refresh(changedPage);
     if (glossMount && !union.count(tree().nodes.get(glossMount.root.id)) && !held.has(editing?.ref.id))
       closeGloss();
   }
@@ -534,19 +539,20 @@ export function createConcertinaPage(view, ports, owner) {
     ports.pageTabs?.refresh();
   }
   return {
-    omitted(id){
-      const n=tree()?.nodes.get(id);
-      return !!n&&!!union.size&&hide&&!union.count(n)&&!protectedBranch(n);
+    omitted(id) {
+      const n = tree()?.nodes.get(id);
+      return !!n && !!union.size && hide && !union.count(n) && !protectedBranch(n);
     },
-    manualPage(id){
-      if(!live()||!union.size)return;
-      let n=tree()?.nodes.get(id);
-      if(n?.type===ink.tab)n=n.children.find(child=>child.type===ink.page&&uniqueHost(child.ref.id));
-      if(!n||n.type!==ink.page)return false;
+    manualPage(id) {
+      if (!live() || !union.size) return;
+      let n = tree()?.nodes.get(id);
+      if (n?.type === ink.tab)
+        n = n.children.find((child) => child.type === ink.page && uniqueHost(child.ref.id));
+      if (!n || n.type !== ink.page) return false;
       manual();
-      if(union.count(n))transfer(n);
-      else if(hide)expanded.add(n.identity);
-      refresh([n.root]);
+      if (union.count(n)) transfer(n);
+      else if (hide) expanded.add(n.identity);
+      refresh([n.root], n.ref.id);
       publish();
       return true;
     },
