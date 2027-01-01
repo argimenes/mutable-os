@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { createResolver, memoryStorage } from '../../application/index.mjs';
+import { createResolver, memoryStorage, installMoveCommand } from '../../application/index.mjs';
 import { mediaServices } from '../../media/convert.mjs';
 import { localFolder } from '../../host/folder.mjs';
 import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
@@ -33,6 +33,9 @@ const b = '8a1bf0ed-2b26-4c56-bffd-dbf6ac9de020';
  * distinguish discontinuous, coincident, point and outside-only cases in Q1. */
 export async function fixture(cabinet, extra = false, flat = false) {
   const services = mediaServices();
+  // The stock media catalogue omits the optional structural move command.
+  // Exercise the public placement operation only in Q1's memory owner.
+  if(extra&&!cabinet)installMoveCommand(services.commands);
   const storage = cabinet ? await localFolder(cabinet) : memoryStorage();
   if (cabinet && !flat) {
     const store = openCabinetKnowledge(cabinet);
@@ -619,13 +622,18 @@ async function journey(page, url, cabinet, baseline) {
   assert.deepEqual(await authored.getByRole('tab').allTextContents(),['Workshop','Studies']);
   assert.equal(await strip.count(),1);
   await scrollByWheel(-16000);await check(/3 of 4/);
-  assert.ok(await first.evaluate(el=>!!el.closest('[data-concertina-fold]')));
+  // The first Text can still hold the editing selection. Inspect the
+  // untouched unmatched second Text as the Page reduction discriminator.
+  await observeRows('Leading direct Page');
+  assert.ok(await second.evaluate(el=>!!el.closest('[data-concertina-fold]')));
   const edgeDistance=()=>studies.evaluate(el=>el.closest('[data-viewport-row]').getBoundingClientRect().top-el.closest('article').getBoundingClientRect().top);
   await scrollByWheel(Math.ceil(await edgeDistance())+6);await check(/3 of 4/);
   await observeRows('Visible authored Tab transfer');
   assert.equal(await authored.getByRole('tab',{name:'Studies'}).getAttribute('aria-selected'),'true');
   assert.equal(await pageTab(1).getAttribute('aria-selected'),'true');
-  assert.ok(await first.evaluate(el=>!el.closest('[data-concertina-fold]')));
+  assert.ok(await second.evaluate(el=>!el.closest('[data-concertina-fold]')));
+  const landed=await edgeDistance();await settle();near(landed,await edgeDistance());
+  console.log('Authored strip edge',landed,'cursor',await status.innerText());
   await button('Next occurrence').click();
   await check(/4 of 4/);
   const gloss = pane.locator('[data-concertina-gloss] .flow').first();
@@ -745,7 +753,9 @@ async function journey(page, url, cabinet, baseline) {
   await button('Undo').click();await settle();
   assert.equal(await pageTab(8).count(),1);
   const checkpoint=requests.length;
+  const written=page.waitForResponse(res=>res.url().endsWith('/file')&&res.request().postDataJSON()?.op==='replace');
   await button('Save').click();
+  assert.equal((await written).status(),200);
   await page.locator('#notice').filter({hasText:/saved/i}).waitFor();await settle();
   const persisted=JSON.parse(await readFile(join(cabinet,title),'utf8'));
   const tabsOf=f=>f.blocks.filter(x=>['ink/tab@1','ink/tab-row@1'].includes(x.type)).map(({id,type,properties})=>({id,type,properties}));

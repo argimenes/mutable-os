@@ -107,6 +107,24 @@ export interface ViewPort {
   onClose(dispose: () => void): void;
 }
 /** One role's retained DOM and child lifetime. Reordering keeps both identities. */
+type SwapResult = 'applied' | 'stale' | 'busy';
+type ReplaceChild<A> = (oldRef: A, newRef: A) => SwapResult;
+
+/** Private Edition policy for a single live content role. HTML retains the
+ * mounted wrappers, full navigation order and all disposal authority. */
+interface ContentPresentation {
+  /** Select displayed slots after a native structural publication. */
+  project(children: readonly Ref[]): readonly Ref[];
+  /** Eligible children keep a stable body even through singleton changes. */
+  panel(child: Ref): boolean;
+  /** Install controls outside the native body, returning scoped cleanup. */
+  decorate(child: Ref, body: HTMLElement): () => void;
+  /** Select an exact native child on the existing authoring path. */
+  enter(child: Ref): SwapResult;
+  /** Drop only this role binding on parent release. */
+  close(): void;
+}
+
 interface MountedChild {
   /** Parent-local DOM wrapper which moves when this child changes sibling position. */
   element: HTMLElement;
@@ -124,6 +142,7 @@ function mountOrderedRoleChildren<A extends BlockAddress>(
   readChildren: () => readonly A[],
   mountChildWrapper: (ref: A, before: ChildNode) => MountedChild,
   publishOrder?: (children: readonly A[], ordinals: ReadonlyMap<string, number>) => void,
+  bindSwap?: (replace: ReplaceChild<A>) => void,
 ) {
   const roleEnd = element.ownerDocument.createComment(role);
   element.append(roleEnd);
@@ -174,6 +193,21 @@ function mountOrderedRoleChildren<A extends BlockAddress>(
       before = item.element;
     }
   }
+  // A local Page selection is not an authored structural publication.
+  // Replace one wrapper at the same boundary without reading sibling order.
+  bindSwap?.((oldRef, newRef) => {
+    const oldKey = JSON.stringify([oldRef.owner, oldRef.id]);
+    const newKey = JSON.stringify([newRef.owner, newRef.id]);
+    const item = mountedChildren.get(oldKey);
+    if (!item || item.element.parentElement !== element || mountedChildren.has(newKey) ||
+        oldRef.owner !== newRef.owner) return 'stale';
+    const before = item.element.nextSibling ?? roleEnd;
+    item.releaseOccurrence();
+    item.element.remove();
+    mountedChildren.delete(oldKey);
+    mountedChildren.set(newKey, mountChildWrapper(newRef, before));
+    return 'applied';
+  });
   reconcileRoleChildren();
   return reconcileRoleChildren;
 }
@@ -250,6 +284,8 @@ export function createViews(
     environments?: ReturnType<typeof createRenderingEnvironments>;
     /** Enable demand at the native Document root's content role in this mount. */
     documentViewport?: (viewport: BlockViewport) => void;
+    /** Optional private sibling presentation, only for live owned content. */
+    contentPresentation?: (parent: Ref, replace: ReplaceChild<Ref>) => ContentPresentation | undefined;
   } = {},
 ) {
   const views = new Map<string, View>();
@@ -669,7 +705,7 @@ export function createViews(
         /** Mount one child at the caller's sibling boundary, or append by default.
          * Insert the wrapper before mounting the child so its live DOM ranges
          * start in their final position. The parent scope owns occurrence cleanup. */
-        function mountChildInNewWrapper(child: Ref, element: HTMLElement, before: HTMLElement | null = null) {
+        function mountChildInNewWrapper(child: Ref, element: HTMLElement, before: ChildNode | null = null) {
           const wrapper = host.ownerDocument.createElement('div');
           wrapper.dataset.block = child.id;
           element.insertBefore(wrapper, before);
@@ -750,6 +786,19 @@ export function createViews(
           roles.set(role, listeners);
           return () => listeners.delete(receive);
         }
+        // Compose the host's selection gate with the registered provider's
+        // entry obligation. The solver continues to validate the native path.
+        let roleGate: Activate | undefined, providerGate: Activate | undefined;
+        let registered = false;
+        function registerEntryGate() {
+          if (!navigationSession || registered) return;
+          registered = true;
+          onClose(navigationSession.gate(ref, async (child, signal) => {
+            if (signal.aborted) return;
+            if (roleGate) await roleGate(child, signal);
+            if (!signal.aborted) await providerGate?.(child, signal);
+          }));
+        }
         view({
           get frame() {
             return acquireFrameScope();
@@ -798,7 +847,8 @@ export function createViews(
             },
             gate(activate) {
               requireMounted();
-              onClose(navigationSession.gate(ref, activate));
+              providerGate = activate;
+              registerEntryGate();
             },
             target(target) {
               requireMounted();
@@ -906,32 +956,54 @@ export function createViews(
                   releaseOrder = navigationSession.rememberMountedRole(ref, role, children, ordinals);
                 }
               : undefined;
+            let swap: ReplaceChild<Ref> | undefined;
+            const policy = role === 'content' && !runtime.retrieved
+              ? options.contentPresentation?.(ref, (from, to) => swap?.(from, to) ?? 'stale') : undefined;
+            if (policy) onClose(() => { swap = undefined; policy.close(); });
+            const readDisplayed = () => {
+              const all = targets(role);
+              publishOrder?.(all, new Map(all.map((child, i) => [JSON.stringify([child.owner, child.id]), i])));
+              return policy?.project(all) ?? all;
+            };
+            function mountDisplayed(child: Ref, parent: HTMLElement, before: ChildNode | null) {
+              if (!policy?.panel(child)) return mountChildInNewWrapper(child, parent, before);
+              const shell = parent.ownerDocument.createElement('div');
+              parent.insertBefore(shell, before);
+              const body = mountChildInNewWrapper(child, shell);
+              const release = policy.decorate(child, body.element);
+              return { element: shell, releaseOccurrence() { release(); body.releaseOccurrence(); } };
+            }
             /* <site id="viewport.root-content-role-demand" contributes="assertion:ViewportWholeBlockPresentation"/> */
             if (options.documentViewport && typeof ResizeObserver !== 'undefined' &&
                 ref.owner === root.owner && ref.id === root.id && role === 'content' &&
                 runtime.type(root) === 'core/document@1') {
               const viewport = mountBlockViewport({
-                host: element, scroll: surface, frame: acquireFrameScope(), mountChild: mountChildInNewWrapper,
+                host: element, scroll: surface, frame: acquireFrameScope(), mountChild: mountDisplayed,
               });
+              swap = viewport.replacePresentedChild;
               onClose(viewport.close);
-              if (navigationSession) onClose(navigationSession.gate(ref, (child) => { viewport.reveal(child); }));
-              const sync = (change?: RelationshipChange) => {
-                const children = targets(role);
-                publishOrder?.(children, new Map(children.map((child, i) =>
-                  [JSON.stringify([child.owner, child.id]), i])));
-                viewport.setChildren(children, change?.phase === 'release');
+              roleGate = child => {
+                if (!policy || policy.enter(child) === 'applied') viewport.reveal(child);
               };
+              registerEntryGate();
+              const sync = (change?: RelationshipChange) =>
+                viewport.setChildren(readDisplayed(), change?.phase === 'release');
               options.documentViewport(viewport);
               sync();
               subscribeRole(role, sync);
               return;
             }
+            if (policy) {
+              roleGate = child => { policy.enter(child); };
+              registerEntryGate();
+            }
             const reconcileRoleChildren = mountOrderedRoleChildren(
               role,
               element,
-              () => targets(role),
-              (child) => mountChildInNewWrapper(child, element),
-              publishOrder,
+              policy ? readDisplayed : () => targets(role),
+              (child, before) => mountDisplayed(child, element, before),
+              policy ? undefined : publishOrder,
+              policy ? replace => { swap = replace; } : undefined,
             );
             subscribeRole(role, reconcileRoleChildren);
           },

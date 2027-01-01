@@ -54,6 +54,7 @@ import { installFolioViews } from './folio-profile.mjs';
 import { createConcertina } from './edition-concertina.mjs';
 import { installContainerView } from './container-html.ts';
 import { installInkRepertoireViews } from './ink-repertoire-html.mts';
+import { createPageTabs } from './edition-page-tabs.mjs';
 import { inkBlocks } from './ink-repertoire.mts';
 import { installInkRichViews } from './ink-rich-views.mts';
 import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
@@ -254,9 +255,14 @@ export function mountEditionOccurrence(
   function revealTextBlock(id: string) {
     view.concertina?.reveal(id);
     const existing = surfaces.get(id);
-    if (existing || !viewport) return existing;
-    const child = findViewportChild({ owner: lease.owner, id });
-    if (child) viewport.reveal(child);
+    if (existing) return existing;
+    const path: Ref[] = [];
+    for (let ref: Ref | undefined = { owner: lease.owner, id }; ref && ref.id !== lease.root.id;
+         ref = lease.parent(ref)?.parent) path.unshift(ref);
+    for (const ref of path) {
+      if (pageTabs?.enter(ref) === 'busy') return;
+      if (ref === path[0]) viewport?.reveal(ref);
+    }
     return surfaces.get(id);
   }
   /** Enumerate the authored Text and container references only for explicit
@@ -347,8 +353,22 @@ export function mountEditionOccurrence(
   /* <site id="edition.own-resonance-demand" contributes="assertion:MentionProjectionConsumerIndependence"/> */
   const mentions = createMentionProjection(view);
   view.mentions = mentions;
+  // Use the exact native traversal roles, including the independent
+  // resident Gloss sequence after principal content, even before ELW opens.
+  const pageTabs: ReturnType<typeof createPageTabs> | undefined = context.root || context.echo ? undefined :
+    createPageTabs(lease, scroll, lifetime.signal, (key: string) => {
+      const roles = context.registry.block(key).roles
+        .filter(role => role.kind === 'owned' && role.end === 'subject' && !subjectRule(role))
+        .map(role => role.name);
+      if (key === lease.type(lease.root) && context.registry.blockProperty(gloss.type) && !roles.includes(gloss.role))
+        roles.push(gloss.role);
+      return roles;
+    }, {
+      omitted: (id: string) => concertina.omitted(id),
+      manual: (id: string) => concertina.manualPage(id),
+    });
   const concertina: ReturnType<typeof createConcertina> = createConcertina(view, {
-    viewport: () => viewport, geometryBySurface, surfacePeers,
+    viewport: () => viewport, geometryBySurface, surfacePeers, pageTabs,
     // A local Gloss is another native root of this exact lease. A later
     // selection in Flint must never redirect its input or its lifetime.
     mountGloss: (host: HTMLElement, root: Ref) => views.mount(lease, root, host),
@@ -422,6 +442,7 @@ export function mountEditionOccurrence(
     concertina.mountedBlock,
     {
       environments: context.environment,
+      contentPresentation: pageTabs?.bind,
       documentViewport: context.virtualizeDocument ? mounted => { viewport = mounted; } : undefined,
     },
   );
@@ -600,7 +621,7 @@ export function mountEditionOccurrence(
   });
   installLegacyMediaViews(views, ink);
   installScholarlyBlockViews(views, context.registry);
-  installInkRepertoireViews(views, context.registry, concertina.reveal, concertina.registerSwitch);
+  installInkRepertoireViews(views, context.registry, concertina.reveal, concertina.registerSwitch, concertina.manualPage);
   const peeks = context.retainedPeeks && !context.readOnly && !context.nativeReadOnly && !context.echo;
   installInkRichViews(views, context.registry, lease, textOptions,
     peeks || context.readOnly || context.nativeReadOnly ? undefined : context.bindRetained, peeks, concertina.registerSwitch);

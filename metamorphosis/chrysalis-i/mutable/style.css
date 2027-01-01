@@ -1633,3 +1633,17 @@ footer {
 .entity-list .entity-count { font-variant-numeric:tabular-nums; }
 .entity-list button[aria-pressed=true] { background:#215d54; color:white; }
 .entity-list button[aria-pressed=true]::before { content:"✓ "; }
+
+/* Page controls belong to this pane's measured wrapper. Only the strip
+   scrolls horizontally. The actual Page retains its native content width. */
+.edition-page-tabs {
+  display:flex; position:relative; gap:.25rem; overflow-x:auto; align-items:stretch;
+  padding:.25rem .15rem 0; border-bottom:1px solid currentColor; margin-bottom:.55rem;
+}
+.edition-page-tabs button {
+  flex:none; background:transparent; color:inherit; font:inherit; font-size:.86em;
+  padding:.4em .85em; border:0; border-bottom:3px solid transparent; cursor:pointer;
+}
+.edition-page-tabs button[aria-selected="true"] { font-weight:700; border-color:currentColor; }
+.edition-page-tabs button:focus-visible { outline:2px solid currentColor; outline-offset:-2px; }
+.edition-page-tabs button[data-omitted]::after { content:" · omitted"; font-size:.85em; font-style:italic; }

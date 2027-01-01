@@ -17,7 +17,7 @@ const headings = { h1: '3rem', h2: '2.5rem', h3: '2rem', h4: '1.5rem' } as const
 /** Render one selectable child occurrence. Reordering or renaming a tab leaves the
  * existing child and caret mounted. Other views keep an independent active child. */
 /* <site id="ink.mounted-tab-default" contributes="assertion:MasqueStockLifecycle"/> */
-function presentTabs(port: ViewPort, setPolicy: (callback: (value: unknown) => void) => void, registerSwitch?: (ref: Ref, show: (child: Ref) => void) => () => void) {
+function presentTabs(port: ViewPort, choices: Map<string, string>, manual: ((id: string) => boolean) | undefined, setPolicy: (callback: (value: unknown) => void) => void, registerSwitch?: (ref: Ref, show: (child: Ref) => void) => () => void) {
   const section = appendElement('section', port.host);
   const bar = appendElement('div', section);
   bar.setAttribute('role', 'tablist');
@@ -27,7 +27,9 @@ function presentTabs(port: ViewPort, setPolicy: (callback: (value: unknown) => v
   let active: Ref | undefined;
   let release: (() => void) | undefined;
   let settings = readInkTabValues(undefined);
-  let hasChosenTab = false;
+  // An explicit panel choice outlives a viewport wrapper in this Edition.
+  // Validate it against the live child sequence before ignoring a default.
+  let hasChosenTab = choices.has(port.ref.id);
   let appliedAuthoredDefault = false;
 
   function show(child: Ref | undefined, focus: boolean) {
@@ -40,7 +42,8 @@ function presentTabs(port: ViewPort, setPolicy: (callback: (value: unknown) => v
       const selected = button.dataset.tab === active?.id;
       button.setAttribute('aria-selected', String(selected));
     }
-    if (focus && child) port.navigation?.enter(child);
+    if (hasChosenTab && child) choices.set(port.ref.id, child.id);
+    if (focus && child && !manual?.(child.id)) port.navigation?.enter(child);
   }
   function reconcile(preferDefault = false) {
     const children = port.targets('content');
@@ -55,7 +58,11 @@ function presentTabs(port: ViewPort, setPolicy: (callback: (value: unknown) => v
       button.setAttribute('role', 'tab');
     }
     const configured = children.find(child => child.id === settings?.initial);
-    const existing = children.find(child => child.id === active?.id);
+    const existing = children.find(child => child.id === (active?.id ?? choices.get(port.ref.id)));
+    if (!existing && hasChosenTab) {
+      choices.delete(port.ref.id);
+      hasChosenTab = false;
+    }
     show((preferDefault ? configured ?? existing : existing ?? configured) ?? children[0], false);
   }
   setPolicy(value => {
@@ -81,12 +88,13 @@ function presentTabs(port: ViewPort, setPolicy: (callback: (value: unknown) => v
 
 /** Install only paint, layout and mounting effects. Authored commands reach these
  * bindings through the owner revision, and each closure expires with its port. */
-export function installInkRepertoireViews(views: Views, registry: InstalledVocabulary, reveal?: (id: string) => void, registerSwitch?: (ref: Ref, show: (child: Ref) => void) => () => void) {
+export function installInkRepertoireViews(views: Views, registry: InstalledVocabulary, reveal?: (id: string) => void, registerSwitch?: (ref: Ref, show: (child: Ref) => void) => () => void, manual?: (id: string) => boolean) {
+  const choices = new Map<string, string>(); // authored row ID → pane-local explicit Tab child ID
   const tabPolicies = new WeakMap<HTMLElement, { apply(value: unknown): void; generation: number }>();
   const imageLocators = new WeakMap<HTMLElement, (value: unknown) => void>();
 
   views.register(inkBlocks.tabRow, port => {
-    presentTabs(port, apply => tabPolicies.set(port.host, { apply, generation: 0 }), registerSwitch);
+    presentTabs(port, choices, manual, apply => tabPolicies.set(port.host, { apply, generation: 0 }), registerSwitch);
     port.onClose(() => tabPolicies.delete(port.host));
   });
   for (const [type, tag] of [

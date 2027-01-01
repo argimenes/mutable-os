@@ -74,6 +74,8 @@ export function createConcertina(view, ports) {
       structure,
       placement,
       membership,
+      manualPage: id => projection.manualPage(id),
+      omitted: id => projection.omitted(id),
       arrival: (id) => projection.arrival(id),
       depart: (id, host) => projection.depart(id, host),
       reveal: (id) => projection.reveal(id),
@@ -158,7 +160,7 @@ export function createConcertina(view, ports) {
       const path = [];
       for (let child = node; child?.parent; child = child.parent) path.unshift(child);
       if (
-        path.some(
+        [node.root,...path].some(n=>ports.pageTabs?.busy(n.ref.id)) || path.some(
           (child) =>
             switches.has(child.parent.ref.id) &&
             !uniqueHost(child.ref.id) &&
@@ -177,8 +179,12 @@ export function createConcertina(view, ports) {
           publish();
           return;
         }
-      } else ports.viewport()?.reveal(node.root.ref);
+      } else {
+        if (ports.pageTabs?.enter(node.root.ref)==='busy'){pending=undefined;deferred=hit;publish();return;}
+        ports.viewport()?.reveal(node.root.ref);
+      }
       for (const child of path) {
+        if(ports.pageTabs?.enter(child.ref)==='busy'){pending=undefined;deferred=hit;publish();return;}
         const show = switches.get(child.parent.ref.id);
         if (show && !uniqueHost(child.ref.id)) {
           if (projection.conflict(child.parent)) {
@@ -342,6 +348,8 @@ export function createConcertina(view, ports) {
     reveal(id) {
       claim?.reveal(id);
     },
+    omitted:id=>claim?.omitted(id),
+    manualPage:id=>claim?.manualPage(id),
     ordinaryScroll: () => claim?.offset() ?? scroll.scrollTop,
   };
 }

@@ -52,6 +52,9 @@ export interface BlockViewport {
   /** Reconcile the role's logical children after an authored topology change.
    * The release phase removes departed occurrences before another parent mounts them. */
   setChildren(children: readonly Ref[], releaseOnly?: boolean): void;
+  /** Swap one displayed member at unchanged topology. The owning role checks
+   * membership before calling. A busy interaction retains the existing row. */
+  replacePresentedChild(oldRef: Ref, newRef: Ref): 'applied' | 'stale' | 'busy';
   /** Close only this demand and its materialised views. */
   close(): void;
 }
@@ -167,8 +170,9 @@ export function mountBlockViewport(options: {
   flow.dataset.blockViewport = '';
   flow.style.overflowAnchor = 'none';
   host.append(flow);
-  // The current native child order changes only on root topology publication.
-  let children: readonly Ref[] = [];
+  // Displayed slots only. The navigation session keeps the full immutable
+  // role order. One Page switch must never mutate that shared sequence.
+  let children: Ref[] = [];
   let ordinals = new Map<string, number>();
   /** Provisional CSS-pixel prefixes in the current native sibling order. */
   let extents = createExtentDirectory([]);
@@ -624,12 +628,56 @@ export function mountBlockViewport(options: {
 
   return {
     beginTransientExtent, beginTransientRows,
+    /** Replace one authorised slot without rebuilding neighbouring prefixes.
+     * The old registration and cached footprint expire even on A → B → A.
+     * A bookmark still refers to its real Page and never pins the substitute. */
+    replacePresentedChild(oldRef, newRef) {
+      const old = keyOf(oldRef), key = keyOf(newRef);
+      const index = ordinals.get(old);
+      if (!active || index === undefined || keyOf(children[index]) !== old ||
+          newRef.owner !== oldRef.owner || ordinals.has(key)) return 'stale';
+      if (claim?.singular === old || composing === old || dragOrigin === old) return 'busy';
+
+      const previous = mounted.get(old)?.element;
+      const edge = previous?.getBoundingClientRect().top;
+      const top = scroll.scrollTop;
+      correction = undefined;
+      reading = undefined;
+      geometryRevision++;
+      extentGeneration++;
+      if (requested === old) requested = undefined;
+      inputPins.delete(old);
+      if (previous) retireRow(old);
+      for (const id of [old, key]) {
+        measurements.delete(id);
+        heights.delete(id);
+        temporaryHeights.delete(id);
+        modes.delete(id);
+      }
+      ordinals.delete(old);
+      ordinals.set(key, index);
+      children[index] = newRef;
+      visibleKeys = visibleKeys.map(id => id === old ? key : id);
+      const mode = claim?.owner.mode(newRef) ?? 'ordinary';
+      if (mode !== 'ordinary') modes.set(key, mode);
+      extents.measure(index, estimatedHeight);
+      reconcileWindow();
+      const current = mounted.get(key)?.element;
+      if (current && edge !== undefined && top === scroll.scrollTop) {
+        correction = {
+          read: () => mounted.get(key)?.element === current ? current.getBoundingClientRect().top : undefined,
+          edge, top, movement, width: scroll.clientWidth, height: scroll.clientHeight,
+        };
+      }
+      scheduleDemand();
+      return 'applied';
+    },
     setChildren(next, releaseOnly = false) {
       correction = undefined; // the captured order is no longer authoritative
       if (claim?.singular && !next.some(ref => keyOf(ref) === claim?.singular)) loseClaim();
       reading = undefined;
       geometryRevision++;
-      children = next;
+      children = [...next];
       ordinals = new Map(next.map((ref, index) => [keyOf(ref), index]));
       for (const key of heights.keys()) if (!ordinals.has(key)) heights.delete(key);
       for (const key of modes.keys()) if (!ordinals.has(key)) {
