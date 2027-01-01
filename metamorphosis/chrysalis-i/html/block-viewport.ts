@@ -207,6 +207,8 @@ export function mountBlockViewport(options: {
   // One witnessed edge per handoff, invalidated by actual input or movement.
   let correction: {read: () => number | undefined; edge: number; top: number;
     movement: number; width: number; height: number;
+    /** Client-rectangle pixels per local scroll pixel when this edge was captured. */
+    zoom: number;
     /** Changed roots whose current resize can settle this landmark before display. */
     handoff?: readonly Ref[]} | undefined;
   // Reject a queued Layout based on prefixes from an earlier observation phase.
@@ -457,6 +459,8 @@ export function mountBlockViewport(options: {
         return;
       }
       let displacement = witness ? 0 : current === measured ? 0 : readingDisplacement(current);
+      if (witness && correction === witness && witness.zoom !== (scroll.currentCSSZoom || 1))
+        correction = undefined;
       if (witness && correction === witness) {
         // A ResizeObserver can publish between Measure and Layout during
         // the handoff itself. Keep the original edge, resample the new
@@ -469,7 +473,7 @@ export function mountBlockViewport(options: {
         correction = undefined;
         if (!invalidated && after !== undefined && witness.movement === movement && current.top === witness.top &&
             current.width === witness.width && current.height === witness.height)
-          displacement = after - witness.edge;
+          displacement = (after - witness.edge) / witness.zoom;
       }
       if (displacement) {
         scroll.scrollTop = current.top + displacement;
@@ -506,12 +510,21 @@ export function mountBlockViewport(options: {
   function settleResizedLandmark() {
     const witness = correction;
     if (!witness || movement !== witness.movement || scroll.clientWidth !== witness.width ||
-        scroll.clientHeight !== witness.height) return;
+        scroll.clientHeight !== witness.height || witness.zoom !== (scroll.currentCSSZoom || 1)) return;
     const top = scroll.scrollTop;
-    if (top !== witness.top && !(top < witness.top && top === scroll.scrollHeight - witness.height)) return;
+    if (top !== witness.top) {
+      // A shrinking Page can clamp the old position before ResizeObserver
+      // runs. Both heights round to integer CSS pixels, scrollTop can be
+      // fractional. Their difference can therefore miss the real limit by
+      // one pixel. Only accept a clamp from beyond that limit. Wheel or
+      // other input still revokes the witness even at the exact bottom.
+      const end = Math.max(0, scroll.scrollHeight - witness.height);
+      if (top >= witness.top || witness.top <= end || Math.abs(top - end) > 1) return;
+    }
     const after = witness.read();
     if (after === undefined) return;
-    const displacement = after - witness.edge;
+    // DOMRect edges include CSS zoom. scrollTop is local to this pane.
+    const displacement = (after - witness.edge) / witness.zoom;
     if (Math.abs(displacement) <= edgeTolerance) return;
     correction = undefined;
     reading = undefined;
@@ -600,6 +613,7 @@ export function mountBlockViewport(options: {
         const edge = landmark?.();
         if (landmark && edge !== undefined && !correction) {
           correction = {read: landmark, edge, top: scroll.scrollTop, movement, handoff: refs,
+            zoom: scroll.currentCSSZoom || 1,
             width: scroll.clientWidth, height: scroll.clientHeight};
           reading = undefined;
         }
@@ -696,7 +710,8 @@ export function mountBlockViewport(options: {
       if (current && edge !== undefined && top === scroll.scrollTop) {
         correction = {
           read: () => mounted.get(key)?.element === current ? current.getBoundingClientRect().top : undefined,
-          edge, top, movement, width: scroll.clientWidth, height: scroll.clientHeight,
+          edge, top, movement, zoom: scroll.currentCSSZoom || 1,
+          width: scroll.clientWidth, height: scroll.clientHeight,
         };
       }
       scheduleDemand();

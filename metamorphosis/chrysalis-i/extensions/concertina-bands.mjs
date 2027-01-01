@@ -100,18 +100,16 @@ export function mountConcertinaBands(scroll, signal, publish, edges, preserveTex
       const canClip = valid && natural - height >= line;
       const upper = intent.above ? 0 : offset;
       const lower = intent.below ? natural : offset + height;
-      // A Page can end with the long Text itself. Its last lines may
-      // already be visible on return when the first crop would move the
-      // entire excerpt above the pane. Keep the following content steady
-      // just as when the whole Text is already above the reading edge.
-      // Project only to choose the landmark. The viewport measures the
-      // actual change, including margins and any browser scroll clamping.
+      // On return the pane may show just the last lines, or a large
+      // wheel step can land entirely inside the long Text. If the first
+      // crop would remove the entire excerpt above the reading edge,
+      // preserve the boundary even when the following row is offscreen.
+      // The viewport alone measures and applies the actual displacement.
       let preserveFollowingEdge = false;
       if (!movement && pending.has(entry) && canClip && lower - upper < natural) {
-        const paneTop = scroll.getBoundingClientRect().top + scroll.clientTop;
+        const paneTop = scroll.getBoundingClientRect().top + scroll.clientTop * (scroll.currentCSSZoom || 1);
         const croppedBottom = rect.top + (lower - upper) * scale;
-        preserveFollowingEdge = rect.bottom <= paneTop ||
-          (rect.bottom <= paneTop + scroll.clientHeight && croppedBottom <= paneTop);
+        preserveFollowingEdge = croppedBottom <= paneTop;
       }
       frame.enqueue('paint', paintKey, () => {
         if (!live() || revision !== surface.editor.revision) return;
