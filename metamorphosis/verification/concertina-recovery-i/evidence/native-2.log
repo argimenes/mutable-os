@@ -1,0 +1,29 @@
+(node:46526) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:46529) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Native membership [ [ 5, 6 ], [ 1, 1 ], [ 1, 1 ] ]
+# A 1 of 5 · 1 outside · 0 unsupported · 2 folded · positioning… folds false false false
+# Subtest: live union, editable Page and lossless withdrawal
+not ok 1 - live union, editable Page and lossless withdrawal
+  ---
+  duration_ms: 255.795167
+  location: '/Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/test/concertina.test.mjs:89:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(folded(skip)&&!folded(keep)&&folded(second))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/test/concertina.test.mjs:137:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1

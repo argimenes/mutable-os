@@ -1,0 +1,14 @@
+(node:47291) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 495.5, 32.296875, 1291.875, 1803.5 ] native marks 7
+Compressed [ 143.59375, 32.296875, 151, 302.65625 ]
+First native click, insertion, Undo/Redo, anchor 15 141
+Drawer marks [ 'Entity reference · NOMINATED · unassessed', 'Bold' ]
+Edited natural [ 495.5, 32.296875, 1388.765625, 1900.390625 ] peer [ 495.5, 32.296875, 1388.765625, 1900.390625 ]
+Remount restored. Host calls {
+  'knowledge-acquire': 2,
+  'knowledge-references': 1,
+  'knowledge-release': 2
+}
+PASS run

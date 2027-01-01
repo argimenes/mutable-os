@@ -1,0 +1,13 @@
+148 concepts, 215 assertions, 357 anchors, 246 scenarios, 246 canonical edges, 256 evidence records; 3264 references checked.
+ERROR: Generated register drift: locations.xml
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/extensions/edition-context.mts
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/extensions/edition-context.mts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/extensions/edition.mts
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/extensions/edition.mts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/extensions/ink-repertoire-html.mts
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/extensions/ink-repertoire-html.mts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/html/block-viewport.ts
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/html/block-viewport.ts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/mutable/app.mjs
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/mutable/app.mjs
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts

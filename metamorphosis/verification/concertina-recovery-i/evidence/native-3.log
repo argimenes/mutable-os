@@ -1,0 +1,43 @@
+(node:46547) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:46550) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Native membership [ [ 5, 6 ], [ 1, 1 ], [ 1, 1 ] ]
+# 174d0407-5404-4f25-bf8d-5a7e163b056d 92d13910-b130-474b-86fa-36833f00bbcb [
+#   [
+#     'DIV',
+#     '174d0407-5404-4f25-bf8d-5a7e163b056d',
+#     undefined,
+#     '<div data-block="174d0407-5404-4f25-bf8d-5a7e163b056d" data-concertina-fold="" data-concertina-cue="… 2 folded …"><section class="composite"><h3>'
+#   ],
+#   [
+#     'DIV',
+#     '92d13910-b130-474b-86fa-36833f00bbcb',
+#     undefined,
+#     '<div data-block="92d13910-b130-474b-86fa-36833f00bbcb" data-concertina-fold=""><section><div class="tools"><button>Mark Red</button><button>Mark '
+#   ]
+# ]
+# A 1 of 5 · 1 outside · 0 unsupported · 2 folded · positioning… folds false false false
+# Subtest: live union, editable Page and lossless withdrawal
+not ok 1 - live union, editable Page and lossless withdrawal
+  ---
+  duration_ms: 290.042083
+  location: '/Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/test/concertina.test.mjs:89:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(folded(skip)&&!folded(keep)&&folded(second))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/test/concertina.test.mjs:138:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1

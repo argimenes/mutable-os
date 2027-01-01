@@ -1,0 +1,91 @@
+(node:46832) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 495.5, 32.296875, 1291.875, 1803.5 ] native marks 7
+Compressed [ 143.59375, 32.296875, 151, 302.65625 ]
+First native click, insertion, Undo/Redo, anchor 15 141
+Drawer marks [ 'Entity reference · NOMINATED · unassessed', 'Bold' ]
+Entity List
+×
+Frequency
+Name
+Full view
+Previous occurrence
+Next occurrence
+Michelangelo · 1 of 2 · 1 outside · 0 unsupported · 2 folded
+Mentions in Document
+Andrea
+1
+Concertina
+Michelangelo
+3
+Concertina
+Cabinet open · Q2
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('article.folio:visible').first().locator('[data-block="6394008b-d448-489b-91cd-3a1e90c73af5"] .flow').first()
+    - locator resolved to <div class="flow" role="textbox" spellcheck="false" aria-label="Passage" aria-multiline="true" contenteditable="plaintext-only" aria-keyshortcuts="Alt+Enter Shift+F10 ContextMenu">…</div>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <article tabindex="0" data-active-pane="" class="folio ghost-peeks" aria-label="Reading pane 1" data-mutable-typography-styles="mutable/classic-reading@1" data-mutable-drawing-styles="ink/range-background@1 ink/source-highlight@1 scholarly/date-ink@1" data-mutable-component-styles="foundation/text-focus@1 ink/repertoire-layout@1 ink/rich-layout@1 scholarly/edition-labels@1">…</article> intercepts pointer events
+  - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div class="annotation-actions">…</div> from <div class="annotation-drawer-host">…</div> subtree intercepts pointer events
+  2 × retrying click action
+      - waiting 100ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+  2 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <article tabindex="0" data-active-pane="" class="folio ghost-peeks" aria-label="Reading pane 1" data-mutable-typography-styles="mutable/classic-reading@1" data-mutable-drawing-styles="ink/range-background@1 ink/source-highlight@1 scholarly/date-ink@1" data-mutable-component-styles="foundation/text-focus@1 ink/repertoire-layout@1 ink/rich-layout@1 scholarly/edition-labels@1">…</article> intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="annotation-actions">…</div> from <div class="annotation-drawer-host">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+
+    at journey (/Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:277:14)
+    at async file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:316:9 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.12.0

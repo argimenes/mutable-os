@@ -1,0 +1,36 @@
+(node:46731) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 495.5, 32.296875, 1291.875, 1803.5 ] native marks 7
+Compressed [ 143.59375, 32.296875, 151, 302.65625 ]
+First native click, insertion, Undo/Redo, anchor 15 141
+Entity List
+×
+Frequency
+Name
+Full view
+Previous occurrence
+Next occurrence
+Michelangelo · 2 of 3 · 1 outside · 0 unsupported · 2 folded
+Mentions in Document
+Andrea
+1
+Concertina
+Michelangelo
+4
+Concertina
+Cabinet open · Q2
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Remove annotation', exact: true }).first()
+
+    at journey (/Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:265:37)
+    at async file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:312:9 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.12.0

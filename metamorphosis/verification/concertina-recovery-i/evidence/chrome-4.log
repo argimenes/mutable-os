@@ -1,0 +1,31 @@
+(node:47029) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Ordinary separation, short, long, Page CSS px [ 495.5, 32.296875, 1291.875, 1803.5 ] native marks 7
+Entity List
+×
+Frequency
+Name
+Full view
+Previous occurrence
+Next occurrence
+Cannot access 'group2' before initialization
+Mentions in Document
+Michelangelo
+4
+Concertina
+Cabinet open · Q2
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('.entity-list').locator('.entity-row').filter({ hasText: 'Andrea' }) to be visible
+
+    at journey (/Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:264:16)
+    at async file:///Users/iianneill/Documents/GitHub/mutable-folio-recovery-i/metamorphosis/chrysalis-i/qualification/concertina/browser.mjs:441:7 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.12.0
