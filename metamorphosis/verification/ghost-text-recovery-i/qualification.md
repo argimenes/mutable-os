@@ -1,6 +1,6 @@
 # DW-007 · Authorised qualification A–C
 
-[Authority including R1 and R2](construction.smp#Focused-Qualification) with [Design I](recovery.alg.md) and [GhostTextI](presentation.stx). Baseline `fe7693e4ea615c9640668785de6693a0e2a6bdf8`. No Ghost qualification has run. [Earlier result](../repertoire-recovery-ii-vincent-price/baseline.md#L6-L14) remains historical.
+[Authority including R1 and R2](construction.smp#Focused-Qualification) with [Design I](recovery.alg.md) and [GhostTextI](presentation.stx). Baseline `fe7693e4ea615c9640668785de6693a0e2a6bdf8`. See [actual results at the tested executable](evidence.md). [Earlier result](../repertoire-recovery-ii-vincent-price/baseline.md#L6-L14) remains historical.
 
 ## A · One native group
 

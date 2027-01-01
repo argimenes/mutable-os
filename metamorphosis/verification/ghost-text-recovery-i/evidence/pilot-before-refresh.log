@@ -1,0 +1,20 @@
+148 concepts, 215 assertions, 357 anchors, 246 scenarios, 246 canonical edges, 256 evidence records; 3264 references checked.
+ERROR: Generated register drift: locations.xml
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/application/commands.mts
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/application/commands.mts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/application/lease.mts
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/application/lease.mts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/core/document.ts
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/core/document.ts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/core/graph.ts
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/core/graph.ts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/core/standoff.ts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/extensions/edition.mts
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/extensions/edition.mts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/extensions/ink-rich-views.mts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/media/convert.mjs
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/media/convert.mjs
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/mutable/providers/flint-context-menu.mts
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/mutable/providers/flint-context-menu.mts
+ERROR: Source drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts
+ERROR: Locator drift: /Users/iianneill/Documents/GitHub/mutable-ghost-i/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts

@@ -1,0 +1,6 @@
+(node:35226) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+Unwrite, caret 10, marker and read-only disclosure 249c13da-9526-46a6-864d-6e14d5d05721
+Restored, inspected, removed, historical origin, inverse and replay
+PASS second Unwrite, edited copy, Bold, manual Save, independent reload, historical and live origins, continued typing

@@ -5,11 +5,12 @@
 <d:composition xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:ghost-text"
  id="GhostTextI" status="Human Approval II with R1 and R2" lifetime="active Flint occurrence and menu invocation">
  <stx:declarations>
+  <d:source role="stock invocation, entry and removal controls" href="../../chrysalis-i/mutable/providers/flint-ghost.mts"/>
   <d:source role="effects and authority A–E" href="recovery.alg.md"/>
-  <d:source role="selection and caret" href="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L166-L191"/>
-  <d:source role="child panel and return" href="../../chrysalis-i/mutable/providers/context-menu.mts#L413-L469"/>
-  <d:source role="retained presentation" href="../../chrysalis-i/extensions/ink-rich-views.mts#L135-L142"/>
-  <d:source role="point paint" href="../../chrysalis-i/extensions/ink-rich-views.mts#L227-L232"/>
+  <d:source role="selection and caret" href="https://github.com/argimenes/mutable-os/blob/fe7693e4ea615c9640668785de6693a0e2a6bdf8/metamorphosis/chrysalis-i/mutable/providers/flint-context-menu.mts#L166-L191"/>
+  <d:source role="child panel and return" href="https://github.com/argimenes/mutable-os/blob/fe7693e4ea615c9640668785de6693a0e2a6bdf8/metamorphosis/chrysalis-i/mutable/providers/context-menu.mts#L413-L469"/>
+  <d:source role="retained presentation" href="https://github.com/argimenes/mutable-os/blob/fe7693e4ea615c9640668785de6693a0e2a6bdf8/metamorphosis/chrysalis-i/extensions/ink-rich-views.mts#L135-L142"/>
+  <d:source role="point paint" href="https://github.com/argimenes/mutable-os/blob/fe7693e4ea615c9640668785de6693a0e2a6bdf8/metamorphosis/chrysalis-i/extensions/ink-rich-views.mts#L227-L232"/>
  </stx:declarations>
  <d:action label="Unwrite" where="selection menu" when="A range by secondary click within selection or keyboard menu"
   success="close menu, return to S at cut, announce retained passage, show ◇"/>
@@ -24,7 +25,7 @@
   <d:select label="Retained passage" initial="Choose a passage…" identity="exact D and F"
    options="attached and detached children in slot order, short preview, source and ID, check eligibility and resolve full entry on selection"/>
   <d:button label="Restore copy" invoke="explicit activation with pinned receiver and F"
-   success="focus T after insertion, retain original marker and passage"/>
+   success="focus T after insertion, retain original passage and any current marker, leave detached passages detached"/>
  </d:panel>
  <d:action label="Inspect origin" where="context menu within restored range"
   success="show exact origin ID, open readable original or report original no longer available, keep attribution"/>
