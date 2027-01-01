@@ -488,6 +488,54 @@ async function journey(page, url, cabinet, mode) {
         ]),
       ]),
     );
+  // Workshop survives both changes of the preceding Page's height.
+  // At the return crossing Page 1 still has Footnotes below the long
+  // Text. Page 4 ends with that Text. Its last pixels are already visible.
+  // Sample the whole crossing so an intermediate jump cannot pass simply
+  // because a later correction returns Workshop to the expected position.
+  async function checkPageBoundary(pageNumber) {
+    const sections = pane.getByRole('tablist', { name: 'Document sections' });
+    const sectionEdge = () => sections.evaluate((el) =>
+      el.closest('[data-viewport-row]').getBoundingClientRect().top -
+      el.closest('article').getBoundingClientRect().top);
+    await scrollByWheel(Math.round(await sectionEdge()) - 16);
+    if (pageNumber === 1) await pane.getByRole('heading', { name: 'Footnotes', exact: true }).waitFor();
+    for (const delta of [32, 24, -24, -32]) {
+      const start = await sectionEdge();
+      const trace = await sections.evaluateHandle((el) => {
+        const row = el.closest('[data-viewport-row]');
+        const pane = el.closest('article');
+        const samples = [];
+        let frame;
+        function observe() {
+          samples.push(row.isConnected ? row.getBoundingClientRect().top - pane.getBoundingClientRect().top : null);
+          frame = requestAnimationFrame(observe);
+        }
+        observe();
+        return () => {
+          cancelAnimationFrame(frame);
+          return samples;
+        };
+      });
+      await scrollByWheel(delta);
+      const samples = await trace.evaluate((stop) => stop());
+      await trace.dispose();
+      // A jump can evict the entire Tab Row. Retain the last measured
+      // frame even in that case rather than timing out on a missing row.
+      const end = samples.at(-1);
+      const target = start - delta;
+      console.log('Page', pageNumber, 'wheel, start, end, min, max in CSS px', delta, start, end,
+        Math.min(...samples), Math.max(...samples));
+      assert.ok(samples.length > 1);
+      assert.ok(samples.every((y) => y !== null &&
+        y >= Math.min(start, target) - 1 && y <= Math.max(start, target) + 1));
+      near(end, target);
+      near(await sectionEdge(), target);
+      await check(/1 of 4/);
+      assert.equal(await pageTab(pageNumber).getAttribute('aria-selected'), 'true');
+    }
+    await scrollByWheel(-16000);
+  }
   await pageTab(4).click();
   await check(/1 of 4/);
   assert.equal(await pageTab(4).getAttribute('aria-selected'), 'true');
@@ -495,6 +543,7 @@ async function journey(page, url, cabinet, mode) {
   await lastText.locator('xpath=ancestor::section[@data-concertina-band]').waitFor();
   assert.equal(await first.count(), 0);
   assert.ok(!(await originalWrapper.evaluate((el) => el.isConnected)));
+  await checkPageBoundary(4);
   await button('Next occurrence').click();
   await check(/2 of 4/);
   assert.equal(await pageTab(1).getAttribute('aria-selected'), 'true');
@@ -502,46 +551,7 @@ async function journey(page, url, cabinet, mode) {
   await check(/1 of 4/);
   assert.equal(focused, 0);
   console.log('Manual Rome 1/4, Next 2/4 on first Page, no native focus');
-  // Cross the Footnotes boundary in small wheel steps before the existing
-  // eviction check. Workshop survives both changes of Page 1's height. Its
-  // top must follow only the wheel, even between the two settled positions.
-  const sections = pane.getByRole('tablist', { name: 'Document sections' });
-  const sectionEdge = () => sections.evaluate((el) =>
-    el.closest('[data-viewport-row]').getBoundingClientRect().top -
-    el.closest('article').getBoundingClientRect().top);
-  await scrollByWheel(Math.round(await sectionEdge()) - 16);
-  await pane.getByRole('heading', { name: 'Footnotes', exact: true }).waitFor();
-  for (const delta of [32, 24, -24, -32]) {
-    const start = await sectionEdge();
-    const trace = await sections.evaluateHandle((el) => {
-      const row = el.closest('[data-viewport-row]');
-      const pane = el.closest('article');
-      const samples = [];
-      let frame;
-      function observe() {
-        samples.push(row.isConnected ? row.getBoundingClientRect().top - pane.getBoundingClientRect().top : null);
-        frame = requestAnimationFrame(observe);
-      }
-      observe();
-      return () => {
-        cancelAnimationFrame(frame);
-        return samples;
-      };
-    });
-    await scrollByWheel(delta);
-    const samples = await trace.evaluate((stop) => stop());
-    await trace.dispose();
-    const end = await sectionEdge();
-    const target = start - delta;
-    console.log('Footnotes wheel, start, end, min, max in CSS px', delta, start, end,
-      Math.min(...samples), Math.max(...samples));
-    assert.ok(samples.every((y) => y !== null &&
-      y >= Math.min(start, target) - 1 && y <= Math.max(start, target) + 1));
-    near(end, target);
-    await check(/1 of 4/);
-    assert.equal(await pageTab(1).getAttribute('aria-selected'), 'true');
-  }
-  await scrollByWheel(-16000);
+  await checkPageBoundary(1);
   const currentWrapper = await first.evaluateHandle((el) => el.closest('[data-viewport-row]'));
   await scrollByWheel(8000);
   assert.ok(!(await currentWrapper.evaluate((el) => el.isConnected)));
