@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Concertina-Recovery-I-Consolidation-and-Desktop-Background-Recovery-I-Design-I-Return"
+ inResponseTo="Concertina-Recovery-I-Approval-III-and-Desktop-Background-Recovery-I-Design"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-02" phase="awaiting-human-approval-i">
+ <!-- Glossary. ../../ontology/glossary.md#term-desktop is one mounted client.
+      ../../ontology/glossary.md#term-workspace-layout is persisted arrangement. -->
+ <semanticate:baseline role="accepted-review" branch="review/concertina-recovery-i" revision="a7080fd7dfb3f130a4916be10f916d850d017c6d"/>
+ <semanticate:baseline role="accepted-executable" revision="f6b590a4423c9463ccf118f233a0d571d09e038b"/>
+ <semanticate:baseline role="final-scroll-evidence" revision="729c2a61f8d925cab6d23a56b605ae37b3886b6e"/>
+ <semanticate:baseline role="published-milestone" revision="18e7bad37eab8239f4b901ef8edc8aeeba378a8d"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="29005f5f725b9739d296420da0553e84db36c738"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="design-only" branch="review/desktop-background-recovery-i" revision="289e7a95c5bff3f10fc70680483f10ffcf9bf2f7"/>
+ <semanticate:artifact role="authority" revision="29005f5f725b9739d296420da0553e84db36c738" path="metamorphosis/verification/concertina-recovery-i/approval-iii-and-desktop-background-recovery-i.smp"/>
+ <semanticate:artifact role="acceptance" revision="29005f5f725b9739d296420da0553e84db36c738" path="metamorphosis/verification/concertina-recovery-i/acceptance.md" fragment="accepted-scope"/>
+ <semanticate:artifact role="implementation" revision="29005f5f725b9739d296420da0553e84db36c738" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-038"/>
+ <semanticate:artifact role="retirement" revision="29005f5f725b9739d296420da0553e84db36c738" path="metamorphosis/verification/concertina-recovery-i/retirement.md"/>
+ <semanticate:record id="M1-Return">Human Approval III and successful play recorded for the complete corrected Concertina delivery. Eight reversals fell to zero. Large upward return retained Rome. The earlier one-Save Chrome stall and independent reopen remain separate observations. No independent physical momentum, platform IME, exhaustive provider or scale claim.</semanticate:record>
+ <semanticate:record id="M2-Return">IMP-I-038 and annotated concertina-recovery-i published. The Chrysalis tree matches the tested executable. Preserved MI-011, DW-017 and DW-054 dispositions. No change to main.</semanticate:record>
+ <semanticate:record id="M3-Return">Retired five superseded previews, worktrees, fixtures and the local review ref. Remote review retained. Accepted Flint remains on loopback port 53775 with its original access fragment kept private. Local diagnostic source retained.</semanticate:record>
+ <semanticate:interpretation id="Desktop-Background-Recovery-I" inResponseTo="M4">
+  <semanticate:meaning>Let authors personalise the Desktop with chosen images, videos and YouTube sources, change playback where available and restore the ordinary surface while keeping their Windows and Documents independent.</semanticate:meaning>
+  <semanticate:record>Historical ownership varies. Player visibility requirements conflict with obscured YouTube playback. The recommended visible alternative changes the experience and needs explicit disposition.</semanticate:record>
+ </semanticate:interpretation>
+ <semanticate:proposal id="Desktop-Background-Recovery-I-D1-D7" inResponseTo="M5">
+  <semanticate:outcome>Review D1–D7 for one mounted Desktop, transient settings, explicit choices, background image and direct video, a separately visible YouTube player, truthful failures and removal.</semanticate:outcome>
+  <semanticate:record>Host policy and packaged delivery need separate review. No new privileged Cabinet route, Core or SDK contract assumed. Q1 and Q2 are proposals only. No Desktop construction, media acquisition, qualification or integration.</semanticate:record>
+  <semanticate:record>Algorithmica A–F cover ownership, source validation, guarded replacement, playback, player isolation and release. Semantex gives the interaction paths. Historical rationale remains prose. Seek independent assessment of D1, D3 and D5 and the balance before approval.</semanticate:record>
+ </semanticate:proposal>
+ <semanticate:artifact role="decision-sheet" revision="289e7a95c5bff3f10fc70680483f10ffcf9bf2f7" path="metamorphosis/verification/desktop-background-recovery-i/README.md"/>
+ <semanticate:artifact role="genealogy" revision="289e7a95c5bff3f10fc70680483f10ffcf9bf2f7" path="metamorphosis/verification/desktop-background-recovery-i/investigation.md"/>
+ <semanticate:artifact role="algorithmica" revision="289e7a95c5bff3f10fc70680483f10ffcf9bf2f7" path="metamorphosis/verification/desktop-background-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="289e7a95c5bff3f10fc70680483f10ffcf9bf2f7" path="metamorphosis/verification/desktop-background-recovery-i/presentation.stx" fragment="DesktopBackgroundI"/>
+ <semanticate:artifact role="proposed-qualification" revision="289e7a95c5bff3f10fc70680483f10ffcf9bf2f7" path="metamorphosis/verification/desktop-background-recovery-i/qualification.md"/>
+ <semanticate:artifact role="arrangement-context" revision="289e7a95c5bff3f10fc70680483f10ffcf9bf2f7" path="metamorphosis/semanticon/workspace/arrangement/intent.md"/>
+ <semanticate:artifact role="roadmap" revision="289e7a95c5bff3f10fc70680483f10ffcf9bf2f7" path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+ <semanticate:record id="M6-Return">Documentary checks passed for 674 scoped references and 3,264 pilot references. Product qualification was not repeated. Context Menu Refinement II remains prospective.</semanticate:record>
+ <semanticate:review-request id="Desktop-Background-Recovery-I-Human-Approval-I" status="pending">
+  <semanticate:scope>Approve or amend the interpretation and D1–D7, especially lifetime, source scope and whether a visible YouTube surface fulfils the aim. This is requirements review only.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
