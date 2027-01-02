@@ -1177,4 +1177,46 @@
       <ref role="published-integration" revision="7b865ebc264362f015857bbf0774c0090a11b03e" path="metamorphosis/verification/ghost-text-recovery-i/acceptance.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-038" readiness="ready-for-construction" acceptedRevision="bf4da50551c6494957d85ba5c66b8b7566a473e2">
+    <governing home="metamorphosis/semanticon/editor">
+      <ref path="metamorphosis/semanticon/editor/presentation.stx" fragment="DocumentEditor"/>
+      <ref path="metamorphosis/semanticon/applications/flint/presentation.stx"/>
+      <ref path="metamorphosis/semanticon/presentation/viewport-and-demand/behaviour.alg.md"/>
+      <ref path="metamorphosis/verification/concertina-recovery-i/document-scope.alg.md"/>
+      <ref path="metamorphosis/verification/concertina-recovery-i/document-scope.stx" fragment="ConcertinaDocumentScope"/>
+      <ref path="metamorphosis/verification/concertina-recovery-i/page-tabs.alg.md"/>
+      <ref path="metamorphosis/verification/concertina-recovery-i/page-tabs.stx" fragment="PageTabsDefault"/>
+    </governing>
+    <origin revision="45e5032285604887f5e9b67c6d520c7151a9d86c" path="metamorphosis/verification/concertina-recovery-i/construction.smp" fragment="M1" decision="Approval-II"/>
+    <related kind="misunderstanding" id="MI-011" path="metamorphosis/semantica/misunderstandings.xml" fragment="MI-011"/>
+    <delta classification="refined">
+      <before>Page-local activation required editing focus. Departure withdrew reduction. Later stacked Pages and unstable height changes impaired reading.</before>
+      <after>Read the invoking Document from Entity List with independent choices, cursor, Page and caret. Retain native editing, generated Page Tabs and scroll progress.</after>
+      <disposition>Accept the single corrected Edition delivery under P1–P6, V1, T1a–T5 and H1. Pivot authoring remains separate.</disposition>
+    </delta>
+    <materialisation status="accepted" revision="f6b590a4423c9463ccf118f233a0d571d09e038b">
+      <scope>Flint Entity List, Edition reading and editing, Page presentation, bounded HTML and viewport changes through the fractional clamp correction.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="scheduled" decision="Approval-II" commission="Concertina-Recovery-I-Construction-I"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="45e5032285604887f5e9b67c6d520c7151a9d86c" path="metamorphosis/verification/concertina-recovery-i/construction.smp"/>
+      <ref role="Document-requirements" revision="7d452a34ddb50a70764ee976db0fe030e4059baf" path="metamorphosis/verification/concertina-recovery-i/document-scope-revision-i.smp"/>
+      <ref role="Document-approval-V1" revision="a1c27a91ab037c783075e63285280692c4ebe076" path="metamorphosis/verification/concertina-recovery-i/document-scope-construction.smp"/>
+      <ref role="Page-Tabs-requirements" revision="6339301e0dca5400002fd4f69fcfd959ecfd59b5" path="metamorphosis/verification/concertina-recovery-i/page-tabs-default.smp"/>
+      <ref role="Page-Tabs-approval-H1" revision="aea48ee5aa4752150c395e694962d714161fb262" path="metamorphosis/verification/concertina-recovery-i/page-tabs-construction.smp"/>
+    </authority>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="9fcb81607ee2164f8d4721ff2837531aea390bf8" witnessRevision="c75d54ce243fe42f66ef77c8dfd58378ac77ce22" path="metamorphosis/verification/concertina-recovery-i/evidence.md">Initial Page construction only.</evidence>
+      <evidence kind="empirical" revision="17e0e0af9b6c5eaeceaf365d076fba406af22d9a" witnessRevision="a63be6b85a61f6d671dfb467beab01dfbe5c5e07" path="metamorphosis/verification/concertina-recovery-i/document-review.md">Document scope before default tabs.</evidence>
+      <evidence kind="empirical" revision="ccaabb5da7fc991023753f24def416585f4b6518" witnessRevision="6eeeb756eb37fabdb4326a5b217f1b9d81260ddd" path="metamorphosis/verification/concertina-recovery-i/page-tabs-review.md">Default tabs. Chrome stalled after one Save. Independent reopen and checkpoints were separate.</evidence>
+      <evidence kind="empirical" revision="b8f5875e934987680308aea2279019f4aea39ac7" witnessRevision="bf19ec7515888574d5c67a1c5b0099af2e79fa2d" path="metamorphosis/verification/concertina-recovery-i/footnotes-review.md">Footnotes crossing.</evidence>
+      <evidence kind="empirical" revision="6863dac32a1fc7429d11e6868972038c77db23a6" witnessRevision="e030b07ec3777fd8e405e1e1ba87074ea99e6da6" path="metamorphosis/verification/concertina-recovery-i/rome-review.md">Short Rome crossing.</evidence>
+      <evidence kind="empirical" revision="729c2a61f8d925cab6d23a56b605ae37b3886b6e" witnessRevision="f6b590a4423c9463ccf118f233a0d571d09e038b" path="metamorphosis/verification/concertina-recovery-i/scroll-loop-review.md">Eight reversals to zero and large return. Physical momentum, platform IME, specialist breadth and scale remain bounded by the recorded limits.</evidence>
+    </qualification>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="bf4da50551c6494957d85ba5c66b8b7566a473e2" path="metamorphosis/verification/concertina-recovery-i/approval-iii-and-desktop-background-recovery-i.smp" fragment="M1"/>
+      <ref role="approved-review" revision="a7080fd7dfb3f130a4916be10f916d850d017c6d" path="metamorphosis/verification/concertina-recovery-i/scroll-loop-return.smp"/>
+      <ref role="scoped-acceptance" revision="bf4da50551c6494957d85ba5c66b8b7566a473e2" path="metamorphosis/verification/concertina-recovery-i/acceptance.md" fragment="accepted-scope"/>
+    </implementationAcceptance>
+  </implementation>
 </implementationRegister>
