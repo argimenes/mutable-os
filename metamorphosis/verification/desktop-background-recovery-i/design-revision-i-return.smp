@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Desktop-Background-Recovery-I-Design-Revision-I-Return"
+ inResponseTo="Desktop-Background-Recovery-I-Design-Revision-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-02" phase="awaiting-human-approval-ii">
+ <!-- Glossary. ../../ontology/glossary.md#term-desktop owns the live presentation.
+      ../../ontology/glossary.md#concept-user-profile owns the remembered choice. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="29005f5f725b9739d296420da0553e84db36c738"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-executable" revision="f6b590a4423c9463ccf118f233a0d571d09e038b"/>
+ <semanticate:baseline role="design-i" revision="289e7a95c5bff3f10fc70680483f10ffcf9bf2f7"/>
+ <semanticate:baseline role="prior-return" revision="e994fc1fe5278ed9feff0be7c5da7a1fbcd9e279"/>
+ <semanticate:baseline role="design-revision-i" branch="review/desktop-background-recovery-i" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e"/>
+ <semanticate:artifact role="authority" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e" path="metamorphosis/verification/desktop-background-recovery-i/design-revision-i.smp"/>
+ <semanticate:artifact role="decision-sheet" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e" path="metamorphosis/verification/desktop-background-recovery-i/README.md"/>
+ <semanticate:artifact role="genealogy" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e" path="metamorphosis/verification/desktop-background-recovery-i/investigation.md"/>
+ <semanticate:artifact role="owner-and-provider-evidence" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e" path="metamorphosis/verification/desktop-background-recovery-i/boundaries.md"/>
+ <semanticate:artifact role="algorithmica" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e" path="metamorphosis/verification/desktop-background-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e" path="metamorphosis/verification/desktop-background-recovery-i/presentation.stx" fragment="DesktopBackgroundI"/>
+ <semanticate:artifact role="qualification-proposal" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e" path="metamorphosis/verification/desktop-background-recovery-i/qualification.md"/>
+ <semanticate:artifact role="arrangement-context" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e" path="metamorphosis/semanticon/workspace/arrangement/intent.md"/>
+ <semanticate:artifact role="roadmap" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e" path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+ <semanticate:acknowledgement id="M1-Return" inResponseTo="M1">
+  <semanticate:authority>Agreed! Let's capture this distinction in Algorithmica and Semantex and prepare the Desktop Background Recovery I — Design Revision I Semantication for Astra, retaining YouTube backgrounds and the toolbar controls.</semanticate:authority>
+  <semanticate:record>Human Approval I governs D1–D7 as amended. Retain local Profile persistence, ordinary web access, explicit file selection, ambient YouTube, Desktop controls, muted looping motion and preservation of incumbent intent. The dedicated viewing branch is withdrawn.</semanticate:record>
+ </semanticate:acknowledgement>
+ <semanticate:proposal id="M2-Return" inResponseTo="M2">
+  <semanticate:outcome>R1–R4 propose a Profile field, guarded update and acknowledgement reconciliation, automatic visible remote restore, local reselection and narrow host changes for images, media destinations and named assets. No new Core, public SDK, proxy, general file access or privileged script expansion.</semanticate:outcome>
+  <semanticate:record>Approve shared settings and serving changes expressly. A durable file grant would require its own decision. The six asset candidates have traced repository history. Redistribution authority remains unverified.</semanticate:record>
+ </semanticate:proposal>
+ <semanticate:record id="M3-Return">R6 and R7 remain unresolved. Window movement is an independent arrangement operation. The client still chooses player geometry. Official overlay rules provide no express exception for user-arranged virtual Windows. Autoplay eligibility supplies no such permission. Retain the full Desktop objective and seek clarification. The unobstructed non-modal alternative needs separate authorial disposition. Neither placement nor a documented API controller isolated from the privileged Desktop has been established for construction. No provider contact or media acquisition.</semanticate:record>
+ <semanticate:proposal id="M4-Return" inResponseTo="M4">
+  <semanticate:outcome>R5 places the current-source toolbar after Appearance. A–B separate mounted state and acknowledged settings. C–D preserve the incumbent, distinguish Pause from suspension and guard stale completions. E separates arrangement, provider admission and actual visibility. F retires resources independently of Documents.</semanticate:outcome>
+  <semanticate:record>Algorithmica balance review. Operations and Semantex describe the transition and control paths. Prose retains source evidence, provider uncertainty and rationale. A side region would change meaning. Request independent assessment of these boundaries and remaining normative assumptions.</semanticate:record>
+ </semanticate:proposal>
+ <semanticate:record id="M5-Return">The design passed focused documentary checks covering 740 references and the pilot's 3,264 references. Preserved the former investigation, design lineage and return. No construction, product execution, qualification, integration or main change. The accepted Concertina listener remains available. Q1 and Q2 with a conditional provider step are proposals only. Context Menu Refinement II remains prospective.</semanticate:record>
+ <semanticate:review-request id="Desktop-Background-Recovery-I-Human-Approval-II" status="pending">
+  <semanticate:scope>Review Design Revision I at f71a39f8a1356e603a39ee6a4dccde24f6380d7e. Approve or amend R1–R7 individually, including Profile and host scope, remote restore, local reselection, toolbar, unresolved player geometry and isolated API authority. No decision here confers provider permission. Construction and focused qualification require separate explicit authority.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
