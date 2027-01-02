@@ -2,7 +2,7 @@
 
 [Human decisions](document-scope-revision-i.smp) · [Interaction](document-scope.stx#ConcertinaDocumentScope) · [Approved qualification](qualification.md) · [Earlier investigation](https://github.com/argimenes/mutable-os/blob/9af14ea1d28d98bbeb688a61920dfd33c791eb11/metamorphosis/verification/concertina-recovery-i/document-scope.alg.md) · [Construction I evidence](evidence.md)
 
-**[Human Approval II and C1](document-scope-construction.smp).** All twenty requirements, P1–P6, V1 and focused Q1–Q3 are approved for construction. Acceptance is pending. This file and [Semantex](document-scope.stx#ConcertinaDocumentScope) supersede the [older Page-only rules](recovery.alg.md), [informational folds](presentation.stx#ConcertinaI) and departure withdrawal. Retain D5–D7 as refined here.
+**[Human Approval II and C1](document-scope-construction.smp).** All twenty requirements, P1–P6, V1 and focused Q1–Q3 are approved for construction. [Human Approval III](acceptance.md#accepted-scope) includes the [Page Tabs refinement](page-tabs.alg.md) and scroll corrections below. This file and [Semantex](document-scope.stx#ConcertinaDocumentScope) supersede the [older Page-only rules](recovery.alg.md), [informational folds](presentation.stx#ConcertinaI) and departure withdrawal. Retain D5–D7 as refined here.
 
 ## Why focus and scrolling failed
 
@@ -112,6 +112,30 @@ on actual pane scroll, including thumb, wheel, touch and ordinary keyboard movem
 
 Latch the winner for this movement through reflow. Consume only a matching self-write at the actual clamped position in its frame generation. A fresh user gesture or differing observed offset always wins. Geometry changes alone refresh bands and demand, without electing a competing visible Page. If the winner actually retires, choose again from settled visible candidates once, without a return jump. Keep no offscreen Page compressed merely because it contains R. A manually opened unmatched Page remains ordinary and can occupy the entire pane.
 
+<a id="scroll-correction"></a>
+### P3 · Preserve progress across changed heights
+
+[Footnotes](footnotes-review.md) · [Rome](rome-review.md) · [sustained return](scroll-loop-review.md)
+
+~~~text
+On a real scroll elect among displayed Pages. Keep R and Entity choices.
+Before changing a fold record the surviving reading edge in the invoking pane.
+  Leaving the last match → preserve the visible successor if possible.
+  Returning → prefer a surviving visible sibling where applicable.
+  If clipping would lift the entire long excerpt out of sight,
+    retain its own trailing edge even with the successor offscreen.
+Capture current movement, target, pane dimensions, top and effective CSS zoom.
+At the first participating resize consume this witness once before paint.
+  Reject changed ownership, movement, size, zoom or invalid geometry.
+  Reject changed top except native shrink from beyond the new end
+    to a lower top within one local CSS pixel of that rounded end.
+  Apply (new edge − recorded edge) / zoom in pane scroll units.
+Wheel or touch input supersedes pending correction. A later crop needs
+its own current witness. Never accumulate corrections from stale layout.
+~~~
+
+The one-pixel tolerance accounts for rounded height readings against fractional scroll positions. It does not authorise reversing movement away from the end. Use existing mounted geometry and observer delivery. No input polling, Document capture or persistence.
+
 ### V1 · Approved shared HTML
 
 [BlockViewport](https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/html/block-viewport.ts#L17-L35) admits [one mounted transient row](https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/html/block-viewport.ts#L466-L489). [Ordinals and prefixes](https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/html/block-viewport.ts#L87-L128), [spacers and mount demand](https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/html/block-viewport.ts#L220-L305) and [remount](https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/html/block-viewport.ts#L511-L540) remain authoritative offscreen. Page A, omitted B and compressed C can need different simultaneous contributions. Hiding B in CSS leaves its offscreen spacer. Deleting B from `setChildren` corrupts authored order and reveal. Keeping everything mounted defeats virtualisation.
@@ -180,7 +204,7 @@ activate or step(direction)
 
 Use [Tab show without focus](https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/extensions/ink-repertoire-html.mts#L20-L75), [face activation](https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/extensions/ink-rich-views.mts#L18-L42) and [pane-local reveal](https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/extensions/concertina-bands.mjs#L86-L133). Expose these locally to this Edition only. [Mention navigation](https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/extensions/edition-context.mts#L213-L225) restores a selection and cannot serve unchanged. Preserve a dormant position by native identity and rebased gap through unmount. Never treat a prior focus or ordinary selection as a conflict. Do not replay the bookmark on the destination. A missing safe native preservation path needs separate review.
 
-**P5 · Voluntary reveal.** Propose a real labelled button at each folded unit, including each omitted Page. Use owner, parent, role and child identity within this borrow. Adjacent units remain independent. One activation opens the whole region in place, another requests collapse. This costs more cue space than one combined count but keeps independent targets stable across insertions. Replace the [generated cue](https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/extensions/concertina-page.mjs#L154-L174) with a provider-owned control outside editable Text.
+**P5 · Voluntary reveal.** Provide a labelled button at each folded unit, including each omitted Page. Use owner, parent, role and child identity within this borrow. Adjacent units remain independent. One activation opens the whole region in place, another requests collapse. This costs more cue space than one combined count but keeps independent targets stable across insertions. Replace the [generated cue](https://github.com/argimenes/mutable-os/blob/c75d54ce243fe42f66ef77c8dfd58378ac77ce22/metamorphosis/chrysalis-i/extensions/concertina-page.mjs#L154-L174) with a provider-owned control outside editable Text.
 
 ~~~algorithmica
 expand(region) → verify live identity, add to X, demand native branch without focusing Text

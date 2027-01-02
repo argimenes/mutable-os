@@ -2,7 +2,7 @@
 
 [Human Approval I](page-tabs-default.smp#Confirmed) · [Semantex](page-tabs.stx#PageTabsDefault) · [Document scope](document-scope.alg.md) · [Prior evidence](document-review.md)
 
-**[Human Approval II and C1](page-tabs-construction.smp)** authorise T1a–T1b, T2–T5, H1 and focused Q1–Q3. Human Approval III remains open. This revision changes ordinary Edition presentation as well as Concertina. Eligible runs of existing and newly inserted Pages get tabs without converting the authored structure. The [implementation review](page-tabs-review.md) distinguishes the stacked baseline `a63be6b85a61f6d671dfb467beab01dfbe5c5e07` from the current candidate `6eeeb756eb37fabdb4326a5b217f1b9d81260ddd`.
+**[Human Approval II and C1](page-tabs-construction.smp)** authorise T1a–T1b, T2–T5, H1 and focused Q1–Q3. [Human Approval III](acceptance.md#accepted-scope) includes the [final scroll correction](document-scope.alg.md#scroll-correction). This revision changes ordinary Edition presentation as well as Concertina. Eligible runs of existing and newly inserted Pages get tabs without converting the authored structure. The [implementation review](page-tabs-review.md) distinguishes the stacked baseline `a63be6b85a61f6d671dfb467beab01dfbe5c5e07` from the initial Page Tabs executable `6eeeb756eb37fabdb4326a5b217f1b9d81260ddd`.
 
 ## Decision and evidence
 

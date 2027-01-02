@@ -4,9 +4,10 @@
      ../../ontology/glossary.md#term-segment identifies one native annotation extent. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1"
  xmlns:d="urn:mutable:semantex:design-candidate:concertina"
- id="ConcertinaDocumentScope" status="Revision I · Human Approval II · P1–P6 and V1"
+ id="ConcertinaDocumentScope" status="Accepted · Human Approval III · IMP-I-038"
  lifetime="one transient Entity List Window borrowing the invoking Edition publication">
  <stx:declarations>
+  <d:source role="Corrected reading and Page presentation" href="acceptance.md#accepted-scope"/>
   <d:source role="Construction authority" href="document-scope-construction.smp"/>
   <d:source role="S1–S6" href="document-scope-revision-i.smp#M1"/>
   <d:source role="N1–N6" href="document-scope-revision-i.smp#M2"/>

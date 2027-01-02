@@ -135,6 +135,10 @@ resolve within actual graph and presentation root
 
 [Stage B evidence](../../../verification/editor-root-independence-i/stage-b-construction-i.md) covers the small fully mounted review host. Virtualisation and ordinary Flint routes are unchanged.
 
+## Edition presentation · IMP-I-038
+
+[Document scope V1](../../../verification/concertina-recovery-i/document-scope.alg.md) and [Page Tabs H1](../../../verification/concertina-recovery-i/page-tabs.alg.md) govern this use. Edition elects visible content within its occurrence. The shared HTML path retains native order, exclusive viewport authority and demand. A reduced or omitted sample cannot populate the natural measurement cache. Reject stale measurements across presentation generations even on return to an earlier choice. Reconcile the [surviving edge](../../../verification/concertina-recovery-i/document-scope.alg.md#scroll-correction) only while its evidence remains current. Release the claim on withdrawal.
+
 ## Glossary
 
 - [Viewport](../../../ontology/glossary.md#term-viewport) — Local scrollport region and actual CSS px metrics.

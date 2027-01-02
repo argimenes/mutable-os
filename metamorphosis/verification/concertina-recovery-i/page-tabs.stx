@@ -4,9 +4,10 @@
      A Page Tab selects a native Page within this Document. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1"
  xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
- id="PageTabsDefault" status="Human Approval II with T1a–T1b · construction authorised"
+ id="PageTabsDefault" status="Accepted · Human Approval III · IMP-I-038"
  lifetime="one Edition occurrence, including ordinary reading outside Concertina">
  <stx:declarations>
+  <d:source role="Corrected reading and Page presentation" href="acceptance.md#accepted-scope"/>
   <d:source role="Construction authority" href="page-tabs-construction.smp#M1"/>
   <d:source role="Human direction" href="page-tabs-default.smp#Confirmed"/>
   <d:source role="Algorithms A–E" href="page-tabs.alg.md"/>

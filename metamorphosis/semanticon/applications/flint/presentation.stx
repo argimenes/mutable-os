@@ -19,6 +19,7 @@
     <d:source role="window and Cabinet tree" href="../../../chrysalis-i/mutable/providers/flint-window.mts"/>
     <d:source role="document participation and tabs" href="../../../chrysalis-i/mutable/providers/flint-tabs.mts"/>
     <d:source role="split layout" href="../../../chrysalis-i/mutable/providers/flint-panes.mts"/>
+    <d:source role="IMP-I-038 Document Entity List and Concertina" href="../../../verification/concertina-recovery-i/document-scope.stx#ConcertinaDocumentScope"/>
     <d:source role="DW-007 Ghost Text including detached fragments and historical attribution" href="../../../verification/ghost-text-recovery-i/presentation.stx"/>
     <d:source role="DW-018 contextual Note" href="../../../verification/satellite-block-contextual-note-creation-i/presentation.stx#ContextualNoteI"/>
     <d:source role="Ink authoring" href="../../../chrysalis-i/mutable/providers/flint-ink-authoring.mts"/>

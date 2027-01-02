@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+    id="Concertina-Recovery-I-Approval-III-and-Desktop-Background-Recovery-I-Design"
+    inResponseTo="Page-Tabs-Default-I-Scroll-Loop-Correction-Return"
+    protocol="Semanticate-IV-draft"
+    from="ArchitecturalAssistant"
+    to="CodexAstra"
+    date="2027-01-02"
+    phase="Human-Approval-III-Consolidation-and-Design-Commission">
+
+  <semanticate:authority><![CDATA[
+Human authority received 2027-01-02:
+
+"Authorial play successful! Let's prepare the Semantication authorising Human Approval III, consolidation, housekeeping and the Desktop Background Recovery I design commission."
+
+Human Approval III is granted to the corrected Concertina Recovery I delivery, including Document Scope and Page Tabs Default I, as exercised in the final corrected Flint specimen. This is an acceptance of the delivered scope, not a declaration of exhaustive platform qualification.
+
+Authority extends to integration, semantic reconciliation, milestone recording, bounded retirement of superseded specimens and the next design commission. It does not extend to product construction or product qualification for Desktop Background Recovery I, a general refactor, unrelated deferred work, or modification of main.
+  ]]></semanticate:authority>
+
+  <semanticate:baseline role="expected-integration-base" branch="semantica-chrysalis" revision="842e69a0336e371a95e02b67ced0df6b494ee11d"/>
+  <semanticate:baseline role="protected-main" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="accepted-tested-executable" branch="review/concertina-recovery-i" revision="f6b590a4423c9463ccf118f233a0d571d09e038b"/>
+  <semanticate:baseline role="accepted-correction-evidence" revision="729c2a61f8d925cab6d23a56b605ae37b3886b6e"/>
+  <semanticate:baseline role="accepted-handback" revision="a7080fd7dfb3f130a4916be10f916d850d017c6d"/>
+  <semanticate:baseline role="page-tabs-construction-executable" revision="6eeeb756eb37fabdb4326a5b217f1b9d81260ddd"/>
+  <semanticate:baseline role="document-scope-construction-executable" revision="a63be6b85a61f6d671dfb467beab01dfbe5c5e07"/>
+
+  <semanticate:reference role="final-authorial-play" href="http://127.0.0.1:53775/"/>
+  <semanticate:reference role="final-scroll-loop-review" href="https://github.com/argimenes/mutable-os/blob/729c2a61f8d925cab6d23a56b605ae37b3886b6e/metamorphosis/verification/concertina-recovery-i/scroll-loop-review.md"/>
+  <semanticate:reference role="final-return" href="https://github.com/argimenes/mutable-os/blob/a7080fd7dfb3f130a4916be10f916d850d017c6d/metamorphosis/verification/concertina-recovery-i/scroll-loop-return.smp"/>
+  <semanticate:reference role="page-tabs-construction-review" href="https://github.com/argimenes/mutable-os/blob/ccaabb5da7fc991023753f24def416585f4b6518/metamorphosis/verification/concertina-recovery-i/page-tabs-review.md"/>
+  <semanticate:reference role="page-tabs-construction-return" href="https://github.com/argimenes/mutable-os/blob/cbccd2a826d6c2d1d2ed38dda523719b6152980d/metamorphosis/verification/concertina-recovery-i/page-tabs-construction-return.smp"/>
+  <semanticate:reference role="page-tabs-approved-algorithmica" href="https://github.com/argimenes/mutable-os/blob/6339301e0dca5400002fd4f69fcfd959ecfd59b5/metamorphosis/verification/concertina-recovery-i/page-tabs.alg.md"/>
+  <semanticate:reference role="page-tabs-approved-semantex" href="https://github.com/argimenes/mutable-os/blob/6339301e0dca5400002fd4f69fcfd959ecfd59b5/metamorphosis/verification/concertina-recovery-i/page-tabs.stx"/>
+  <semanticate:reference role="document-scope-approved-algorithmica" href="https://github.com/argimenes/mutable-os/blob/7d452a34ddb50a70764ee976db0fe030e4059baf/metamorphosis/verification/concertina-recovery-i/document-scope.alg.md"/>
+  <semanticate:reference role="document-scope-approved-semantex" href="https://github.com/argimenes/mutable-os/blob/7d452a34ddb50a70764ee976db0fe030e4059baf/metamorphosis/verification/concertina-recovery-i/document-scope.stx"/>
+
+  <semanticate:mandate id="M1" title="Human Approval III — accept the complete corrected delivery"><![CDATA[
+Record the Human's successful authorial play and explicit Human Approval III. Accept Concertina Recovery I as a single recovered capability, including the subsequent Document Scope, Page Tabs Default I and corrective refinements. Retain the genealogy of those refinements; neither the initial caret dependency nor the scroll-collapse/scroll-loop behaviour is a normative feature.
+
+Reconcile the acceptance with the complete approved decisions S1-S6, N1-N6, I1-I5, L1-L3, P1-P6, V1, T1a/T1b, T2-T5 and H1, not just the most recent correction. In particular:
+- ELW eligibility and simultaneous Entity selections; Document-wide native reference discovery with the approved counting unit; first-click native editing; incremental updates on relevant changes; no independent editing-focus prerequisite; navigation wraps.
+- Separate Entity selection, reading cursor, presented Page and native editing caret. Manual Page choice and scrolling preserve the reading cursor. Previous/Next opens the destination Page/Tab; only a genuinely unsafe live native-input transition may defer navigation. Maintain the approved pending/deferred/unavailable distinctions and successor/predecessor recovery after removal.
+- One compressed presented matching Page at a time; unmatched Pages hidden by default subject to the transient ELW preference and independent reveal. Pageless Documents apply Concertina to the whole Document. Mixed Documents and specialised Blocks, including Notes and resident Glosses, follow the approved provider-based traversal and ownership rules; no blanket exclusion. Preserve Gloss independence and invoking-Document binding.
+- Context excerpts and clipped edges retain independent voluntary expansion; edits recompact when protection ends; legitimate annotation changes update the union of references. Full view and ELW closure follow the approved restoration and selection-clearing rules.
+- Preserve authored Tab Rows; group consecutive standalone Pages without authoring new graph content. A singleton renders naturally without a tab strip. Generated numbering is continuous Document-wide in native Page order, including the positions occupied by authored Tabs. Preserve occurrence-local Page choice through remount, Full view and regrouping where possible. Omitted Page Tabs remain accessible. Ordinary scrolling does not cycle hidden sibling tabs.
+- Preserve the bounded shared viewport and HTML presentation authorities (V1 and H1), native order, exclusive viewport claims, occurrence ownership, measurement-generation safety, native demand and natural measurement isolation.
+- Retain the final scroll corrections: stable layout and anchor reconciliation, correct fractional and scaled positioning, and newer user input taking precedence over stale corrective work. No policy that manual scrolling ceases Concertina or silently changes the selected Entity set.
+
+Use the approved Algorithmica, Semantex, construction records and latest correction as the detailed authorities. Where old documents disagree, preserve them as historical evidence and reconcile the authoritative current sources; do not adopt superseded decisions.
+
+Qualification is bounded and evidence-specific. Record the final automated scroll discriminator (eight unintended reversals before, zero after, and successful large upward movement), and the Human's successful authorial play. Do not claim separately verified physical trackpad momentum or platform-specific IME collision behaviour. Preserve the earlier integrated Chrome journey's stall after its single Save and the later independent reopen/checkpoint evidence as distinct observations, not an uninterrupted end-to-end pass. Earlier qualification limits, including specialist-provider and scale coverage, remain explicit. No second Save, artificial full-suite expansion or repeated authorial-play requirement is commissioned.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M2" title="Consolidation and semantic correspondence"><![CDATA[
+Confirm actual repository state, applicable governance and standing instructions, clean or safely understood worktrees, protected main and exact ancestry before acting. The baselines identify the expected state; if they differ materially, do not conceal a conflict or overwrite intervening work.
+
+Integrate the accepted review lineage into semantica-chrysalis using the established consolidation procedure. Preserve the qualified product bytes; any discrepancy with the accepted executable must be accounted for before declaring acceptance. Do not merge into main. Unapproved product changes are out of scope.
+
+Bring authoritative semantic material, Algorithmica, Semantex, relevant contracts, locations and implementation-register correspondence into agreement with the final accepted implementation. Preserve MI-011 and the documented causes, failed observations, corrections and final evidence. Record the milestone using the next actual implementation-register identifier and existing milestone/tag convention, without assuming an identifier. Keep DW-054 and unrelated deferred items separate; verify the actual relationship to DW-017 and other register entries rather than closing work by association. No new normative restrictions or policies may be introduced under the guise of consolidation.
+
+Run the focused structural/semantic correspondence validation required by consolidation, including changed source locators, and establish that integrated product content corresponds to the accepted executable. Reuse the accepted qualification rather than embarking on a fresh broad test campaign. Report exact revisions, validation scope and outcomes, any discrepancies and remaining limitations.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M3" title="Bounded housekeeping and retirement"><![CDATA[
+After verifying successful integration and retention of required source, decisions and evidence, apply the standing retirement policy to superseded Concertina/Page Tabs review branches, worktrees, live preview processes and disposable fixtures. Inventory actual live state rather than relying on historical process IDs, paths or ports. Retire remote review branches only where the existing policy authorises it and their required lineage is demonstrably retained. Do not remove active, unrelated or unintegrated work.
+
+Retain one current usable accepted authorial-play specimen, preferably the corrected Flint specimen, or relaunch the same accepted build as operationally necessary. Report its reachable URL and any change of instance. Avoid deleting shared dependency targets or stopping unrelated listeners.
+
+Mutable OS product data in these development Cabinets, Documents, Settings and Play specimens is ephemeral under the standing Human decision. Do not manufacture new backup, export, appraisal, retention or data-preservation obligations. This does not license removal of source, qualification evidence or unrelated user files. Limit reclamation to this accepted milestone and genuinely superseded resources; do not start a general workspace reclamation exercise.
+
+Provide a brief account of branch/worktree/specimen dispositions and blockers, if any.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M4" title="Desktop Background Recovery I — investigative design commission"><![CDATA[
+Following consolidation, commission Desktop Background Recovery I at DESIGN ONLY, for Human Approval I. Create an isolated review lineage from the newly accepted integration state according to repository conventions. The goal is to recover the historical ability to make the Desktop a more inviting, personal environment through Background Images, Background Videos and Background YouTube videos.
+
+Begin with genealogy: inspect the actual historical implementation, presentation, authorial controls and configuration precedents, and current Chrysalis Desktop/Workspace, native platform, media and extension architecture. Distinguish observed historical behaviour from inference, current feasibility and recommendations. Do not equate recovery with copying a superseded implementation mechanism.
+
+Investigate the smallest coherent design for image, video and YouTube backgrounds, including the appropriate Desktop contextual controls, preset/custom sources and relevant playback, mute and removal operations. Determine where capability and configuration belong under existing architectural principles: extension-first, Application Sovereignty, platform independence, capability boundaries and independent Window/Document state. Do not introduce an overarching media subsystem, global persistence mechanism, new Core or SDK contract unless demonstrated necessary and presented for separate approval.
+
+Bring forward consequential decisions for explicit Human review, including where the existing design does not already settle them:
+- Desktop versus Workspace ownership, occurrence/instance scope and persistence lifetime;
+- provenance and selection of presets and custom sources (local file, Cabinet, remote address, supported YouTube source), permission and portability implications;
+- sizing, positioning and visual composition behind Windows, and discoverability and placement of the controls;
+- playback initiation, pause, mute, looping, audio expectations, resource use, and behaviour when the Desktop is obscured, not visible or closed;
+- offline, unavailable, malformed or unsupported sources, platform/browser restrictions, embed isolation and failure/restoration behaviour;
+- migration/fallback from any existing settings and compatibility with existing Desktop/Workspace configurations, without changing Document ownership.
+
+These topics identify unresolved design questions, not pre-approved defaults. Prefer a reasoned recommendation and explicit alternatives where a decision could affect authorial experience, extensibility or architectural ownership. Escalate any necessary new privilege or shared boundary before construction. Retain the distinction between capability and fixed workflow; do not impose arbitrary limitations by convenience. Do not expand this recovery into shaders, WebGL backgrounds, Context Menu Refinement II or other roadmap work. No external media fetching or generation is necessary for this investigation and design.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M5" title="Design artefacts and focused qualification proposal"><![CDATA[
+Publish a coherent Desktop Background Recovery I Design I package, following the established repository format. Suggested verification directory: metamorphosis/verification/desktop-background-recovery-i/. Use the actual repository conventions and authoritative owning sources rather than introducing a parallel, contradictory specification.
+
+The package should contain:
+- historical investigation, recovered capability matrix and explicit proposed scope;
+- Algorithmica expressing ownership, lifecycle, source selection, rendering/playback transitions, failure handling and restoration where applicable;
+- Semantex expressing the Desktop presentation, user controls and relevant interaction states;
+- a short decision register exposing consequential normative assumptions, capability limits and boundaries requiring Human Approval;
+- a focused qualification proposal and a Semanticate handback.
+
+Propose, rather than perform, qualification. Aim for one targeted native/contract case and one integrated browser authorial journey, plus normal construction checks, insofar as these provide meaningful evidence for the approved eventual scope. If a particular source type requires a distinct discriminator, justify the minimal addition. Distinguish controllable fixtures from external service behaviour and real platform limitations. Avoid an expansive qualification matrix, repeated broad regressions or commitments to test every configuration permutation.
+
+The design commission authorises documentation and investigation only. No executable changes, media acquisition, new running implementation, product qualification or integration of the next feature. The accepted Concertina specimen remains the current specimen. Await Human Approval I of the investigative design and any separately required design/construction/qualification authorities.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M6" title="Handback and stopping point"><![CDATA[
+Return one concise acceptance/consolidation report and the published Desktop Background Recovery I Design I package, with immutable links, actual milestone/register identifier, final integration revision/tag if applicable, confirmation of main's disposition, targeted housekeeping result, current accepted specimen, and any qualifications or unresolved discrepancies.
+
+Separate what has been accepted and consolidated from what has merely been designed or proposed. Identify decisions needed from the Human as such. If a material source/evidence mismatch or new architectural authority is required, stop at that boundary and report it rather than silently resolving it.
+
+Stop after publication for Human Approval I of Desktop Background Recovery I. Context Menu Refinement II remains prospective; it is not commissioned by this Semantication.
+  ]]></semanticate:mandate>
+</semanticate:commission>
