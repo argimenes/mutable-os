@@ -31,6 +31,10 @@ No universal arrangement format or mandatory Window follows from Application ide
 
 [Approved I-008](../../../verification/exegesis-i/application-workspace-presentation/acceptance.md) settles host restoration references versus canonical membership. The [prior review A6–A8](../../../verification/exegesis-i/application-workspace-presentation/authorial-review.md) records current serial restore, independent native/file/arrangement outcomes and presentation scope. The actual source/evidence and preserved deferrals are indexed in the [integration review](../../../verification/semanticon-integration-i-005/integration-review.md).
 
+## Related investigation
+
+[Desktop Background Recovery I](../../../verification/desktop-background-recovery-i/README.md) asks whether a personal choice belongs to a mounted Desktop, a Profile or Workspace arrangement. The proposal is pending Human Approval I. Existing arrangement, restoration and route contracts remain unchanged.
+
 ## Glossary
 
 - [Application](../../../ontology/glossary.md#concept-application) — independent participant with meaningful state and lifetime.
