@@ -1,140 +1,191 @@
-# Desktop Background · candidate Algorithmica
+# Desktop Background · Design Revision I · Algorithmica
 
-[Decisions D1–D7](README.md) · [Evidence and boundaries](investigation.md) · [Interaction](presentation.stx#DesktopBackgroundI). TO-BE · Pseudocode. All paths are proposals for requirements review. No proposed operation below is an existing SDK promise.
+TO-BE · [D1–D7 and R1–R7](README.md) · [Authorities](design-revision-i.smp) · [Presentation](presentation.stx#DesktopBackgroundI) · [Actual callers and provider boundaries](boundaries.md). Pseudocode specifies proposed operations, without implying existing SDK contracts.
 
-## A · Give the mounted Desktop a private presentation owner
-
-The bundled composition can install a small provider alongside [existing installations](https://github.com/argimenes/mutable-os/blob/29005f5f725b9739d296420da0553e84db36c738/metamorphosis/chrysalis-i/mutable/app.mjs#L67-L81). Pass only its Desktop surface, control slot, status output, approved source adapters and [lifetime](https://github.com/argimenes/mutable-os/blob/29005f5f725b9739d296420da0553e84db36c738/metamorphosis/chrysalis-i/mutable/shell.mts#L14-L27). Keep source decisions independent of DOM, transport and native picker details. No autonomous Application instance, new registry, Document Block, Workspace route or cross-Application service. A visible control conveys intent within this owner.
+## A · Bind the presentation to its Desktop
 
 ~~~text
-mount(surface, lifetime, available adapters)
-  on absent optional provider → retain ordinary theme and all launchers
-  on success → one owner per mounted Desktop, epoch 0, no chosen source
-  paint order in desk-local coordinates → current palette, decoration, launcher, Windows
-  attach one control model to menubar and empty-desk context
-  bind genuine disposal to lifetime and terminal page exit
-  Cabinet, Profile or Window changes → keep owner and selection
-  theme changes → update underlying fallback without restarting media
+startBundledDesktop → install one local provider for this surface and toolbar
+  borrow shell lifetime, approved source adapters and a private Profile binding
+  mount only after controls exist, keep the ordinary theme as the underlying surface
+  receive acknowledged selected Profile and its interval → B.restore
+  context action on empty desk or menubar Background → open the same draft
+  current Window, Cabinet switch, Window move, resize, depth, typing → no source mutation
+  palette change → repaint fallback only, retain current handle and draft
   refused shutdown → preserve owner
+  successful shutdown or terminal page exit → F.dispose
 ~~~
 
-| Resident item | Origin, units and release |
+| Owner and lifetime | Resident data and exclusions |
 |---|---|
-| Owner, epoch and attempt | Mounted identity plus monotonically increasing source generation. Attempt identifies one play request within that generation. Invalidate before replacement effects, concealment of playback, Remove or disposal as applicable. |
-| Current and draft | One committed descriptor and one editable choice. Descriptor = source family, origin kind, validated locator or picked File, fit and loop intent. Drop draft on cancel. Never put an object URL, local path, file bytes or player handle into settings. |
-| Presentation | One current visual and at most one preparing candidate. Only one playing decoder or player. Actual state, mute, user intent and suspension are distinct. A temporary error identifies a failed request without renaming the visible choice. |
-| Provider resources | Element, owned object URL if needed, observer or event releases and cancellable pending preparation. Retire on failed preparation, replacement, explicit removal or disposal. File lifetime ends with the final owning choice. |
+| Local Profile, across launches | Optional `background` = version 1, family, source and permitted sizing. Source is exactly one packaged key, complete direct HTTP(S) locator, validated YouTube ID, or local reselection hint containing only kind and display name. YouTube uses provider geometry. No file bytes, absolute path, raw handle, blob URL, player, current time, play state, loop state, mute state or audible resume instruction. |
+| One mounted Desktop | Current Profile ID and participation interval, mount lifetime, monotonic choice epoch, last acknowledged descriptor, one incumbent and at most one non-playing preparation. Draft text is unsent. A current File and its owned URL are released on replacement, removal or owner loss. |
+| One incumbent handle | Unique identity, desired motion, actual transport state, actual sound observation, loop intent, suspension reasons, attempt count and release operations. Attempt advances per command or invalidation. Capture no Window or Document identity. |
+| One candidate | Owner, interval, epoch, validated descriptor, cancellation and preparation resources. Keep candidate identity distinct from the incumbent. A new draft cannot invalidate incumbent controls. |
 
-## B · Resolve one deliberate selection
+<a id="profile"></a>
+## B · Restore and publish one Profile field
 
-~~~text
-open → copy current labels and options into an unsent draft
-edit → classify locally, never fetch on typing, hover or list opening
-cancel or picker dismissal → discard change, leave current intact
-apply(draft, owner)
-  require current owner and offered source kind
-  preset → resolve stable catalogue key to packaged asset or reviewed YouTube ID
-  web → parse absolute HTTP(S) address, reject credentials and control characters
-        keep query required by source, redact sensitive details in notices
-  picked → require exact user-selected File, no path re-open or directory enumeration
-  YouTube → accept an eleven-character ID from letters, digits, "_" and "-"
-            or parse supported watch, short, embed and Shorts links to that ID
-            build provider address from the ID alone
-  invalid, wrong kind or missing authority → explain in draft, do not contact source
-  accepted → C with a fresh generation
-~~~
-
-Use the [established web and link forms](https://github.com/argimenes/mutable-os/blob/29005f5f725b9739d296420da0553e84db36c738/metamorphosis/chrysalis-i/extensions/ink-repertoire.mts#L82-L110) where compatible, plus [historical bare IDs](https://github.com/argimenes/mutable-os/blob/29005f5f725b9739d296420da0553e84db36c738/src/interchange/youtube-reference.ts). Do not require Ink installation. Confirm the smallest available reusable parser at design approval. No arbitrary embed markup, path-to-URL conversion, script execution, network preflight or new host allowlist. The exact player origin protects the provider protocol. Unsupported codecs, mixed content or embedding restrictions can still fail after valid syntax.
-
-**D3 host review required.** Proposed named JPEG/MP4 assets need explicit [build and serving](https://github.com/argimenes/mutable-os/blob/29005f5f725b9739d296420da0553e84db36c738/metamorphosis/chrysalis-i/mutable/server.mjs#L58-L87) mappings and correct types. Prefer bounded file delivery supporting range requests for seekable video over repeatedly buffering complete clips. Review only the needed policy destinations, adding blob to image sources and explicit same-origin, blob, HTTP and HTTPS media sources for selected files and ordinary web video. Preserve current script, connection, frame, credential and local service isolation. No host fetch on a user's behalf. A Cabinet-aware adapter would separately need an exact, revocable grant with owner and generation. Do not pass Explorer authority into this provider. Escalate those paths before construction.
-
-## C · Replace the scene without replacing the desk
+[Profile evidence and minimum shared change](boundaries.md). The local identity owner remains the only settings writer.
 
 ~~~text
-begin(valid choice)
-  advance epoch, cancel old candidate and retire its resources
-  keep incumbent callbacks tied to the incumbent handle, invalidate old play attempts
-  keep previous descriptor and visual, pause any moving incumbent
-  image → prepare one decorative image, wait for successful decode
-  video → prepare inline muted element without playback, request first usable frame
-  YouTube → commit validated selection as Ready to open, no frame or claimed playback
-  while waiting → show Loading with Cancel, keep controls operable
-settle(owner, epoch, candidate, outcome)
-  stale or closed → release only that candidate, never touch current
-  cancelled or failed → release candidate, keep prior scene or theme
-                         report failure only on failure, leave prior motion paused
-  ready → swap just the decoration and chosen descriptor, release prior resources
-          for direct video evaluate D, for YouTube show theme and Open player
-late current error → stop and release broken presentation, keep descriptor for Retry
-                     show theme, explicit reason or unconfirmed status
-retry → revalidate the failed choice with a new epoch, re-pick if access expired
-remove → advance epoch, cancel pending and draft, release current, clear status
-         reveal current theme without changing launcher, bounds or focus policy
+restore(acknowledged selection)
+  if selection or interval changed → retire previous presentation and pending work
+  if no Profile → use a fresh temporary Desktop choice, label its lifetime
+  if descriptor absent → current theme
+  if malformed, unknown version or missing package → theme with reason, preserve record
+  if local hint → theme and Reselect with suggested name, no path lookup
+  if remote → disclose host and deferred or loading status, respect E before contact
+  when visible → prepare once for this mount and selection via C without writing
+  skip if user has already requested a later choice
+  on offline, revoked or unsupported source → retain descriptor, theme and Retry or Remove
+  unrelated Profile change with identical interval and descriptor → no reload
+
+publish(change, captured owner, selected ID, interval, epoch)
+  reject stale before dispatch, require exact current candidate for Apply
+  No Profile → commit in memory only
+  settings busy → retain incumbent, report busy, never treat skipped update as success
+  enter Applying or Removing, disable conflicting submission through receipt
+  use updateSettings and the existing identity-update route
+    require current expected selected ID and participation in the host queue
+    validate field version, source variant and permitted fit independently
+    clone current image, patch background only, null deletes the field
+    unchanged descriptor → reuse acknowledgement without a write
+    otherwise → commitProfileSettings via existing conditional token and receipt
+  acknowledged → update Profile projection, notify only affected Desktop
+    if owner, interval and epoch still live → C.commit or F.remove
+    otherwise → release candidate, never mount a stale result
+  definite refusal → C.fail, preserve incumbent and explain write failure
+  lost receipt → report unconfirmed, reconcile once as below
 ~~~
 
-For a fit-only change on the same source, update sizing in place. If an older selection is still loading, cancel it first. Leaving loop off and reaching the end yields Stopped with Play available. Leaving a video paused must never restart it on a layout change.
+**R1 field contract.** Propose `identity-update {profileId, expectedParticipation, background}` exclusively for this patch, with no simultaneous name or theme update. Reject mixed or stale requests. Return the normal acknowledged identity projection plus the selected Background value and supported status. The controller privately shares only the current selection, change notification and bounded operations with the Desktop. No settings token or participation authority reaches a media element or provider. On selection uncertainty, stop dispatching Profile writes until authoritative selection is known. A fresh mount reads once through the existing controls, without starting a second identity session.
 
-A pending Cancel invalidates its epoch even if decoding cannot be interrupted. Failure during preparation leaves the submitted draft editable until dismissed. A committed YouTube choice proves syntax only. A later remote refusal cannot roll back to an already released source. Slow or unconfirmed work always permits cancellation or removal. No retry loop.
+**R1 receipt boundary.** Propose extending [transport uncertainty reporting](https://github.com/argimenes/mutable-os/blob/29005f5f725b9739d296420da0553e84db36c738/metamorphosis/chrysalis-i/mutable/transport.mjs#L65-L95) to this field-specific operation. The [host](https://github.com/argimenes/mutable-os/blob/29005f5f725b9739d296420da0553e84db36c738/metamorphosis/chrysalis-i/host/local-identity.mjs#L85-L104) already handles an uncertain conditional replace by comparing the attempted bytes with the stored image and obtaining a durable acknowledgement again. For a response lost after that operation, one queued `identity-read` may establish the matching acknowledged field and interval. A mismatch, unresolved storage error or lost session cannot confirm it. Keep the incumbent, disclose uncertainty and reconcile on a fresh authoritative read before retry. Do not replay blindly, rotate participation or overwrite an intervening Profile. A settings request already admitted may complete after disposal. No callback may remount that owner.
 
-## D · Control motion and silence
+**R2–R3.** Applying a remembered web source stores its locator including any necessary query in local settings. Show this before Apply, avoid copying sensitive details to notices or traces. Automatic restore contacts that origin on the next visible mount or acknowledged Profile switch. No additional access prompt. For a local item the hint only prepopulates a reselection request. Let the author select a different file even with the same name. Validate it afresh. A replacement File may differ despite an unchanged descriptor. Reuse the receipt in that case, never the old File. No migration from historical Dock or Workspace settings.
+
+## C · Prepare one replacement while preserving the incumbent
 
 ~~~text
-direct video ready → loop on unless changed, muted, desired = play unless reduced motion
-Play → record explicit intent, issue play if visible, label Starting until confirmed
-Pause → cancel attempt, desired = pause, pause locally
-Enable sound → only on explicit action for the current video, observe actual result
-Mute or loop change → update element in place, report actual supported state
-play refusal → show Paused with reason and Play, never repeatedly auto-retry
-stale play callback → ignore, ensure retired element remains stopped
-reduced motion becomes active → pause, require Play
-page hidden, suspended or known surface concealed → cancel attempt, mute and pause
-  remember whether direct playback was actively requested and eligible to resume
-visible again → only resume eligible direct motion muted, respect Pause and reduced motion
-ordinary overlap, typing, focus or Window movement → no polling or occlusion scan
+open or edit → draft only, no fetch, pause, sound change or write
+picker cancelled → return to prior draft
+Apply → advance candidate epoch, release any older pending preparation
+  preset → resolve installed key and cleared asset or historical provider ID
+  web → validate absolute HTTP(S) using established web forms, no source domain list
+  picked image or video → take exact selected File, create one owned blob URL
+  YouTube → accept an eleven-character video ID or parse a recognised link to that ID
+    use the established watch, youtu.be, embed and Shorts forms, no raw markup
+    check E before any provider request
+  invalid, unavailable or unadmitted → fail with reason, leave incumbent untouched
+  image → wait for decode
+  direct video → inline, muted, no autoplay during preparation, wait for usable frame
+  YouTube → require admitted visible nonplaying preparation and readiness under E
+  no safe staging possible → refuse transition before disturbing incumbent
+  stale completion → release its own resources only
+  ready and current → restore uses commit directly, explicit Apply calls B.publish
+Cancel before dispatch → advance epoch, release draft and candidate, retain incumbent
+commit → install prepared handle, stop and release previous handle in the same handoff
+  never play both, clear pending, announce selection and run D
+  fit-only change on same live source → publish sizing and update CSS in place
+fail → release candidate only, retain current effective intent and controls
+  if incumbent was interrupted by platform during preparation → D.reconcile
+  preserve editable failed choice and offer Retry, Choose or Cancel
 ~~~
 
-Handle suspension independently from user pause. A new user pause cancels resume. A platform without reliable audio information offers mute state without promising audible content. Preserve play position while the same element survives. A decoder loss may require Retry from the beginning.
+The commitment boundary starts with settings dispatch. After dispatch show progress instead of offering a false Cancel. A confirmed Remove is a separate action. Ordinary playback controls continue to address the incumbent while a draft loads. If preparation fails while that video is playing, issue no pause or play command. A later explicit Pause overrides any earlier resume intent. If a new presentation itself fails **after** commitment, F handles current loss. A settings receipt cannot prove a future decoder or provider result.
 
-## E · YouTube decision branch
+## D · Control the current source from the system toolbar
 
 ~~~text
-D5 visible viewing mode and explicit Open player
-  require visible owner, sufficient space and unobstructed placement
-  open dedicated Desktop dialog with Return and status outside the player rectangle
-  leave underlying Windows mounted and inert, never rewrite placement or active route
-  mount one isolated HTTPS player with provider controls, no autoplay or cover crop
-  bind messages to this frame, expected origin, current owner and generation
-  load alone → unconfirmed, readiness → player available, error → explain and offer link
-  Play, Pause, volume and any supported repeat → provider controls only
-  on concealment, loss of space, competing overlay, Return or removal
-    destroy frame before exposing other content, retain choice unless removed
-    require a fresh explicit Open, never resume hidden audio
-otherwise → show Open at YouTube if authorised, or explain unavailable
+on moving source commit
+  desired = play unless reduced motion, loop = on where supported
+  require muted startup, observe actual state, reconcile
+on toolbar command
+  capture incumbent identity and increment attempt
+  Play → desired = play, explicit user action can override reduced motion for this source
+  Pause → desired = pause, cancel pending resume, request pause
+  Enable sound → explicit gesture for this handle only, no deferred unmute
+  Mute → request silence immediately
+  Loop → change current loop request only where supported
+  dispatch to native element or E, label pending until observed
+on callback
+  require current owner and same handle, match attempt for command results
+  sample current state for unsolicited transport events, ignore retired events
+  never let late success override Pause, suspension, replacement or disposal
+reconcile
+  already playing and eligible → leave intact, including explicitly enabled sound
+  paused by user, failed, blocked or suspended → no automatic start
+  desired play and eligible after interruption → confirm mute before play
+  muted play refused → retain paused state, offer explicit Play, no retry loop
+  reduced motion becomes active → pause, require explicit Play
+  loop off and end reached → stopped, offer Play
 ~~~
 
-Use [existing isolation precedent](https://github.com/argimenes/mutable-os/blob/29005f5f725b9739d296420da0553e84db36c738/metamorphosis/chrysalis-i/extensions/ink-rich-views.mts#L57-L96) without forwarding any launch fragment, grant, local path or host script privilege. All controls and branding must fit within the [provider limits](https://developers.google.com/youtube/terms/required-minimum-functionality). If unobstructed presentation or input protection cannot be guaranteed, decline the embed and expose the fallback. No overlay, external script injection, audio extraction, hidden play or simulated confirmation. This is a proposed replacement experience for human disposition.
+**Native adapter.** Use element play/pause, muted and loop properties and media events. Retain position on safe suspension while the same element survives. Reflect pending start, waiting, playing, paused, ended, refused or failed. A mute flag cannot prove audible audio. A change of focus, overlap or selection of another Window supplies no suspension reason. Explicit direct-video playback is independent of YouTube eligibility.
 
-## F · Restore and release
+## E · Keep arrangement, visibility and provider admission distinct
+
+[Official clauses and unresolved R6–R7](boundaries.md#youtube). Both candidate geometries are unadmitted. Preserve a YouTube draft or stored preference with a precise reason. Opening a viewing dialog or substituting direct media would not satisfy D5.
 
 ~~~text
-fresh launch or absent provider → theme, no read of historical desktop/settings
-load old Workspace or Profile → leave data and unknown fields under existing owners
-suspended page returns with same owner → re-evaluate D, no duplicate installation
-successful close or terminal page exit → revoke generation first
-  abort listeners and outstanding loads, stop media, detach sources, blank/remove frame
-  revoke each owned object URL after detachment, drop references and controls
-  subsequent completion → release only its own stale resources
+Window operation → existing Window manager owns position, bounds, order and focus
+  never reinterpret it as a player command, never veto or undo it for playback
+presentation proposal → assess provider configuration independently
+  overlapping Desktop → unresolved even when user initiates a later overlap
+  disjoint region → separate review of fit, unobstructed interaction and authorship
+  either → require approved controller isolation, client identity and safe staging
+  unknown or refused → no player mount or preference replacement
+for a future admitted configuration only
+  require intact provider frame, branding, links, controls, ads and input
+  require permitted placement, sufficient dimensions and actual visible page
+  use layout guarantees separately from viewport intersection
+  loss of safe placement → relinquish provider presentation, preserve selection
+  hidden page → stop playback, release frame if silence cannot be confirmed
+  automatic start → require visible fraction > 1/2 and provider start timing
+    require no other simultaneous YouTube autoplay on page or screen
+    if timing, exclusivity or visibility unknown → no autoplay, show reason
+    if eligible and motion allowed → confirm mute first, then request play
+  never hide a preloading player, crop, mask, extract or proxy media
 ~~~
 
-If durable D1 is requested, return for design of a versioned owner-specific record. Preserve stable preset identity, selected source kind, fit and loop separately from runtime state. Resolve under fresh authority. Missing, unsupported or newer records would leave the theme and an explanation without destructive rewrite. Picked files require reselection absent new durable authority. Never restore audible playback implicitly. No old Workspace traversal or automatic migration is proposed.
+The autoplay fraction is visible player area divided by its full area at initiation. It does not determine overlay permission. Intersection alone cannot certify absence of covering surfaces. Full coverage, insufficient space or uncertainty must not produce hidden playback. The provider must yield the surface without reflowing a Document or rewriting bounds. If a safe transition cannot be guaranteed in advance the configuration cannot be admitted. No cross-Application autoplay coordinator is assumed.
 
-## Work and design review
+| Toolbar intent | Documented interface if admitted | Truthful state |
+|---|---|---|
+| Play or Pause | `playVideo()` or `pauseVideo()`. Use `onStateChange` and `getPlayerState()`. | Buffering and ready are distinct from playing. `onAutoplayBlocked` offers explicit Play. `onError` reports failure. |
+| Mute or Enable sound | `mute()` or explicit `unMute()` and `isMuted()`. | Show the last confirmed result or unconfirmed. Refresh on relevant events and control interaction. |
+| Loop | Single-video setup requires the same video in `playlist` with `loop=1`. `setLoop` applies to playlists. | Enable switching only for a supported configuration. No inferred acknowledgement from a void command. Label requested or unconfirmed where no readback exists. |
+| Remove | Retire callbacks and call `destroy()`. | Release the player. Preserve native input. |
 
-One explicit change loads one selected source. Network and decoding follow its bytes, dimensions and duration. Native streaming buffers are platform-dependent. Release superseded candidates before starting another. No parallel posters, corpus indexing, frame copies, timer-driven rendering, per-Window scan, editing subscriptions, Document snapshots, graph mutation, Undo, automatic Save or settings writes. CSS consumes the existing desk rectangle. A visible player alone needs a size guard. Future native clients can substitute selection, presentation and playback adapters while preserving source identity.
+[Documented API](https://developers.google.com/youtube/iframe_api_reference) · [Player parameters](https://developers.google.com/youtube/player_parameters). Toolbar controls supplement the provider controls and never suppress ads or manufacture repeated playback.
 
-**Algorithmica balance.** A–F express sequencing, authority, work, invalidation and refusal. [Semantex](presentation.stx#DesktopBackgroundI) makes control placement and keyboard paths inspectable. History and counterexamples explain ownership choices. The prior operational phrase “play in the background” conceals two different behaviours. D expresses ordinary video. E requires a changed authorial decision. The host mappings, visibility guarantee and portable persistence remain unresolved. Recommend requirements review, with separate design evidence for these boundaries before construction.
+## F · Suspend, remove and release
+
+~~~text
+hidden page, suspended page or known Desktop concealment
+  add suspension reason, invalidate play attempt, silence and pause moving media
+  retain eligible intention separately from the actual pause, apply E for YouTube
+visible → remove corresponding reason, reconcile once if all reasons cleared
+same live page returns → reuse owner, never double-install
+new mount → fresh owner and B.restore, no audible resume
+current access lost → invalidate attempt, stop, release unusable handle
+  theme plus reason, Retry or Reselect and Remove, no silent write
+Remove → invalidate pending preparation and submit field deletion via B
+  on success → stop and release current, clear draft, show current theme
+  on refusal → preserve incumbent, expose failed removal and immediate Pause
+dispose → invalidate owner and generations first, unsubscribe and cancel preparation
+  pause and detach media, revoke owned URLs, destroy player, drop File and controls
+  dispose never clears the saved preference
+~~~
+
+## Cost and balance review
+
+The affected unit is one selected source on one Desktop. A transition holds at most one active scene and one non-playing preparation. Fetch and decode follow that source. No hover fetch, polling, frame copies, Window sweeps, directory scans, Document snapshots, editing subscriptions, indexing or automatic Document Save. Ordinary arrangement does not trigger a settings write. One explicit preference change reuses the existing serialisation of the small settings catalogue and one conditional replacement in the normal path. Receipt recovery is exceptional. No per-frame or transport-state persistence.
+
+A–F specify state transitions, order, owner, units, refusal and recovery. [Semantex](presentation.stx#DesktopBackgroundI) locates the controls and independent surfaces. Prose records evidence, trade-offs and the unsettled provider interpretation. D7's “where safe” becomes C and D's distinction between uninterrupted motion, explicit Pause and muted recovery. Replacing overlapping scenery with a side region would change meaning. R1–R7 require disposition, especially the missing provider guarantees. Request independent review of these boundaries and the balance of Algorithmica and prose.
 
 ## Glossary
 
-- [Desktop](../../ontology/glossary.md#term-desktop) owns this proposed installation. [Window](../../ontology/glossary.md#term-window-view) is an independently mounted pane.
-- [Viewport](../../ontology/glossary.md#term-viewport) here means visible Desktop area in local CSS pixels. Epoch means one generation of a source request.
+- [Profile](../../ontology/glossary.md#concept-user-profile) is the enduring settings owner. [Desktop](../../ontology/glossary.md#term-desktop) owns a mounted presentation.
+- [Window](../../ontology/glossary.md#term-window-view) is an independent pane. Epoch identifies a source request. Attempt identifies a command on a specific live handle.

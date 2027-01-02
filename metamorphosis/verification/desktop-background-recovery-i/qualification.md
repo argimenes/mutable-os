@@ -1,21 +1,40 @@
-# Desktop Background · focused proposal only
+# Desktop Background · Design Revision I · focused qualification proposal
 
-[Scope D1–D7](README.md) · [Operations A–F](recovery.alg.md) · [Interaction](presentation.stx#DesktopBackgroundI). Await Human Approval I, design disposition, construction and explicit qualification authority. No product tests have been performed for this proposal.
+[Commission M5](design-revision-i.smp#M5) · [Decisions](README.md) · [A–F](recovery.alg.md) · [Presentation](presentation.stx#DesktopBackgroundI). **Proposed only.** Obtain design approval, construction authority and explicit qualification authorisation before execution. No product exercise during this revision.
 
-**Before implementation if authorised.** Preserve the baseline at the chosen construction parent. Record missing Desktop entry and any missing adapter or blocked destination in the same focused cases. Do not infer success from the historical renderer. Keep logs free of launch fragments, private paths and remote query strings.
+## Q1 · One native owner and lifecycle sequence
 
-| Witness | Discriminator and evidence |
-|---|---|
-| Q1 · One native contract sequence | Drive two independent owners with controlled source completions. Begin A, replace by B, resolve A late, reject one replacement, remove during pending work and close. Include failed shutdown. Assert current identity, fallback and no stale resurrection. Count active handles, releases, concurrent plays and writes. Extra unrelated Windows and ordinary editing must cause zero new resolution, snapshot, route, persistence or catalogue work. No bytes outside the selected fixture. |
-| Q2 · One integrated authorial journey | In the bundled browser Desktop with a disposable Cabinet and existing editor selection, use empty-desk context to set a packaged image. Inspect layering and Fit. Use the menubar keyboard path to choose a fixture video, verify actual muted playback, Pause, sound action, concealment and safe return. Change to a controlled failing address, recover, then Remove. Confirm the theme, reachable controls, unchanged Window bounds, selection, dirty state and other owner. Check fresh launch against D1. Retain concise state, request and release traces. |
+Use the real Profile settings owner with controlled storage receipts, two Desktop lifetimes and a deterministic media adapter. Record a failing discriminator at the approved construction parent before changing the product.
 
-Use a controlled second origin for direct video if D3 admits it. Exercise the picker once in the same journey if approved. Use a known decodable local fixture and control refusal deterministically. No external media dependency.
+~~~text
+Profile A with both themes → choose direct scene → acknowledge one field change
+  reopen same settings → exact descriptor, themes and Actor preserved, muted fresh runtime
+begin replacement → cancel while playing → same handle and no interruption
+begin replacement → user Pause → delayed failure → remain paused
+Play → temporary suspension and failed replacement → resume only if eligible, muted
+supersede selection → switch A to B and back → late completion from first A
+  reject stale candidate, never target new interval or another Desktop
+exercise lost receipt → reconcile once, distinguish unconfirmed from refused
+choose local file → remount → hint only → reselect → remove → close
+  verify cleared field, released URLs and handles, no stale publication
+~~~
 
-**D5 only.** Insert one isolated player step into Q2 if the embed is selected. A controlled frame on a distinct test origin sends a wrong-source message, load without readiness and then a legitimate response. Check no premature success, no covered player, full keyboard escape route and frame removal on hide. Keep test origin substitution out of the shipped policy. A native video cannot expose cross-frame attribution failures. If link-only is selected, check the canonical target without navigation instead. Neither case establishes live service availability, audio policy on every platform or real embed acceptance.
+Count active presentations, pending preparations, play attempts, preference writes and releases. Instrument unrelated route requests, snapshots, scans, index work and Window updates. Extra unrelated Windows and ordinary typing should cause zero background resolution or settings work. No change to native editing history or Manual Save. Check cancellation before dispatch separately from acknowledged commitment.
 
-Normal construction checks would cover changed types, focused tests, build, XML and source locators, accessibility, glossary, contracts, ownership and [human legibility](../../constitution/human-legibility.md). Report exact tested and evidence revisions, limitations and failures. No broad suite or configuration matrix proposed.
+## Q2 · One integrated browser authorial journey
+
+Use the bundled Desktop, disposable Profile and Cabinet, rights-clear still and short decodable moving fixture with audio, and a controlled second origin. Preserve only concise, redacted traces.
+
+1. Start editing. Choose a cleared image from empty Desktop context, compare Cover with Fit. Use the menubar and picker to select a local fixture. Observe its temporary access explanation.
+2. Apply controlled web video. Observe actual media time advancing and muted looping. Exercise toolbar Pause, Play, sound and loop with keyboard and pointer. Confirm actual state, focus and selection. Move, resize and overlap an independent Window while writing. Verify uninterrupted eligible direct video and ordinary Undo.
+3. Cancel a replacement and reject a controlled failing source while the incumbent runs. Verify identity and continued progress. Suspend and return without audible restart. Observe explicit Pause surviving a later failure.
+4. Reopen the same Profile, confirm the stored choice and expected remote request under R2. Remove, verify theme, cleared preference and resource release. Check there was no background-induced Document write or Window rearrangement.
+
+**Only if R6 and R7 are admitted**, insert one controlled adapter step into Q2. A test-only isolated fixture must distinguish wrong peer, readiness without playback, refused autoplay, actual state and stale callbacks after release. Cross the visibility threshold independently of arrangement and force loss of admitted geometry. Confirm no false playback claim or hidden playback, supplementary toolbar commands and uninterrupted authoring. Direct media cannot discriminate provider attribution and admission. This step supplies no proof of actual service availability, ad behaviour, policy compliance or permission. No external service dependency or policy relaxation.
+
+Normal construction checks would cover changed types, build, scoped owner and adapter tests, XML and locators, accessibility, glossary and [legibility](../../constitution/human-legibility.md). Record the baseline, tested and evidence revisions with observed limitations. No broad regression or permutation matrix proposed.
 
 ## Glossary
 
-- [Bounded work](../../ontology/glossary.md#term-bounded-work) measures operations as unrelated state grows.
-- [Desktop](../../ontology/glossary.md#term-desktop) means one mounted client. [Cabinet](../../ontology/glossary.md#concept-cabinet) here is disposable fixture storage.
+- [Profile](../../ontology/glossary.md#concept-user-profile) owns the enduring choice. [Desktop](../../ontology/glossary.md#term-desktop) owns the live scene.
+- [Bounded work](../../ontology/glossary.md#term-bounded-work) measures effects as unrelated state grows.

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="Desktop-Background-Recovery-I-Design-Revision-I"
+  inResponseTo="Concertina-Recovery-I-Consolidation-and-Desktop-Background-Recovery-I-Design-I-Return"
+  protocol="Semanticate-IV-draft" from="ArchitecturalAssistant" to="CodexAstra"
+  date="2027-01-02" phase="Human-Approval-I-Design-Revision-I">
+
+  <semanticate:authority><![CDATA[
+The Human Architect submitted the Desktop Background Recovery I Human Approval I decisions D1–D7 and subsequently commissioned the following:
+
+"Agreed! Let's capture this distinction in Algorithmica and Semantex and prepare the Desktop Background Recovery I — Design Revision I Semantication for Astra, retaining YouTube backgrounds and the toolbar controls."
+
+D1, D2, D4, D6 and D7 are approved in their amended decision-sheet wording. D3 is amended by the Human Architect's stated principle of authorial freedom and the existing internet-content policy. D5's proposed deferral and dedicated viewing-mode substitute are not accepted. Retain YouTube backgrounds as a recovery requirement and investigate the precise presentation and provider-policy boundary. Retain Desktop/system-toolbar playback controls.
+
+Authority is for design revision and publication for Human Approval II, not construction, product qualification, integration of this feature, or modification of main. Do not mistake approval of the desired experience for a finding of provider-policy compliance.
+  ]]></semanticate:authority>
+
+  <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="29005f5f725b9739d296420da0553e84db36c738"/>
+  <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="design-i" branch="review/desktop-background-recovery-i" revision="289e7a95c5bff3f10fc70680483f10ffcf9bf2f7"/>
+  <semanticate:baseline role="design-i-handback" revision="e994fc1fe5278ed9feff0be7c5da7a1fbcd9e279"/>
+  <semanticate:baseline role="accepted-concertina-executable" revision="f6b590a4423c9463ccf118f233a0d571d09e038b"/>
+
+  <semanticate:reference role="design-i" href="https://github.com/argimenes/mutable-os/blob/289e7a95c5bff3f10fc70680483f10ffcf9bf2f7/metamorphosis/verification/desktop-background-recovery-i/README.md"/>
+  <semanticate:reference role="genealogy" href="https://github.com/argimenes/mutable-os/blob/289e7a95c5bff3f10fc70680483f10ffcf9bf2f7/metamorphosis/verification/desktop-background-recovery-i/investigation.md"/>
+  <semanticate:reference role="algorithmica" href="https://github.com/argimenes/mutable-os/blob/289e7a95c5bff3f10fc70680483f10ffcf9bf2f7/metamorphosis/verification/desktop-background-recovery-i/recovery.alg.md"/>
+  <semanticate:reference role="semantex" href="https://github.com/argimenes/mutable-os/blob/289e7a95c5bff3f10fc70680483f10ffcf9bf2f7/metamorphosis/verification/desktop-background-recovery-i/presentation.stx"/>
+  <semanticate:reference role="qualification-proposal" href="https://github.com/argimenes/mutable-os/blob/289e7a95c5bff3f10fc70680483f10ffcf9bf2f7/metamorphosis/verification/desktop-background-recovery-i/qualification.md"/>
+  <semanticate:reference role="return" href="https://github.com/argimenes/mutable-os/blob/e994fc1fe5278ed9feff0be7c5da7a1fbcd9e279/metamorphosis/verification/desktop-background-recovery-i/return.smp"/>
+  <semanticate:reference role="standing-internet-content-policy" href="https://github.com/argimenes/mutable-os/blob/29005f5f725b9739d296420da0553e84db36c738/metamorphosis/decisions/register.md#internet-content-policy"/>
+  <semanticate:reference role="youtube-required-minimum-functionality" href="https://developers.google.com/youtube/terms/required-minimum-functionality"/>
+  <semanticate:reference role="youtube-developer-policies" href="https://developers.google.com/youtube/terms/developer-policies"/>
+  <semanticate:reference role="youtube-documented-player-api" href="https://developers.google.com/youtube/iframe_api_reference"/>
+
+  <semanticate:mandate id="M1" title="Reconcile the Human Approval I decisions"><![CDATA[
+Preserve the historical investigation and Design I as evidence; supersede its unapproved choices in the authoritative revised requirements, Algorithmica and Semantex. Record the following dispositions:
+
+D1 — APPROVE: Remember the background preference in the local Profile across launches. Keep runtime presentation and playback state Desktop-local. Separately resolve durable local-file access.
+
+D2 — APPROVE: Support historical presets, custom web addresses and explicitly selected local image/video files. Verify packaged media provenance.
+
+D3 — AMEND: The Human Architect's comment is: "This is a local-first PKM not a corporate portal. The user should be allowed to do or run whatever they want." Reconcile with the existing Mutable-InternetAccessPolicy-001 and M2 below.
+
+D4 — APPROVE: Centre and Cover by default, with Fit available. Provide Background controls through empty Desktop context and an accessible menubar entry. Incorporate the subsequently endorsed Desktop/system-toolbar playback controls.
+
+D5 — REJECT DEFERRAL: The Human Architect's comment is: "I just want to use YouTube nature video backgrounds to make a creative authoring environment. Think of them like relaxing screensavers. Perhaps some video controls could be provided in a system toolbar?" Retain YouTube as a distinct background source and the ambient authoring objective. Follow M3; do not substitute ordinary dedicated video consumption or presume that a toolbar alone satisfies provider requirements.
+
+D6 — APPROVE: Videos autoplay muted and looping, subject to platform permission and reduced-motion preferences. Provide Play, Pause, sound and loop controls. Ordinary Window overlap does not interrupt playback for ordinary direct videos. Apply supported and permitted YouTube operations via its documented player interface, distinguishing provider-specific constraints from general Desktop policy.
+
+D7 — APPROVE: Cancelled or failed replacement preserves the previous background and restores its prior playback intention where safe. Remove returns to the current theme.
+
+For D1, distinguish the locally durable descriptor from the currently mounted media handle and transient playback state. Do not store an object URL, raw picked-file handle, playback position, actual play state or audible resume instruction as the preference. Investigate the existing Profile owner and minimum compatible write/restore operation; no Workspace, Document or Cabinet dependency. Propose durable local-file semantics explicitly, including permissions, unavailable sources, reselection and removal; no assumed copying, arbitrary path reopen or historical migration. Address the network effect of a remembered remote source on relaunch and obtain disposition where the approved wording does not settle the precise restore behavior.
+
+For D7, cancellation and failed replacement must not unnecessarily change the incumbent scene or leave it paused merely because a candidate was considered. Distinguish user pause, pending replacement, suspension and actual failure. Restore the incumbent's still-applicable playback intention safely, without implicit audible playback or stale callback resurrection.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M2" title="Authorial freedom and the existing internet-content policy"><![CDATA[
+Do not reinvent an enterprise security posture for a personal computing environment. The Human Architect's standing Mutable-InternetAccessPolicy-001 decision of 14 December 2026 presumes internet content access across supported content types and Applications, without product-imposed domain allowlists or additional access prompts. Local-first concerns ownership, persistence and computational locality, not a ban on internet content.
+
+Separate user-directed content selection and ordinary execution from the authority that arbitrary remote content might gain over privileged local capabilities. Preserve ordinary execution isolation and actual local capability boundaries. An explicit user selection is not an implicit grant to unrelated content. No new blanket restrictions or confirmation rituals. No general filesystem-service, host proxy or script-privilege expansion is needed merely to render selected background sources; this is a scope statement about the proposed implementation, not an assertion that the author must never be able to exercise broader capabilities.
+
+Show the exact smallest host/presentation-policy delta needed for supported picked images/videos, ordinary selected web sources, nominated packaged assets and the supported YouTube player. Compare it with the actual current serving and policy paths. Distinguish technical browser/platform requirements, genuine privilege boundaries, and product-imposed restrictions. Any newly required shared host boundary or durable local-file access mechanism must be named and separately submitted for Human Approval II. Do not fetch or package media during design. Use author-authorised media and provenance-checked assets in future construction.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M3" title="YouTube backgrounds — ambient experience and independent spatial agency"><![CDATA[
+The intended experience is an ambient creative Desktop: the author chooses relaxing scenery, such as a nature video, continues authoring in ordinary independent Windows, and can control playback without using a dedicated viewing dialog. The desired capability is not a conventional video player that interrupts work. Do not defer YouTube or redefine a modal or dedicated viewing surface as equivalent to a recovered background.
+
+Capture the agreed distinction explicitly:
+
+1. Mutable's native Window placement, movement, resizing, arrangement and layering are independent Desktop operations. A user moving a Document Window is not issuing a command to alter, crop, conceal the controls of, or otherwise manipulate a YouTube player.
+2. Deliberate manipulation or obscuring of an embedded player by the client is a different operation. Do not treat the provider as the owner of Window geometry or the provider's playback state as authoritative over Document editing.
+3. The fact that an author chose the Window position does not establish that a client-provided wallpaper layout is permitted under the provider's terms. A client intentionally places a player into a presentation architecture, and published requirements address the client, not only individual user gestures. Distinguish architectural semantics from a provider-policy determination.
+
+Investigate the current official YouTube Required Minimum Functionality and Developer Policies as narrowly as necessary. Document the clauses concerning overlays/player visibility, undisplayed players, autoplay visibility thresholds, player dimensions, player/branding/control modifications and ads. Note that the requirements do not expressly resolve whether user-directed movement of an independent Window over a player in a virtual Desktop is excepted. This is an interpretive uncertainty, not an express exemption or a declaration that Mutable may disregard the requirements. Do not conflate the threshold for initiating autoplay with permission to obscure a player.
+
+Algorithmica must distinguish a source/provider's admissible presentation configuration and supported playback operations from ordinary Desktop arrangement intent and actual viewport visibility. Preserve independent Window and Document state. For genuine background media without third-party player restrictions, normal Window overlap must not cancel background selection or playback. For YouTube, expose the unresolved provider boundary before construction; investigate documented permitted configurations or obtain appropriate clarification, and identify the residual mismatch if a compliant full-desktop background behind overlapping Windows cannot be established. The ability to place Windows independently is not an instruction to evade provider visibility requirements. No masking, ad or control suppression, extracted media streams, hidden playback, proxying or other bypass of provider restrictions.
+
+Semantex must depict the intended ambient Desktop composition, explicitly marking any unresolved YouTube layering as a proposed requirement subject to the provider boundary, not an approved rendering implementation. Investigate an unobstructed, non-modal presentation in which authoring can continue if necessary, with independent Windows arranged alongside rather than over the player; present its trade-offs separately and do not adopt it silently as a replacement. An authorized direct video source remains a true background regardless of the YouTube disposition.
+
+Do not expand the feature into a media Application or rewrite general Window management. If no compliant route can be established, retain the YouTube requirement as unresolved and report the exact blocker and choices for Human decision rather than silently dropping it or inventing a workaround.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M4" title="Algorithmica and Semantex — Desktop playback controls and lifecycle"><![CDATA[
+Revise recovery.alg.md and presentation.stx together. Preserve the existing bounded owner, epoch and attempt guard, explicit selection, stale-completion handling, one active presentation and safe teardown. Amend the former transient-only persistence and dedicated-player branch. Keep provider-specific behavior out of general Window and Document contracts.
+
+Express the ambient background as a Desktop presentation capability. Include:
+- Entry via empty Desktop context and an accessible menubar action; supported image/video preset, web address, local-file selection and YouTube ID/link selection; current and proposed choice distinguished.
+- A Desktop/system-toolbar playback control group for moving media: Play/Pause, Mute/Enable sound, loop where supported, and access to background selection/removal. Show actual state, pending, unsupported, refused or unconfirmed where appropriate. Make the controls reachable during ordinary authoring without forcing the author to leave their Document. Preserve native editing input and focus; no arbitrary keyboard interception.
+- Controls operate on the current Desktop source, not the active Document/Window. Separate the ordinary native video adapter and YouTube's documented API operations. External controls outside the embedded player must not replace, obscure or suppress provider-required player functionality. Do not claim a capability or state that the provider cannot confirm.
+- Centre/Cover, Fit, durable Profile preference, current Desktop media state, explicit selection/replacement failure and restoration, reduced-motion preference, muted startup and no implicit audible resumption. Scope video scaling/cropping to permitted presentation, not an override of YouTube's requirements.
+- Explicitly describe what happens on theme changes, Cabinet/Window changes, desktop remount, profile preference restore, actual owner disposal, hidden page, late source completion, and failed/revoked media access without creating new lifecycle dependencies on authored content.
+
+Semantex shall show the toolbar placement relative to Desktop and Windows; show the distinct chooser, image/video presentation states, and the proposed YouTube experience or alternative with its limitations. Neither a persistent toolbar nor a new display mode is license to redesign the system menubar wholesale. Work with existing presentation composition and retain Context Menu Refinement II as separate prospective work.
+
+Present consequential remaining choices explicitly rather than converting them into undisclosed normative assumptions. Include precise toolbar placement/behavior if not resolved by existing conventions, the actual Profile and local-file persistence boundary, narrow host-policy changes, and the permitted YouTube display configuration. Describe which decisions are already approved and which require Human Approval II.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M5" title="Focused qualification proposal, publication and stopping point"><![CDATA[
+Amend the existing qualification proposal, not a product test suite. Retain one targeted native lifecycle/owner case (including preference write/restore, stale completion and restoration where applicable) and one integrated browser authorial journey (including genuine media playback, toolbar control, persistence, failure/replacement, independent Window movement and ordinary editing, removal and release). Use controlled, rights-clear fixtures. Include the minimum provider-specific discriminator needed if a YouTube configuration becomes admitted, distinguishing protocol/lifecycle checks from live service behavior and any policy determination. No external media dependency, no expansive regression campaign, and no new product execution during design.
+
+Check documentary coherence and applicable XML, owning-source locators, decision correspondence and normal documentary validation. Publish the revised decision sheet, Algorithmica, Semantex, qualification proposal and design-revision return on the existing review lineage. Preserve the former design and evidence. Report exact revisions, all outstanding choices, any required shared architectural approval and the status of the provider-policy investigation. No construction or qualification authority is conveyed by this commission.
+
+Integration and main remain unchanged. Keep the currently accepted Concertina/Flint specimen available. Context Menu Refinement II remains next on the roadmap after this recovery and is not commissioned here.
+
+Stop at publication for Human Approval II, with explicit construction and focused qualification authority still to be requested.
+  ]]></semanticate:mandate>
+</semanticate:commission>

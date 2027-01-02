@@ -1,28 +1,42 @@
-# Desktop Background Recovery I · Design I
+# Desktop Background Recovery I · Design Revision I
 
-**Human Approval I requested.** [Commission M4–M6](../concertina-recovery-i/approval-iii-and-desktop-background-recovery-i.smp#M4) · [Genealogy and matrix](investigation.md) · [Algorithmica](recovery.alg.md) · [Semantex](presentation.stx#DesktopBackgroundI) · [Qualification proposal](qualification.md)
+**Human Approval I recorded. Human Approval II requested.** [Commission and exact comments](design-revision-i.smp#M1) · [Algorithmica](recovery.alg.md) · [Semantex](presentation.stx#DesktopBackgroundI) · [Owner and provider investigation](boundaries.md) · [Qualification proposal](qualification.md)
 
-I understand the aim as making the Desktop personal. An author should be able to choose an image, moving scene or YouTube source, replace it, control playback where applicable and return to the ordinary Desktop. The choice should leave open Windows and authored work intact. The historical YouTube treatment conflicts with [player visibility requirements](https://developers.google.com/youtube/terms/required-minimum-functionality). D5 needs a decision on the resulting change of experience.
+The author wants nature videos on the Desktop while continuing to write in ordinary Windows. The toolbar controls the current Desktop source, regardless of which Document has focus. YouTube remains a required source. The permitted geometry and isolation of its player are unresolved.
 
-## Decisions for the Human Architect
+## Decisions already made
 
-Every recommendation below is open. Approval I settles intended outcomes only.
-
-| ID | Recommended outcome | Alternative and consequence |
+| Human disposition | Governing experience | Design |
 |---|---|---|
-| D1 · Whose choice? | One choice per mounted Desktop through Cabinet, Profile and Window changes. Start with the theme on fresh launch. Nothing written. | Remember by local Profile across launches, or by Workspace for a shared setting. Decide the owner, explicit write, portability and restore semantics first. A remembered remote address also causes later network access. |
-| D2 · Which sources? | Offer the [historical named choices](investigation.md), ordinary web addresses, explicitly picked image/video files and YouTube IDs or supported links. Show origin before Apply. Use a picker to select a file even if it lives inside a Cabinet. | A Cabinet browser with stable rebinding would need an admitted media route, revocation and missing-source treatment. A picked file cannot imply this. |
-| D3 · Platform scope | Seek separate review for named packaged assets and narrow browser media destinations. Keep file choices temporary. Report unsupported operations per adapter. | Stay within present transport and policy pending review. This would leave important custom video and file paths incomplete. No proxy, generic disk access or domain prompts. |
-| D4 · Composition and access | Centre and Cover images and direct videos behind launcher and Windows. Offer Fit to preserve the entire frame. Use a visible Background button beside Appearance and the same control from empty Desktop context. | Fit first reduces cropping. Context alone can disappear beneath Windows. No general menu redesign. |
-| D5 · YouTube exception | Preserve YouTube selection but offer a user-opened, unobstructed Desktop viewing surface with native player controls. Close it before returning to work. This cannot supply moving wallpaper behind Windows. | Offer an explicit Open at YouTube link only, or hold this source pending another compliant design. Decide whether the visible experience meets the goal. |
-| D6 · Motion and sound | Direct video starts muted and looping when visible, subject to reduced motion and platform permission. Provide Pause, Play, sound and loop. Suspend on page hide or known Desktop concealment. Ordinary Window overlap leaves direct video running. Require fresh consent for audible resume. | Require Play for all motion, or request full Window occlusion detection separately with evidence of cost. YouTube uses explicit player interaction and its own controls. |
-| D7 · Failure and removal | Cancel or invalid input keeps the current source. Failed replacement retains or restores the last usable choice where possible. If unavailable show theme, reason, Retry, Choose and Remove. Remove releases resources and restores the current theme. | Immediate replacement reduces temporary resource use but loses the prior choice on failure. |
+| D1 approved | Remember the choice in the local Profile across launches. Each Desktop owns its own live media and transport state. | A, B, F |
+| D2 approved | Historical presets with verified provenance, custom web addresses, explicitly picked images and videos, YouTube link or ID. | B, C |
+| D3 amended | Authorial freedom and [ordinary internet access](../../decisions/register.md#internet-content-policy). No extra prompts or domain lists for supported web content. Preserve separate local grants and execution isolation. | [Host changes](boundaries.md#host) |
+| D4 approved | Centre and Cover, with Fit for ordinary media. Empty Desktop context and accessible menubar entry. Playback controls remain available during authoring. | D, [toolbar](presentation.stx#BackgroundToolbar) |
+| D5 deferral rejected | Keep ambient YouTube scenery with independent Windows. The dedicated viewing substitute is withdrawn. Moving a Window expresses arrangement intent. The provider still judges the client's presentation. | E, [provider analysis](boundaries.md#youtube) |
+| D6 approved | Muted looping autoplay subject to platform, motion preference and provider rules. Play, Pause, sound and loop where supported. Ordinary Window overlap leaves direct video playing. | D, E |
+| D7 approved | Cancel or failed replacement preserves the incumbent and restores applicable intent safely. Remove reveals the current theme. | C, F |
 
-**Consequential inferences.** A Dock preference and a later Workspace descriptor establish personalisation. They leave ownership open. A single mounted shell survives Cabinet replacement, whereas a route belongs to one Workspace. Choosing transient Desktop ownership avoids writes but loses the choice on relaunch. D1 explicitly asks whether that trade is acceptable. D3 is a host boundary. D5 is a functional departure. Neither is settled by an existing Ink player or by general internet access.
+## Decisions requested for Human Approval II
 
-**Limits.** No assumed migration, privilege, shared API, Core change, shader, WebGL, Context Menu Refinement II, product construction or qualification. [Concertina](../concertina-recovery-i/acceptance.md#accepted-scope) remains the accepted executable. Design approval, construction and explicit qualification authority remain separate.
+All items below are proposals. The named shared boundaries require express approval.
+
+| ID | Recommendation | Alternative or consequence |
+|---|---|---|
+| R1 · Profile boundary | Extend the existing Profile record and serial settings operation with one optional field and a private Desktop binding. Require acknowledgement before publishing a new persistent choice. With No Profile use temporary presentation labelled as such. | A failed settings write keeps the previous scene. A session override despite failed persistence would need a separate visible state. |
+| R2 · Relaunch | Restore the active Profile automatically on mount or confirmed switch. Contact the saved web source once visible, including any admitted provider. Show that effect and local storage of the URL when choosing. | An explicit per-choice “load on demand” preference could avoid later network contact. No repeated access prompt. Decide which behaviour to adopt. |
+| R3 · Local files | Remember kind, display name and sizing. Require explicit reselection on a fresh mount. Keep the picked File only while its presentation is live. | Hands-free reopening would require a separately approved durable, revocable file grant and platform support. No copying or saved path is assumed. |
+| R4 · Shared serving policy | Approve the [two directive changes and six named asset candidates](boundaries.md#host), subject to asset clearance. No general filesystem route or privileged script change. | Without the destination changes, picked media and direct web video are incomplete. The repository establishes file history only. Redistribution authority is still needed. |
+| R5 · Toolbar and motion | Place a compact group after Appearance, before the Cabinet label. On narrow screens keep Background and expose playback in an adjacent non-modal disclosure. Use Desktop-local loop intent, reset to on for new sources. Restore eligible motion muted. | Persistent loop preference or a separate toolbar row would change scope. |
+| R6 · YouTube geometry | Pursue explicit clarification on independent overlapping Windows. Keep the full Desktop aim open. | Consider the [unobstructed side region](boundaries.md#alongside) separately if acceptable. It costs working space and changes the experience. Neither route is admitted. |
+| R7 · Player boundary | Require a demonstrably isolated documented API binding with no access to privileged origins. Review any new unprivileged player origin separately. | Current HTTPS framing alone establishes neither a controllable adapter nor an approved placement. No provider construction until both are resolved. |
+
+**Review boundary.** Independent assessment of the algorithms, presentation and unresolved choices is requested. Human approval cannot establish third-party permission. Construction and [focused qualification](qualification.md) each require explicit authority. No Core, public SDK, general Window management or Context Menu Refinement II changes are proposed.
+
+## Historical evidence
+
+[Design I](https://github.com/argimenes/mutable-os/blob/289e7a95c5bff3f10fc70680483f10ffcf9bf2f7/metamorphosis/verification/desktop-background-recovery-i/README.md) · [Genealogy and former matrix](https://github.com/argimenes/mutable-os/blob/289e7a95c5bff3f10fc70680483f10ffcf9bf2f7/metamorphosis/verification/desktop-background-recovery-i/investigation.md) · [Earlier algorithms](https://github.com/argimenes/mutable-os/blob/289e7a95c5bff3f10fc70680483f10ffcf9bf2f7/metamorphosis/verification/desktop-background-recovery-i/recovery.alg.md) · [Earlier presentation](https://github.com/argimenes/mutable-os/blob/289e7a95c5bff3f10fc70680483f10ffcf9bf2f7/metamorphosis/verification/desktop-background-recovery-i/presentation.stx) · [Earlier qualification proposal](https://github.com/argimenes/mutable-os/blob/289e7a95c5bff3f10fc70680483f10ffcf9bf2f7/metamorphosis/verification/desktop-background-recovery-i/qualification.md) · [Original handback](https://github.com/argimenes/mutable-os/blob/e994fc1fe5278ed9feff0be7c5da7a1fbcd9e279/metamorphosis/verification/desktop-background-recovery-i/return.smp). Historical observations remain evidence. The earlier transient-only choice, pause during preparation and dedicated YouTube dialog are superseded.
 
 ## Glossary
 
-- [Desktop](../../ontology/glossary.md#term-desktop) is one mounted client. [Workspace layout](../../ontology/glossary.md#term-workspace-layout) records placements and references.
-- [Profile](../../ontology/glossary.md#concept-user-profile) means local personal preferences. [Cabinet](../../ontology/glossary.md#concept-cabinet) means managed storage.
+- [Profile](../../ontology/glossary.md#concept-user-profile) holds durable personal preferences. [Desktop](../../ontology/glossary.md#term-desktop) means one mounted client.
+- [Window](../../ontology/glossary.md#term-window-view) means an independently positioned pane. Incumbent means the last committed scene.

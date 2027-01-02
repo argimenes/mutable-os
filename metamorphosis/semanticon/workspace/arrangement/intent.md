@@ -33,7 +33,7 @@ No universal arrangement format or mandatory Window follows from Application ide
 
 ## Related investigation
 
-[Desktop Background Recovery I](../../../verification/desktop-background-recovery-i/README.md) asks whether a personal choice belongs to a mounted Desktop, a Profile or Workspace arrangement. The proposal is pending Human Approval I. Existing arrangement, restoration and route contracts remain unchanged.
+[Desktop Background Recovery I · Human Approval I](../../../verification/desktop-background-recovery-i/design-revision-i.smp#M1) assigns the remembered choice to the local Profile and runtime playback to the Desktop. Independent Window movement expresses arrangement intent. [Design Revision I](../../../verification/desktop-background-recovery-i/README.md) leaves player admission separate. Existing arrangement, restoration and route contracts remain unchanged.
 
 ## Glossary
 

@@ -1,89 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Glossary. ../../ontology/glossary.md#term-desktop is one mounted client.
-     ../../ontology/glossary.md#term-window-view is an independent pane.
-     Desk coordinates are CSS pixels from its top left for this mount only.
-     d: terms describe a candidate for human review, without compiler support claims. -->
+<!-- Glossary. ../../ontology/glossary.md#term-desktop is the mounted client.
+     ../../ontology/glossary.md#term-window-view is an independent authoring pane.
+     ../../ontology/glossary.md#concept-user-profile owns durable selection.
+     Bounds are CSS pixels from the top left of this Desktop during this mount.
+     d: declarations describe the TO-BE review candidate, without compiler claims. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1"
  xmlns:d="urn:mutable:semantex:design-candidate:desktop-background"
- id="DesktopBackgroundI" status="TO-BE · Proposed for Human Approval I"
- lifetime="one mounted Desktop, independent of active Window and Cabinet">
+ id="DesktopBackgroundI" status="Design Revision I · Human Approval II requested"
+ lifetime="one Desktop, choice restored from current acknowledged Profile">
  <stx:declarations>
-  <d:source role="Requirements choices D1–D7" href="README.md"/>
-  <d:source role="A–F owner, resource and release transitions" href="recovery.alg.md"/>
-  <d:source role="Observed precedent and limitations" href="investigation.md"/>
-  <d:source role="Independent Workspace authority" href="../../semanticon/workspace/arrangement/intent.md"/>
+  <d:source role="Human Approval I" href="design-revision-i.smp#M1"/>
+  <d:source role="Proposals R1–R7" href="README.md"/>
+  <d:source role="Operations A–F" href="recovery.alg.md"/>
+  <d:source role="Provider configuration unresolved" href="boundaries.md#youtube"/>
+  <d:source role="Independent arrangement" href="../../semanticon/workspace/arrangement/intent.md"/>
  </stx:declarations>
  <stx:presentation>
-  <d:Desk operation="A" key="mountedDesktop" order="theme, decoration, launcher, Windows"
-    bounds="existing desk rectangle, clip overflow without changing Window bounds">
-   <d:Decoration visible="committed image or direct video" focusable="false" aria-hidden="true"
-     hitTest="none" fit="centre Cover crops edges, Fit keeps all pixels in view with theme margins"
-     contrast="retain legible launcher labels on a themed backing and visible focus rings"/>
-   <d:Button label="Background…" placement="menubar beside Appearance, remain reachable at narrow widths"
-     operation="openChooser" accessibleDescription="current source name, state and mute status"/>
+  <d:Menubar placement="existing header above desk, outside Windows and all media rectangles">
+   <d:Group id="BackgroundToolbar" label="Desktop background" role="group"
+     position="after Appearance, before Cabinet label" source="current Desktop handle only"
+     compact="keep Background visible, disclose moving controls in adjacent non-modal group"
+     overflow="wrap inside available header width, no player overlap or Document overlay"
+     focus="native buttons in reading order, no global shortcuts or focus trap">
+    <d:Button label="Background…" operation="A.open" description="current label, Profile or temporary, actual status"/>
+    <stx:when test="current.moving">
+     <d:Button label="Play | Pause" operation="D.motion" pending="Starting… with Pause available"
+       confirm="actual player state" blocked="show reason and Play" unconfirmed="offer explicit Play and Pause where supported"/>
+     <d:Button label="Mute | Enable sound" operation="D.sound" initial="muted"
+       confirm="actual mute observation" unknown="Sound unconfirmed, offer Mute if supported"/>
+     <d:Button label="Loop" operation="D.loop" pressed="confirmed value only"
+       pending="Loop requested" unavailable="disable with accessible explanation"/>
+    </stx:when>
+    <d:Button label="Remove background" operation="F.remove" visible="chosen or remembered"
+      disabled="only while settings submission is committing"/>
+    <d:Status role="status" output="current, starting, paused, suspended, blocked, failed, unavailable or unconfirmed"
+      live="announce changes only, no time announcements or automatic focus movement"/>
+   </d:Group>
+  </d:Menubar>
+  <d:Desk operation="A" order="theme, admitted background, launcher, independent Windows">
+   <d:Theme visible="empty, unavailable, awaiting reselection or uncovered Fit margins"
+     change="repaint fallback without restarting current source"/>
+   <stx:when test="current.imageOrDirectVideo">
+    <d:Decoration fit="centre Cover by default, Fit retains entire frame"
+      bounds="clip to desk" hitTest="none" focusable="false" aria-hidden="true"
+      contrast="readable launcher backing and visible focus indicators"
+      overlap="Windows may overlap freely without stopping ordinary direct video"/>
+   </stx:when>
    <d:Context target="empty Desktop only" gesture="secondary click or platform context action"
-     exclude="launcher, controls, Windows, editor, existing claimed events" action="Background…"
-     operation="openChooser" placement="clamp to usable area" fallback="menubar button"/>
-   <d:Status role="status" output="brief playback or failure changes, no repeated time announcements"/>
+     exclude="launcher, controls, claimed events, provider frame and Windows"
+     item="Background…" operation="A.open" position="clamp to available non-player space"/>
+   <d:Windows owner="existing Window manager" movement="independent placement, sizing, depth and focus"
+     preservation="no player commands from drag, no forced rearrangement, no Document mutation"/>
   </d:Desk>
-  <d:Dialog label="Desktop background" key="mountedDesktop" open="openChooser"
-    position="within usable Desktop, avoid obscuring invoking control where possible"
-    overflow="wrap controls and scroll body vertically, retain access to Cancel and Apply"
-    keyboard="initial focus current family, Tab and Shift-Tab within dialog, Escape cancels"
-    close="restore connected invoker or Background button, preserve native editing bookmark">
-   <d:Current label="Current background" value="theme or committed label and origin"
-     detail="This Desktop until closed. No Workspace or Document changes."/>
-   <stx:when test="current.directVideo">
-    <d:Group label="Playback" operation="D">
-     <d:Button label="Play | Pause" choose="actual state" operation="playOrPause"
-       pending="Starting… with Pause available" blocked="explain refusal and offer Play"/>
-     <d:Button label="Enable sound | Mute" choose="actual mute state" operation="changeMute"
-       unavailable="explain unavailable audio where known"/>
-     <d:Checkbox label="Loop" operation="changeLoop" initial="checked"/>
-    </d:Group>
-   </stx:when>
-   <stx:when test="current.youtube">
-    <d:Button label="Open player" operation="E" available="approved visible mode and sufficient room"
-      unavailable="state reason, offer authorised link"/>
-    <d:Link label="Open at YouTube" operation="openCanonicalSource" target="external, isolated"/>
-   </stx:when>
-   <d:Group label="Choose a background" operation="B">
-    <d:RadioGroup label="Source" options="Image | Video | YouTube" keyboard="arrows change draft only"/>
-    <d:Select label="Preset" options="named choices for selected family and Custom" fetchOnHighlight="false"/>
+  <d:Chooser label="Desktop background" operation="A.open" kind="dismissible non-modal panel"
+    placement="at invoking control or empty-desk point within usable space outside any provider frame"
+    overflow="scroll body, retain reachable actions" keyboard="Tab and Shift-Tab follow source order"
+    close="Escape cancels draft before commitment, return to invoking control or Background">
+   <d:Current label="Current" value="incumbent label, origin and actual playback"
+     preference="remembered choice separately identified when unavailable or different"/>
+   <d:Status visible="no Profile" text="This Desktop only. Select a Profile to remember a background."/>
+   <d:Group label="Proposed background" operation="C.prepare">
+    <d:RadioGroup label="Source" options="Image | Video | YouTube" keyboard="initial focus current family, arrow keys edit draft only"/>
+    <d:Select label="Preset" options="cleared historical choices for family and Custom"
+      fetchOnHighlight="false" unavailable="missing or uncleared preset explained"/>
     <stx:when test="draft.custom">
      <d:Input label="Web address | YouTube link or video ID" bind="draft.text"
-       typing="ordinary input and IME remain local, Enter applies only after composition"/>
-     <d:Button label="Choose file…" visible="Image or Video" operation="pickOne"
-       unavailable="platform or authority explanation" cancel="preserve preceding draft"/>
+       keyboard="ordinary typing and IME local, Enter submits only after composition"/>
+     <d:Button label="Choose file…" visible="Image or Video" operation="C.pick"
+       detail="Only its name and presentation choice are remembered. Reselect after reopening."
+       cancelled="preserve prior draft"/>
     </stx:when>
-    <d:Detail value="package name, remote host or chosen filename, never local path"
-      remote="Applying a web source contacts its host. YouTube connects when opened."/>
-    <d:Select label="Sizing" visible="Image or Video" options="Cover | Fit" initial="Cover"/>
+    <d:Select label="Sizing" visible="Image or direct video" options="Cover | Fit" initial="Cover"/>
+    <d:Detail visible="remote with Profile" text="This address or video ID is stored locally. Restoring it contacts the provider."/>
+    <d:Detail visible="YouTube" text="Ambient background requested. Player placement and control isolation still require review."/>
    </d:Group>
-   <d:Status role="status" state="theme | editing | loading | ready | paused | blocked | failed | unconfirmed"
-     message="identify pending or failed choice separately from the current scene, explain next actions"/>
+   <d:Status role="status" output="loading candidate, applying, removing, refused, unavailable or acknowledgement unconfirmed"
+     error="identify affected choice and next action, distinguish from incumbent playback"/>
+   <d:Button label="Reselect…" visible="remembered local file unavailable" operation="C.pick"/>
    <d:Button label="Retry" visible="recoverable failure" operation="C.revalidate"/>
-   <d:Button label="Remove background" enabled="chosen or pending" operation="C.remove"
-      effect="return to theme, clear draft and close"/>
-   <d:Button label="Cancel" operation="C.cancel" effect="discard draft and pending replacement, retain explicit playback actions"/>
-   <d:Button label="Apply" operation="B.apply" enabled="eligible selection and no pending load"
-      invalid="focus relevant field with inline reason" success="close and announce choice"/>
-  </d:Dialog>
-  <d:Dialog label="YouTube on Desktop" operation="E" exclusiveWith="chooser"
-    entry="explicit Open player, dismiss chooser first, underlying Windows stay mounted and inert"
-    placement="dedicated unobstructed area, controls and status outside frame, no overlaid chrome">
-   <d:Button label="Return to Desktop" focus="initial" operation="E.return"
-     effect="destroy player before restoring Desktop and focus Background"/>
-   <d:Player source="validated ID only" size="at least 200 by 200 CSS pixels with all controls visible"
-     keyboard="retain provider focus and keyboard controls, tab path to Return"
-     states="waiting | provider available | unavailable | unconfirmed" autoplay="false"/>
-   <d:Status role="status" output="actual provider state or honest uncertainty"/>
-   <d:Exit trigger="Return, dialog cancel, loss of safe visibility, insufficient space or disposal"
-     effect="release frame and audio, never continue behind Windows"/>
-  </d:Dialog>
+   <d:Button label="Remove background" visible="chosen or remembered" operation="F.remove"/>
+   <d:Button label="Cancel" operation="C.cancel" effect="discard candidate, retain latest incumbent intent"/>
+   <d:Button label="Apply" operation="C.prepare" enabled="valid, admitted and settings available"
+     invalid="inline reason at field" success="close, announce outcome"/>
+   <d:Commit state="B.publish in flight" controls="disable conflicting changes and Cancel until receipt"
+     preserved="current playback controls and ordinary authoring"/>
+  </d:Chooser>
+  <d:Alternatives id="YouTubeSpatialReview" operation="E" rendered="neither configuration admitted">
+   <d:ProposedScene name="Ambient Desktop" disposition="D5 required experience, R6 and R7 unresolved"
+     order="Desktop theme, full interactive player, independent launcher and authoring Windows"
+     conflict="launcher or Window may cover player, independent movement supplies no exemption"
+     toolbar="BackgroundToolbar stays outside frame, supplementary commands only"/>
+   <d:ProposedScene name="Alongside" disposition="separate R6 alternative only"
+     geometry="complete player rectangle beside disjoint authoring rectangle, toolbar above both"
+     tradeoff="less work area and no wallpaper beneath Windows, never force Window bounds"
+     guard="no overlapping launcher, menu or flyout, reject when safe separation cannot be guaranteed"/>
+   <d:ProviderSurface input="retain provider controls, links, branding, ads, keyboard and pointer interaction"
+     bounds="at least 200 by 200 CSS pixels with room for controls, no Cover crop"
+     visibility="actual visibility and admission separate from Window intent and autoplay threshold"
+     feedback="ready, pending, actual state, unsupported, refused or unconfirmed, never claim playback from load"/>
+  </d:Alternatives>
  </stx:presentation>
- <d:interaction owner="Desktop provider only" lifetime="A and F"
-   protectedInput="defer focus transfer during unsafe composition, never take over editor gestures"
-   dismissal="do not intercept shortcuts or Escape owned by focused player or native picker"
-   authority="selection grants no host or Document mutation, stale results have no presentation rights"/>
+ <d:interaction owner="Desktop source provider" operations="A–F"
+   pointer="preserve editor selection and focus for direct toolbar actions where safe"
+   keyboard="native button activation, retain keyboard focus, no global interception"
+   composition="protect live IME and selection, no forced focus handoff or synthetic editing gestures"
+   restoration="on confirmed Profile change retire previous choice, on remount restore muted under B"
+   release="F suspends hidden media, invalidates pending callbacks and retires owner on disposal"/>
 </d:composition>
