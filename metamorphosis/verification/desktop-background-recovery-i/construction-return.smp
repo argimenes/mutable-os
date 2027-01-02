@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Desktop-Background-Recovery-I-Construction-I-Return"
+ inResponseTo="Desktop-Background-Recovery-I-Construction-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ date="2027-01-02" phase="awaiting-independent-review-and-human-approval-iii">
+ <!-- Glossary. ../../ontology/glossary.md#term-desktop owns live presentation.
+      ../../ontology/glossary.md#concept-user-profile owns the remembered descriptor. -->
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="29005f5f725b9739d296420da0553e84db36c738"/>
+ <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-concertina" revision="f6b590a4423c9463ccf118f233a0d571d09e038b"/>
+ <semanticate:baseline role="approved-design" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e"/>
+ <semanticate:baseline role="design-handback" revision="145b810df406355931aad46598d21045704186c6"/>
+ <semanticate:baseline role="construction-parent" revision="a14c4a0bdafa5bc8ff2a8de6e4d28b0917506c96"/>
+ <semanticate:baseline role="tested-executable" revision="a1b38b7f52f39723553eaa7c4eb556f3c028756a"/>
+ <semanticate:baseline role="review-evidence" branch="review/desktop-background-recovery-i" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9"/>
+ <semanticate:artifact role="authority" revision="a14c4a0bdafa5bc8ff2a8de6e4d28b0917506c96" path="metamorphosis/verification/desktop-background-recovery-i/construction.smp"/>
+ <semanticate:artifact role="review" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/construction-review.md"/>
+ <semanticate:artifact role="decisions" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/README.md"/>
+ <semanticate:artifact role="algorithmica" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/presentation.stx" fragment="DesktopBackgroundI"/>
+ <semanticate:artifact role="qualification" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/qualification.md"/>
+ <semanticate:artifact role="open-boundaries" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/open-boundaries.md"/>
+ <semanticate:artifact role="baseline" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/evidence/q1-before.log"/>
+ <semanticate:artifact role="native" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/evidence/q1.log"/>
+ <semanticate:artifact role="chrome" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/evidence/q2.log"/>
+ <semanticate:artifact role="construction-checks" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/evidence/checks.log"/>
+ <semanticate:artifact role="served-assets" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/evidence/served.log"/>
+ <semanticate:artifact role="source-locators" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/verification/desktop-background-recovery-i/evidence/locator-check.log"/>
+ <semanticate:artifact role="deferred" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9" path="metamorphosis/semantica/deferred.md"/>
+ <semanticate:artifact role="controller" revision="a1b38b7f52f39723553eaa7c4eb556f3c028756a" path="metamorphosis/chrysalis-i/mutable/desktop-background.mjs"/>
+ <semanticate:artifact role="browser-adapter" revision="a1b38b7f52f39723553eaa7c4eb556f3c028756a" path="metamorphosis/chrysalis-i/mutable/background-controls.mjs"/>
+ <semanticate:artifact role="native-sequence" revision="a1b38b7f52f39723553eaa7c4eb556f3c028756a" path="metamorphosis/chrysalis-i/test/desktop-background.test.mjs"/>
+ <semanticate:artifact role="browser-journey" revision="a1b38b7f52f39723553eaa7c4eb556f3c028756a" path="metamorphosis/chrysalis-i/qualification/desktop-background/browser.mjs"/>
+ <semanticate:record id="M1-Return">Human Approval II, R1–R7 as amended, C1 and focused Q1–Q3 recorded before construction. Original design proposals and failure baseline remain reachable. No acceptance, milestone, integration or implementation identifier allocated.</semanticate:record>
+ <semanticate:record id="M2-Return">Constructed six historical choices, ordinary web and picked image and video sources, centred Cover and Fit, shared chooser and accessible current-source toolbar. Guarded Profile acknowledgement, independent native playback, silent replacement preparation and stale callback release preserve editing and Window ownership. No new public media package, SDK or Core boundary.</semanticate:record>
+ <semanticate:proposal id="M3-Return" inResponseTo="M3">
+  <semanticate:outcome>DW-081 remains open. Local file access lasts for this selection only. Remembering a hint still requires reselection. Request separate review of explicit managed Profile copy R3a or a device-specific revocable reference R3b.</semanticate:outcome>
+ </semanticate:proposal>
+ <semanticate:proposal id="M4-Return" inResponseTo="M4">
+  <semanticate:outcome>DW-082 remains open. Retain ambient YouTube, independent Window movement and supplementary controls. No overlapping permission established. The clarification request is unsent. Review R6 geometry and the proposed R7a isolated documented controller separately. No provider player, hidden playback, alternate viewing mode or provider qualification.</semanticate:outcome>
+ </semanticate:proposal>
+ <semanticate:record id="M5-Return">Q1 passed with nine releases for nine preparations, peak one playing and one uncertainty read. Q2 passed real direct motion, toolbar, overlap, edit and Undo, replacement, muted restoration, Profile withdrawal, narrow keyboard access and removal. Q3 passed type, build, structural, source and focused accessibility checks. Only a glossary comment changed in product source after the tested revision. Rebuilt output matched exactly. No physical sound, universal platform or full provider claim.</semanticate:record>
+ <semanticate:record id="M6-Return">Independent specimen on port 52611, Studio and Reading Profiles, private access URL in chat. Accepted Flint remains on 53775. Algorithmica A–F and Semantex express the construction, intent and outstanding boundaries. Prose explains the scope and evidence limits. Request independent correspondence and balance review. Context Menu Refinement II remains prospective.</semanticate:record>
+ <semanticate:review-request id="Desktop-Background-Recovery-I-Construction-I-Human-Approval-III" status="pending">
+  <semanticate:scope>Review the delivered image and direct-video scope with Profile persistence and temporary file access at a1b38b7f52f39723553eaa7c4eb556f3c028756a, evidence 06e019c20893bbc0dbb9aa76eb5022f951a8a7b9. Keep durable file access and ambient YouTube outstanding. No consolidation or new construction authority is assumed.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
