@@ -1,0 +1,25 @@
+TAP version 13
+# {
+#   writes: 10,
+#   reads: 1,
+#   opened: 9,
+#   released: 9,
+#   plays: 5,
+#   playing: 0,
+#   preparing: 0,
+#   peak: 1
+# }
+# Subtest: Q1 · the Profile remembers scenery while the Desktop owns motion
+ok 1 - Q1 · the Profile remembers scenery while the Desktop owns motion
+  ---
+  duration_ms: 6.303334
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.042833

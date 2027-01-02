@@ -9,6 +9,7 @@
  id="DesktopBackgroundI" status="Human Approval II · direct media construction, durable file access and YouTube unresolved"
  lifetime="one Desktop, choice restored from current acknowledged Profile">
  <stx:declarations>
+  <d:source role="Actual scope and remaining limits" href="construction-review.md"/>
   <d:source role="Construction and focused checks" href="construction.smp#M1"/>
   <d:source role="Human Approval I" href="design-revision-i.smp#M1"/>
   <d:source role="Decisions R1–R7 as amended" href="README.md"/>
@@ -61,23 +62,24 @@
      preference="remembered choice separately identified when unavailable or different"/>
    <d:Status visible="no Profile" text="This Desktop only. Select a Profile to remember a background."/>
    <d:Group label="Proposed background" operation="C.prepare">
-    <d:RadioGroup label="Source" options="Image | Video | YouTube" keyboard="initial focus current family, arrow keys edit draft only"/>
+    <d:Select label="Source" options="Image | Video | YouTube" keyboard="initial focus current family, arrows edit draft only"/>
     <d:Select label="Preset" options="existing local historical choices for family and Custom"
       fetchOnHighlight="false" unavailable="missing preset explained"/>
     <stx:when test="draft.custom">
-     <d:Input label="Web address | YouTube link or video ID" bind="draft.text"
+     <d:Input label="Web address" bind="draft.text"
        keyboard="ordinary typing and IME local, Enter submits only after composition"/>
-     <d:Button label="Choose file…" visible="Image or Video" operation="C.pick"
+     <d:Input label="Choose file…" visible="Image or Video" operation="C.pick"
        detail="Temporary access. Reselect after reopening until durable access is available."
        cancelled="preserve prior draft"/>
     </stx:when>
     <d:Select label="Sizing" visible="Image or direct video" options="Cover | Fit" initial="Cover"/>
     <d:Detail visible="remote with Profile" text="This address or video ID is stored locally. Restoring it contacts the provider."/>
-    <d:Detail visible="YouTube" text="Ambient background requested. Player placement and control isolation still require review."/>
+    <d:Detail visible="YouTube" text="YouTube backgrounds unavailable pending player and placement review."
+      effect="Apply disabled, no player, ID entry or request, keep incumbent"/>
    </d:Group>
    <d:Status role="status" output="loading candidate, applying, removing, refused, unavailable or acknowledgement unconfirmed"
      error="identify affected choice and next action, distinguish from incumbent playback"/>
-   <d:Button label="Reselect…" visible="remembered local file unavailable" operation="C.pick"/>
+   <d:Input label="Reselect file…" visible="remembered local file unavailable" operation="C.pick"/>
    <d:Button label="Retry" visible="recoverable failure" operation="C.revalidate"/>
    <d:Button label="Remove background" visible="chosen or remembered" operation="F.remove"/>
    <d:Button label="Cancel" operation="C.cancel" effect="discard candidate, retain latest incumbent intent"/>
@@ -95,6 +97,7 @@
      geometry="complete player rectangle beside disjoint authoring rectangle, toolbar above both"
      tradeoff="less work area and no wallpaper beneath Windows, never force Window bounds"
      guard="no overlapping launcher, menu or flyout, reject when safe separation cannot be guaranteed"/>
+   <d:Input label="YouTube link or video ID" visible="only after separate admission"/>
    <d:ProviderSurface input="retain provider controls, links, branding, ads, keyboard and pointer interaction"
      bounds="at least 200 by 200 CSS pixels with room for controls, no Cover crop"
      visibility="actual visibility and admission separate from Window intent and autoplay threshold"

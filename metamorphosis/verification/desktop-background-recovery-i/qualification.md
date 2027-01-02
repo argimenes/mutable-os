@@ -1,6 +1,8 @@
-# Desktop Background · Design Revision I · focused qualification proposal
+# Desktop Background · Design Revision I · focused qualification
 
 [Commission M5](design-revision-i.smp#M5) · [Decisions](README.md) · [A–F](recovery.alg.md) · [Presentation](presentation.stx#DesktopBackgroundI). **[Human Approval II · M5](construction.smp#M5)** authorises Q1–Q3 for image and direct-video construction. Only the temporary picked-file fallback is admitted. The player step remains conditional and is excluded here.
+
+[Results and limits](construction-review.md) · [Native](evidence/q1.log) · [Browser](evidence/q2.log) · [Construction checks](evidence/checks.log)
 
 ## Q1 · One native owner and lifecycle sequence
 

@@ -1,0 +1,10 @@
+Review a1b38b7f52f39723553eaa7c4eb556f3c028756a, port 52611
+app.js text/javascript 4b2f7b3f6354ee60818214971d8d52db476db6c86dac83b78ef7bd4de0317042
+style.css text/css da287fb08508e199c0cd225abbe6fa6b1c715316e0a15c3c6c5641c9d1a173bf
+backgrounds/images/green-aurora.jpg image/jpeg ee5e459d90a833b3b206ddf80d84ceb33f29741295fa165b5f6fbbd0dc85d464
+backgrounds/images/wood.jpg image/jpeg 2bc49664588b2b35a0b0a8a15f221bdb3f4520389683cab45413c293c46fbc48
+backgrounds/images/clouds.jpg image/jpeg cf2b2472163f5ede65ffcda2003beeb49428d37c918c2e8073ce8ed1a16f012c
+backgrounds/images/snow-aurora.jpg image/jpeg d1710f1e1bc43705cf4de8341f90f140885c3c6e1e20b79c3a801a3be4b0361f
+backgrounds/video/rain.mp4 video/mp4 d5051878524264dfc933fdb923d455172cdc4d7094a350d98d2b1ccb0a1ea5fc
+backgrounds/video/green-aurora.mp4 video/mp4 49091b22a74e3c511805784d6573fafeedd91891cb85a945462a77283d3c0c1c
+Content-Security-Policy: default-src 'self'; img-src 'self' http: https: blob:; media-src 'self' http: https: blob:; frame-src https:; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'

@@ -179,6 +179,10 @@ dispose → invalidate owner and generations first, unsubscribe and cancel prepa
   dispose never clears the saved preference
 ~~~
 
+## Construction I · correspondence
+
+[Witness and limits](construction-review.md) · [Remaining boundaries](open-boundaries.md). The installed descriptor uses `version`, `kind`, `source`, `value` and `fit`. Fit maps to CSS contain. The source variant selects a preset key, HTTP(S) locator or temporary file hint. The current executable offers YouTube as unavailable and admits no YouTube descriptor, player or request. The proposed ID branch and provider operations above remain conditional. Durable local references or copies require separate approval. The private Profile binding captures the selected ID and interval. The browser receives the projection from the same acknowledged settings call. No other runtime consumer receives the patch closure.
+
 ## Cost and balance review
 
 The affected unit is one selected source on one Desktop. A transition holds at most one active scene and one non-playing preparation. Fetch and decode follow that source. No hover fetch, polling, frame copies, Window sweeps, directory scans, Document snapshots, editing subscriptions, indexing or automatic Document Save. Ordinary arrangement does not trigger a settings write. One explicit preference change reuses the existing serialisation of the small settings catalogue and one conditional replacement in the normal path. Receipt recovery is exceptional. No per-frame or transport-state persistence.

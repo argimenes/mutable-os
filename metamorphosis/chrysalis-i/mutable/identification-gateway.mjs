@@ -1,7 +1,7 @@
 /** Resident adapter for acknowledged Profiles and local declarations. The host's
  * participation authority still issues tokens and enforces Knowledge writes.
  * Glossary
- * [Actor](../../ontology/glossary.md#concept-actor) — declared participant eligible for recorded attribution.
+ * [Local Actor](../../ontology/glossary.md#concept-local-actor) — declared participant eligible for recorded attribution.
  * [Participation Session](../../ontology/glossary.md#concept-participation-session) — one acknowledged interval.
  */
 import { defineServiceCapability } from '@metamorphosis/chrysalis-i1/desktop';

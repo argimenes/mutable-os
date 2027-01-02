@@ -371,7 +371,7 @@
   <file path="chrysalis-i/mutable/icons.mjs" realisationBlob="fecfb9be05da646722d871dcafb4c49db610523f" executableSourceSha256="6fb8e2b76b104026b74cd0a0821a789f4ee62c52e9cce320bdcf569f5bbb3753">
     <locator ref="anchor:classic.decorate-control" annotationLine="42" followingLine="43" />
   </file>
-  <file path="chrysalis-i/mutable/identification-gateway.mjs" realisationBlob="0d76df1e313c01574048d66edaf85eeecf9ed298" executableSourceSha256="b3e0fbd4acb611f0b08e037a7954486d7f67cb5bcd191d8fa1a2ac1e0dab8740">
+  <file path="chrysalis-i/mutable/identification-gateway.mjs" realisationBlob="678ac7a67ec8ed815403685168879c49a8fbd142" executableSourceSha256="5d68c4054b24ffb9493f69a38dc8a687c5ba36012c16f87e1e20d1adce9b7406">
     <locator ref="anchor:service.borrow-local-participation" annotationLine="25" followingLine="26" />
     <locator ref="anchor:identity.delegate-writer-origin" annotationLine="56" followingLine="57" />
   </file>

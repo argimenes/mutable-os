@@ -1,0 +1,28 @@
+a1b38b7f52f39723553eaa7c4eb556f3c028756a
+v22.12.0
+
+> check
+> tsc -p tsconfig.json
+
+
+> build:mutable
+> node mutable/build.mjs
+
+parsed metamorphosis/chrysalis-i/host/local-identity.mjs
+parsed metamorphosis/chrysalis-i/mutable/app.mjs
+parsed metamorphosis/chrysalis-i/mutable/background-controls.mjs
+parsed metamorphosis/chrysalis-i/mutable/background-sources.mjs
+parsed metamorphosis/chrysalis-i/mutable/build.mjs
+parsed metamorphosis/chrysalis-i/mutable/desktop-background.mjs
+parsed metamorphosis/chrysalis-i/mutable/identification-gateway.mjs
+parsed metamorphosis/chrysalis-i/mutable/profile-controls.mjs
+parsed metamorphosis/chrysalis-i/mutable/server.mjs
+parsed metamorphosis/chrysalis-i/mutable/transport.mjs
+parsed metamorphosis/chrysalis-i/qualification/desktop-background/browser.mjs
+parsed metamorphosis/chrysalis-i/test/desktop-background.test.mjs
+Generated registers agree with their sources
+148 concepts, 215 assertions, 357 anchors, 246 scenarios, 246 canonical edges, 256 evidence records; 3264 references checked.
+PASS: XML inventory, typed references, canonical edge uniqueness, site locators and source fingerprints.
+This check does not validate architectural behaviour, complete coverage or evidence truth.
+4b2f7b3f6354ee60818214971d8d52db476db6c86dac83b78ef7bd4de0317042  metamorphosis/chrysalis-i/dist/mutable/app.js
+da287fb08508e199c0cd225abbe6fa6b1c715316e0a15c3c6c5641c9d1a173bf  metamorphosis/chrysalis-i/dist/mutable/style.css
