@@ -8,6 +8,17 @@
  */
 import { randomUUID } from 'node:crypto';
 
+import { checkedBackground } from '../mutable/background-sources.mjs';
+
+/** Project only the selected preference. An unknown future record survives
+ * other settings writes without becoming a playable source. */
+function selectedBackground(image) {
+  const stored = image.profiles.find(row => row.id === image.selected)?.background;
+  if (stored === undefined) return null;
+  try { return checkedBackground(stored); }
+  catch { return {unsupported:true}; }
+}
+
 const settingsKey = 'profiles.json';
 const types = ['interface', 'typography'];
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -74,6 +85,7 @@ export async function createLocalIdentity(storage) {
     requireLive();
     return structuredClone({
       profileId: image.selected,
+      background: selectedBackground(image),
       participation,
       profiles: image.profiles.map(profile => ({
         id: profile.id, name: profile.name, preferences: profile.preferences,
@@ -103,15 +115,28 @@ export async function createLocalIdentity(storage) {
     image = next;
   }
 
-  /** Serialize the modest settings catalogue. Creation declares a new Actor
+  /** Serialize the modest settings catalogue. Only the guarded Background
+   * branch may patch that field independently. Creation declares a new Actor
    * unless the caller explicitly selects an existing one by durable ID. */
-  function request({ op, name, actorName, actorId, profileId, preferences }) {
+  function request(input) {
+    const {op, name, actorName, actorId, profileId, preferences} = input;
     if (op === 'identity-read') return queue.then(read);
     const update = queue.then(async () => {
       requireLive();
       const next = structuredClone(image);
       const profile = next.profiles.find(row => row.id === profileId);
-      if (op === 'identity-create') {
+      if (Object.hasOwn(input, 'background')) {
+        // Only the current interval can commit. The same Profile selected
+        // again after an intervening switch has a different participation.
+        if (op !== 'identity-update' || !profile || profile.id !== image.selected ||
+            input.expectedParticipation !== participation ||
+            Object.keys(input).some(key => !['op','profileId','expectedParticipation','background'].includes(key)))
+          throw Error('Select the current Profile before changing its background');
+        const choice = input.background === null ? null : checkedBackground(input.background);
+        if (JSON.stringify(selectedBackground(image)) === JSON.stringify(choice)) return read();
+        if (choice) profile.background = choice;
+        else delete profile.background;
+      } else if (op === 'identity-create') {
         if (next.profiles.length >= 128) throw Error('Local Profile limit reached');
         const profileName = label(name);
         const actor = actorId === undefined

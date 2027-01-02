@@ -1647,3 +1647,82 @@ footer {
 .edition-page-tabs button[aria-selected="true"] { font-weight:700; border-color:currentColor; }
 .edition-page-tabs button:focus-visible { outline:2px solid currentColor; outline-offset:-2px; }
 .edition-page-tabs button[data-omitted]::after { content:" · omitted"; font-size:.85em; font-style:italic; }
+
+/* A passive first child paints above the desk theme and below the launcher
+   and Windows. Their original geometry, stacking and hit targets survive. */
+.desktop-scene, .desktop-scene > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  object-position: center;
+}
+#desk[data-scenery] #launcher button {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--ink);
+  box-shadow: var(--instrument-shadow);
+}
+.background-toolbar, .scene-transport, .scene-actions {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.background-toolbar { position: relative; flex-wrap: wrap; max-width: 100%; }
+.background-toolbar button { font-size: 13px; white-space: nowrap; }
+.background-toolbar button[aria-pressed=true],
+.background-toolbar button[aria-expanded=true] { background: var(--control-hover); }
+.background-toolbar [hidden], .background-chooser [hidden] { display: none; }
+.scene-status {
+  font-size: 12px;
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scene-status:empty { display: none; }
+.background-chooser {
+  position: fixed;
+  z-index: 10000;
+  width: min(350px, 100vw - 16px);
+  overflow: auto;
+  max-height: calc(100dvh - 14px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 12px 40px #17212432;
+}
+.background-chooser:not([hidden]) { display: grid; gap: 11px; }
+.background-chooser label { display: grid; gap: 4px; font-weight: 550; }
+.background-chooser :is(select,input) {
+  min-width: 0;
+  width: 100%;
+  padding: 6px;
+  font-weight: 400;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.background-chooser :is(small,.scene-current,[role=status]) { overflow-wrap: anywhere; font-size: 13px; }
+.background-chooser [role=status]:empty { display: none; }
+.scene-actions { justify-content: flex-end; flex-wrap: wrap; }
+.scene-actions [type=submit] { background: var(--ink); color: var(--surface); padding-inline: 14px; }
+.scene-actions button:disabled { opacity: .55; cursor: default; }
+@media (max-width: 1250px) {
+  .menubar { flex-wrap: wrap; gap: 5px; }
+  .scene-transport {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10000;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--instrument-shadow);
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -15,13 +15,13 @@ const writerParticipation = defineServiceCapability(writeParticipation, value =>
 
 /** Mount the local participation controls and expose read-only identification.
  * The opaque writer interval is delegated only to the admitted writer bridge. */
-export function createIdentificationGateway(transport, themes, palette, allowWriteParticipation) {
+export function createIdentificationGateway(transport, themes, palette, allowWriteParticipation, installBackground = undefined) {
   return {
     key: 'mutable/identification-gateway@1',
     title: 'Identification Gateway',
     resident: { provides: [localIdentification, writeParticipation] },
     async start(context) {
-      const profile = await connectProfileControls(transport, themes, palette, context.signal);
+      const profile = await connectProfileControls(transport, themes, palette, context.signal, installBackground);
       /* <site id="service.borrow-local-participation" contributes="assertion:GatewayResponsibilityEconomy assertion:GatewayParticipationAuthority assertion:ParticipationLifetimeContinuity"/> */
       function consultIdentification({ signal }) {
         return Object.freeze({

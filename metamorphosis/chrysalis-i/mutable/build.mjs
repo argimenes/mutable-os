@@ -2,6 +2,7 @@
  * Glossary
  * [Desktop](../../ontology/glossary.md#term-desktop) — presentation of a Workspace.
  */
+import { presets } from './background-sources.mjs';
 import { build, transform } from 'esbuild';
 import { transformAsync } from '@babel/core';
 import solid from 'babel-preset-solid';
@@ -42,6 +43,13 @@ for (const file of ['index.html', 'style.css'])
   await copyFile(root + 'mutable/' + file, out + file);
 for (const icon of ['flint', 'cardex', 'browse', 'search'])
   await copyFile(root + '../../src/assets/desktop-icons/' + icon + '.png', out + icon + '.png');
+
+// Keep full media out of the script. Only the selected installed file is fetched.
+for (const {path: route} of presets) {
+  const output = path.join(out, route);
+  await mkdir(path.dirname(output), {recursive:true});
+  await copyFile(path.join(root, '../../src/assets/hosted', route), output);
+}
 
 // Copy installed PDF.js modules as separate same-origin assets. Ordinary
 // startup and continuous Flint reading load neither the parser nor its worker.

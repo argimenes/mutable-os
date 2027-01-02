@@ -3,12 +3,14 @@
  * [User Profile](../../ontology/glossary.md#concept-user-profile) — durable personal defaults.
  * [Participation Session](../../ontology/glossary.md#concept-participation-session) — selection interval sent only to the host writer bridge.
  */
+import { submitBackground } from './desktop-background.mjs';
 import { action, el, input, report } from './ui.mjs';
 
 /** Read the host settings once for this Desktop. The returned composition port
  * supplies current defaults to mounted editions and an opaque interval to the
- * Knowledge bridge. Local state advances only after a settings acknowledgement. */
-export async function connectProfileControls(transport, themes, palette, lifetime = transport.signal) {
+ * Knowledge bridge. The optional Desktop installation borrows only a bounded
+ * field update closure. Local state advances only after acknowledgement. */
+export async function connectProfileControls(transport, themes, palette, lifetime = transport.signal, installBackground = undefined) {
   const owner = AbortSignal.any([lifetime, transport.signal]);
   let state = await transport.call('identity-read', {}, owner);
   owner.throwIfAborted();
@@ -16,6 +18,20 @@ export async function connectProfileControls(transport, themes, palette, lifetim
   // reconciliation identifies a successor. It is separate from the connection.
   let participation = new AbortController();
   let pending = false;
+  // The bundled composition alone supplies this private installation. The
+  // read-only identification service and writer delegate never expose it.
+  const background = installBackground?.(owner);
+  /** Capture the exact interval so a pending load cannot redirect a setting
+   * to the next Profile, even when the same author selected both. */
+  function bindSelectedBackground() {
+    const {profileId, participation: expectedParticipation} = state;
+    background?.selectProfile({
+      background: state.background,
+      save: profileId ? value => updateSettings('identity-update', {
+        profileId, expectedParticipation, background: value,
+      }) : undefined,
+    });
+  }
   let guestPalette;
   // Interested edition roots own their withdrawal. The source publishes only
   // when the effective personal typography value changes.
@@ -67,6 +83,9 @@ export async function connectProfileControls(transport, themes, palette, lifetim
   /** Serialize explicit preference gestures. A failed setting leaves every
    * mounted consumer on the last acknowledged Profile and palette. */
   async function updateSettings(op, body) {
+    const patch = Object.hasOwn(body, 'background');
+    if (patch && (participation.signal.aborted || pending || owner.aborted))
+      throw Error('Profile unavailable or busy. Try again after selection.');
     if (pending || owner.aborted) return;
     const previousTheme = theme();
     pending = true;
@@ -75,7 +94,7 @@ export async function connectProfileControls(transport, themes, palette, lifetim
     try {
       let acknowledged;
       try {
-        acknowledged = await transport.call(op, body);
+        acknowledged = patch ? await submitBackground(transport, body) : await transport.call(op, body);
       } catch (error) {
         if (op !== 'identity-select' || error.code !== 'uncertain') throw error;
         /* <site id="identity.reconcile-selection-acknowledgement" contributes="assertion:ParticipationLifetimeContinuity"/> */
@@ -91,6 +110,7 @@ export async function connectProfileControls(transport, themes, palette, lifetim
       if (retired) {
         participation = new AbortController();
         prior.abort();
+        bindSelectedBackground();
       }
       if (previousTheme !== theme())
         for (const reader of [...readers]) {
@@ -139,6 +159,7 @@ export async function connectProfileControls(transport, themes, palette, lifetim
     labelled('Profile typography', typography), el('hr'), newName,
     labelled('Actor for new Profile', existingActor), actorName, create];
   panel.append(...controls);
+  bindSelectedBackground();
   renderProfileControls();
   owner.addEventListener('abort', () => {
     readers.clear();

@@ -10,6 +10,7 @@ import { registerContemporaryTypography, registerVenetianTypography } from '@met
 import { slate } from '../extensions/typography/slate.mts';
 import { classicInterface, classicReading } from '../extensions/typography/classic.mts';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
+import { installBackgroundControls } from './background-controls.mjs';
 import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import { createResourceService } from './resources.mjs';
 import { connectDesktop } from './transport.mjs';
@@ -87,7 +88,7 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           grant => shell.host.authenticate(grant)?.definition === 'mutable/research-agent@1',
         ),
         createIdentificationGateway(transport, themes, appearance,
-          grant => shell.host.authenticate(grant)?.definition === graphGatewayKey),
+          grant => shell.host.authenticate(grant)?.definition === graphGatewayKey, installBackgroundControls),
         createGraphGateway(transport, () => resources.knowledgeActivation, context => {
           const token = context.service(writeParticipation);
           if (!token) throw Error('Writer participation unavailable');

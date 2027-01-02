@@ -12,10 +12,13 @@ import * as fs from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { localFolder } from '../host/folder.mjs';
+import { presets } from './background-sources.mjs';
 import { createLocalIdentity } from '../host/local-identity.mjs';
 import { createDesktopFileService } from './cabinet-service.mjs';
 if (process.env.CHRYSALIS_EMERGENCE_IB_ENABLED === '0')
   throw Error('Mutable II disabled. Use npm run start:i2 for the previous Desktop.');
+// Only these six exact URLs join the static GET table. No caller-provided path is resolved.
+const backgroundFiles = new Map(presets.map(({path}) => [path, path.slice(1)]));
 const dir = fileURLToPath(new URL('../dist/mutable/', import.meta.url)),
   launch = randomUUID();
 const choices = [];
@@ -55,13 +58,13 @@ const server = http.createServer(async (req, res) => {
       return json(403, 'Local Desktop only');
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    // Internet media uses image destinations or isolated HTTPS player frames. The
+    // Direct media and picked blobs are passive destinations only. The
     // Desktop's own scripts and connections still belong to its local origin.
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; img-src 'self' http: https:; frame-src https:; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      "default-src 'self'; img-src 'self' http: https: blob:; media-src 'self' http: https: blob:; frame-src https:; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
     );
-    const asset = {
+    const asset = backgroundFiles.get(req.url) ?? {
       '/': 'index.html',
       '/app.js': 'app.js',
       '/folio-pdf.js': 'folio-pdf.js',
@@ -80,6 +83,8 @@ const server = http.createServer(async (req, res) => {
           js: 'text/javascript',
           css: 'text/css',
           png: 'image/png',
+          jpg: 'image/jpeg',
+          mp4: 'video/mp4',
           json: 'application/json',
         }[asset.split('.').pop()],
       });
