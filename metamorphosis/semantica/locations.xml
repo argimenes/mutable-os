@@ -226,9 +226,9 @@
   <file path="chrysalis-i/host/folder.mjs" baselineBlob="684339a6a13dd1d3cd52c82d8c16f03c437eb8a3" realisationBlob="e4c35b89bdc7e4a1a4d8e1ea4a3e0d3d8c554798" executableSourceSha256="737b40c0730375a8e871bb6b8257a3bc3102de510876f4ab209e9b9097a3da1c">
     <locator ref="anchor:folder.replace-conditional-file" annotationLine="72" followingLine="73" />
   </file>
-  <file path="chrysalis-i/host/local-identity.mjs" realisationBlob="3988474ffc6f25b8c3700c47e961bfa5b7b079f3" executableSourceSha256="0fef23c06c0890ad9562fff038a1947fb258f0679b5bd5b957936d1b51244d23">
-    <locator ref="anchor:identity.select-participation" annotationLine="99" followingLine="100" />
-    <locator ref="anchor:identity.capture-origin" annotationLine="167" followingLine="168" />
+  <file path="chrysalis-i/host/local-identity.mjs" realisationBlob="3c777db2235feffc1acf4ffba081bff7f217dad2" executableSourceSha256="d588fe173479882259a8abbade68134f1fb84951d59c8952eed9ec9af732f48e">
+    <locator ref="anchor:identity.select-participation" annotationLine="103" followingLine="104" />
+    <locator ref="anchor:identity.capture-origin" annotationLine="218" followingLine="219" />
   </file>
   <file path="chrysalis-i/host/native-corpus.mjs" realisationBlob="8a4cfaa287246ca4a6bbbdf9c3c824f6f1b447b4" executableSourceSha256="d7c2acefc00813ae67fe3c459c552fa5ff86c1365e9ce597e539465d1f75b937">
     <locator ref="anchor:native-index.install-and-account" annotationLine="176" followingLine="177" />
@@ -402,8 +402,8 @@
     <locator ref="anchor:knowledge.discover-capabilities" annotationLine="106" followingLine="107" />
     <locator ref="anchor:knowledge.resolve-authored-entity-reference" annotationLine="156" followingLine="157" />
   </file>
-  <file path="chrysalis-i/mutable/profile-controls.mjs" realisationBlob="4efc480e3335641a6b06bed85530e91cb033e4b7" executableSourceSha256="a9ce15cf7461c6669971819c41da6195ac6ec12a5a023eecdb246d30d3b7887e">
-    <locator ref="anchor:identity.reconcile-selection-acknowledgement" annotationLine="100" followingLine="101" />
+  <file path="chrysalis-i/mutable/profile-controls.mjs" realisationBlob="33b7ef805886d36242f98c706f226e595047c133" executableSourceSha256="d934bc44fe6e27af964e32c5e52dc8a50ab4185d4b70b165ffa23cd674c9236b">
+    <locator ref="anchor:identity.reconcile-selection-acknowledgement" annotationLine="103" followingLine="104" />
   </file>
   <file path="chrysalis-i/mutable/providers/context-menu.mts" realisationBlob="6535715f10bc80fdf75d09889d0e4b7a0eb4d6ac" executableSourceSha256="dc3d04cf5b87196f777a07a8b0a2835c558db5ad5bb05de9025100873f30ffd6">
     <locator ref="anchor:context-menu.mount-bound-action" annotationLine="152" followingLine="153" />
@@ -549,8 +549,8 @@
   <file path="chrysalis-i/mutable/semantic-authoring.mjs" realisationBlob="85b4dfc4a879e2e4c9670a499f49318ec35e819a" executableSourceSha256="37879001b9b8d9f40d042ce0f7c49a829b61b2b34d8dcc89ec3ffeb29a945728">
     <locator ref="anchor:instruments.commit-confirmed-selection" annotationLine="38" followingLine="39" />
   </file>
-  <file path="chrysalis-i/mutable/server.mjs" baselineBlob="a3a2511a85addb5a5908c58bddff45d29c344560" realisationBlob="252d085fbd6ad0901ff55cca0a926ec8ab5619f1" executableSourceSha256="0ba4fd16dd2aa0fda0a643c61e06da27712d898bd8d9877fb918c9ad2e032ffc">
-    <locator ref="anchor:desktop.check-current-session" annotationLine="138" followingLine="139" />
+  <file path="chrysalis-i/mutable/server.mjs" baselineBlob="a3a2511a85addb5a5908c58bddff45d29c344560" realisationBlob="cd749d6aee2e94a06adab2747579b2bebde3b187" executableSourceSha256="d8e76f178a82a7995e049dbff5070b4b4fc41f810fbec3a94967ad8f3d713bef">
+    <locator ref="anchor:desktop.check-current-session" annotationLine="160" followingLine="161" />
   </file>
   <file path="chrysalis-i/mutable/shared-knowledge-reads.mjs" realisationBlob="7efb66fb5e8fda0523f2d5268f8416af94e5a1f0" executableSourceSha256="7a6af8f64e15c8716a84a606d432bf038e71d1f2a4aa1b2d293e2ac4d66050de">
     <locator ref="anchor:service.finish-shared-read-delivery" annotationLine="49" followingLine="50" />
@@ -563,7 +563,7 @@
     <locator ref="anchor:standoff.retain-writer-outcome" annotationLine="211" followingLine="212" />
     <locator ref="anchor:standoff.refresh-observation-intent" annotationLine="330" followingLine="331" />
   </file>
-  <file path="chrysalis-i/mutable/transport.mjs" baselineBlob="a8ad3c2731571967ae6f9c7cdc1ac6cc7c1abe65" realisationBlob="dc29856a31127226ca806a5f8c7bb84e6892d392" executableSourceSha256="29751eb8c380e625970ce59de80f3c6a2e8b8de447315a04a9ec310710a36f78">
+  <file path="chrysalis-i/mutable/transport.mjs" baselineBlob="a8ad3c2731571967ae6f9c7cdc1ac6cc7c1abe65" realisationBlob="334d43c0a46371271ef9d0de68db043adb1eb36c" executableSourceSha256="403b10d25a7ce44ffcbaf177e4b7780f38f232f51db857837c61bb1e8e763ec8">
     <locator ref="anchor:transport.send-cancellable-knowledge-read" annotationLine="57" followingLine="58" />
     <locator ref="anchor:transport.verify-replacement-receipt" annotationLine="111" followingLine="112" />
   </file>

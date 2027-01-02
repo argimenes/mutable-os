@@ -27,6 +27,9 @@ export async function connectProfileControls(transport, themes, palette, lifetim
     const {profileId, participation: expectedParticipation} = state;
     background?.selectProfile({
       background: state.background,
+      mediaRoute: () => state.mediaRoute,
+      stage: profileId ? (file, choice, signal) =>
+        transport.stageBackground({profileId,expectedParticipation},file,choice,signal) : undefined,
       save: profileId ? value => updateSettings('identity-update', {
         profileId, expectedParticipation, background: value,
       }) : undefined,

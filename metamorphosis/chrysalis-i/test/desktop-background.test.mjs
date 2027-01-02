@@ -1,214 +1,149 @@
-/** Q1 drives the real serial identity owner and two independent Desktop lifetimes.
- * Glossary. [Profile](../../ontology/glossary.md#concept-user-profile) stores a choice.
- * [Desktop](../../ontology/glossary.md#term-desktop) owns only live playback. */
+/** Q1. One serial Profile lifecycle with real owned bytes and controlled
+ * acknowledgement outcomes. The original is a read-only repository fixture.
+ * Glossary. [Profile](../../ontology/glossary.md#concept-user-profile) owns
+ * the descriptor. A reader holds an admitted byte interval through retirement. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Writable } from 'node:stream';
 import { createLocalIdentity } from '../host/local-identity.mjs';
+import { createProfileMedia } from '../host/profile-media.mjs';
+import { createDesktopBackground, submitBackground } from '../mutable/desktop-background.mjs';
 
-test('Q1 · the Profile remembers scenery while the Desktop owns motion', async () => {
-  let stored; // Last acknowledged settings bytes and conditional token.
-  let writes = 0; // Successful settings replacements, including fixture setup.
+test('Q1 · only an acknowledged explicit copy survives a fresh Profile owner', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'background-'));
+  const original = new URL('../../../src/assets/hosted/backgrounds/images/clouds.jpg', import.meta.url);
+  const bytes = await readFile(original);
+  const folder = join(root, 'profile-backgrounds-v1');
+  const entries = () => readdir(folder);
+  let stored; // Actual durable settings image, including an installed but unacknowledged write.
+  let writes = 0; // Cumulative successful installs, including a lost reply.
+  let outcome = 'ack';
   const storage = {
     read: async () => stored,
-    async replace(key, token, bytes) {
+    async replace(key, token, data, check) {
       assert.equal(key, 'profiles.json');
       assert.equal(token, stored?.token ?? null);
-      stored = { bytes, token: String(++writes) };
+      check();
+      if (outcome === 'refuse') throw Error('refused');
+      stored = { bytes: data, token: String(++writes) };
+      if (outcome === 'lost') {
+        outcome = 'ack';
+        throw Object.assign(Error('ack lost'), { code: 'uncertain' });
+      }
       return stored;
     },
   };
-  const host = await createLocalIdentity(storage);
-  assert.equal(typeof host.stageBackground, 'function', 'R3a requires an interval-bound staging operation');
-  for (const name of ['A', 'B']) await host.request({ op: 'identity-create', name, actorName: name });
-  const [a, b] = host.read().profiles;
-  const select = (profile) => host.request({ op: 'identity-select', profileId: profile.id });
-  await select(a);
-  const preferences = { interface: 'classic/ui@1', typography: 'classic/text@1' };
-  const initial = await host.request({ op: 'identity-update', profileId: a.id, preferences });
-  const rain = { version: 1, kind: 'video', source: 'preset', value: 'rain', fit: 'cover' };
-  const patch = (state, background) => ({
-    op: 'identity-update',
-    profileId: state.profileId,
-    expectedParticipation: state.participation,
-    background,
+  const connect = () => createLocalIdentity(storage, createProfileMedia(root));
+  let host = await connect();
+  let second;
+  t.after(async () => {
+    await host.close();
+    await second?.close();
+    await rm(root, { recursive: true, force: true });
   });
-  const receipt = await host.request(patch(initial, rain));
-  assert.deepEqual(receipt.background, rain, 'identity-update must acknowledge the selected background');
-  assert.deepEqual(receipt.profiles, initial.profiles);
-  assert.equal(receipt.participation, initial.participation);
-  assert.deepEqual((await createLocalIdentity(storage)).read().background, rain);
-  await assert.rejects(host.request(patch(initial, { ...rain, playing: true })));
-  await assert.rejects(host.request({ ...patch(initial, null), preferences: {} }));
-  const { createDesktopBackground, submitBackground } = await import('../mutable/desktop-background.mjs');
-  let reads = 0; // Only reconciliation reads after a deliberately lost reply.
-  let lose = true;
-  const next = { ...rain, source: 'web', value: 'https://example.org/river.mp4' };
+  assert.equal(typeof host.stageBackground, 'function');
+  const identity = await host.request({ op: 'identity-create', name: 'Studio', actorName: 'Author' });
+  const profileId = identity.profiles[0].id;
+  const select = (id) => host.request({ op: 'identity-select', profileId: id });
+  const first = await select(profileId);
+  const hint = { version: 1, kind: 'image', source: 'file', value: 'sky.jpg', fit: 'cover' };
+  const interval = (state) => ({ profileId, expectedParticipation: state.participation });
+  const patch = (background) => ({ op: 'identity-update', ...interval(host.read()), background });
+  const input = () => ({ ...interval(host.read()), ...hint, requestId: randomUUID(), size: bytes.length });
+  const stage = (request = input()) => host.stageBackground(request, [bytes.subarray(0, 4), bytes.subarray(4)]);
+  const temporary = await host.request(patch(hint));
+  assert.deepEqual(temporary.background, hint);
+  await assert.rejects(entries(), { code: 'ENOENT' });
+  const obsolete = input();
+  await select(null);
+  await select(profileId);
+  assert.notEqual(host.read().participation, first.participation);
+  await assert.rejects(stage(obsolete), /Profile/);
+  const kept = await stage();
+  assert.equal(host.read().mediaRoute, undefined);
+  await host.request(patch(kept));
+  assert.deepEqual(await readFile(join(folder, kept.id + '.media')), bytes);
+  await host.close();
+  host = await connect();
+  assert.deepEqual(host.read().background, kept);
+  const reader = host.read().mediaRoute;
+  assert.ok(reader);
+  const cancelled = input();
+  await stage(cancelled);
+  await host.request({ op: 'identity-discard-background', requestId: cancelled.requestId });
+  await assert.rejects(stage({ ...input(), size: bytes.length + 1 }));
+  const refused = await stage();
+  outcome = 'refuse';
+  await assert.rejects(host.request(patch(refused)), /refused/);
+  assert.equal(host.read().mediaRoute, reader);
+  assert.deepEqual(await entries(), [kept.id + '.media']);
+  await assert.rejects(host.request(patch(refused)), /again/);
+  console.log(
+    'Temporary hint, stale interval, split upload, reopening, cancel, incomplete body, refusal and forged reuse checked',
+  );
+
+  // A second owner holds a live read through the first owner's replacement.
+  second = await connect();
+  const headers = { 'sec-fetch-dest': 'image', 'sec-fetch-site': 'same-origin', range: 'bytes=3-25' };
+  const response = new Writable({
+    write(chunk, encoding, done) {
+      received.push(chunk);
+      done();
+    },
+  });
+  const received = []; // Only the requested 23 bytes.
+  response.setHeader = () => {};
+  response.writeHead = (code) => assert.equal(code, 206);
+  assert.ok(!(await host.deliverBackground({ url: reader + 'x', headers }, response)));
+  const replacement = await stage();
+  outcome = 'lost';
   const transport = {
     async call(op, body) {
-      if (op === 'identity-read') reads++;
-      const answer = await host.request({ ...body, op });
-      if (lose) {
-        lose = false;
-        throw Object.assign(Error('lost'), { code: 'uncertain' });
-      }
-      return answer;
+      const result = await host.request({ ...body, op });
+      if (op === 'identity-update') throw Object.assign(Error(), { code: 'uncertain' });
+      return result;
     },
   };
-  const before = writes;
-  const confirmed = await submitBackground(transport, patch(initial, next));
-  assert.deepEqual(confirmed.background, next);
-  assert.equal(reads, 1);
-  assert.equal(writes, before + 1);
-  let opened = 0,
-    released = 0,
-    plays = 0; // Cumulative prepared handles, final releases and play requests.
-  let playing = 0,
-    preparing = 0,
-    peak = 0; // Current decoders playing, unresolved loads and peak plays across both owners.
-  let gate; // Optional single delayed load, deliberately completing after cancellation.
-  let live; // Last installed test video, never a candidate.
-  /** Count each silent preparation once, including rejection and cancellation.
-   * A second release violates ownership even if the simulated decoder is idle. */
-  function prepare() {
-    opened++;
-    preparing++;
-    let pending = true;
-    const finish = () => {
-      if (pending) {
-        pending = false;
-        preparing--;
-      }
-    };
-    const video = {
-      paused: true,
-      muted: true,
-      loop: true,
-      async play() {
-        plays++;
-        if (this.paused) playing++;
-        this.paused = false;
-        peak = Math.max(peak, playing);
-      },
-      pause() {
-        if (!this.paused) playing--;
-        this.paused = true;
-      },
-    };
-    let disposed = false;
-    return {
-      video,
-      ready: (gate?.promise ?? Promise.resolve()).finally(finish),
-      show() {
-        assert.ok(!disposed);
-        live = video;
-      },
-      release() {
-        assert.ok(!disposed);
-        disposed = true;
-        video.pause();
-        released++;
-        finish();
-      },
-    };
-  }
-  let view;
-  const owner = () =>
-    createDesktopBackground({
-      prepare,
-      render: (s) => {
-        view = s;
-      },
-    });
-  const bind = (state) => ({
-    background: state.background,
-    save: (value) => submitBackground(transport, patch(state, value)),
-  });
-  const first = owner();
-  await first.selectProfile(bind(confirmed));
-  assert.equal(playing, 1);
-  const original = live;
-  const unchanged = [writes, opened, plays];
-  gate = Promise.withResolvers();
-  const pending = first.apply(rain);
-  assert.equal(preparing, 1);
-  first.cancel();
-  gate.resolve();
-  await pending;
-  assert.equal(live, original);
-  // Opening a candidate charges one preparation. It cannot restart the
-  // incumbent or write settings when explicitly cancelled.
-  const [priorWrites, priorLoads, priorPlays] = unchanged;
-  assert.deepEqual([writes, opened, plays], [priorWrites, priorLoads + 1, priorPlays]);
-  assert.equal(released, 1);
-  gate = Promise.withResolvers();
-  const failure = first.apply(rain);
-  first.pause();
-  gate.reject(Error('decode'));
-  await failure;
-  assert.ok(live.paused);
-  first.suspend(true);
-  first.suspend(false);
-  assert.equal(playing, 0);
-  first.play();
-  first.toggleMute();
-  assert.equal(live.muted, false);
-  first.suspend(true);
-  first.suspend(false);
-  assert.equal(playing, 1);
-  assert.ok(live.muted);
-  gate = Promise.withResolvers();
-  const late = first.apply(rain);
-  await first.selectProfile(bind(await select(b)));
-  const again = await select(a);
-  await assert.rejects(host.request(patch(initial, null)));
-  gate.resolve();
-  gate = undefined;
-  await first.selectProfile(bind(again));
-  await late;
-  assert.equal(view.current.value, next.value);
-  assert.equal(playing, 1);
-  const refused = owner();
-  await refused.selectProfile({
-    save: async () => {
-      throw Error('refused');
+  const receipt = await submitBackground(transport, patch(replacement));
+  assert.deepEqual(receipt.background, replacement);
+  assert.deepEqual(await entries(), [replacement.id + '.media']);
+  assert.ok(!(await host.deliverBackground({ url: reader, headers }, response)));
+  assert.ok(await second.deliverBackground({ url: second.read().mediaRoute, headers }, response));
+  assert.deepEqual(Buffer.concat(received), bytes.subarray(3, 26));
+  await second.close();
+  const orphan = randomUUID() + '.media';
+  await writeFile(join(folder, orphan), bytes);
+  await writeFile(join(folder, 'unowned.txt'), 'preserve');
+  await host.close();
+  host = await connect();
+  assert.deepEqual((await entries()).sort(), [replacement.id + '.media', 'unowned.txt'].sort());
+  const work = writes;
+  let loads = 0; // Cumulative decoder preparations on this mount only.
+  const desktop = createDesktopBackground({
+    render() {},
+    prepare() {
+      loads++;
+      return { ready: Promise.resolve(), show() {}, release() {} };
     },
   });
-  const active = live;
-  assert.equal(await refused.apply(rain), false);
-  assert.equal(playing, 1);
-  assert.equal(live, active);
-  refused.dispose();
-  // A settings refusal with an incumbent must release only the candidate.
-  const originalCall = transport.call;
-  transport.call = async () => {
-    throw Error('conditional conflict');
-  };
-  assert.equal(await first.apply(rain), false);
-  assert.equal(live, active);
-  assert.equal(playing, 1);
-  transport.call = originalCall;
-  const file = { version: 1, kind: 'video', source: 'file', value: 'pond.mp4', fit: 'contain' };
-  await first.apply(file, { name: 'pond.mp4' });
-  assert.deepEqual(host.read().background, file);
-  gate = Promise.withResolvers();
-  const afterClose = first.apply(rain);
-  first.dispose();
-  gate.resolve();
-  assert.equal(await afterClose, false);
-  assert.deepEqual(host.read().background, file);
-  gate = undefined;
-  const reopened = owner();
-  const last = await createLocalIdentity(storage);
-  await reopened.selectProfile({
-    background: last.read().background,
-    save: (value) => last.request(patch(last.read(), value)),
+  await desktop.selectProfile({
+    background: host.read().background,
+    mediaRoute: () => host.read().mediaRoute,
+    save: (choice) => host.request(patch(choice)),
   });
-  assert.match(view.message, /reselect/i);
-  assert.equal(playing, 0);
-  await reopened.remove();
-  assert.equal(last.read().background, null);
-  assert.deepEqual(last.read().profiles, initial.profiles);
-  reopened.dispose();
-  assert.deepEqual([playing, preparing, peak, released], [0, 0, 1, opened]);
-  console.log({ writes, reads, opened, released, plays, playing, preparing, peak });
+  desktop.suspend(false);
+  assert.equal(loads, 1);
+  assert.equal(writes, work);
+  assert.equal(await desktop.remove(), true);
+  assert.equal(host.read().mediaRoute, undefined);
+  assert.deepEqual(await entries(), ['unowned.txt']);
+  assert.deepEqual(await readFile(original), bytes);
+  desktop.dispose();
+  console.log(
+    'Lost storage and transport receipts, scoped 206, live peer, revoked route, orphan recovery, single restore, removal and unchanged original checked',
+  );
 });

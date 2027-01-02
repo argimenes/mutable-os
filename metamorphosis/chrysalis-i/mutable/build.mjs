@@ -45,7 +45,10 @@ for (const icon of ['flint', 'cardex', 'browse', 'search'])
   await copyFile(root + '../../src/assets/desktop-icons/' + icon + '.png', out + icon + '.png');
 
 // Keep full media out of the script. Only the selected installed file is fetched.
-for (const {path: route} of presets) {
+for (const {path: route, thumbnail} of presets) {
+  const tile = path.join(out,thumbnail);
+  await mkdir(path.dirname(tile),{recursive:true});
+  await copyFile(path.join(root,'mutable',thumbnail),tile);
   const output = path.join(out, route);
   await mkdir(path.dirname(output), {recursive:true});
   await copyFile(path.join(root, '../../src/assets/hosted', route), output);

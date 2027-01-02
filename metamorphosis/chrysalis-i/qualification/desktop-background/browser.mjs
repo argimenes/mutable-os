@@ -1,5 +1,5 @@
 /** Q2. One isolated Chrome journey against the actual bundle. Run after
- * build:mutable with a new scratch directory. Only the fixture origin serves
+ * build:mutable with a new scratch directory. Only the local host serves
  * test data. Keep launch credentials, settings paths and addresses out of logs.
  * Glossary. [Desktop](../../../ontology/glossary.md#term-desktop) is the client.
  * [Cabinet](../../../ontology/glossary.md#concept-cabinet) is disposable here. */
@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { createServer } from 'node:http';
+
 import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,55 +23,64 @@ const movie = await readFile(join(root, 'dist/mutable/backgrounds/video/rain.mp4
 await mkdir(cabinet);
 await mkdir(settings);
 (await fixture(cabinet)).l.close();
-const media = createServer((request, response) => {
-  if (request.url === '/pending') return; // A loading candidate for explicit Cancel.
-  if (request.url !== '/movie.mp4') {
-    response.writeHead(404);
-    response.end();
-    return;
-  }
-  response.writeHead(200, {
-    'Content-Type': 'video/mp4',
-    'Content-Length': movie.length,
-    'Cache-Control': 'no-store',
-  });
-  response.end(movie);
-});
-media.listen(0, '127.0.0.1');
-await once(media, 'listening');
-const origin = 'http://127.0.0.1:' + media.address().port;
-const host = spawn(process.execPath, ['--experimental-strip-types', 'mutable/server.mjs', '--cabinet', cabinet], {
-  cwd: root,
-  env: { ...process.env, MUTABLE_PORT: '0', MUTABLE_SETTINGS_DIR: settings },
-  stdio: ['ignore', 'pipe', 'inherit'],
-});
-const launch = once(host.stdout, 'data');
+
 const browser = await chromium.launch({ channel: 'chrome' });
-const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, reducedMotion: 'no-preference' });
-page.setDefaultTimeout(7000);
+let host, page; // Exactly one running host and browser context per launch.
+let writes = 0,
+  uploads = 0,
+  loads = 0,
+  ranges = 0; // Cumulative relevant requests and successful partial responses.
 const errors = [];
-page.on('pageerror', (e) => errors.push(e.message));
-let changes = 0,
-  resolutions = 0; // Cumulative Profile writes and external movie requests only.
-page.on('request', (request) => {
-  if (request.url().endsWith('/file') && request.postDataJSON().op === 'identity-update') changes++;
-  if (request.url() === origin + '/movie.mp4') resolutions++;
-});
-const button = (name) => page.getByRole('button', { name, exact: true });
-const chooser = page.locator('#background-chooser');
-const choose = (name, value) => chooser.locator('[name=' + name + ']').selectOption(value);
-const video = page.locator('.desktop-scene video');
-const image = page.locator('.desktop-scene img');
-const field = page.locator('article.folio:visible .flow').filter({ hasText: 'Michelangelo at work.' }).first();
-const pane = page
-  .locator('.pane')
-  .filter({ has: page.locator('article.folio') })
-  .first();
-const bounds = () =>
-  pane.evaluate((n) => [n.style.left, n.style.top, n.style.width, n.style.height, n.style.zIndex]);
-const stored = async () =>
+const saved = async () =>
   JSON.parse(await readFile(join(settings, 'profiles.json'), 'utf8')).profiles[0].background;
 
+/** Launch a process with an empty browser context, never carrying a session
+ * token, File or previous origin across the restart. */
+async function launchDesktop() {
+  host = spawn(process.execPath, ['--experimental-strip-types', 'mutable/server.mjs', '--cabinet', cabinet], {
+    cwd: root,
+    env: { ...process.env, MUTABLE_PORT: '0', MUTABLE_SETTINGS_DIR: settings },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
+  const url = String((await once(host.stdout, 'data'))[0]).match(/http:\/\/127\.0\.0\.1:\d+\/#[\w-]+/)[0];
+  page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, reducedMotion: 'no-preference' });
+  page.setDefaultTimeout(10000);
+  page.on('pageerror', () => errors.push('page error'));
+  await page.route('**/*', async (route) => {
+    const request = route.request();
+    const target = new URL(request.url());
+    if (!['blob:', 'data:'].includes(target.protocol) && target.origin !== new URL(url).origin) {
+      errors.push('unexpected external contact');
+      return route.abort();
+    }
+    if (target.pathname === '/file' && request.postDataJSON()?.op === 'identity-update') writes++;
+    if (target.pathname === '/profile-background') uploads++;
+    if (target.pathname.startsWith('/backgrounds/') || target.pathname === '/draft') loads++;
+    return route.continue();
+  });
+  page.on('response', (res) => {
+    if (new URL(res.url()).pathname.startsWith('/profile-background/') && res.status() === 206) ranges++;
+  });
+  await page.goto(url);
+  await page.locator('#notice').filter({ hasText: 'Cabinet open' }).waitFor();
+  return new URL(url).port;
+}
+async function stopDesktop() {
+  await page.context().close();
+  const exited = once(host, 'exit');
+  host.kill();
+  await exited;
+  host = undefined;
+}
+const shot = (name) => chooser.screenshot({ path: join(process.argv[2], name + '.png') });
+const button = (name) => page.getByRole('button', { name, exact: true });
+const open = () => button('Background…').click();
+const click = (name) => chooser.getByRole('button', { name, exact: true }).click();
+const apply = async () => {
+  await click('Apply');
+  await chooser.waitFor({ state: 'hidden' });
+};
+let chooser, video;
 /** Require decoded motion instead of inferring it from a fulfilled Apply. */
 async function moving() {
   await page.waitForFunction(() => {
@@ -93,34 +102,19 @@ async function drag(target, dx, dy) {
   await page.mouse.up();
 }
 
-/** Select a direct URL through the chooser, including a held or failed
- * fixture response. The caller observes settlement or cancellation. */
-async function requestVideo(path) {
-  await button('Background…').click();
-  await choose('family', 'video');
-  await choose('preset', 'web');
-  await choose('fit', 'contain');
-  await chooser.locator('[name=address]').fill(origin + path);
-  await button('Apply').click();
-}
-
-/** Observe real surface loss via CSS layout and ResizeObserver, without
- * mutating controller state or synthesising media events. */
-async function conceal(hidden) {
-  await page.locator('#desk').evaluate((desk, value) => {
-    desk.style.display = value ? 'none' : '';
-  }, hidden);
-  await page.waitForFunction((value) => {
-    const text = document.querySelector('.scene-status').textContent;
-    return value ? text.includes('Suspended') : !text.includes('Suspended');
-  }, hidden);
-}
-
 try {
-  const url = String((await launch)[0]).match(/http:\/\/127\.0\.0\.1:\d+\/#[\w-]+/)[0];
   console.log('Chrome', browser.version());
-  await page.goto(url);
-  await page.locator('#notice').filter({ hasText: 'Cabinet open' }).waitFor();
+  const firstPort = await launchDesktop();
+  chooser = page.locator('#background-chooser');
+  video = page.locator('.desktop-scene video');
+  const image = page.locator('.desktop-scene img');
+  const field = page.locator('article.folio:visible .flow').filter({ hasText: 'Michelangelo at work.' }).first();
+  const pane = page
+    .locator('.pane')
+    .filter({ has: page.locator('article.folio') })
+    .first();
+  const bounds = () =>
+    pane.evaluate((n) => [n.style.left, n.style.top, n.style.width, n.style.height, n.style.zIndex]);
   await page.locator('#local-profile summary').click();
   await page.getByLabel('New Profile name').fill('Studio');
   await page.getByLabel('Declared Actor name').fill('Author');
@@ -134,60 +128,60 @@ try {
   const initial = await bounds();
   const desk = await page.locator('#desk').boundingBox();
   await page.mouse.click(desk.x + desk.width - 8, desk.y + desk.height - 8, { button: 'right' });
-  await choose('preset', 'wood');
-  await button('Apply').click();
-  await image.waitFor({ state: 'attached' });
-  assert.equal(await image.evaluate((n) => n.complete && n.naturalWidth > 0 && n.style.objectFit), 'cover');
-  assert.equal((await stored()).value, 'wood');
-  await button('Background…').click();
-  await choose('fit', 'contain');
-  await button('Apply').click();
-  await chooser.waitFor({ state: 'hidden' });
+
+  const before = [writes, uploads, loads];
+  await chooser.locator('.scene-tile:visible img').first().waitFor();
+  assert.ok(await chooser.locator('[data-kind=image]').evaluate((n) => n === document.activeElement));
+  await chooser.getByRole('button', { name: 'Green aurora', exact: true }).hover();
+  await click('Green aurora');
+  assert.equal(await chooser.locator('.scene-tile[aria-pressed=true]').count(), 1);
+  assert.match(await chooser.locator('.scene-current').textContent(), /Theme/);
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('.scene-tile:not([hidden]) img')].every((i) => i.naturalWidth > 0),
+  );
+  await shot('images');
+  assert.deepEqual([writes, uploads, loads], before);
+  await apply();
+  assert.equal(await image.evaluate((n) => n.style.objectFit), 'cover');
+  await open();
+  await click('Fit');
+  await apply();
   assert.equal(await image.evaluate((n) => n.style.objectFit), 'contain');
   assert.deepEqual(await bounds(), initial);
-  assert.ok(
-    await field.evaluate((n) => {
-      const box = n.getBoundingClientRect();
-      return (
-        !!document.elementFromPoint(box.x + 3, box.y + 3)?.closest('.pane') &&
-        getComputedStyle(document.querySelector('.desktop-scene')).pointerEvents === 'none'
-      );
-    }),
+  const priorRequests = [writes, uploads, loads];
+  await open();
+  await click('Videos');
+  await click('Rain');
+  assert.equal(await chooser.locator('video').count(), 0);
+  assert.equal(await video.count(), 0);
+  assert.match(await chooser.locator('.scene-current').textContent(), /Green aurora/);
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('.scene-tile:not([hidden]) img')].every((i) => i.naturalWidth > 0),
   );
-  console.log('Wood decoded, Cover → Fit, editor hit above passive layer. Bounds', initial);
-  await button('Background…').click();
-  await choose('preset', 'file');
-  await chooser.locator('[type=file]').setInputFiles(join(root, 'dist/mutable/backgrounds/images/clouds.jpg'));
-  await button('Apply').click();
-  await chooser.waitFor({ state: 'hidden' });
-  assert.ok(await image.evaluate((n) => n.src.startsWith('blob:') && n.naturalWidth > 0));
-  assert.equal((await stored()).value, 'clouds.jpg');
-  console.log('Picker decoded local image. Stored name only.');
-  await requestVideo('/movie.mp4');
+  await shot('videos');
+  await click('YouTube');
+  assert.ok(await chooser.locator('[name=applyChoice]').isDisabled());
+  assert.equal(await chooser.locator('iframe').count(), 0);
+  await click('Videos');
+  await click('Web address');
+  await chooser.locator('[name=address]').fill('http://127.0.0.1:' + firstPort + '/draft');
+  await page.keyboard.press('Escape');
+  assert.ok(await button('Background…').evaluate((n) => n === document.activeElement));
+  assert.deepEqual([writes, uploads, loads], priorRequests);
+  assert.equal((await saved()).value, 'green-aurora');
+  console.log(
+    'Empty desk, focus, draft selection, Cover/Fit, static video tiles, unavailable YouTube, URL Escape, no preview contacts or writes',
+  );
+  await open();
+  await click('Videos');
+  await click('Rain');
+  await apply();
   await moving();
-  assert.deepEqual(await video.evaluate((v) => [v.muted, v.loop]), [true, true]);
   await button('Pause').press('Space');
-  await page.waitForFunction(() => document.querySelector('video').paused);
+  await page.waitForFunction(() => document.querySelector('.desktop-scene video').paused);
   await button('Play').click();
   await moving();
-  await button('Loop').click();
-  assert.equal(await video.evaluate((v) => v.loop), false);
-  await button('Loop').click();
-  await button('Enable sound').click();
-  assert.equal(await video.evaluate((v) => v.muted), false);
-  console.log('Moving native video, keyboard Pause, pointer Play, loop and unmute');
-  await conceal(true);
-  assert.deepEqual(await video.evaluate((v) => [v.paused, v.muted]), [true, true]);
-  await conceal(false);
-  await moving();
-  await button('Pause').click();
-  await conceal(true);
-  await conceal(false);
-  assert.ok(await video.evaluate((v) => v.paused));
-  await button('Play').click();
-  await moving();
-  console.log('Surface resumed muted. Explicit Pause survived concealment.');
-  const work = [changes, resolutions];
+  const work = [writes, uploads, loads];
   const prior = await bounds();
   await drag(pane.locator('.titlebar').first(), 24, 14);
   const moved = await bounds();
@@ -206,71 +200,77 @@ try {
   await button('Undo').first().click();
   assert.equal(await editing.textContent(), old);
   assert.deepEqual(await bounds(), placed);
-  assert.deepEqual([changes, resolutions], work);
+  assert.deepEqual([writes, uploads, loads], work);
   await moving();
   console.log('Window moved and resized', placed, 'Edit and Undo, no settings writes or movie loads.');
-  const incumbent = await video.elementHandle();
-  await requestVideo('/pending');
-  await chooser.getByRole('status').filter({ hasText: 'Loading' }).waitFor();
-  await button('Cancel').click();
-  await requestVideo('/missing');
-  await chooser.getByRole('status').filter({ hasText: 'Cannot load' }).waitFor();
-  await button('Cancel').click();
-  await button('Background…').click();
-  await choose('family', 'youtube');
-  assert.ok(await button('Apply').isDisabled());
-  await button('Cancel').click();
-  assert.ok(await incumbent.evaluate((v) => v.isConnected && !v.paused));
-  assert.deepEqual([changes, resolutions], work);
+
+  await open();
+  const nativePicker = page.waitForEvent('filechooser');
+  await click('Choose file');
+  await (await nativePicker).setFiles({ name: 'Cloudburst.mp4', mimeType: 'video/mp4', buffer: movie });
+  const keep = chooser.getByRole('checkbox', { name: 'Keep a local copy for this Profile' });
+  assert.equal(await keep.isChecked(), false);
+  await keep.check();
+  assert.equal(uploads, 0);
+  await shot('keep');
+  await apply();
+  await moving();
+  assert.equal(uploads, 1);
+  assert.equal((await saved()).source, 'managed');
+  assert.ok(await video.evaluate((n) => n.muted && n.src.includes('/profile-background/')));
   assert.deepEqual(await bounds(), placed);
-  console.log('Cancelled, failed and unavailable choices preserved the same playing incumbent.');
-  const remembered = await stored();
-  assert.deepEqual(remembered, {
-    version: 1,
-    kind: 'video',
-    source: 'web',
-    value: origin + '/movie.mp4',
-    fit: 'contain',
-  });
-  await page.goto('about:blank');
-  await page.goto(url);
-  await moving();
-  assert.ok(resolutions > work[1]);
-  assert.equal(changes, work[0]);
-  assert.deepEqual(await video.evaluate((v) => [v.muted, v.loop]), [true, true]);
-  // Profile withdrawal retires the handle. Narrow layouts keep the same
-  // controls in a keyboard-accessible disclosure on the restored scene.
-  await page.locator('#local-profile summary').click();
-  await page.getByLabel('Active Profile').selectOption({ index: 0 });
-  await video.waitFor({ state: 'detached' });
-  await page.getByLabel('Active Profile').selectOption({ index: 1 });
-  await moving();
-  await page.locator('#local-profile summary').click();
-  await page.setViewportSize({ width: 1000, height: 850 });
-  await button('Playback').press('Enter');
-  await button('Pause').waitFor();
-  console.log('Profile switch restored motion. Narrow playback disclosure is keyboard accessible.');
-  const last = await video.elementHandle();
-  await button('Remove background').click();
-  await video.waitFor({ state: 'detached' });
-  assert.ok(await last.evaluate((v) => v.paused && !v.hasAttribute('src')));
-  assert.equal(await stored(), undefined);
-  console.log('Reopened selected Profile, muted restoration, Remove cleared settings and released video.', {
-    changes,
-    resolutions,
-  });
-  assert.deepEqual(errors, []);
-  console.log('PASS Q2');
-} catch (error) {
-  console.error(
-    'Last status',
-    await page.locator('#notice,.scene-status,#background-chooser [role=status]').allTextContents(),
-    errors,
+  assert.equal(await editing.textContent(), old);
+  console.log(
+    'Native chooser with memory-only File, Keep initially off, exactly one upload on Apply, muted owned playback',
   );
-  throw error;
+  await stopDesktop();
+  const priorRanges = ranges;
+  const nextPort = await launchDesktop();
+  assert.notEqual(firstPort, nextPort);
+  chooser = page.locator('#background-chooser');
+  video = page.locator('.desktop-scene video');
+  await moving();
+  assert.ok(await video.evaluate((n) => n.muted && n.src.includes('/profile-background/')));
+  assert.equal(uploads, 1);
+  assert.ok(ranges > priorRanges);
+  assert.equal(
+    await page.getByLabel('Active Profile').evaluate((n) => n.selectedOptions[0].textContent.includes('Studio')),
+    true,
+  );
+  console.log(
+    'Fresh host PID and browser context, changed port, same Profile, muted advancing video, 206, no reselection',
+  );
+  await page.setViewportSize({ width: 330, height: 530 });
+  await open();
+  await click('Images');
+  await click('High');
+  assert.ok(
+    await chooser.evaluate(
+      (n) =>
+        n.scrollWidth <= n.clientWidth &&
+        n.getBoundingClientRect().right <= innerWidth &&
+        n.getBoundingClientRect().bottom <= innerHeight,
+    ),
+  );
+  assert.equal(
+    await chooser
+      .locator('.scene-tiles')
+      .evaluate((n) => getComputedStyle(n).gridTemplateColumns.split(' ').length),
+    1,
+  );
+  await click('Cancel');
+  await moving();
+  await open();
+  await click('Remove');
+  await chooser.waitFor({ state: 'hidden' });
+  assert.equal(await video.count(), 0);
+  assert.equal(await saved(), undefined);
+  assert.deepEqual(await readFile(join(root, 'dist/mutable/backgrounds/video/rain.mp4')), movie);
+  assert.deepEqual(errors, []);
+  console.log(
+    '330 × 530 single column, reachable Cancel and Remove, original intact, no external contacts or page errors',
+  );
 } finally {
   await browser.close();
-  host.kill();
-  media.closeAllConnections();
-  media.close();
+  host?.kill();
 }

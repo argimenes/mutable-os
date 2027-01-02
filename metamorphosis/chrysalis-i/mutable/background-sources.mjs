@@ -13,6 +13,7 @@ export const presets = [
   kind,
   key,
   label,
+  thumbnail: '/background-thumbnails/' + kind + '-' + key + '.jpg',
   // Only catalogue constants enter a GET path, never input or a stored locator.
   path: kind === 'image' ? '/backgrounds/images/' + key + '.jpg' : '/backgrounds/video/' + key + '.mp4',
 }));
@@ -21,7 +22,23 @@ export function findPreset({ kind, value }) {
   return presets.find((item) => item.kind === kind && item.key === value);
 }
 
-/** Return exactly the five persisted fields or refuse the choice. A file value
+// Only passive browser destinations are admitted. The host verifies the
+// signature before recording this MIME in the managed descriptor.
+export const mediaTypes = [
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/avif',
+  'video/mp4',
+  'video/webm',
+  'video/quicktime',
+  'video/ogg',
+];
+export const mediaId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+/** Return five common fields and, only for managed bytes, their host identity,
+ * byte length and passive MIME. Admission still requires the owner's stage. A file value
  * is a label for reselection. Only a fresh File authorises local decoding. */
 export function checkedBackground(input) {
   const { version, kind, source, value, fit } = input ?? {};
@@ -31,9 +48,23 @@ export function checkedBackground(input) {
     !['cover', 'contain'].includes(fit) ||
     typeof value !== 'string' ||
     !value ||
-    Object.keys(input).length !== 5
+    Object.keys(input).length !== (source === 'managed' ? 8 : 5)
   )
     throw Error('Unsupported background setting');
+  if (source === 'managed') {
+    const { id, size, mime } = input;
+    if (
+      typeof id !== 'string' ||
+      !mediaId.test(id) ||
+      !Number.isSafeInteger(size) ||
+      size <= 0 ||
+      !mediaTypes.includes(mime) ||
+      !mime.startsWith(kind + '/') ||
+      /[/\\\p{Cc}]/u.test(value)
+    )
+      throw Error('Invalid kept background');
+    return { version, kind, source, value, fit, id, size, mime };
+  }
   if (source === 'preset') {
     if (!findPreset(input)) throw Error('Background preset unavailable');
   } else if (source === 'web') {

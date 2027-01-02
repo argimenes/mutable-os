@@ -38,6 +38,7 @@ export function createDesktopBackground({ prepare, render, hidden = false, reduc
   let current; // Committed descriptor that actually has a mounted handle.
   let handle; // Owns media listeners and any temporary object URL until release.
   let candidate; // At most one silent preparation, never a toolbar target.
+  let transfer; // Withdraw only this epoch's uncommitted raw File request.
   let epoch = 0; // Choice generation, invalidated before cancellation or owner loss.
   let committing = false; // Only the receipt interval prevents cancellation.
   let closed = false;
@@ -70,6 +71,7 @@ export function createDesktopBackground({ prepare, render, hidden = false, reduc
       current,
       remembered,
       temporary: !binding?.save,
+      canReadCopy: !!binding?.mediaRoute?.(),
       loading: !!candidate,
       committing,
       message,
@@ -140,6 +142,8 @@ export function createDesktopBackground({ prepare, render, hidden = false, reduc
   function discardPreparation() {
     ++epoch;
     restorePending = false;
+    transfer?.abort();
+    transfer = undefined;
     const old = candidate;
     candidate = undefined;
     old?.release();
@@ -173,7 +177,7 @@ export function createDesktopBackground({ prepare, render, hidden = false, reduc
   /** Stage one silent candidate, await its receipt and then hand off the
    * presentation. Null removes it. Automatic restoration never writes back.
    * Only an explicit File can satisfy a local hint, even for the same name. */
-  async function replace(choice, file, restoring = false) {
+  async function replace(choice, file, restoring = false, keep = false) {
     if (closed || committing) return false;
     discardPreparation();
     const request = epoch;
@@ -181,21 +185,34 @@ export function createDesktopBackground({ prepare, render, hidden = false, reduc
     const previousAttempt = attempt;
     message = '';
     try {
-      const descriptor = choice === null ? null : checkedBackground(choice);
+      let descriptor = choice === null ? null : checkedBackground(choice);
+      if (keep && (!binding?.stage || !file || descriptor?.source !== 'file'))
+        throw Error('Choose a file and select a Profile to keep a copy.');
       const reuse =
         descriptor &&
         current &&
         !file &&
+        current.id === descriptor.id &&
         current.kind === descriptor.kind &&
         current.source === descriptor.source &&
         current.value === descriptor.value;
       if (descriptor && !reuse) {
         if (descriptor.source === 'file' && !file)
           throw Error('Reselect ' + descriptor.value + ' to restore this background.');
-        const prepared = prepare(descriptor, file, (failed) => mediaChanged(prepared, failed));
+        const prepared = prepare(
+          descriptor,
+          file,
+          (failed) => mediaChanged(prepared, failed),
+          binding?.mediaRoute?.(),
+        );
         candidate = prepared;
         publishState();
         await prepared.ready;
+        if (request !== epoch) return false;
+      }
+      if (keep) {
+        transfer = new AbortController();
+        descriptor = checkedBackground(await binding.stage(file, descriptor, transfer.signal));
         if (request !== epoch) return false;
       }
       if (!restoring && binding?.save) {
@@ -203,9 +220,29 @@ export function createDesktopBackground({ prepare, render, hidden = false, reduc
         publishState();
         await binding.save(descriptor);
         if (request !== epoch) return false;
-        committing = false;
+        transfer = undefined;
       }
       remembered = descriptor;
+      if (keep) {
+        // Only after acknowledgement can the selected read be granted.
+        // Relinquish the picker even for this launch. A missing owned file
+        // now means recovery of the new remembered choice, never a path lookup.
+        candidate.release();
+        candidate = undefined;
+        releaseCurrent();
+        const owned = prepare(
+          descriptor,
+          undefined,
+          (failed) => mediaChanged(owned, failed),
+          binding.mediaRoute(),
+        );
+        candidate = owned;
+        committing = false;
+        publishState();
+        await owned.ready;
+        if (request !== epoch) return false;
+      }
+      committing = false;
       if (!reuse) {
         releaseCurrent();
         handle = candidate;
@@ -268,7 +305,7 @@ export function createDesktopBackground({ prepare, render, hidden = false, reduc
       message = '';
       return restore();
     },
-    apply: (choice, file) => replace(choice, file),
+    apply: (choice, file, keep) => replace(choice, file, false, keep),
     remove: () => replace(null),
     retry: restore,
     play,

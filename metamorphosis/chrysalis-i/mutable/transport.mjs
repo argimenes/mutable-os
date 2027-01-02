@@ -117,6 +117,23 @@ export async function connectDesktop() {
   addEventListener('pagehide', () => stream.cancel(), { once: true });
   return {
     call, storage, observeKnowledge, signal: connection.signal,
+    /** Stream only an explicitly retained File. The caller can withdraw the
+     * exact pending stage even if its response never reaches this session. */
+    async stageBackground(interval, file, choice, signal) {
+      const requestId = crypto.randomUUID();
+      const discard = () => { void call('identity-discard-background',{requestId}).catch(() => {}); };
+      signal.addEventListener('abort',discard,{once:true});
+      const response = await fetch('/profile-background',{
+        method:'POST', body:file, signal, headers:{
+          'x-launch':launch,'x-session':session,'x-request':requestId,
+          'x-profile':interval.profileId,'x-participation':interval.expectedParticipation,
+          'x-kind':choice.kind,'x-fit':choice.fit,'x-name':encodeURIComponent(file.name),
+        },
+      });
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error || 'Copy unavailable.');
+      return result;
+    },
     supportsCheckedDocumentSources: /** @type {const} */ (true),
   };
 }

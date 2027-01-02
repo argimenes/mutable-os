@@ -13,12 +13,13 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { localFolder } from '../host/folder.mjs';
 import { presets } from './background-sources.mjs';
+import { createProfileMedia } from '../host/profile-media.mjs';
 import { createLocalIdentity } from '../host/local-identity.mjs';
 import { createDesktopFileService } from './cabinet-service.mjs';
 if (process.env.CHRYSALIS_EMERGENCE_IB_ENABLED === '0')
   throw Error('Mutable II disabled. Use npm run start:i2 for the previous Desktop.');
 // Only these six exact URLs join the static GET table. No caller-provided path is resolved.
-const backgroundFiles = new Map(presets.map(({path}) => [path, path.slice(1)]));
+const backgroundFiles = new Map(presets.flatMap(({path,thumbnail}) => [[path,path.slice(1)],[thumbnail,thumbnail.slice(1)]]));
 const dir = fileURLToPath(new URL('../dist/mutable/', import.meta.url)),
   launch = randomUUID();
 const choices = [];
@@ -64,6 +65,10 @@ const server = http.createServer(async (req, res) => {
       'Content-Security-Policy',
       "default-src 'self'; img-src 'self' http: https: blob:; media-src 'self' http: https: blob:; frame-src https:; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
     );
+    if (req.method === 'GET' && req.url.startsWith('/profile-background/')) {
+      if (await identity?.deliverBackground(req,res)) return;
+      return json(404,'Background unavailable');
+    }
     const asset = backgroundFiles.get(req.url) ?? {
       '/': 'index.html',
       '/app.js': 'app.js',
@@ -107,7 +112,7 @@ const server = http.createServer(async (req, res) => {
         }
       });
       try {
-        const opening = await createLocalIdentity(await localFolder(settingsDirectory));
+        const opening = await createLocalIdentity(await localFolder(settingsDirectory), createProfileMedia(settingsDirectory));
         if (session !== id) { opening.close(); return; }
         identity = opening;
       } catch (error) {
@@ -119,6 +124,23 @@ const server = http.createServer(async (req, res) => {
       sessionStream = res;
       res.write(id + '\n');
       return;
+    }
+    // Raw File bodies stay outside the JSON request buffer. The current
+    // session and Profile interval must both admit the request.
+    if (req.url === '/profile-background' && session && identity && req.headers['x-session'] === session) {
+      operations++;
+      try {
+        const h = req.headers;
+        const choice = await identity.stageBackground({
+          profileId:h['x-profile'], expectedParticipation:h['x-participation'],
+          requestId:h['x-request'], size:Number(h['content-length']),
+          value:decodeURIComponent(h['x-name']), kind:h['x-kind'], fit:h['x-fit'],
+        }, req);
+        return json(200,choice);
+      } finally {
+        operations--;
+        retireSessionGrants();
+      }
     }
     if (req.url !== '/file' || !session || req.headers['x-session'] !== session)
       return json(403, 'Expired session');

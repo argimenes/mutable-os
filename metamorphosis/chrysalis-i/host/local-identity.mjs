@@ -66,7 +66,9 @@ function readSettingsImage(bytes) {
 /** Read one settings image and issue the first interval for this host connection.
  * The returned object admits local preference operations and supplies attribution
  * context. It cannot issue operational grants. */
-export async function createLocalIdentity(storage) {
+export async function createLocalIdentity(storage, media) {
+  const durableProfiles = async () => readSettingsImage((await storage.read(settingsKey))?.bytes).profiles;
+  await media?.reconcile(durableProfiles);
   const initial = await storage.read(settingsKey);
   let image = readSettingsImage(initial?.bytes);
   // Conditional replacement token of the last acknowledged settings file.
@@ -74,6 +76,7 @@ export async function createLocalIdentity(storage) {
   // Opaque ephemeral ID. Profile changes rotate it even when their Actor matches.
   let participation = randomUUID();
   let live = true;
+  await media?.select(selectedBackground(image));
   // All updates from this host connection enter the same acknowledgement order.
   let queue = Promise.resolve();
 
@@ -86,6 +89,7 @@ export async function createLocalIdentity(storage) {
     return structuredClone({
       profileId: image.selected,
       background: selectedBackground(image),
+      ...(media?.route() ? {mediaRoute:media.route()} : {}),
       participation,
       profiles: image.profiles.map(profile => ({
         id: profile.id, name: profile.name, preferences: profile.preferences,
@@ -101,18 +105,36 @@ export async function createLocalIdentity(storage) {
     const bytes = JSON.stringify(next) + '\n';
     let receipt;
     try {
-      receipt = await storage.replace(settingsKey, token, bytes);
+      receipt = await storage.replace(settingsKey, token, bytes, requireLive);
     } catch (error) {
       if (error.code !== 'uncertain') throw error;
       const installed = await storage.read(settingsKey);
       if (installed?.bytes !== bytes) throw error;
       // Repeat the identical image under its observed token to obtain durable acknowledgement.
-      receipt = await storage.replace(settingsKey, installed.token, bytes);
+      receipt = await storage.replace(settingsKey, installed.token, bytes, requireLive);
     }
     requireLive();
     token = receipt.token;
     if (image.selected !== next.selected) participation = randomUUID();
     image = next;
+  }
+
+  /** Capture a single interval before accepting raw bytes. Queue ownership
+   * prevents selection changing between the first and last chunk. A closed
+   * session fails the check even while this operation awaits filesystem I/O. */
+  function stageBackground(input, stream) {
+    const check = () => {
+      requireLive();
+      if (!media || !image.selected || input.profileId !== image.selected ||
+          input.expectedParticipation !== participation)
+        throw Error('Select a Profile before keeping a copy.');
+    };
+    const work = queue.then(() => {
+      check();
+      return media.stage(input,stream,check);
+    });
+    queue = work.catch(() => {});
+    return work;
   }
 
   /** Serialize the modest settings catalogue. Only the guarded Background
@@ -123,6 +145,13 @@ export async function createLocalIdentity(storage) {
     if (op === 'identity-read') return queue.then(read);
     const update = queue.then(async () => {
       requireLive();
+      if (op === 'identity-discard-background') {
+        if (typeof input.requestId === 'string') await media?.finish(input.requestId);
+        return null;
+      }
+      const previous = selectedBackground(image);
+      const switching = op === 'identity-select';
+      const patch = Object.hasOwn(input,'background');
       const next = structuredClone(image);
       const profile = next.profiles.find(row => row.id === profileId);
       if (Object.hasOwn(input, 'background')) {
@@ -134,6 +163,11 @@ export async function createLocalIdentity(storage) {
           throw Error('Select the current Profile before changing its background');
         const choice = input.background === null ? null : checkedBackground(input.background);
         if (JSON.stringify(selectedBackground(image)) === JSON.stringify(choice)) return read();
+        // The client can resize its own incumbent or claim its exact stage.
+        // No other settings operation can introduce or resurrect an id.
+        if (choice?.source === 'managed' &&
+            JSON.stringify({...previous,fit:choice.fit}) !== JSON.stringify(choice) &&
+            !media?.claim(choice)) throw Error('Choose this file again.');
         if (choice) profile.background = choice;
         else delete profile.background;
       } else if (op === 'identity-create') {
@@ -154,7 +188,24 @@ export async function createLocalIdentity(storage) {
         if (name !== undefined) profile.name = label(name);
         if (preferences !== undefined) profile.preferences = preferenceImage(preferences);
       } else throw Error('Unsupported identity operation');
-      await commitProfileSettings(next);
+      const choice = selectedBackground(next);
+      const installing = patch && choice?.source === 'managed' && choice.id !== previous?.id;
+      try {
+        await commitProfileSettings(next);
+      } finally {
+        // Even an error may follow installation. Drop the reservation first,
+        // then consult actual durable settings before reclaiming a failed copy.
+        if (installing) {
+          await media.finish(undefined,true);
+          if (image !== next) await media.reconcile(durableProfiles,choice.id);
+        }
+      }
+      if (switching || patch) {
+        if (!installing) await media?.finish();
+        await media?.select(choice);
+        if (patch && previous?.id && previous.id !== choice?.id)
+          await media?.reconcile(durableProfiles, previous.id);
+      }
       return read();
     });
     queue = update.catch(() => {});
@@ -187,5 +238,13 @@ export async function createLocalIdentity(storage) {
     };
   }
 
-  return { read, request, captureWrite, close() { live = false; } };
+  return {
+    read, request, captureWrite, stageBackground,
+    deliverBackground: (req,res) => media?.deliver(req,res),
+    close() {
+      live = false;
+      media?.close();
+      return queue.then(() => media?.finish());
+    },
+  };
 }
