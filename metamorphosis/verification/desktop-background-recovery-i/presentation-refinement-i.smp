@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="Desktop-Background-Recovery-I-Presentation-Refinement-I"
+  inResponseTo="Desktop-Background-Recovery-I-Construction-I-Return"
+  protocol="Semanticate-IV-draft" from="ArchitecturalAssistant" to="CodexAstra"
+  date="2027-01-02" phase="Presentation-Refinement-I">
+
+  <semanticate:authority><![CDATA[
+The Human Architect exercised the Construction I specimen and returned screenshots of the existing Background chooser, finding it functional but visually unsatisfactory. Following review of the gallery concept and the recommendation to include R3a, the Human Architect commissioned:
+
+"Agreed! I love the gallery concept. Let's capture these refinements in Algorithmica and Semantex and prepare the Desktop Background Recovery I — Presentation Refinement I Semantication for Astra, including R3a. LFG!"
+
+Approve the compact visual gallery direction and the proposed R3a managed Profile copy boundary in open-boundaries.md, subject to the explicit authorial choice, ownership and lifecycle described below. This is a bounded presentation refinement and completion of durable local background access, not a general media-management feature or a redesign of the already-qualified presentation owner.
+
+Human Approval III has not yet been granted. Retain and preserve Construction I evidence. Implement the approved refinement on its isolated review lineage and publish the refined specimen for Human Approval III. The existing focused qualification authority is confined to the changed-scope witnesses and standard construction checks; do not repeat a broad campaign or extend product scope. Surface any material new design choices, architectural boundaries or further qualification authorities required by the governing method.
+
+Integration and main remain unchanged. DW-082 ambient YouTube is still required and unresolved; no new player placement, controller, external service contact or substitute is authorised by this commission. Context Menu Refinement II remains next, not commissioned here.
+  ]]></semanticate:authority>
+
+  <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="29005f5f725b9739d296420da0553e84db36c738"/>
+  <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="accepted-concertina-executable" revision="f6b590a4423c9463ccf118f233a0d571d09e038b"/>
+  <semanticate:baseline role="tested-background-construction-i" revision="a1b38b7f52f39723553eaa7c4eb556f3c028756a"/>
+  <semanticate:baseline role="construction-i-evidence" branch="review/desktop-background-recovery-i" revision="06e019c20893bbc0dbb9aa76eb5022f951a8a7b9"/>
+  <semanticate:baseline role="construction-i-handback" revision="5fb7bd7ebf2af31329296a681eb0ba7f05c3e131"/>
+
+  <semanticate:reference role="construction-review" href="https://github.com/argimenes/mutable-os/blob/06e019c20893bbc0dbb9aa76eb5022f951a8a7b9/metamorphosis/verification/desktop-background-recovery-i/construction-review.md"/>
+  <semanticate:reference role="open-boundaries-r3a" href="https://github.com/argimenes/mutable-os/blob/06e019c20893bbc0dbb9aa76eb5022f951a8a7b9/metamorphosis/verification/desktop-background-recovery-i/open-boundaries.md#durable"/>
+  <semanticate:reference role="open-boundary-youtube" href="https://github.com/argimenes/mutable-os/blob/06e019c20893bbc0dbb9aa76eb5022f951a8a7b9/metamorphosis/verification/desktop-background-recovery-i/open-boundaries.md#player"/>
+  <semanticate:reference role="construction-algorithmica" href="https://github.com/argimenes/mutable-os/blob/06e019c20893bbc0dbb9aa76eb5022f951a8a7b9/metamorphosis/verification/desktop-background-recovery-i/recovery.alg.md"/>
+  <semanticate:reference role="construction-semantex" href="https://github.com/argimenes/mutable-os/blob/06e019c20893bbc0dbb9aa76eb5022f951a8a7b9/metamorphosis/verification/desktop-background-recovery-i/presentation.stx"/>
+  <semanticate:reference role="construction-qualification" href="https://github.com/argimenes/mutable-os/blob/06e019c20893bbc0dbb9aa76eb5022f951a8a7b9/metamorphosis/verification/desktop-background-recovery-i/qualification.md"/>
+  <semanticate:reference role="construction-handback" href="https://github.com/argimenes/mutable-os/blob/5fb7bd7ebf2af31329296a681eb0ba7f05c3e131/metamorphosis/verification/desktop-background-recovery-i/construction-return.smp"/>
+
+  <semanticate:mandate id="M1" title="The authorial objective and preservation boundary"><![CDATA[
+Verify the actual review, integration and main heads, governing repository instructions and safe worktree state. Continue the existing review lineage; do not overwrite intervening work. Record this commission and distinguish the approved D1–D7 and R1–R7 obligations from the new approved presentation refinement and R3a extension.
+
+The screenshots demonstrate the issue: the implemented chooser arranges Source, Preset and Sizing as successive native dropdowns, with Local file and Web address appearing as if they were presets. It works, but makes visual personalisation feel like filling out a settings form. A Desktop background chooser ought to be an enjoyable visual activity: recognise a scene, choose it deliberately, and return to work. Preserve the existing underlying playback, replacement, Profile ownership, Window independence, host policy and input protection.
+
+Construction I qualified six historical presets, real direct video playback, motion/toolbar operations, native editing and Undo, independent Window movement, Profile persistence and removal. The browser exercised properties of sound/loop, not physical sound or a complete repeat; browser reopen was on the same running host, and broad platform behaviour remains unqualified. Preserve these evidence limitations. Do not claim that the refined specimen is already accepted.
+
+The Human previously clarified that the existing historical assets were obtained as free downloads from legitimate sites. Reuse them in local authorial play without audits, asset substitutions, licensing prompts or new distribution workflows. The visual concept used illustrative nature images only to communicate the chooser layout. Do not fetch those illustrations or substitute them for the actual existing media.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M2" title="Semantex — visual Background Gallery"><![CDATA[
+Replace the chooser presentation, not the Desktop presentation owner. Both the existing Background entry beside Appearance and empty-Desktop context action should invoke the same compact, theme-aware non-modal popover/panel. Anchor sensibly to the invoker, fit narrow viewports, retain reachable actions, preserve editor state and keyboard access. Avoid generic enterprise settings-form styling and unnecessary explanatory copy.
+
+The approved gallery concept has these elements, in approximate visual order:
+
+Background                                      [active Profile, if useful]
+                    Images | Videos | YouTube
+  [actual Green aurora thumbnail]     [actual Desktop (wood) thumbnail]
+  Green aurora                         Desktop
+  [actual High thumbnail]             [actual Aurora over snow thumbnail]
+  High                                Aurora over snow
+                  Choose file         Web address
+  Sizing                                 Cover | Fit
+  Remove                              Cancel | Apply
+  Current: [incumbent background, only where useful to clarify draft]
+
+Use a compact two-column gallery for the existing images where width permits; use a corresponding video gallery for Rain and Green aurora, with still frames and a restrained video/play indicator. Adapt the column count at narrow widths without truncating essential labels or actions. Exact pixel dimensions, colour values and ordinary responsive details shown in the concept are illustrative; use existing Mutable theme and control conventions. The selected tile must have an unambiguous visible outline and/or selection indicator and accessible selected state. Make selection distinct from active/committed source if the author is editing a new draft. Do not confuse a video thumbnail with an independent live player.
+
+Images, Videos and YouTube are family tabs or equivalent visually distinct segmented controls, not cascading dropdowns. YouTube retains a clearly honest unavailable/recovery-pending state and its ID/link intent; no iframe, requests, playback or false success. Show a succinct reason if needed; do not present a substitute mode.
+
+Local file and Web address are dedicated actions, not entries in the preset gallery. Their activation reveals only the relevant native picker or URL input; choose a natural compact interaction for returning to the gallery. In file mode offer an explicit Keep a local copy for this Profile option under M4. Surface the selected file name rather than a device path. For ordinary remote sources maintain the already approved automatic restore semantics. Show contextual status or consequences only when useful to action; don't create new prompts or require modal agreement.
+
+Make Cover and Fit a compact segmented choice for ordinary images/videos. Keep Apply, Cancel and Remove clearly distinguishable, including pending/acknowledged/failed state. Apply is the deliberate commit; selecting a tile, moving focus, changing a draft, opening a picker, typing a URL or switching a family must not apply a background automatically. Remove affects the current selection, not the candidate or an original local file. Preserve currently qualified toolbar playback and native controls; this commission does not redesign the rest of the menubar.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M3" title="Algorithmica — draft identity and economical gallery resources"><![CDATA[
+Capture the revised chooser operations in the existing owning Algorithmica and Semantex rather than hiding them solely in DOM implementation. Preserve A–F, the guarded Profile acknowledgement, incumbent/candidate separation and existing media lifetime. Factor gallery presentation from committed media selection.
+
+Suggested semantic sequence:
+  open(invoker, owner) → copy current descriptor into editable draft; resolve local gallery tile descriptors
+  switchFamily(family) → choose visible gallery/draft family; no fetch of candidate media or committed state change
+  selectTile(presetKey) → update draft identity and visible selection only
+  chooseFile(explicit gesture) → obtain selected File; update draft and relevant Keep option; cancellation retains previous draft
+  webAddress(text) → validate draft locally and show only needed status; no network request on edit
+  chooseSizing(value) → update draft; existing committed fit changes only on deliberate Apply
+  Apply → reuse existing validate/prepare/acknowledge/commit guards, extended only where R3a requires
+  Cancel or safe dismissal before dispatch → discard draft and any uncommitted work; preserve incumbent and latest playback intention
+  Remove → invoke existing acknowledged removal and M4-owned-copy retirement if applicable
+
+Use actual existing image backgrounds and actual stills derived from the two existing local video assets. Prefer small bounded static thumbnails appropriate to the gallery. They may be prepared locally at build time or by an equally bounded established local mechanism; do not repeatedly decode whole clips, fetch external thumbnail imagery, start video previews, instantiate several playing decoders, or perform network calls merely for hover/focus. No audio preview and no new media acquisition. Reuse the six known local assets; if a new named thumbnail serving mapping is needed, treat it as part of the same finite preset presentation and document the exact mapping rather than widening host routes. A materially different shared mechanism requires separate review.
+
+Gallery work follows the finite offered presets and explicit draft actions, not the number of open Windows, Documents or annotations. Keyboard traversal, focus restoration, native editing/IME protections, narrow-width scrolling and loading/error feedback are first-class Semantex behaviours. Avoid a separate state machine when the existing draft/controller state suffices. Do not replace or reset the current scene until the existing commitment conditions are met. Preserve the existing current-source toolbar while the gallery is open.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M4" title="R3a — explicit managed local Profile copy for DW-081"><![CDATA[
+Approve the specific R3a proposal at open-boundaries.md#durable: a managed local copy outside Cabinets for the active Profile, created only on an explicit authorial choice. This is the bounded new storage and delivery authority; do not substitute a broad filesystem route, generic media library, IndexedDB/browser-origin handle store, or unreviewed R3b reference implementation. Ordinary temporary picked-file playback remains available. No copying on mere selection, draft edit, hover, dismissal or unrelated restart.
+
+In Semantex, place the copy option alongside local file selection, with a concise explanation: this copy is retained for the Profile across launches; it is independent of the original file. Removal of the background can reclaim the owned copy but never deletes the original. The author can use the file temporarily without keeping a copy. Do not assume silent copy or implicit default consent. When no Profile is active, retain temporary behaviour and explain the reason for any unavailable keep option.
+
+In Algorithmica, specify the exact bounded owner, descriptor, bytes and receipt lifecycle against the existing local Profile settings mechanism:
+  selected user File + explicit Keep + Apply → capture exact File, owner, selected Profile and participation interval, candidate generation and request identity
+  prepare → stage only selected bytes under an opaque owned identity outside Cabinets; bounded transfer, completion and space/media checks; do not execute content
+  commit → conditional acknowledged Profile descriptor references the completed copy; maintain existing incumbent/candidate handoff
+  failed/cancelled preparation, owner loss or definite refusal → retire only its own uncommitted staging; retain existing live/durable choice
+  lost/uncertain acknowledgement → reconcile against actual durable Profile state before claiming success, reclaiming or retrying; do not delete a possibly referenced copy
+  restore → resolve only the acknowledged Profile's selected media ID through a scoped media read; support range delivery for local video; muted startup and regular approved restore behaviour
+  missing, damaged, inaccessible or revoked source → preserve meaningful remembered state, show theme and clear recovery actions; no unrelated file lookup
+  replace or Remove → acknowledge field change before retiring old reference; allow safe outstanding reader release, revoke media access, reclaim only owned unreferenced copies
+  interruption/restart → reconcile only the private staged/committed owned objects before any reclamation, bounded to actual owned entries; preserve references from other live owners and acknowledged settings
+  original local source → never modify/delete, never equate filename with identity; no automatic reflection of edits/revocation to original in managed copy; no cross-device sync or Cabinet dependency
+
+Use the existing Profile settings owner and guarded update/receipt policy. The shared local delivery path must be restricted to authorised reads of the selected opaque owned media identity, no arbitrary path argument, directory traversal, general-purpose file service, privileged remote scripts or leaked launch/session/grant tokens in UI notices or logs. Keep scoped delivery suitable across ordinary local restarts/port changes using admitted identity. Document the exact storage root/ownership, bounded transfer and range-read contract, reclamation ordering and failure recovery. No generic upload service, permanence/audit history, deduplication subsystem, Cabinet import or settings-wide redesign. Do not impose arbitrary user-facing file-size restrictions by convenience; report genuine storage/platform limits and preserve incumbents on refusal.
+
+This is an approval of the specified R3a architecture, not permission to resolve materially new cross-owner/host boundaries silently. If the actual implementation requires such a departure, publish the exact delta for decision while continuing the independent gallery work. Keep DW-081 open until actual durable reopening is qualified and the Human accepts the result; do not label a reselection hint alone as its fulfilment.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M5" title="Focused changed-scope qualification and independent review"><![CDATA[
+Retain Construction I evidence; the qualification budget remains one amended native lifecycle sequence, one integrated browser authorial journey and standard scoped checks. Do not repeat every historical background, provider, platform or editor regression. Amend the existing focused qualification proposal to make the new discriminators visible rather than inventing a separate campaign.
+
+One native sequence: use the real Profile owner with controlled receipts and owned-copy storage/reader operations. Discriminate explicit Keep from temporary selection, stage and acknowledge a copy, restore from its durable descriptor with no original-file dependence, cancel/fail a replacement and retain incumbent, reject stale owner/interval, reconcile uncertain receipt without premature deletion, replace/remove and release/reclaim only unreferenced owned bytes. Confirm original untouched and no extra background work from unrelated Window/editing changes. Reuse relevant existing controller guards rather than retesting all previously qualified states.
+
+One integrated browser authorial journey: invoke gallery from Background and/or empty-desk context, navigate families/tiles and observe selected/draft/current distinction with no playback/network effect from hover or selection; apply a still image with Cover/Fit, select a video with static thumbnail and verify actual native playback and retained independent Window authoring/toolbar. Use dedicated Web address and native file selection controls in the same journey where relevant. Choose a local fixture and explicitly Keep, then actually reopen the same Profile from its persisted settings/owned bytes across a fresh host/session (and changed port where practicable), without reselection or access to the original. Confirm muted restoration, replacement/remove, cancellation, focus and narrow-width layout, and no Document or Window mutation. Distinguish what browser and native evidence demonstrate; if genuine fresh host or port reopen cannot be demonstrated, state the limitation rather than claiming it. Keep the original fixture unchanged; no user file manipulation. Capture concise redacted traces and a few representative gallery screenshots.
+
+Run standard changed type/build, structural/semantic/source-locator and scoped accessibility/legibility checks. Verify exact newly tested source and evidence revisions and preserve earlier evidence of direct-video, editing and Profile restoration. No live YouTube qualification or external media retrieval; DW-082 remains separate. No general performance sweep or repeated integrated run merely to produce additional screenshots.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M6" title="Publication and stopping point"><![CDATA[
+Publish the revised Algorithmica, Semantex, qualification amendment, implementation review and Semanticate handback on the review lineage. Explain the changes from Construction I and how the gallery is an extension of the existing chooser rather than a duplicated presentation owner. Provide a usable isolated Flint authorial-play specimen, with an appealing actual visual gallery and explicit managed-copy choice, and concise instructions to test real durable reopening. Report exact tested executable and evidence revisions, new shared-boundary implementation and qualification limitations. Identify any consequential remaining design decisions, including whether any aspect of R3a required fresh authority.
+
+Preserve the previously accepted Concertina specimen and the Construction I specimen until independent review and separately authorised retirement. Keep integration and main unchanged. Do not allocate an accepted implementation identifier, tag an accepted milestone or consolidate. If R3a is fully realised, request Human Approval III of that capability alongside the gallery and direct media; if not, state precisely what remains of DW-081. Preserve DW-082 without claiming ambient YouTube delivered or imposing an unapproved viewing mode. Context Menu Refinement II remains prospective.
+
+Stop at independent review and Human Approval III of the actual refined delivered scope.
+  ]]></semanticate:mandate>
+</semanticate:commission>

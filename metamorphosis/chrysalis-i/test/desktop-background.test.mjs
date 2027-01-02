@@ -18,6 +18,7 @@ test('Q1 · the Profile remembers scenery while the Desktop owns motion', async 
     },
   };
   const host = await createLocalIdentity(storage);
+  assert.equal(typeof host.stageBackground, 'function', 'R3a requires an interval-bound staging operation');
   for (const name of ['A', 'B']) await host.request({ op: 'identity-create', name, actorName: name });
   const [a, b] = host.read().profiles;
   const select = (profile) => host.request({ op: 'identity-select', profileId: profile.id });

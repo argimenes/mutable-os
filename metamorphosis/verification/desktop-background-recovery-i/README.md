@@ -1,5 +1,7 @@
 # Desktop Background Recovery I · Design Revision I
 
+**Current review** · [Presentation Refinement I](presentation-refinement-i.smp#M1) preserves D1–D7 and R1–R7 except for the revised gallery and explicit R3a authority. The [Construction I record](construction-review.md) describes its original executable. DW-081 awaits human acceptance. DW-082 remains open.
+
 **Human Approval I recorded. [Human Approval II and C1](construction.smp#M1) authorise image and direct-video construction and Q1–Q3. [Construction review](construction-review.md) · [Separate decisions](open-boundaries.md). Human Approval III pending.** [Commission and exact comments](design-revision-i.smp#M1) · [Algorithmica](recovery.alg.md) · [Semantex](presentation.stx#DesktopBackgroundI) · [Owner and provider investigation](boundaries.md) · [Qualification proposal](qualification.md)
 
 The author wants nature videos on the Desktop while continuing to write in ordinary Windows. The toolbar controls the current Desktop source, regardless of which Document has focus. YouTube remains a required source. The permitted geometry and isolation of its player are unresolved.

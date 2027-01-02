@@ -189,6 +189,50 @@ The affected unit is one selected source on one Desktop. A transition holds at m
 
 A–F specify state transitions, order, owner, units, refusal and recovery. [Semantex](presentation.stx#DesktopBackgroundI) locates the controls and independent surfaces. Prose records evidence, trade-offs and the unsettled provider interpretation. D7's “where safe” becomes C and D's distinction between uninterrupted motion, explicit Pause and muted recovery. Replacing overlapping scenery with a side region would change meaning. Separate durable access and provider guarantees remain open. Request independent review of these boundaries and the balance of Algorithmica and prose.
 
+## Presentation Refinement I · amendment to A, B, C and F
+
+[Authority](presentation-refinement-i.smp#M3) supersedes the dropdown and temporary-only limits above.
+D and E, the toolbar, motion, automatic remote restore and provider boundary stand.
+
+```text
+A.open(point | button) → snapshot incumbent or remembered choice, family, sizing
+  gallery(kind) → fixed /background-thumbnails/{kind}-{key}.jpg per catalogue pair
+  tile → draft preset key             web(text) → validate locally
+  picker(cancel) → retain draft       picker(File) → draft File, Keep off
+  size → draft fit                    YouTube → unavailable, no contact
+C.Apply(temporary | preset | web) → original C, filename is only a reselection hint
+C.Apply(File, Keep) → require selected interval, capture File + epoch + request UUID
+  native load silent → stream exact File to session → validate size and passive type
+  host allocates UUID, exclusive create, flush bytes and directory before receipt
+  if stale or cancelled → discard this request only
+  B.patch(profile, participation, descriptor) → conditional settings replacement
+    uncertain → read actual image, re-ack identical bytes under observed token
+    inconclusive → retain possible references, report unconfirmed, reopen to reconcile
+  acknowledged → issue selected read, install owned source muted, release predecessor
+B.restore → exact selected id, scoped read, ordinary C without settings write
+  missing or damaged → theme, retain label, Retry / Choose file / Remove
+F.replace or Remove → acknowledge before revoking prior grant and retiring unused bytes
+```
+
+**Residency and interruption.** The local settings owner alone admits `source=managed` with
+version, kind, fit, display value, opaque id, byte size and passive MIME. The id must
+match this interval's completed stage or unchanged current payload. No path is accepted.
+One exclusive `profile-backgrounds-v1/<uuid>.media` under MUTABLE_SETTINGS_DIR
+(default ~/.config/mutable), outside Cabinets, serves first as staging and then in place.
+Reserve that directory through the transition using the existing process reservation.
+An interrupted stage leaves an unreferenced object. At opening, under that reservation,
+read profiles.json afresh and spare every referenced id. Skip uncertain cleanup. Ordinary
+replacement examines only the predecessor. Open readers pin the inode until released.
+Revoke admission on selection change or close. Only same-origin image/video GET at the
+current random session route can read full bytes or one inclusive byte range from zero.
+Neither that route nor the request id is durable. No original path, sync or linkage.
+
+**Work.** Six static JPEGs prepared once locally. Draft events touch at most six
+tiles. One Keep streams O(selected bytes) in bounded chunks with space checks and
+one settings patch. Temporary overlap is incumbent plus candidate. Restart checks
+only private entries and the existing bounded Profile catalogue. No Window or editor
+subscriptions, frame sampling, Cabinet scan or remote preview.
+
 ## Glossary
 
 - [Profile](../../ontology/glossary.md#concept-user-profile) is the enduring settings owner. [Desktop](../../ontology/glossary.md#term-desktop) owns a mounted presentation.

@@ -6,7 +6,7 @@
      d: declarations describe the TO-BE review candidate, without compiler claims. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1"
  xmlns:d="urn:mutable:semantex:design-candidate:desktop-background"
- id="DesktopBackgroundI" status="Human Approval II · direct media construction, durable file access and YouTube unresolved"
+ id="DesktopBackgroundI" status="Human Approval II · gallery and explicit R3a under review, YouTube unresolved"
  lifetime="one Desktop, choice restored from current acknowledged Profile">
  <stx:declarations>
   <d:source role="Actual scope and remaining limits" href="construction-review.md"/>
@@ -62,20 +62,18 @@
      preference="remembered choice separately identified when unavailable or different"/>
    <d:Status visible="no Profile" text="This Desktop only. Select a Profile to remember a background."/>
    <d:Group label="Proposed background" operation="C.prepare">
-    <d:Select label="Source" options="Image | Video | YouTube" keyboard="initial focus current family, arrows edit draft only"/>
-    <d:Select label="Preset" options="existing local historical choices for family and Custom"
-      fetchOnHighlight="false" unavailable="missing preset explained"/>
-    <stx:when test="draft.custom">
-     <d:Input label="Web address" bind="draft.text"
-       keyboard="ordinary typing and IME local, Enter submits only after composition"/>
-     <d:Input label="Choose file…" visible="Image or Video" operation="C.pick"
-       detail="Temporary access. Reselect after reopening until durable access is available."
-       cancelled="preserve prior draft"/>
-    </stx:when>
-    <d:Select label="Sizing" visible="Image or direct video" options="Cover | Fit" initial="Cover"/>
-    <d:Detail visible="remote with Profile" text="This address or video ID is stored locally. Restoring it contacts the provider."/>
-    <d:Detail visible="YouTube" text="YouTube backgrounds unavailable pending player and placement review."
-      effect="Apply disabled, no player, ID entry or request, keep incumbent"/>
+    <d:Group label="Family" options="Images | Videos | YouTube" focus="current pressed button, native Tab, Enter and Space"/>
+    <d:Gallery columns="two down to one" selection="outline, check and aria-pressed on draft only"
+      images="Green aurora | Desktop | High | Aurora over snow" videos="Rain | Green aurora"
+      resource="local JPEGs, play mark on video stills, no live preview" active="separate Current label"/>
+    <d:Input label="Choose file" cancelled="retain draft" detail="display filename only"/>
+    <d:Input label="Keep a local copy for this Profile" initial="off per selection"
+      detail="independent across launches, Remove spares original" guest="disabled with reason"/>
+    <d:Input label="Web address" keyboard="local validation and IME, no contact until Apply"
+      detail="explain automatic restore for selected Profile"/>
+    <d:Detail visible="YouTube" text="YouTube ID or link unavailable pending player review."
+      effect="no Apply, substitute, player or request"/>
+    <d:Group label="Sizing" options="Cover | Fit" effect="draft until Apply"/>
    </d:Group>
    <d:Status role="status" output="loading candidate, applying, removing, refused, unavailable or acknowledgement unconfirmed"
      error="identify affected choice and next action, distinguish from incumbent playback"/>

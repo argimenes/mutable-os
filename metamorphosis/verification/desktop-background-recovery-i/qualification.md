@@ -42,3 +42,18 @@ Normal construction checks cover changed types, build, scoped owner and adapter 
 
 - [Profile](../../ontology/glossary.md#concept-user-profile) owns the enduring choice. [Desktop](../../ontology/glossary.md#term-desktop) owns the live scene.
 - [Bounded work](../../ontology/glossary.md#term-bounded-work) measures effects as unrelated state grows.
+
+## Presentation Refinement I · focused amendment
+
+[M5](presentation-refinement-i.smp#M5) replaces the execution list for this increment.
+Keep previous evidence at 06e019c20893bbc0dbb9aa76eb5022f951a8a7b9.
+
+* Q1, one serial real Profile sequence. Require a stage operation missing at baseline.
+  Check temporary versus explicit retention, abort, refusal, stale interval, receipt
+  loss, actual bytes and range, reopen, reader retirement, removal and bounded work.
+* Q2, one Flint journey. Check draft, focus, current, no preview contact, Cover/Fit,
+  static tiles, real playback and toolbar alongside authoring. Use a memory fixture,
+  explicitly Keep, terminate host and browser session, open fresh at a changed port,
+  inspect restored muted media and removal. Capture narrow and wide views in sequence.
+* Q3, scoped build, types, syntax, links, locators, register, accessibility and manual
+  reconciliation. No provider access, physical sound, full loop or platform matrix.
