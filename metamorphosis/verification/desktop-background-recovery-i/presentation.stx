@@ -6,11 +6,12 @@
      d: declarations describe the TO-BE review candidate, without compiler claims. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1"
  xmlns:d="urn:mutable:semantex:design-candidate:desktop-background"
- id="DesktopBackgroundI" status="Design Revision I · Human Approval II requested"
+ id="DesktopBackgroundI" status="Human Approval II · direct media construction, durable file access and YouTube unresolved"
  lifetime="one Desktop, choice restored from current acknowledged Profile">
  <stx:declarations>
+  <d:source role="Construction and focused checks" href="construction.smp#M1"/>
   <d:source role="Human Approval I" href="design-revision-i.smp#M1"/>
-  <d:source role="Proposals R1–R7" href="README.md"/>
+  <d:source role="Decisions R1–R7 as amended" href="README.md"/>
   <d:source role="Operations A–F" href="recovery.alg.md"/>
   <d:source role="Provider configuration unresolved" href="boundaries.md#youtube"/>
   <d:source role="Independent arrangement" href="../../semanticon/workspace/arrangement/intent.md"/>
@@ -61,13 +62,13 @@
    <d:Status visible="no Profile" text="This Desktop only. Select a Profile to remember a background."/>
    <d:Group label="Proposed background" operation="C.prepare">
     <d:RadioGroup label="Source" options="Image | Video | YouTube" keyboard="initial focus current family, arrow keys edit draft only"/>
-    <d:Select label="Preset" options="cleared historical choices for family and Custom"
-      fetchOnHighlight="false" unavailable="missing or uncleared preset explained"/>
+    <d:Select label="Preset" options="existing local historical choices for family and Custom"
+      fetchOnHighlight="false" unavailable="missing preset explained"/>
     <stx:when test="draft.custom">
      <d:Input label="Web address | YouTube link or video ID" bind="draft.text"
        keyboard="ordinary typing and IME local, Enter submits only after composition"/>
      <d:Button label="Choose file…" visible="Image or Video" operation="C.pick"
-       detail="Only its name and presentation choice are remembered. Reselect after reopening."
+       detail="Temporary access. Reselect after reopening until durable access is available."
        cancelled="preserve prior draft"/>
     </stx:when>
     <d:Select label="Sizing" visible="Image or direct video" options="Cover | Fit" initial="Cover"/>

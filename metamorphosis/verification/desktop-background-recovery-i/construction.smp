@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="Desktop-Background-Recovery-I-Construction-I"
+  inResponseTo="Desktop-Background-Recovery-I-Design-Revision-I-Return"
+  protocol="Semanticate-IV-draft" from="ArchitecturalAssistant" to="CodexAstra"
+  date="2027-01-02" phase="Human-Approval-II-Construction-I">
+
+  <semanticate:authority><![CDATA[
+Human Approval II is recorded. The Human Architect approved R1, R2, R3 (as amended), R5, R6 (as amended), R7 (as amended), Q1–Q3 and C1 in the decision sheet, and resolved R4 through the subsequent exchange.
+
+R4 clarifications from the Human Architect:
+"This is none of Astra's business. This is a personal knowledge graph system. We are not publishing on the web."
+"In any case these assets were all acquired online as free downloads from legitimate sites."
+
+The Human Architect then confirmed: "OK, let's go."
+
+Construct the approved image and direct-video background scope, including Profile persistence, native playback, the Desktop toolbar and the existing historic presets in the local authorial-play specimen. Authorise the focused qualification and publication of the review evidence and an independently usable local specimen for Human Approval III. Retain ambient YouTube backgrounds as an unresolved recovery requirement; do not claim complete YouTube delivery or substitute the side-by-side or modal experience.
+
+R3 authorises investigation of genuinely durable local-file selection, not an unreviewed new storage/access mechanism. R6 and R7 authorise continuing investigation of permitted provider geometry and an isolated documented controller, not an unadmitted production player or a new privileged origin. If either requires additional architectural authority, submit the precise boundary separately without obstructing the independent, approved image/direct-video construction.
+
+Integration and main must remain unchanged. No acceptance, consolidation, unrelated feature construction, general housekeeping or broad new qualification campaign is authorised.
+  ]]></semanticate:authority>
+
+  <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="29005f5f725b9739d296420da0553e84db36c738"/>
+  <semanticate:baseline role="protected-publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="accepted-concertina-executable" revision="f6b590a4423c9463ccf118f233a0d571d09e038b"/>
+  <semanticate:baseline role="approved-design-revision-i" branch="review/desktop-background-recovery-i" revision="f71a39f8a1356e603a39ee6a4dccde24f6380d7e"/>
+  <semanticate:baseline role="design-revision-i-handback" revision="145b810df406355931aad46598d21045704186c6"/>
+
+  <semanticate:reference role="decision-sheet" href="https://github.com/argimenes/mutable-os/blob/f71a39f8a1356e603a39ee6a4dccde24f6380d7e/metamorphosis/verification/desktop-background-recovery-i/README.md"/>
+  <semanticate:reference role="algorithmica" href="https://github.com/argimenes/mutable-os/blob/f71a39f8a1356e603a39ee6a4dccde24f6380d7e/metamorphosis/verification/desktop-background-recovery-i/recovery.alg.md"/>
+  <semanticate:reference role="semantex" href="https://github.com/argimenes/mutable-os/blob/f71a39f8a1356e603a39ee6a4dccde24f6380d7e/metamorphosis/verification/desktop-background-recovery-i/presentation.stx"/>
+  <semanticate:reference role="boundary-investigation" href="https://github.com/argimenes/mutable-os/blob/f71a39f8a1356e603a39ee6a4dccde24f6380d7e/metamorphosis/verification/desktop-background-recovery-i/boundaries.md"/>
+  <semanticate:reference role="qualification-proposal" href="https://github.com/argimenes/mutable-os/blob/f71a39f8a1356e603a39ee6a4dccde24f6380d7e/metamorphosis/verification/desktop-background-recovery-i/qualification.md"/>
+  <semanticate:reference role="design-handback" href="https://github.com/argimenes/mutable-os/blob/145b810df406355931aad46598d21045704186c6/metamorphosis/verification/desktop-background-recovery-i/design-revision-i-return.smp"/>
+  <semanticate:reference role="standing-internet-content-policy" href="https://github.com/argimenes/mutable-os/blob/29005f5f725b9739d296420da0553e84db36c738/metamorphosis/decisions/register.md#internet-content-policy"/>
+
+  <semanticate:mandate id="M1" title="Record approval and reconcile the semantic design"><![CDATA[
+Verify the actual review lineage, integration and protected main, governing repository instructions, and worktree state before construction. If the expected baselines materially differ, report the discrepancy rather than overwriting work. Record this authority in the existing review lineage and reconcile the accepted D1–D7 and Human Approval II dispositions into the owning Algorithmica, Semantex, boundary and qualification material before construction.
+
+R1 — APPROVED. The existing Profile settings owner owns one optional versioned background field. Reuse the field-specific guarded serial identity update and acknowledgement/reconciliation boundary described in Algorithmica B, including selected identity and participation interval; no broad preferences authority or second store. Without an active Profile the choice is temporary and clearly identified.
+R2 — APPROVED. Automatically restore a remembered source on visible mount or confirmed Profile switch, including contacting the remembered remote source without repeated access prompts.
+R3 — APPROVED AS AMENDED. Investigate durable authorised file references or an explicitly chosen managed local copy. Reselection is a fallback, not the desired ordinary experience. Submit any new storage or file-access boundary for approval before constructing it.
+R4 — APPROVED AS AMENDED. Approve the named background media serving and the bounded image and media policy extensions. Reuse the existing historical media in the private development/local authorial-play specimen; the Human Architect states that these were originally acquired online as free downloads from legitimate sites. No licensing audit, licensing workflow, distribution gate, replacement asset or further provenance commission. Do not interpret this statement as establishing any unrequested public redistribution rights. No new public media upload or newly published distributable package is commissioned. Use the existing repository assets rather than reacquiring third-party files.
+R5 — APPROVED. Compact controls beside Appearance, non-modal disclosure at narrow widths, Desktop-local loop intent and safe muted restoration.
+R6 — APPROVED AS AMENDED. Retain the full ambient YouTube objective and pursue provider clarification. Do not substitute the side-by-side viewing mode or delay direct image/video construction.
+R7 — APPROVED AS AMENDED. Require an isolated documented player controller. Submit the concrete implementation boundary for review rather than granting remote scripts privileged Desktop access.
+Q1–Q3 — APPROVED. One native lifecycle sequence, one integrated browser authorial journey and standard construction checks. Add the conditional provider-specific checkpoint only if the YouTube configuration is subsequently admitted.
+C1 — APPROVED. Construct and publish the approved image/direct-video scope for Human Approval III within these architectural boundaries. Do not declare YouTube recovered.
+
+No new normative assumptions may be inserted by implementation convenience. In particular, preserve the approved personal-computing internet-content policy and the authorial purpose of background ambience. Record any consequential unresolved choices separately. Keep the previous proposed/failed/superseded designs reachable as historical evidence.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M2" title="Construct the local ambient image and direct-video experience"><![CDATA[
+Implement the approved Desktop-local presentation owner and Profile-local enduring choice in the existing bundled composition, using the revised design's A–F transitions wherever applicable. Work within the bounded R1/R4 shared host approvals. Preserve extension-first, sovereign owners, platform independence, occurrence/lifetime discipline and bounded work. Do not create a general media subsystem, Core contract, public preferences writer, new SDK or general-purpose host endpoint.
+
+Recover the historical images Green aurora, Desktop (wood), High (clouds), and Aurora over snow, and the Rain and Green aurora video presets from the existing assets. Map named build outputs and exact GET paths using the approved bounded serving proposal; incorporate the existing media into the local specimen. Do not reacquire assets from external sources, audit their licences, or replace them with alternative scenery. Do not add user-facing provenance checks or access prompts. Retain not-yet-resolved provider entries as such rather than implying a working wallpaper.
+
+Allow custom HTTP(S) image/direct-video addresses without product domain lists, and explicit local file selection using the existing platform picker. Add only the reviewed CSP destination changes: blob in img-src, and self/http/https/blob in media-src. Preserve all unrelated script, frame, connection, local service and execution authority boundaries. Serve the finite named local assets with appropriate content types; any different shared serving change requires explicit review if necessary.
+
+Apply centre/Cover and optional Fit for ordinary image and direct-video backgrounds within the existing Desktop surface, behind launcher and ordinary independent Windows. Preserve Window geometry, z-order, editing and Document state. Background presentation does not own or reposition a Window. No edit, drag, resize, overlap, tab or focus operation is a background-change command; ordinary Window overlap does not stop eligible direct video or trigger settings work.
+
+Install the compact Desktop controls beside Appearance and accessible Background entry, sharing the same chooser with the empty-Desktop context action; in narrow layouts make playback reachable through the approved non-modal disclosure. Play/Pause, mute/enable sound, loop and removal address the current Desktop source, not whichever Document has focus. Keep actual, requested, pending, paused, blocked and unavailable states truthful. Preserve ordinary editor focus, explicit user gestures and native composition/selection protection.
+
+Default eligible moving scenes to muted looping autoplay, observing actual transport state, reduced-motion preference and platform refusals. Keep loop intent local to the current source as approved. Preserve explicit Pause; never implicitly restore audible playback. Handle actual page/surface suspension, resume eligibility, owner closure/refused shutdown, stale and interrupted callbacks, changed Profile participation, media errors and URL/handle release. Guard the incumbent and candidate separately, never play both, retain current effective intent on cancelled/failed replacement and remove to current theme on acknowledgement. Keep explicit setting mutation separate from runtime playback, and preserve previous scene on a failed settings commit.
+
+Persist only the approved descriptor, including selected source and permitted sizing, in the local Profile. Restore automatically across launches and confirmed Profile switches according to R2, including remembered remote addresses/IDs where admitted. No background-related Document Save, Cabinet migration, new preference write on ordinary authoring, tracking scans or persistent media transport state.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M3" title="Resolve local-file durability at the approved boundary"><![CDATA[
+R3 is an approved design direction, not an approval of a particular new privilege or storage contract. Investigate the actual browser and planned native-platform facilities and existing owning local identity/media mechanisms for a durable authorised reference, or an explicitly selected managed local copy associated with the Profile. As the Human's preferred outcome, an explicitly chosen background file should normally be recoverable on relaunch without unnecessary reselection.
+
+State what the current runtime actually supports. If a safe durable mechanism already exists within the approved architecture, demonstrate the exact owner and authority before using it. If a new managed storage route, persistent grant, file-handle store, host/file operation or other shared contract is required, submit a concise design delta for explicit separate approval. Address portability, missing/revoked access, replacement, deletion and the authority of the user's original selection. Do not silently copy files, store arbitrary executable filesystem paths or convert display names into file identity. Do not impose a new licence/provenance workflow.
+
+Proceed with the independent approved construction. A temporary picked-file presentation and honest remembered reselection hint may serve authorial play and fallback under the existing picker mechanism while a durable boundary is pending. Label that limitation explicitly; do not present temporary access as satisfaction of the durable local-file requirement. Avoid turning a temporary fallback into a permanent normative restriction. No broad local-file redesign is commissioned.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M4" title="Keep YouTube backgrounds a distinct recovery requirement"><![CDATA[
+Retain the intended ambient, screensaver-like Desktop experience for authors. Ordinary independent user-directed Window movement and layering is an arrangement operation, not a player manipulation command. Keep the semantic distinction in Algorithmica and Semantex without claiming that user-directed occlusion exempts a client-provided layout from provider requirements.
+
+The unresolved R6 geometry and R7 controller boundaries remain explicit. The approved requirement is not an authorisation to deploy a noncompliant overlapping embed or treat the existing frame allowance as proof of an isolated documented controller. Pursue provider clarification through available official documentation or a separately presented clarification request if needed, without representing the Human externally without appropriate authority. Preserve the full ambient objective. No modal viewing replacement, no disjoint side panel adopted by default, and no constraints on ordinary Document/Window management invented to accommodate a third-party player.
+
+For any future admitted configuration, retain the intact documented player interface and supplementary Desktop toolbar controls, actual state observation, visible/eligible playback, correct player identity, independent layout, no hidden playback, no cropping, masking, ad or control suppression, scraping, extraction, proxying or use of undocumented control protocols. Do not widen privileged Desktop script authority. Submit the specific isolated player boundary and permitted geometry for separate review. A YouTube selection must communicate the unresolved/unavailable status honestly and preserve the incumbent rather than claim playback or silently substitute another media source.
+
+Do not delay the approved direct media work on these questions. Do not procure media or conduct an unrelated service integration project. Report what has and has not been established, and retain YouTube as an open requirement rather than marking it implemented or abandoning it.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M5" title="Focused construction and qualification authority"><![CDATA[
+Implement and qualify against the revised design and approved amendments. Retain the two-case budget and standard focused construction checks in qualification.md. Record the construction parent and relevant missing/failing discriminator within the same case rather than adding a broad baseline campaign.
+
+Q1 — One native contract/lifecycle sequence: existing Profile settings owner, controlled receipts and deterministic media adapter, two independent owner lifetimes; exact field receipt, preservation of unrelated preferences and identity; incumbent playback during cancellation/failure, explicit Pause precedence, muted suspension recovery, stale completions including A→B→A participation, bounded uncertain acknowledgement reconciliation, local file access/reselection fallback as actually supported, Remove and disposal. Count relevant active/preparing handles, releases, preference changes and playback attempts; unrelated Windows and ordinary editing cause no background resolution or settings work. Adopt the durable-local-file witness only for a separately admitted implementation. No blanket permutation suite.
+
+Q2 — One integrated browser authorial-play journey with disposable Profile and Cabinet and controlled local fixtures: set a historical local image via empty desk context, observe Cover/Fit and real layering; select a file through the picker; apply controlled direct video from the approved source mechanism and inspect actual moving playback, muted looping, keyboard/pointer toolbar operations, native Window overlap and editing/Undo without change to Document or Window placement; cancel and fail replacements while incumbent intent persists, suspend/resume muted without overriding explicit Pause; reopen the same Profile with expected restoration, remove the background, observe cleared setting and release. Use the existing local assets or controlled rights-clear fixtures already available for the qualification. No external media acquisition or live service dependency. Document actual observations rather than assuming browser capability.
+
+A single provider checkpoint is conditional upon a separately admitted R6/R7 configuration. Until then, report YouTube as unresolved, not as qualified by a mock or by the direct-video witness. Do not broaden construction simply to enable that optional checkpoint.
+
+Q3 — Standard construction checks: changed type/build checks, the approved scoped native and browser witnesses, XML/structural and owning-source correspondence, accessibility and relevant bounded-work checks. Record exact tested product/evidence revision, failures and limitations, and specific scope of any necessary correction; no broad performance/regression campaign, repeat full product qualification or unrelated test matrix. If an environment or platform condition prevents a witness, report it accurately and avoid manufacturing a passing result.
+
+Keep the accepted Concertina specimen available. Run the new isolated local review specimen on separate operational resources, with a usable authorial-play Cabinet/Profile and clear instructions.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="M6" title="Publish for Human Approval III and stop"><![CDATA[
+Publish the tested direct image/video implementation on the review lineage, with reconciled Algorithmica, Semantex, approved decisions and detailed but concise evidence, limitations, exact executable/evidence revisions and Semanticate handback. Provide an accessible local Flint specimen for independent authorial play: choose historic presets/custom source, inspect desktop layering and ordinary creation/editing, exercise toolbar video controls, switch/reopen the Profile, remove to theme. Report the real local-file durability outcome and any concrete proposal requiring separate approval; report unresolved YouTube geometry/isolated controller questions distinctly.
+
+The Human Architect's asset history clarification is sufficient for the local specimen commission; no licensing workflow or further audit. Publish review evidence/source through the established private development workflow. No public distribution of the media or standalone release is part of this task.
+
+Do not allocate an accepted implementation-register identifier, tag an accepted milestone, integrate into semantica-chrysalis or main, retire the previous accepted specimen, or claim Human Approval III. Confirm the protected branches remain unchanged. Do not redefine completion of Desktop Background Recovery I to exclude its still-open requirements. Distinguish qualified constructed scope from unresolved local-file/YouTube boundaries and any further required authority.
+
+Context Menu Refinement II remains prospective, following Desktop Background Recovery. Stop at Human Approval III review of the delivered scope.
+  ]]></semanticate:mandate>
+</semanticate:commission>

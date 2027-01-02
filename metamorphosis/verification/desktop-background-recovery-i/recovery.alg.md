@@ -1,6 +1,6 @@
 # Desktop Background · Design Revision I · Algorithmica
 
-TO-BE · [D1–D7 and R1–R7](README.md) · [Authorities](design-revision-i.smp) · [Presentation](presentation.stx#DesktopBackgroundI) · [Actual callers and provider boundaries](boundaries.md). Pseudocode specifies proposed operations, without implying existing SDK contracts.
+[Human Approval II](construction.smp#M1) · A–F approved for image and direct-video construction. E remains investigation only. R3 reselection is an interim fallback. R4 uses the named existing assets for private play. · [D1–D7 and R1–R7](README.md) · [Authorities](design-revision-i.smp) · [Presentation](presentation.stx#DesktopBackgroundI) · [Actual callers and provider boundaries](boundaries.md). Pseudocode specifies proposed operations, without implying existing SDK contracts.
 
 ## A · Bind the presentation to its Desktop
 
@@ -71,7 +71,7 @@ publish(change, captured owner, selected ID, interval, epoch)
 open or edit → draft only, no fetch, pause, sound change or write
 picker cancelled → return to prior draft
 Apply → advance candidate epoch, release any older pending preparation
-  preset → resolve installed key and cleared asset or historical provider ID
+  preset → resolve installed key and existing local asset or historical provider ID
   web → validate absolute HTTP(S) using established web forms, no source domain list
   picked image or video → take exact selected File, create one owned blob URL
   YouTube → accept an eleven-character video ID or parse a recognised link to that ID
@@ -183,7 +183,7 @@ dispose → invalidate owner and generations first, unsubscribe and cancel prepa
 
 The affected unit is one selected source on one Desktop. A transition holds at most one active scene and one non-playing preparation. Fetch and decode follow that source. No hover fetch, polling, frame copies, Window sweeps, directory scans, Document snapshots, editing subscriptions, indexing or automatic Document Save. Ordinary arrangement does not trigger a settings write. One explicit preference change reuses the existing serialisation of the small settings catalogue and one conditional replacement in the normal path. Receipt recovery is exceptional. No per-frame or transport-state persistence.
 
-A–F specify state transitions, order, owner, units, refusal and recovery. [Semantex](presentation.stx#DesktopBackgroundI) locates the controls and independent surfaces. Prose records evidence, trade-offs and the unsettled provider interpretation. D7's “where safe” becomes C and D's distinction between uninterrupted motion, explicit Pause and muted recovery. Replacing overlapping scenery with a side region would change meaning. R1–R7 require disposition, especially the missing provider guarantees. Request independent review of these boundaries and the balance of Algorithmica and prose.
+A–F specify state transitions, order, owner, units, refusal and recovery. [Semantex](presentation.stx#DesktopBackgroundI) locates the controls and independent surfaces. Prose records evidence, trade-offs and the unsettled provider interpretation. D7's “where safe” becomes C and D's distinction between uninterrupted motion, explicit Pause and muted recovery. Replacing overlapping scenery with a side region would change meaning. Separate durable access and provider guarantees remain open. Request independent review of these boundaries and the balance of Algorithmica and prose.
 
 ## Glossary
 

@@ -1,6 +1,6 @@
 # Desktop Background · Design Revision I · focused qualification proposal
 
-[Commission M5](design-revision-i.smp#M5) · [Decisions](README.md) · [A–F](recovery.alg.md) · [Presentation](presentation.stx#DesktopBackgroundI). **Proposed only.** Obtain design approval, construction authority and explicit qualification authorisation before execution. No product exercise during this revision.
+[Commission M5](design-revision-i.smp#M5) · [Decisions](README.md) · [A–F](recovery.alg.md) · [Presentation](presentation.stx#DesktopBackgroundI). **[Human Approval II · M5](construction.smp#M5)** authorises Q1–Q3 for image and direct-video construction. Only the temporary picked-file fallback is admitted. The player step remains conditional and is excluded here.
 
 ## Q1 · One native owner and lifecycle sequence
 
@@ -25,14 +25,16 @@ Count active presentations, pending preparations, play attempts, preference writ
 
 Use the bundled Desktop, disposable Profile and Cabinet, rights-clear still and short decodable moving fixture with audio, and a controlled second origin. Preserve only concise, redacted traces.
 
-1. Start editing. Choose a cleared image from empty Desktop context, compare Cover with Fit. Use the menubar and picker to select a local fixture. Observe its temporary access explanation.
+1. Start editing. Choose a historical image from empty Desktop context, compare Cover with Fit. Use the menubar and picker to select a local fixture. Observe its temporary access explanation.
 2. Apply controlled web video. Observe actual media time advancing and muted looping. Exercise toolbar Pause, Play, sound and loop with keyboard and pointer. Confirm actual state, focus and selection. Move, resize and overlap an independent Window while writing. Verify uninterrupted eligible direct video and ordinary Undo.
 3. Cancel a replacement and reject a controlled failing source while the incumbent runs. Verify identity and continued progress. Suspend and return without audible restart. Observe explicit Pause surviving a later failure.
 4. Reopen the same Profile, confirm the stored choice and expected remote request under R2. Remove, verify theme, cleared preference and resource release. Check there was no background-induced Document write or Window rearrangement.
 
 **Only if R6 and R7 are admitted**, insert one controlled adapter step into Q2. A test-only isolated fixture must distinguish wrong peer, readiness without playback, refused autoplay, actual state and stale callbacks after release. Cross the visibility threshold independently of arrangement and force loss of admitted geometry. Confirm no false playback claim or hidden playback, supplementary toolbar commands and uninterrupted authoring. Direct media cannot discriminate provider attribution and admission. This step supplies no proof of actual service availability, ad behaviour, policy compliance or permission. No external service dependency or policy relaxation.
 
-Normal construction checks would cover changed types, build, scoped owner and adapter tests, XML and locators, accessibility, glossary and [legibility](../../constitution/human-legibility.md). Record the baseline, tested and evidence revisions with observed limitations. No broad regression or permutation matrix proposed.
+## Q3 · Construction checks
+
+Normal construction checks cover changed types, build, scoped owner and adapter tests, XML and locators, accessibility, glossary and [legibility](../../constitution/human-legibility.md). Record the baseline, tested and evidence revisions with observed limitations. No broad regression or permutation matrix proposed.
 
 ## Glossary
 

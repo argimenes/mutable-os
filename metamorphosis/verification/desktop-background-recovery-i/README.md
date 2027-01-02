@@ -1,6 +1,6 @@
 # Desktop Background Recovery I · Design Revision I
 
-**Human Approval I recorded. Human Approval II requested.** [Commission and exact comments](design-revision-i.smp#M1) · [Algorithmica](recovery.alg.md) · [Semantex](presentation.stx#DesktopBackgroundI) · [Owner and provider investigation](boundaries.md) · [Qualification proposal](qualification.md)
+**Human Approval I recorded. [Human Approval II and C1](construction.smp#M1) authorise image and direct-video construction and Q1–Q3. Human Approval III pending.** [Commission and exact comments](design-revision-i.smp#M1) · [Algorithmica](recovery.alg.md) · [Semantex](presentation.stx#DesktopBackgroundI) · [Owner and provider investigation](boundaries.md) · [Qualification proposal](qualification.md)
 
 The author wants nature videos on the Desktop while continuing to write in ordinary Windows. The toolbar controls the current Desktop source, regardless of which Document has focus. YouTube remains a required source. The permitted geometry and isolation of its player are unresolved.
 
@@ -16,21 +16,28 @@ The author wants nature videos on the Desktop while continuing to write in ordin
 | D6 approved | Muted looping autoplay subject to platform, motion preference and provider rules. Play, Pause, sound and loop where supported. Ordinary Window overlap leaves direct video playing. | D, E |
 | D7 approved | Cancel or failed replacement preserves the incumbent and restores applicable intent safely. Remove reveals the current theme. | C, F |
 
-## Decisions requested for Human Approval II
+## Human Approval II · construction boundary
 
-All items below are proposals. The named shared boundaries require express approval.
+[M1](construction.smp#M1) approves R1, R2 and R5. The following amendments govern the earlier decision sheet where they differ.
+
+- R3 aims for durable authorised file access. A temporary File with a remembered reselection hint is the available fallback pending a separate durable boundary.
+- R4 authorises all six existing assets in private local play and the exact serving and policy changes. The author confirmed their free-download origin. No further provenance workflow or public distribution.
+- R6 and R7 retain ambient YouTube as a requirement under investigation. Neither an overlapping player nor a substitute presentation is admitted.
+- C1 and [Q1–Q3](qualification.md) cover images and direct video. No accepted implementation identifier or consolidation.
+
+The original options below give the reasoning for the decisions.
 
 | ID | Recommendation | Alternative or consequence |
 |---|---|---|
 | R1 · Profile boundary | Extend the existing Profile record and serial settings operation with one optional field and a private Desktop binding. Require acknowledgement before publishing a new persistent choice. With No Profile use temporary presentation labelled as such. | A failed settings write keeps the previous scene. A session override despite failed persistence would need a separate visible state. |
 | R2 · Relaunch | Restore the active Profile automatically on mount or confirmed switch. Contact the saved web source once visible, including any admitted provider. Show that effect and local storage of the URL when choosing. | An explicit per-choice “load on demand” preference could avoid later network contact. No repeated access prompt. Decide which behaviour to adopt. |
 | R3 · Local files | Remember kind, display name and sizing. Require explicit reselection on a fresh mount. Keep the picked File only while its presentation is live. | Hands-free reopening would require a separately approved durable, revocable file grant and platform support. No copying or saved path is assumed. |
-| R4 · Shared serving policy | Approve the [two directive changes and six named asset candidates](boundaries.md#host), subject to asset clearance. No general filesystem route or privileged script change. | Without the destination changes, picked media and direct web video are incomplete. The repository establishes file history only. Redistribution authority is still needed. |
+| R4 · Shared serving policy | Approve the [two directive changes and six named asset candidates](boundaries.md#host), subject to asset clearance. No general filesystem route or privileged script change. | Without the destination changes, picked media and direct web video are incomplete. Reuse the six existing assets for local play. |
 | R5 · Toolbar and motion | Place a compact group after Appearance, before the Cabinet label. On narrow screens keep Background and expose playback in an adjacent non-modal disclosure. Use Desktop-local loop intent, reset to on for new sources. Restore eligible motion muted. | Persistent loop preference or a separate toolbar row would change scope. |
 | R6 · YouTube geometry | Pursue explicit clarification on independent overlapping Windows. Keep the full Desktop aim open. | Consider the [unobstructed side region](boundaries.md#alongside) separately if acceptable. It costs working space and changes the experience. Neither route is admitted. |
 | R7 · Player boundary | Require a demonstrably isolated documented API binding with no access to privileged origins. Review any new unprivileged player origin separately. | Current HTTPS framing alone establishes neither a controllable adapter nor an approved placement. No provider construction until both are resolved. |
 
-**Review boundary.** Independent assessment of the algorithms, presentation and unresolved choices is requested. Human approval cannot establish third-party permission. Construction and [focused qualification](qualification.md) each require explicit authority. No Core, public SDK, general Window management or Context Menu Refinement II changes are proposed.
+**Review boundary.** [M3](construction.smp#M3) and [M4](construction.smp#M4) require separate disposition of durable access and player geometry and isolation. No Core or public SDK changes.
 
 ## Historical evidence
 
