@@ -1,0 +1,13 @@
+4daf8ec8e714b2e4fd6e93c652b7112e63cc8e5c
+ metamorphosis/chrysalis-i/mutable/style.css | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+> build:mutable
+> node mutable/build.mjs
+
+705983ba6db703d6a5055b0d9fd106705b75394e3fbe88e720ad4a36087c9a05  metamorphosis/chrysalis-i/dist/mutable/app.js
+6fcf1f470d697e5071a1da9ffbf8f82f3b1629d875cab1d2fcad85f60db4fdd6  metamorphosis/chrysalis-i/dist/mutable/style.css
+850 { width: 402, overflow: 0, lines: [ 1, 1 ], images: 4 }
+390 { width: 372, overflow: 0, lines: [ 1, 1 ], images: 4 }
+330 { width: 312, overflow: 0, lines: [ 1, 1 ], images: 4 }
+280 { width: 262, overflow: 0, lines: [ 1, 1 ], images: 4 }

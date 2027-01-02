@@ -8,10 +8,10 @@ not ok 1 - Q1 · the Profile remembers scenery while the Desktop owns motion
   error: |-
     R3a requires an interval-bound staging operation
     + actual - expected
-    
+
     + 'undefined'
     - 'function'
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 'function'

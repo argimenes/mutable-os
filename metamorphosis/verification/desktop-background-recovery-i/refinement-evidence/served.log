@@ -1,0 +1,14 @@
+4daf8ec8e714b2e4fd6e93c652b7112e63cc8e5c
+port 53775 root HTTP ok
+port 52611 root HTTP ok
+port 65126 root HTTP ok
+app.js equal
+style.css equal
+background-thumbnails/image-green-aurora.jpg equal
+background-thumbnails/image-wood.jpg equal
+background-thumbnails/image-clouds.jpg equal
+background-thumbnails/image-snow-aurora.jpg equal
+background-thumbnails/video-rain.jpg equal
+background-thumbnails/video-green-aurora.jpg equal
+profile-background/unknown refused 404
+background-thumbnails/unknown.jpg refused 403

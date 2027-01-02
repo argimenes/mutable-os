@@ -1,0 +1,17 @@
+TAP version 13
+# Temporary hint, stale interval, split upload, reopening, cancel, incomplete body, refusal and forged reuse checked
+# Lost storage and transport receipts, scoped 206, live peer, revoked route, orphan recovery, single restore, removal and unchanged original checked
+# Subtest: Q1 · only an acknowledged explicit copy survives a fresh Profile owner
+ok 1 - Q1 · only an acknowledged explicit copy survives a fresh Profile owner
+  ---
+  duration_ms: 129.74975
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 256.928875

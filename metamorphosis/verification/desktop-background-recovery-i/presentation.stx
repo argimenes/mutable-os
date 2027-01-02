@@ -9,7 +9,9 @@
  id="DesktopBackgroundI" status="Human Approval II · gallery and explicit R3a under review, YouTube unresolved"
  lifetime="one Desktop, choice restored from current acknowledged Profile">
  <stx:declarations>
-  <d:source role="Actual scope and remaining limits" href="construction-review.md"/>
+  <d:source role="Gallery and managed copy" href="presentation-refinement-i.smp#M2"/>
+  <d:source role="Refinement observations" href="refinement-review.md"/>
+  <d:source role="Construction I scope and limits" href="construction-review.md"/>
   <d:source role="Construction and focused checks" href="construction.smp#M1"/>
   <d:source role="Human Approval I" href="design-revision-i.smp#M1"/>
   <d:source role="Decisions R1–R7 as amended" href="README.md"/>
@@ -78,7 +80,7 @@
    <d:Status role="status" output="loading candidate, applying, removing, refused, unavailable or acknowledgement unconfirmed"
      error="identify affected choice and next action, distinguish from incumbent playback"/>
    <d:Input label="Reselect file…" visible="remembered local file unavailable" operation="C.pick"/>
-   <d:Button label="Retry" visible="recoverable failure" operation="C.revalidate"/>
+   <d:Button label="Retry" visible="recoverable failure with preset, URL or active copy grant" operation="C.revalidate"/>
    <d:Button label="Remove background" visible="chosen or remembered" operation="F.remove"/>
    <d:Button label="Cancel" operation="C.cancel" effect="discard candidate, retain latest incumbent intent"/>
    <d:Button label="Apply" operation="C.prepare" enabled="valid, admitted and settings available"

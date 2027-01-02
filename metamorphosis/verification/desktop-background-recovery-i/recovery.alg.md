@@ -227,6 +227,33 @@ Revoke admission on selection change or close. Only same-origin image/video GET 
 current random session route can read full bytes or one inclusive byte range from zero.
 Neither that route nor the request id is durable. No original path, sync or linkage.
 
+**Actual correspondence.** [Gallery](../../chrysalis-i/mutable/background-gallery.mjs)
+→ [A and C](../../chrysalis-i/mutable/background-controls.mjs)
+→ [epoch and incumbent](../../chrysalis-i/mutable/desktop-background.mjs)
+→ [B binding](../../chrysalis-i/mutable/profile-controls.mjs)
+→ [raw File transport](../../chrysalis-i/mutable/transport.mjs)
+→ [session](../../chrysalis-i/mutable/server.mjs)
+→ [serial settings](../../chrysalis-i/host/local-identity.mjs)
+→ [stage, claim, select, deliver, reconcile](../../chrysalis-i/host/profile-media.mjs).
+
+```text
+stage       authenticated POST /profile-background, Content-Length + one File body
+            admit exact interval, stream sequentially, inspect first 32 bytes
+            require matching kind, written count and stat, fsync file and directory
+held        complete and undispatched → discard on explicit withdrawal or session loss
+            after 60 idle seconds → unclaimed request expires, late claim refused
+claim       exact host choice → cancel expiry before conditional installation
+receipt     uncertain transport → identity-read, compare interval and entire choice
+            storage uncertainty → installed bytes check before identical re-ack
+selected    retire picker decoder → prepare issued /profile-background/<grant> muted
+            if unavailable → preserve descriptor, reveal theme and recovery actions
+read        no-store GET, selected route + same origin and destination
+            full 200 | one bounded, open or suffix 206 | unsatisfiable 416
+            at most 64 KiB per output chunk, backpressure, pin until last reader
+retire      displaced id only after confirmed replacement and fresh reference check
+restart     read durable references under reservation before deleting owned orphans
+```
+
 **Work.** Six static JPEGs prepared once locally. Draft events touch at most six
 tiles. One Keep streams O(selected bytes) in bounded chunks with space checks and
 one settings patch. Temporary overlap is incumbent plus candidate. Restart checks

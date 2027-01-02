@@ -46,7 +46,7 @@ Normal construction checks cover changed types, build, scoped owner and adapter 
 ## Presentation Refinement I · focused amendment
 
 [M5](presentation-refinement-i.smp#M5) replaces the execution list for this increment.
-Keep previous evidence at 06e019c20893bbc0dbb9aa76eb5022f951a8a7b9.
+See [refinement results](refinement-review.md). Keep previous evidence at 06e019c20893bbc0dbb9aa76eb5022f951a8a7b9.
 
 * Q1, one serial real Profile sequence. Require a stage operation missing at baseline.
   Check temporary versus explicit retention, abort, refusal, stale interval, receipt

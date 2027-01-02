@@ -1,6 +1,6 @@
 # Desktop Background Recovery I · Design Revision I
 
-**Current review** · [Presentation Refinement I](presentation-refinement-i.smp#M1) preserves D1–D7 and R1–R7 except for the revised gallery and explicit R3a authority. The [Construction I record](construction-review.md) describes its original executable. DW-081 awaits human acceptance. DW-082 remains open.
+**[Refined gallery, authorial play and evidence](refinement-review.md)** · [Presentation Refinement I](presentation-refinement-i.smp#M1) preserves D1–D7 and R1–R7 except for the revised gallery and explicit R3a authority. The [Construction I record](construction-review.md) describes its original executable. DW-081 awaits human acceptance. DW-082 remains open.
 
 **Human Approval I recorded. [Human Approval II and C1](construction.smp#M1) authorise image and direct-video construction and Q1–Q3. [Construction review](construction-review.md) · [Separate decisions](open-boundaries.md). Human Approval III pending.** [Commission and exact comments](design-revision-i.smp#M1) · [Algorithmica](recovery.alg.md) · [Semantex](presentation.stx#DesktopBackgroundI) · [Owner and provider investigation](boundaries.md) · [Qualification proposal](qualification.md)
 
@@ -22,7 +22,7 @@ The author wants nature videos on the Desktop while continuing to write in ordin
 
 [M1](construction.smp#M1) approves R1, R2 and R5. The following amendments govern the earlier decision sheet where they differ.
 
-- R3 aims for durable authorised file access. A temporary File with a remembered reselection hint is the available fallback pending a separate durable boundary.
+- R3 aims for durable authorised file access. Temporary access retains only a reselection hint. [R3a](presentation-refinement-i.smp#M4) now authorises a private Profile copy on explicit Keep and Apply.
 - R4 authorises all six existing assets in private local play and the exact serving and policy changes. The author confirmed their free-download origin. No further provenance workflow or public distribution.
 - R6 and R7 retain ambient YouTube as a requirement under investigation. Neither an overlapping player nor a substitute presentation is admitted.
 - C1 and [Q1–Q3](qualification.md) cover images and direct video. No accepted implementation identifier or consolidation.
