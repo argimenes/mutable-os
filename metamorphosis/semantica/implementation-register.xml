@@ -1217,6 +1217,7 @@
       <ref role="Human-Approval-III" revision="bf4da50551c6494957d85ba5c66b8b7566a473e2" path="metamorphosis/verification/concertina-recovery-i/approval-iii-and-desktop-background-recovery-i.smp" fragment="M1"/>
       <ref role="approved-review" revision="a7080fd7dfb3f130a4916be10f916d850d017c6d" path="metamorphosis/verification/concertina-recovery-i/scroll-loop-return.smp"/>
       <ref role="scoped-acceptance" revision="bf4da50551c6494957d85ba5c66b8b7566a473e2" path="metamorphosis/verification/concertina-recovery-i/acceptance.md" fragment="accepted-scope"/>
+      <ref role="published-integration" revision="18e7bad37eab8239f4b901ef8edc8aeeba378a8d" path="metamorphosis/verification/concertina-recovery-i/acceptance.md"/>
     </implementationAcceptance>
   </implementation>
 </implementationRegister>
