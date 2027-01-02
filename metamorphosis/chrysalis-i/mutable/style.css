@@ -1739,7 +1739,9 @@ footer {
 }
 .scene-links svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
 .scene-sizing { padding-top: 12px; border-top: 1px solid var(--rule); }
-.scene-sizing button { padding-inline: 16px; }
+/* Size the pair from readable words even when the panel wraps long filenames. */
+.scene-sizing .scene-segments { flex-wrap: nowrap; }
+.scene-sizing button { flex: 1 0 4.8em; white-space: nowrap; padding-inline: 10px; }
 .scene-web,.scene-file { display: grid; gap: 8px; }
 .scene-web input { min-width: 0; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 8px; }
 .background-chooser [name=back] { justify-self: start; }
